@@ -1,5 +1,0 @@
-gd_city,gd_state,gd_country,geoname_id,confidence,reason
-Bethel,NY,US,5108928,medium,"Town of Bethel (Sullivan County) hosts the Bethel Woods / Max Yasgur farm site; the automatic alternate-name match picked Baldwin NY by mistake"
-Maple,,Canada,6065566,medium,"Maple, Ontario (Vaughan; site of Kingswood Music Theatre); the automatic match picked an unrelated Maple in Alberta"
-Donner Summit,CA,US,5343632,low,"GeoNames 'Donner Summit' feature (Nevada County); Boreal Ridge Ski Resort sits on Donner Summit, about 4 km from the feature point"
-Highgate,VT,US,5237015,low,"Highgate Center is the town-centre populated place for Highgate VT (Franklin County Field/Airport); no feature named exactly 'Highgate'"
