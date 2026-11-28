@@ -1,0 +1,10 @@
+fix_id,field,match_value,new_value,reason
+F01,venue,Caf� au Go-Go,Café au Go-Go,Encoding damage (U+FFFD) in gdshowsdb source
+F02,venue,Z�nith Paris,Zénith Paris,Encoding damage (U+FFFD) in gdshowsdb source
+F03,venue,"Daniel�Meyer Coliseum, Texas Christian University","Daniel-Meyer Coliseum, Texas Christian University",Encoding damage (U+FFFD) in gdshowsdb source; the venue is the Daniel-Meyer Coliseum
+F04,venue,Walter K�bel Halle,Walter Köbel Halle,Encoding damage (U+FFFD) in gdshowsdb source
+F05,city,R�sselsheim,Rüsselsheim,Encoding damage (U+FFFD) in gdshowsdb source
+F06,city,Oakand,Oakland,Typo in gdshowsdb source (Oakland Coliseum shows)
+F07,city,Glen Falls,Glens Falls,Typo in gdshowsdb source; the city is Glens Falls NY
+F08,city,Niagra Falls,Niagara Falls,Typo in gdshowsdb source
+F09,city,Dekalb,DeKalb,Capitalisation of the proper name DeKalb IL
