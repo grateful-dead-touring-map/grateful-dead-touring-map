@@ -1,0 +1,36 @@
+show_id,date,field,old_value,new_value,fix_id,reason
+1967-06-01_1,1967-06-01,venue,Caf� au Go-Go,Café au Go-Go,F01,Encoding damage (U+FFFD) in gdshowsdb source
+1967-06-02_0,1967-06-02,venue,Caf� au Go-Go,Café au Go-Go,F01,Encoding damage (U+FFFD) in gdshowsdb source
+1967-06-03_1,1967-06-03,venue,Caf� au Go-Go,Café au Go-Go,F01,Encoding damage (U+FFFD) in gdshowsdb source
+1967-06-04_0,1967-06-04,venue,Caf� au Go-Go,Café au Go-Go,F01,Encoding damage (U+FFFD) in gdshowsdb source
+1967-06-05_0,1967-06-05,venue,Caf� au Go-Go,Café au Go-Go,F01,Encoding damage (U+FFFD) in gdshowsdb source
+1967-06-06_0,1967-06-06,venue,Caf� au Go-Go,Café au Go-Go,F01,Encoding damage (U+FFFD) in gdshowsdb source
+1967-06-07_0,1967-06-07,venue,Caf� au Go-Go,Café au Go-Go,F01,Encoding damage (U+FFFD) in gdshowsdb source
+1967-06-08_1,1967-06-08,venue,Caf� au Go-Go,Café au Go-Go,F01,Encoding damage (U+FFFD) in gdshowsdb source
+1967-06-09_0,1967-06-09,venue,Caf� au Go-Go,Café au Go-Go,F01,Encoding damage (U+FFFD) in gdshowsdb source
+1967-06-10_0,1967-06-10,venue,Caf� au Go-Go,Café au Go-Go,F01,Encoding damage (U+FFFD) in gdshowsdb source
+1967-06-11_0,1967-06-11,venue,Caf� au Go-Go,Café au Go-Go,F01,Encoding damage (U+FFFD) in gdshowsdb source
+1969-09-29_0,1969-09-29,venue,Caf� au Go-Go,Café au Go-Go,F01,Encoding damage (U+FFFD) in gdshowsdb source
+1969-09-29_1,1969-09-29,venue,Caf� au Go-Go,Café au Go-Go,F01,Encoding damage (U+FFFD) in gdshowsdb source
+1969-09-30_0,1969-09-30,venue,Caf� au Go-Go,Café au Go-Go,F01,Encoding damage (U+FFFD) in gdshowsdb source
+1969-09-30_1,1969-09-30,venue,Caf� au Go-Go,Café au Go-Go,F01,Encoding damage (U+FFFD) in gdshowsdb source
+1969-10-01_0,1969-10-01,venue,Caf� au Go-Go,Café au Go-Go,F01,Encoding damage (U+FFFD) in gdshowsdb source
+1990-10-27_0,1990-10-27,venue,Z�nith Paris,Zénith Paris,F02,Encoding damage (U+FFFD) in gdshowsdb source
+1990-10-28_0,1990-10-28,venue,Z�nith Paris,Zénith Paris,F02,Encoding damage (U+FFFD) in gdshowsdb source
+1971-11-14_0,1971-11-14,venue,"Daniel�Meyer Coliseum, Texas Christian University","Daniel-Meyer Coliseum, Texas Christian University",F03,Encoding damage (U+FFFD) in gdshowsdb source; the venue is the Daniel-Meyer Coliseum
+1981-10-13_0,1981-10-13,venue,Walter K�bel Halle,Walter Köbel Halle,F04,Encoding damage (U+FFFD) in gdshowsdb source
+1981-10-13_0,1981-10-13,city,R�sselsheim,Rüsselsheim,F05,Encoding damage (U+FFFD) in gdshowsdb source
+1974-06-08_0,1974-06-08,city,Oakand,Oakland,F06,Typo in gdshowsdb source (Oakland Coliseum shows)
+1976-10-09_0,1976-10-09,city,Oakand,Oakland,F06,Typo in gdshowsdb source (Oakland Coliseum shows)
+1976-10-10_0,1976-10-10,city,Oakand,Oakland,F06,Typo in gdshowsdb source (Oakland Coliseum shows)
+1987-07-24_0,1987-07-24,city,Oakand,Oakland,F06,Typo in gdshowsdb source (Oakland Coliseum shows)
+1989-05-27_0,1989-05-27,city,Oakand,Oakland,F06,Typo in gdshowsdb source (Oakland Coliseum shows)
+1979-08-31_0,1979-08-31,city,Glen Falls,Glens Falls,F07,Typo in gdshowsdb source; the city is Glens Falls NY
+1980-05-08_0,1980-05-08,city,Glen Falls,Glens Falls,F07,Typo in gdshowsdb source; the city is Glens Falls NY
+1981-05-05_0,1981-05-05,city,Glen Falls,Glens Falls,F07,Typo in gdshowsdb source; the city is Glens Falls NY
+1982-04-14_0,1982-04-14,city,Glen Falls,Glens Falls,F07,Typo in gdshowsdb source; the city is Glens Falls NY
+1984-04-17_0,1984-04-17,city,Niagra Falls,Niagara Falls,F08,Typo in gdshowsdb source
+1977-10-29_0,1977-10-29,city,Dekalb,DeKalb,F09,Capitalisation of the proper name DeKalb IL
+1966-06-12_0,1966-06-12,venue,Unknown,Private residence (LSD conference pre-party),O01,"User decision 2026-11-28 after evidence review (internal/incomplete-shows-evidence-review.md): replaces gdshowsdb venue ""Unknown"""
+1966-06-12_0,1966-06-12,city,,Marin County,O01,User decision 2026-11-28: county-level location; gdshowsdb city was blank
+1969-02-03_0,1969-02-03,(row),Unknown; Lincoln; NE,dropped,O02,"User decision 2026-11-28: dropped; no confirmed record of a show (gdshowsdb row has venue Unknown, no setlist; see decision 13)"

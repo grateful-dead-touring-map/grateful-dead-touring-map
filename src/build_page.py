@@ -1,0 +1,110 @@
+#!/usr/bin/env python3
+"""Generate docs/index.html from src/page-template.html and the CSVs in data/.
+
+Run `python3 src/estimate_miles.py` first. The output is a single self-contained page
+(data inlined as JSON); readers of the page need no build step.
+"""
+import json
+import math
+import os
+
+import pandas as pd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, ".."))
+DATA = os.path.join(ROOT, "data")
+
+TABLEAU_URL = "https://public.tableau.com/app/profile/erikainnovates/viz/GratefulDead/Dashboard1"
+REPO_URL = "https://github.com/grateful-dead-touring-map/grateful-dead-touring-map"
+
+
+def n(x):
+    return f"{int(round(x)):,}"
+
+
+def main():
+    shows = pd.read_csv(os.path.join(DATA, "shows-clean.csv"), dtype={"show_seq": int}).sort_values(["date", "show_seq"]).reset_index(drop=True)
+    venues = pd.read_csv(os.path.join(DATA, "venues.csv"))
+    clog = pd.read_csv(os.path.join(DATA, "cleaning-log.csv"))
+    legs = pd.read_csv(os.path.join(DATA, "travel-legs.csv")).set_index("show_id")
+    summ = json.load(open(os.path.join(DATA, "travel-summary.json")))
+    src_rows = len(pd.read_csv(os.path.join(DATA, "gdshowsdb-shows.csv")))
+
+    # compact data for the page
+    kb_labels = list(shows.groupby("keyboardist").date.min().sort_values().index)
+    guests = [""] + sorted(shows.keyboardist_guests.dropna().unique())
+    vids = list(venues.venue_id)
+    vidx = {v: i for i, v in enumerate(vids)}
+
+
+    V = []
+    for r in venues.itertuples():
+        reg = r.state_abbr if r.country_name == "United States" else r.country_name
+        V.append([r.venue, r.city, reg, round(r.lat, 4), round(r.lon, 4), r.country_name, r.geocode_confidence])
+    S = []
+    for r in shows.itertuples():
+        lg = legs.loc[r.show_id]
+        S.append([r.date, vidx[r.venue_id], kb_labels.index(r.keyboardist),
+                  guests.index(r.keyboardist_guests) if isinstance(r.keyboardist_guests, str) else 0,
+                  1 if isinstance(r.show_note, str) else 0,
+                  round(float(lg.est_miles)), 1 if lg["mode"] == "air" else 0, 1 if lg["mode"] == "start" else 0])
+    eras = []
+    for i, lab in enumerate(kb_labels):
+        sub = shows[shows.keyboardist == lab]
+        eras.append([i, sub.date.min()[:4], sub.date.max()[:4]])
+    by_year = [[int(y), v["est"]] for y, v in sorted(summ["by_year"].items(), key=lambda kv: int(kv[0]))]
+    data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, S=S, E=eras, Y=by_year)
+
+    # numbers for the text
+    conf = shows.geocode_confidence.value_counts()
+    rows = len(shows)
+    dates = shows.date.nunique()
+    ia_have = int((shows.drop_duplicates("date").archive_org_recordings > 0).sum())
+    ia_only = len(pd.read_csv(os.path.join(DATA, "archive-org-dates-not-in-gdshowsdb.csv")))
+    name_cities = venues.groupby("venue").city.nunique()
+    shared = set(name_cities[name_cities > 1].index)
+    fix_ids = clog.fix_id.value_counts()
+    fix_encoding = int(sum(fix_ids.get(f, 0) for f in ["F01", "F02", "F03", "F04", "F05"]))
+    fix_typos = int(sum(fix_ids.get(f, 0) for f in ["F06", "F07", "F08", "F09"]))
+    guests_n = shows.keyboardist_guests.value_counts()
+    peak = max(summ["by_year"].items(), key=lambda kv: kv[1]["est"])
+    est = summ["est_total"]
+    air = summ["by_mode"].get("air", 0)
+    ten = lambda x: n(round(x, -4))
+    vals = {
+        "rows": n(rows), "dates": n(dates), "venues": n(venues.venue_id.nunique()),
+        "places": n(shows.groupby(["lat", "lon"]).ngroups),
+        "y0": data["y0"], "y1": data["y1"], "src_rows": n(src_rows),
+        "hi_n": n(conf.get("high", 0)), "hi_pct": f"{conf.get('high', 0) / rows * 100:.1f}",
+        "med_n": n(conf.get("medium", 0)), "med_pct": f"{conf.get('medium', 0) / rows * 100:.1f}",
+        "low_n": n(conf.get("low", 0)),
+        "clog_rows": n(len(clog)), "fix_encoding": fix_encoding, "fix_typos": fix_typos,
+        "shared_names": len(shared), "shared_rows": n(shows.venue.isin(shared).sum()),
+        "kb_multi": n(shows.keyboardist.str.contains("&").sum()),
+        "ia_have": n(ia_have), "ia_pct": f"{ia_have / dates * 100:.0f}", "ia_missing": n(dates - ia_have),
+        "ia_only": n(ia_only),
+        "legs": n(summ["legs"]), "miles_est_short": ten(est), "miles_est_k": ten(est),
+        "miles_low_k": ten(summ["low_total"]), "miles_high_k": ten(summ["high_total"]),
+        "laps": f"{est / 24901:.0f}", "peak_year": peak[0], "peak_miles": n(round(peak[1]["est"], -3)),
+        "air_share": f"{air / est * 100:.0f}",
+        "g_lagin": int(guests_n.get("Ned Lagin", 0)), "g_hornsby": int(guests_n.get("Bruce Hornsby", 0)),
+        "g_tc": int(guests_n.get("Tom Constanten", 0)),
+        "tableau_url": TABLEAU_URL, "repo_url": REPO_URL,
+    }
+    html = open(os.path.join(HERE, "page-template.html"), encoding="utf-8").read()
+    for k, v in vals.items():
+        html = html.replace("{{" + k + "}}", str(v))
+    left = [s for s in html.split("{{")[1:]]
+    if left:
+        raise SystemExit("unfilled placeholders: " + ", ".join(s.split("}}")[0] for s in left))
+    blob = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    html = html.replace("__DATA__", blob)
+    out = os.path.join(ROOT, "docs", "index.html")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(html)
+    print(f"wrote {out} ({len(html) / 1024:.0f} KB)")
+    print({k: vals[k] for k in ["rows", "venues", "places", "ia_have", "shared_names", "air_share", "peak_year", "laps"]})
+
+
+if __name__ == "__main__":
+    main()
