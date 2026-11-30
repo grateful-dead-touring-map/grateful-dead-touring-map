@@ -128,7 +128,7 @@ def apply_cleaning(df):
                             fix_id=fx.fix_id, reason=fx.reason))
             df.at[i, "cleaning_fixes"] = (df.at[i, "cleaning_fixes"] + ";" + fx.fix_id).strip(";")
         df.loc[mask, fx.field] = fx.new_value
-    # whitespace normalisation (logged only when something changes)
+    # whitespace normalization (logged only when something changes)
     for c in ["venue", "city"]:
         for i, v in df[c].items():
             if isinstance(v, str):
