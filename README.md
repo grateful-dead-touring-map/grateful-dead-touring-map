@@ -12,22 +12,22 @@ An unofficial fan project. A hand-built Tableau map of Grateful Dead shows had n
 |---|---|
 | Shows (one row per show, nothing de-duplicated) | 2,357 (1965-05-05 to 1995-07-09) |
 | Rows in the source (gdshowsdb, pinned commit) | 2,358 (one row with no confirmed record was dropped; see `data/build/decision-log.md`, decision 13) |
-| Venues | 594 (one id per venue, city and state or country) |
-| Geocoded | 2,357 of 2,357: high 2,082, medium 271, low 4 (city centroids, not venue positions) |
-| Logged edits | 57 (`data/cleaning-log.csv`): 35 on the show list and 22 on setlist song names |
+| Venues | 595 (one id per venue, city and state or country; Charlotte Coliseum split in two, decision 28) |
+| Geocoded | 2,357 of 2,357 shows: high 1,250, medium 880, low 227. 505 of 595 venues (2,194 shows, 93%) have a venue-level point from OpenStreetMap, Wikidata or Wikipedia; the other 90 venues (163 shows) stay at the GeoNames city point. `location_label` and `location_precision` say which |
+| Logged edits | 74 (`data/cleaning-log.csv`): 35 on the show list, 17 on venue and city fixes from the venue geocoding (G01 to G04) and 22 on setlist song names |
 | Dates with an archive.org item (date cross-check) | 1,939 of 2,297 |
 | Shows with a setlist | 2,076 of 2,357 (281 have none in the source); 39,774 entries, 421 distinct songs |
 | Dates linked to one archive.org recording | 1,938 of 2,297 (covers 1,965 shows); 1,737 soundboard, 13 matrix, 186 audience, 2 type not stated |
 | Shows with a recording but no setlist | 21 (1966-1970; 17 soundboard, 4 audience); they still show the recording link, labeled "Recording, no setlist" |
 | Setlist spot check | 30 of 32 shows matched the recording's track list (`data/build/setlist-spot-check.csv`) |
-| Estimated miles between consecutive shows | about 850,000 (range roughly 800,000 to 1,030,000); an estimate, distance only, no emissions |
+| Estimated miles between consecutive shows | about 850,000 (range roughly 810,000 to 1,030,000); distance between venue points, city points where a venue is not located; an estimate, distance only, no emissions |
 
 ## Repository layout
 
 ```
 docs/                    GitHub Pages site: index.html, assets/ (logo, wordmark, Leaflet, setlists.json)
 data/
-  shows-clean.csv        main dataset, one row per show (29 columns)
+  shows-clean.csv        main dataset, one row per show (33 columns, incl. location_label and location_precision)
   venues.csv             one row per venue id
   cleaning-log.csv       every edit, with a reason
   travel-legs.csv        estimated distance from the previous show, per show
@@ -41,7 +41,8 @@ data/
   recordings.csv         the one archive.org recording linked per date (identifier, URL, type)
   setlist-summary.json   coverage numbers
   build/                 build_dataset.py, build_setlists.py, fetch_archive_org.py, spot_check_setlists.py,
-                         config/*.csv (every rule, incl. song-name-map.csv), decision-log.md, setlist-spot-check.csv
+                         config/*.csv (every rule, incl. song-name-map.csv), decision-log.md, setlist-spot-check.csv,
+                         geocoding/ (venue-level geocoding scripts, hand-review config, results; see its README)
 src/
   estimate_miles.py      distance estimate
   build_page.py          fills src/page-template.html with the data -> docs/index.html
@@ -64,6 +65,8 @@ python3 data/build/fetch_archive_org.py && python3 data/build/spot_check_setlist
 
 Open `docs/index.html` in a browser (basemap tiles need an internet connection). For setlists and the song filter, serve the folder instead, for example `cd docs && python3 -m http.server`, then open http://localhost:8000.
 
+Venue-level note: `build_dataset.py` writes the city-level versions of `shows-clean.csv`, `venues.csv` and `cleaning-log.csv`. The venue-level points, the four location columns, the Charlotte Coliseum split and the city fixes (cleaning-log rows G01 to G04) come from the venue-geocoding step in `data/build/geocoding/` (decisions 25 to 35; see its README). Re-running `build_dataset.py` overwrites them with the city-level data, so run `build_dataset.py`, then `build_setlists.py`, then `python3 publish_venue_points.py --install` in `data/build/geocoding/` (it puts the venue points and the G rows back), then `src/estimate_miles.py` and `src/build_page.py`. The committed `venue-geocodes.csv` is enough for that publish step. The 33 MB API cache is not committed because the Wikidata file alone is 32 MB; without it the lookups are fetched again, and live results may differ. If `build_dataset.py` is ever changed to number venue ids itself, venue V0595 (Charlotte Coliseum, Independence Boulevard) must stay pinned, or every id from 1973 on shifts.
+
 Reproducibility note: the published dataset was built from gdshowsdb commit `2ccd86c1f0db284ed1f3967df17f8defc80a387e`. To reproduce it exactly, clone gdshowsdb into `/tmp/gd-build-cache/gdshowsdb` and check out that commit before running the build. GeoNames dumps are downloaded live and are not versioned, so coordinates could shift slightly if GeoNames changes.
 
 ## Method in brief
@@ -72,7 +75,7 @@ Reproducibility note: the published dataset was built from gdshowsdb commit `2cc
 2. Cleaning: value-for-value fixes from `data/build/config/cleaning-fixes.csv`, each logged per row.
 3. Places: US state names, country names and venue ids added. Same-named venues in different cities get different ids.
 4. Keyboardist: regular members by date (`keyboardist-eras.csv`); documented guests in a separate column.
-5. Geocoding: GeoNames at city level, with method and confidence per place; every non-high match reviewed by eye.
+5. Geocoding: venue-level points from OpenStreetMap (Nominatim), Wikidata and Wikipedia, with source, source URL, match type, precision, label and confidence per venue; 181 venues set or corrected by hand against a cited page; the hand spot check is kept in `data/build/geocoding/spot-check.csv`. GeoNames city points remain the fallback for 90 venues and supply the city fields. Decisions 25 to 33 of `data/build/decision-log.md`.
 6. Validation: dates cross-checked against the Internet Archive's Grateful Dead collection (metadata only).
 7. Miles: great-circle distance between consecutive shows, with stated assumptions about road versus air (see the page).
 8. Setlists: from gdshowsdb (same source, MIT). Song names are normalized with `config/song-name-map.csv`; set labels are inferred (the source has no labels). The page loads them lazily from `docs/assets/setlists.json`.
@@ -84,12 +87,13 @@ An AI coding agent drafted rules and scripts, ran them, and reported counts and 
 
 ## Limitations
 
-City-level coordinates only; era-based keyboardist labels plus documented guests only; no hand-checked random sample of the show list and so no error rate (setlists had a 32-show spot check); setlists are missing for 281 shows and recordings for 359 dates; a recording is matched by date, so on a date with two shows it may cover only one; the miles model is deliberately simple and is not a record of actual travel.
+90 of 595 venues (163 shows) are at city-level points, and 117 venue points are low confidence; era-based keyboardist labels plus documented guests only; no hand-checked random sample of the show list and so no error rate (setlists had a 32-show spot check); setlists are missing for 281 shows and recordings for 359 dates; a recording is matched by date, so on a date with two shows it may cover only one; the miles model is deliberately simple and is not a record of actual travel.
 
 ## Credits
 
 - Show list: [gdshowsdb](https://github.com/jefmsmit/gdshowsdb) by Jeff Smith, MIT license.
-- Coordinates and place names: [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Venue locations: (c) [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/), via Nominatim (within its usage policy); coordinates from [Wikidata](https://www.wikidata.org/) (CC0); Wikipedia facts only (CC BY-SA, no text reused). The `geocode_source_url` column gives the source object for each point.
+- City points and place names: [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Setlists: [gdshowsdb](https://github.com/jefmsmit/gdshowsdb) (MIT), as above; no new license or API key is involved.
 - Recording links and date cross-check: [Internet Archive](https://archive.org/details/GratefulDead) Grateful Dead collection metadata. The page links to recordings on archive.org; it does not host or play audio. Item terms are set by the Archive and its uploaders.
 - Map library: [Leaflet](https://leafletjs.com/) 1.9.4, BSD-2-Clause (`docs/assets/vendor/leaflet/LICENSE`).
@@ -99,7 +103,7 @@ City-level coordinates only; era-based keyboardist labels plus documented guests
 ## Licenses
 
 - Code: MIT (`LICENSE`).
-- Page text, figures and the derived dataset: CC BY 4.0 (`LICENSE-DATA.md`).
+- Page text, figures and the derived dataset: CC BY 4.0, except the venue-location data (`data/shows-clean.csv` and `data/venues.csv`), which contains points derived from OpenStreetMap and is offered under the ODbL 1.0 (`LICENSE-DATA.md`).
 
 ## Trademark and non-affiliation
 

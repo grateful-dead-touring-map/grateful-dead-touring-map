@@ -331,7 +331,7 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
     </div>
     <div class="tiles" role="list">
       <div class="tile" role="listitem"><b>{{rows}}</b><span>shows, {{y0}}&ndash;{{y1}}, one row each</span></div>
-      <div class="tile" role="listitem"><b>{{venues}}</b><span>venues in {{places}} places, all with coordinates ({{hi_pct}}% high confidence)</span></div>
+      <div class="tile" role="listitem"><b>{{venues}}</b><span>venues in {{places}} cities and towns, all with coordinates ({{vl_pct}}% of shows at a venue-level point)</span></div>
       <div class="tile" role="listitem"><b>{{clog_rows}}</b><span>logged edits, each with a reason</span></div>
       <div class="tile" role="listitem"><b>~{{miles_est_short}}</b><span>estimated miles between consecutive shows (an estimate, see below)</span></div>
     </div>
@@ -394,7 +394,7 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
     <div id="map" role="region" aria-label="Interactive map of Grateful Dead shows"></div>
     <div class="statline" id="stats" aria-live="polite"></div>
     <p class="mapnote"><strong>Setlists and recordings.</strong> Setlists are from gdshowsdb and load the first time you open a date or use the song filter. Each date links to one recording on the Internet Archive (soundboard first, then matrix, then audience; most downloaded within each); the page only links, it does not host or play audio. Dates with no setlist or no recording say so. On a date with two shows the recording may cover only one. Found a wrong setlist or recording? <span class="contact" data-short="1" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Email: gratefuldeadmap at gmail dot com</span></p>
-    <p class="mapnote">Positions are the center of each show&rsquo;s <em>city</em> (GeoNames), not the venue. Venues in the same city are fanned out around that center so they do not overlap, so a dot&rsquo;s exact spot is not the venue&rsquo;s address. A dot is colored by the era with the most shows in the current selection; the popup shows the full split. Eras are the regular members for each date; documented guest keyboardists are footnoted (<a href="#fn-guests">&dagger;</a>) and do not change the color.</p>
+    <p class="mapnote">Each dot is a venue, placed at its own point where open data could find it ({{vl_pct}}% of shows) and otherwise at the center of its city (GeoNames). The popup says which, and how confident the match is. Venues that share a point, such as several with only a city-level location, are fanned out around it so they do not overlap, so a dot&rsquo;s exact spot is not always the venue&rsquo;s address. A dot is colored by the era with the most shows in the current selection; the popup shows the full split. Eras are the regular members for each date; documented guest keyboardists are footnoted (<a href="#fn-guests">&dagger;</a>) and do not change the color.</p>
 
     <p class="small muted" style="margin:24px 0 6px">Shows in the current selection (scroll inside the table; the header stays in view).</p>
     <div class="tablewrap scroll" id="tblwrap" tabindex="0" aria-label="Shows in the current selection">
@@ -416,8 +416,8 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
       <div><b><i class="n">1</i>Load</b>gdshowsdb at a pinned commit: {{src_rows}} rows</div>
       <div><b><i class="n">2</i>Clean</b>value-for-value fixes from a reviewed list</div>
       <div><b><i class="n">3</i>Label</b>venue ids, state and country, keyboardist era</div>
-      <div><b><i class="n">4</i>Geocode</b>city centroids from GeoNames, with a tier</div>
-      <div><b><i class="n">5</i>Check</b>dates against archive.org; review of every non-high match</div>
+      <div><b><i class="n">4</i>Geocode</b>venue points from OpenStreetMap and Wikidata, GeoNames city points as fallback, with a tier</div>
+      <div><b><i class="n">5</i>Check</b>dates against archive.org; hand review of venue points</div>
       <div><b><i class="n">6</i>Publish</b>CSV, log, decision log, this page</div>
     </div>
     <div class="tablewrap">
@@ -445,15 +445,16 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
     <div class="cols">
       <div class="box">
         <h3>Geocoding</h3>
-        <p>Places were matched to <a href="https://www.geonames.org/">GeoNames</a> by name within the state, UK nation or country, then through alternate names, then through larger gazetteer files for tiny places. Every show has coordinates; each carries the method used and a tier.</p>
+        <p>Each venue was searched in <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (through Nominatim), Wikidata and Wikipedia, and the candidates were checked against each other and by hand. {{vl_venues}} of {{venues}} venues ({{vl_shows}} shows, {{vl_pct}}%) have a venue-level point. The other {{city_venues}} venues, mostly small 1965&ndash;1970 clubs, halls and parties with no open-data record, stay at the <a href="https://www.geonames.org/">GeoNames</a> point for their city, and the popup says so. Every show has coordinates; each carries its source, a tier and a precision.</p>
         <table>
           <tbody>
-            <tr><td>High (one clear candidate)</td><td class="num">{{hi_n}} shows ({{hi_pct}}%)</td></tr>
-            <tr><td>Medium (several candidates, or alternate name)</td><td class="num">{{med_n}} ({{med_pct}}%)</td></tr>
-            <tr><td>Low (county or other feature)</td><td class="num">{{low_n}}</td></tr>
+            <tr><td>High (two sources agree, or a second lookup confirms)</td><td class="num">{{hi_n}} shows ({{hi_pct}}%)</td></tr>
+            <tr><td>Medium (one source with a matching name)</td><td class="num">{{med_n}} ({{med_pct}}%)</td></tr>
+            <tr><td>Low (weak name match, or city-level fallback)</td><td class="num">{{low_n}}</td></tr>
           </tbody>
         </table>
-        <p class="small muted" style="margin-bottom:0">These are <strong>city</strong> centroids. Venue-level geocoding is deliberately not done yet.</p>
+        <p class="small muted">Precision, by show: building {{p_building}}; site of a demolished or rebuilt building {{p_site}}; approximate (campus or grounds) {{p_approx}}; street address {{p_address}}; city-level {{p_city}}; county-level {{p_county}} (the private residence).</p>
+        <p class="small muted" style="margin-bottom:0">Venue locations &copy; OpenStreetMap contributors, available under the <a href="https://www.openstreetmap.org/copyright">ODbL</a>.</p>
       </div>
       <div class="box">
         <h3>Validation against a source</h3>
@@ -496,7 +497,7 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
         <ul>
           <li>Drafted cleaning rules and the build script.</li>
           <li>Ran the scripts and printed counts and diffs after every change.</li>
-          <li>Proposed geocoding matches and alternate-name lookups.</li>
+          <li>Proposed geocoding matches, venue lookups and alternate-name lookups.</li>
           <li>Searched public pages for evidence on two incomplete shows and summarized what each source said.</li>
         </ul>
       </div>
@@ -554,7 +555,7 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
       <div class="box">
         <h3>Assumptions</h3>
         <ol class="tight">
-          <li>Distance is great-circle between the <em>city centroids</em> of consecutive shows, in date order. Same-city moves count as 0.</li>
+          <li>Distance is great-circle between the points of consecutive shows, in date order: venue-level where the venue was located, the city point otherwise. Moves between venues at the same point count as 0.</li>
           <li>A leg is flown if it is at least <strong>500 mi</strong> (to May 1967), <strong>200 mi</strong> (June 1967 to 1968) or <strong>150 mi</strong> (1969 on); shorter legs are by road. These cut-offs are my assumption, informed by the sources, not data.</li>
           <li>Mode only picks a route factor: <strong>1.20&times;</strong> for road, <strong>1.05&times;</strong> for air. Both are rule-of-thumb values, not measurements.</li>
           <li>Band travel only. Equipment trucks, crew and side trips are excluded.</li>
@@ -590,7 +591,7 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
       </div>
     </div>
     <h3>Limitations</h3>
-    <p>City-level coordinates; era-based keyboardist labels with documented guests only; no random-sample error rate; a deliberately simple distance model. Rerun it, change a rule, and see what moves.</p>
+    <p>Venue-level points for {{vl_venues_pct}}% of venues and city-level points for the rest; era-based keyboardist labels with documented guests only; no random-sample error rate; a deliberately simple distance model. Rerun it, change a rule, and see what moves.</p>
   </div>
 </section>
 
@@ -613,7 +614,7 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
     <img src="assets/steal-your-face-white.png" alt="" width="80" height="81">
     <div>
       <p><strong>Unofficial fan project.</strong> This page is not affiliated with, authorized by or endorsed by the Grateful Dead, Grateful Dead Productions or any related rights holder. &ldquo;Grateful Dead,&rdquo; the wordmark lettering and the Steal Your Face logo are the property of their respective owners and appear here only to identify the subject. If a rights holder objects, they will be removed.</p>
-      <p><strong>Data and credits.</strong> Show list: <a href="https://github.com/jefmsmit/gdshowsdb">gdshowsdb</a> (MIT license). Coordinates and place names: <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Setlists: gdshowsdb. Recording links and date cross-check: <a href="https://archive.org/details/GratefulDead">Internet Archive</a> metadata (links only; no audio is hosted here). Map: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2-Clause); basemap &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (tiles from the OpenStreetMap standard tile server, shown in grayscale).</p>
+      <p><strong>Data and credits.</strong> Show list: <a href="https://github.com/jefmsmit/gdshowsdb">gdshowsdb</a> (MIT license). Venue locations &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, available under the <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>, with coordinates from <a href="https://www.wikidata.org/">Wikidata</a> (CC0). City points and place names: <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Setlists: gdshowsdb. Recording links and date cross-check: <a href="https://archive.org/details/GratefulDead">Internet Archive</a> metadata (links only; no audio is hosted here). Map: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2-Clause); basemap &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (tiles from the OpenStreetMap standard tile server, shown in grayscale).</p>
       <p class="suggest"><span class="contact" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Suggestions or corrections? Email: gratefuldeadmap at gmail dot com</span></p>
       <p><strong>Author.</strong> Erika Rasmussen, data analyst &middot; <a href="https://www.linkedin.com/in/erikainnovates" target="_blank" rel="noopener">LinkedIn</a></p>
       <p><strong>License.</strong> Page text, figures and the derived dataset: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. See the <a href="{{repo_url}}">repository</a> for details.</p>
@@ -646,8 +647,8 @@ const D = __DATA__;
   var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 
   // S: [date, venueIdx, eraIdx, guestIdx, privateFlag, estMiles, airFlag, startFlag, showSeq, flags]  (flags: bit 1 setlist, bit 2 recording, bits 3-4 recording type 0-3)
-  // V: [name, city, region, lat, lon, country, confidence]
-  var S = D.S, V = D.V, K = D.K, G = D.G;
+  // V: [name, city, region, lat, lon, country, confidence, labelIdx, sourceUrl]
+  var S = D.S, V = D.V, K = D.K, G = D.G, P = D.P;
 
   // Okabe-Ito color-blind-safe palette; the only data color (the red and blue page chrome is decorative and kept out of the map).
   var PAL = {
@@ -854,11 +855,14 @@ const D = __DATA__;
     venues.sort(function(a, b){ return b.n - a.n; });
   }
 
-  // ---------- drawing: venues sharing a city center are fanned out in pixel space
+  // ---------- drawing: venues sharing one point (for example a city-level fallback) are fanned out in pixel space
   function layout(){
     var z = map.getZoom(), groups = {};
     venues.forEach(function(o){ var v = V[o.v], k = v[3] + "," + v[4]; (groups[k] = groups[k] || []).push(o); });
-    locCount = Object.keys(groups).length;
+    var cities = {};
+    venues.forEach(function(o){ var v = V[o.v]; cities[v[1] + "|" + v[2] + "|" + v[5]] = 1; });
+    locCount = Object.keys(cities).length;
+    Object.keys(groups).forEach(function(k){ groups[k].forEach(function(o){ o.shared = groups[k].length > 1; }); });
     Object.keys(groups).forEach(function(k){
       var g = groups[k], c = map.project(L.latLng(V[g[0].v][3], V[g[0].v][4]), z), placed = [];
       g.forEach(function(o, idx){
@@ -903,6 +907,12 @@ const D = __DATA__;
     });
   }
 
+  function sourceNote(u){
+    if (!u) return "";
+    var name = u.indexOf("openstreetmap.org") >= 0 ? "OpenStreetMap" : u.indexOf("wikidata.org") >= 0 ? "Wikidata" : u.indexOf("wikipedia.org") >= 0 ? "Wikipedia" : u.indexOf("geonames.org") >= 0 ? "GeoNames" : "";
+    if (!name) return "";
+    return ' Source: <a href="' + esc(u) + '" target="_blank" rel="noopener">' + name + "</a>" + (name === "OpenStreetMap" ? " (&copy; OpenStreetMap contributors)." : ".");
+  }
   function popup(o){
     var v = V[o.v], tot = 0;
     S.forEach(function(s){ if (s[1] === o.v) tot++; });
@@ -916,7 +926,7 @@ const D = __DATA__;
     var gk = Object.keys(o.guests);
     if (gk.length) h += '<div class="small" style="margin-top:4px">Guest keyboardist' + (gk.length > 1 ? "s" : "") + ': ' + gk.map(function(g){ return esc(G[g]) + " (" + o.guests[g] + ")"; }).join(", ") + ' <sup><a href="#fn-guests">\u2020</a></sup></div>';
     if (o.priv) h += '<div class="small" style="margin-top:4px"><strong>1966-06-12.</strong> Kept as a private show timed around a local LSD conference, at a private residence in Marin County. Date, existence and county rest on secondary sources; the lineup is low confidence. Its coordinates are the Marin County center.</div>';
-    h += '<div class="small muted" style="margin-top:6px">Located at the city center (' + esc(v[6]) + ' confidence); dot offset from it when several venues share a city.</div>';
+    h += '<div class="small muted" style="margin-top:6px"><strong>' + esc(P[v[7]]) + '.</strong> ' + v[6].charAt(0).toUpperCase() + v[6].slice(1) + ' confidence.' + sourceNote(v[8]) + (o.shared ? ' Dot offset from the point it shares with other venues.' : '') + '</div>';
     h += '<div class="small" style="margin-top:8px"><b>Dates</b> &ndash; open one for its setlist and a recording link</div><div class="pop-shows" role="group" aria-label="Show dates; open a date for its setlist and recording">';
     o.list.forEach(function(i){
       var s = S[i];

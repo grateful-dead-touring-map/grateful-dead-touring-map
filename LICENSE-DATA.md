@@ -5,23 +5,29 @@
 Unless stated otherwise below, the following are licensed under the
 [Creative Commons Attribution 4.0 International license (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/legalcode):
 
-- the derived dataset and logs in `data/` (`shows-clean.csv`, `venues.csv`, `cleaning-log.csv`, `travel-legs.csv`, `travel-summary.json`, `geocode-city-lookup.csv`, `gdshowsdb-incomplete-shows.csv`, `setlist-entries.csv`, `songs.csv`, `recordings.csv`, `setlist-summary.json`, `data/build/config/*.csv`, `data/build/decision-log.md`, `data/build/setlist-spot-check.csv`) and `docs/assets/setlists.json`;
+- the derived dataset and logs in `data/` (`cleaning-log.csv`, `travel-legs.csv`, `travel-summary.json`, `geocode-city-lookup.csv`, `gdshowsdb-incomplete-shows.csv`, `setlist-entries.csv`, `songs.csv`, `recordings.csv`, `setlist-summary.json`, `data/build/config/*.csv`, `data/build/decision-log.md`, `data/build/setlist-spot-check.csv`) and `docs/assets/setlists.json`;
 - the text, tables and figures of the case-study page (`docs/index.html`) and `README.md`.
 
 You may share and adapt this material for any purpose, including commercially, as long as you give appropriate credit, link to the license and indicate if changes were made.
 
+## Venue-location data: ODbL
+
+`data/shows-clean.csv` and `data/venues.csv` carry venue-level coordinates (`lat`, `lon`) and the columns `geocode_source`, `geocode_source_url`, `location_precision` and `location_label`. Most of those points are derived from [OpenStreetMap](https://www.openstreetmap.org/copyright) (Nominatim), so these two files are a derived database and are offered under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/), not CC BY 4.0. If you reuse or redistribute the venue points, keep the notice "Contains information from OpenStreetMap contributors, available under the ODbL" and offer your adapted version under the ODbL too. The page and the map itself (a produced work) credit "(c) OpenStreetMap contributors" with a link to the copyright page. The other columns in those two files (the show list from gdshowsdb, MIT; GeoNames ids and names, CC BY 4.0) keep the terms in the table below. Points taken from Wikidata are CC0. The same applies to the result files in `data/build/geocoding/` that carry venue points (`venue-geocodes.csv`, `auto-candidates.csv`, `review-list.csv`, `spot-check.csv`, `validation-distance.csv`, `shared-points.csv`) and to `data/build/geocoding/config/venue-overrides.csv`. Short quotations in their evidence columns come from Wikipedia (CC BY-SA); the source column names the page. This is a plain-language statement of how the files are offered, not legal advice.
+
 Suggested attribution:
 
-> "Grateful Dead touring map: a data-cleanup case study," derived from gdshowsdb (MIT) and GeoNames (CC BY 4.0). Licensed under CC BY 4.0. https://github.com/grateful-dead-touring-map/grateful-dead-touring-map
+> "Grateful Dead touring map: a data-cleanup case study," derived from gdshowsdb (MIT), GeoNames (CC BY 4.0) and OpenStreetMap contributors (ODbL, for venue locations). Licensed under CC BY 4.0, except the venue-location data (ODbL). https://github.com/grateful-dead-touring-map/grateful-dead-touring-map
 
-The code (`src/`, `data/build/*.py`) is licensed separately under the MIT license in `LICENSE`.
+The code (`src/`, `data/build/*.py`, `data/build/geocoding/*.py`) is licensed separately under the MIT license in `LICENSE`.
 
 ## Upstream material and its terms
 
 | Material | Source | Terms |
 |---|---|---|
 | Show list (`data/gdshowsdb-shows.csv` and the show, venue and city facts in the derived files) | [gdshowsdb](https://github.com/jefmsmit/gdshowsdb), Copyright (c) 2013 Jeff Smith | MIT license. The copyright notice and permission notice must be kept with copies of the substantial portions: see below |
-| City coordinates, GeoNames ids, region names | [GeoNames](https://www.geonames.org/) | CC BY 4.0. Attribution: "GeoNames, https://www.geonames.org/, CC BY 4.0" |
+| City points (venues not located), GeoNames ids, region names | [GeoNames](https://www.geonames.org/) | CC BY 4.0. Attribution: "GeoNames, https://www.geonames.org/, CC BY 4.0" |
+| Venue points (`lat`, `lon`, `geocode_source_url`, `location_*` in `data/shows-clean.csv` and `data/venues.csv`) | [OpenStreetMap](https://www.openstreetmap.org/copyright) through Nominatim, within its usage policy (about 313 venues, plus 5 combined with Wikipedia or Wikidata) | ODbL 1.0, "(c) OpenStreetMap contributors". Share-alike applies to the database (see above) |
+| Venue points from Wikidata (about 187 venues); Wikipedia facts (addresses, renames, demolition dates) | [Wikidata](https://www.wikidata.org/), [Wikipedia](https://www.wikipedia.org/) | Wikidata CC0 (credit given as a courtesy). Wikipedia CC BY-SA: facts only, no text reused |
 | Setlists (`data/setlist-entries.csv`, `docs/assets/setlists.json`) | gdshowsdb (song lists per show), normalized by `data/build/config/song-name-map.csv` | MIT license, same notice as the show list (below) |
 | Recording links and counts per date (`data/recordings.csv`, `archive_org_recordings`, `data/archive-org-*.csv`) | Internet Archive Grateful Dead collection metadata (identifier, date, title, download and rating counts) | Metadata and links only; no recordings or recording content are included, embedded or hosted. The recordings remain under the Archive's and uploaders' terms |
 | Leaflet | Vladimir Agafonkin and contributors | BSD-2-Clause (`docs/assets/vendor/leaflet/LICENSE`) |
