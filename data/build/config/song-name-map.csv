@@ -1,0 +1,24 @@
+raw_name,song,variant,kind,rule_id,reason
+Hey Jude Reprise,Hey Jude,reprise,song,S01,Reprise of a song already in the show; the filter should find it under the song name
+Playing In The Band Reprise,Playing In The Band,reprise,song,S01,Reprise of a song already in the show; the filter should find it under the song name
+Weather Report Suite Prelude,Weather Report Suite,prelude,song,S02,Section of one suite; the filter should find it under the suite name
+Weather Report Suite Part 1,Weather Report Suite,part 1,song,S02,Section of one suite; the filter should find it under the suite name
+"Darkness, Darkness Jam","Darkness, Darkness",jam,song,S03,Jam on a song; kept as a variant so the song filter finds it
+Foxy Lady Jam,Foxy Lady,jam,song,S03,Jam on a song; kept as a variant so the song filter finds it
+Stayin' Alive Jam,Stayin' Alive,jam,song,S03,Jam on a song; kept as a variant so the song filter finds it
+Handsome Cabin Boy Jam,Handsome Cabin Boy,jam,song,S03,Jam on a song; kept as a variant so the song filter finds it
+Mack The Knife Tease,Mack The Knife,tease,song,S04,Tease of a song; kept as a variant so the song filter finds it
+unidentified-19660312-02 (blues instrumental),Unidentified song,blues instrumental,unidentified,S05,Placeholder id in the source replaced by a plain label; the dated id is not a title
+unidentified-19660325-01,Unidentified song,,unidentified,S05,Placeholder id in the source replaced by a plain label; the dated id is not a title
+unidentified-19670409-01 (blues),Unidentified song,blues,unidentified,S05,Placeholder id in the source replaced by a plain label; the dated id is not a title
+unidentified-19690507-01,Unidentified song,,unidentified,S05,Placeholder id in the source replaced by a plain label; the dated id is not a title
+unidentified-19701120-01,Unidentified song,,unidentified,S05,Placeholder id in the source replaced by a plain label; the dated id is not a title
+Drums,Drums,,segment,S06,Not a song: the drum duet; kept in setlists and in the filter list as a segment
+Space,Space,,segment,S06,Not a song: free-form segment; kept in setlists and in the filter list as a segment
+Feedback,Feedback,,segment,S06,Not a song: feedback segment; kept in setlists and in the filter list as a segment
+Non-Improvisation,Non-Improvisation,,segment,S06,Not a song: segment; kept in setlists and in the filter list as a segment
+Jam,Jam,,jam,S06,Generic unnamed jam; shown in setlists but not offered in the song filter
+Blues Jam,Blues Jam,,jam,S06,Generic unnamed jam; shown in setlists but not offered in the song filter
+Beautiful Jam,Beautiful Jam,,jam,S06,Generic unnamed jam; shown in setlists but not offered in the song filter
+Spanish Jam,Spanish Jam,,song,S06,Named jam that the band returned to; treated as a song
+Mind Left Body Jam,Mind Left Body Jam,,song,S06,Named jam that the band returned to; treated as a song
