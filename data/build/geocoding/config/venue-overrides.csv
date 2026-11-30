@@ -1,0 +1,182 @@
+venue_id,method,value,match_type,confidence,source,source_url,note
+V0004,keep_auto,,exact_building,medium,,,"The Matrix, 3138 Fillmore St (Wikipedia); the OSM match was an unrelated office"
+V0010,nominatim_query,"400 North Point Street, San Francisco",exact_building,medium,,,Longshoremen's Hall (gdshowsdb: Longshoreman's); OSM object at the address is the ILWU Local 10 union hall
+V0011,keep_auto,,exact_building,low,,,"Sepulveda Unitarian Universalist Society building (North Hills), the likely site of the 1966 Acid Test; gdshowsdb's name differs, so identity not confirmed"
+V0013,city_fallback,,city_fallback,low,,,Automatic OSM match 'MSG Sphere Studios' rejected (unrelated present-day company); no open source locates Empire Studios
+V0017,city_fallback,,city_fallback,low,,,"Automatic Wikidata match 'Carthay Circle Theatre' rejected (a movie theater, not Carthay Studios); no open source locates the studio"
+V0019,nominatim_query,"Haas Pavilion, Berkeley",exact_building,high,,,"Harmon Gym is the 1933 Men's Gym, renamed Harmon Gym in 1959 and rebuilt as Haas Pavilion (Wikipedia: Haas Pavilion; Wikidata Q5636556 agrees); the automatic match was the demolished 1879 Harmon Gym"
+V0020,nominatim_query,"Veterans Memorial Building, Berkeley",exact_building,medium,,,"Berkeley Veterans Memorial Building, 1931 Center St"
+V0025,city_fallback,,city_fallback,low,,,"Private residence; deliberately left at the Marin County point, both for privacy and because no address is published"
+V0028,nominatim_query,PNE Forum Vancouver,campus_or_grounds,low,,,Garden Auditorium is on the PNE grounds at Hastings Park and is not mapped in OSM; the neighboring PNE Forum point is used. Wikidata Q105103886 has no coordinate
+V0033,nominatim_query,"Strawberry Canyon Pool, Berkeley",campus_or_grounds,low,,,UC Berkeley's Strawberry Canyon recreation area (pool point); exact spot of the 1966 show not documented. Automatic match 'Strawberry Creek' (a watercourse) rejected
+V0035,nominatim_query,San Francisco State University,campus_or_grounds,low,,,International Room's building on campus not identified; campus point
+V0036,nominatim_query,San Francisco State University,campus_or_grounds,low,,,Women's Gym not identified in open data; campus point. Automatic match 'San Francisco Armory' rejected
+V0037,nominatim_query,San Francisco State University,campus_or_grounds,low,,,The Commons building not identified in open data; campus point. Automatic OSM match 'The Commons' (a downtown park) rejected
+V0040,nominatim_query,"Tresidder Memorial Union, Stanford",exact_building,medium,,,Tresidder Memorial Union; the deck is part of the building
+V0042,nominatim_query,"Las Lomas High School, Walnut Creek",campus_or_grounds,medium,,,Las Lomas High School campus; the gymnasium not located
+V0046,city_fallback,,city_fallback,low,,,Automatic match 'Old Spaghetti Factory Cafe' rejected; no open source locates The Old Cheese Factory
+V0047,nominatim_query,"Martin Luther King Jr. Student Union, Berkeley",exact_building,medium,,,Pauley Ballroom is in the student union building (now the Martin Luther King Jr. Student Union)
+V0048,nominatim_query,"College of Marin, Kentfield",campus_or_grounds,medium,,,College of Marin Kentfield campus; Diamond Gym not located
+V0053,nominatim_query,"Golden Gate Park Polo Field and Stadium, San Francisco",exact_building,medium,,,Polo Field in Golden Gate Park; the automatic match was the whole park
+V0059,city_fallback,,city_fallback,low,,,OSM 'KPIX TV' is the station's present building; the studio used in 1968-1969 is not located in open data
+V0061,wikidata,Q456685,building_site,medium,,,"Embassy Ballroom was inside the Ambassador Hotel (Wilshire Boulevard), demolished 2005-2006; point is the hotel site"
+V0067,wikidata,Q1025504,exact_building,auto,,,"Cafe Au Go Go, basement of the Garrick Theatre building, 152 Bleecker St (Wikipedia)"
+V0073,wikidata,Q10336724,exact_building,auto,,,"The Hullabaloo (from late 1965) was the Earl Carroll Theatre building, 6230 Sunset Blvd, later the Aquarius Theater (V0195) (Wikipedia)"
+V0075,wikidata,Q6348418,exact_building,auto,,,"Oakland Municipal Auditorium, renamed Henry J. Kaiser Convention Center in 1984: same building as V0530"
+V0077,nominatim_query,"Speedway Meadow, San Francisco",exact_building,medium,,,Speedway Meadows in Golden Gate Park (OSM 'Old Speedway Meadow'); the automatic match was the whole park
+V0079,wikidata,Q7119825,exact_building,auto,,,"P.N.E. Agradome = PNE Agrodome, Hastings Park"
+V0083,nominatim_query,"Mark Building, Portland",exact_building,low,Portland Art Museum (Wikipedia) and OpenStreetMap,https://en.wikipedia.org/wiki/Portland_Art_Museum,"Downtown Masonic Temple, bought by the Portland Art Museum in 1992 and renamed the Mark Building (Wikipedia). That this is the 1967 venue is likely but not confirmed; automatic match 'Mount Hood Masonic Temple' rejected"
+V0086,nominatim_query,"Parc Jean-Drapeau, Montreal",campus_or_grounds,low,,,Expo 67 grounds (now Parc Jean-Drapeau); the Youth Pavilion was not located; the automatic match was the Biosphere (US pavilion)
+V0091,city_fallback,"39.23768,-120.02658",city_fallback,low,GeoNames cities1000 (corrected city: Kings Beach),https://www.geonames.org/5363364,"City-level point for Kings Beach (GeoNames 5363364), replacing the generic 'Lake Tahoe' point (fix G01); the bowling alley itself not located"
+V0092,nominatim_query,"Lindley Meadow, San Francisco",exact_building,medium,,,Lindley Meadow in Golden Gate Park; the automatic match was the whole park
+V0096,wikidata,Q49486839,exact_building,medium,,,Elysian Park; spot of the 1968 show inside the park not documented. Automatic match 'Elysian Park Fault' rejected
+V0097,keep_auto,,exact_building,medium,,,OSM point; the Wikidata match was a different item (Vegas Loop)
+V0100,wikidata,Q671266,exact_building,auto,,,"Hearst Greek Theatre, UC Berkeley"
+V0104,city_fallback,,city_fallback,low,,,Automatic OSM match (a nursing home named Palm Gardens) rejected; the 1968-1969 ballroom is not located in open data
+V0108,nominatim_query,"Smith Memorial Student Union, Portland",exact_building,low,,,Portland State's College Center taken as the Smith Memorial Student Union; identity not verified against a cited page
+V0111,nominatim_query,"Britt Hall, Ashland",exact_building,medium,,,"Britt Hall, Southern Oregon University (formerly Southern Oregon College)"
+V0115,keep_auto,,campus_or_grounds,low,,,Wikidata point for Haight Street as a whole; the exact block of the March 1968 street show is not geocoded
+V0116,keep_auto,,building_site,medium,,,Melodyland Theatre (later Melodyland Christian Center) was demolished in 2003 for Anaheim GardenWalk (Wikipedia)
+V0118,wikidata,Q6837697,exact_building,auto,,,"Shared name 'State Fair Coliseum': this is the Michigan State Fairgrounds Coliseum, Detroit (V0352 is Indianapolis)"
+V0121,street_address,"2201 Arch Street, Philadelphia",street_address,medium,,,"Original Electric Factory (1968), a converted tire warehouse at the northwest corner of 22nd and Arch Streets (Wikipedia: Franklin Music Hall); address point; survival of the building not verified. The automatic match was the later 7th Street venue"
+V0122,nominatim_query,"Alfred Lerner Hall, New York",building_site,medium,,,Ferris Booth Hall (1960-1996) was replaced by Alfred Lerner Hall (Wikipedia: Alfred Lerner Hall)
+V0123,wikidata,Q160409,exact_building,low,,,Central Park centroid; where in the park the 1967 and 1969 shows were held is not documented in open data
+V0125,city_fallback,,city_fallback,low,,,Automatic match 'Veterans Amphitheater' rejected; the Virginia Beach Civic Center (the Dome) was demolished and has no open coordinate
+V0127,keep_auto,,exact_building,low,,,OSM building named 'Armory' near Market Street; identity with the 1968-1969 'National Guard Armory' not confirmed
+V0128,keep_auto,,building_site,medium,,,Fillmore East: the auditorium was demolished and the 105 Second Ave front building survives (Wikipedia); the OSM match was unrelated
+V0131,wikidata,Q7072395,exact_building,auto,,,OC Fair and Event Center
+V0132,wikidata,Q3495868,exact_building,auto,,,"Fillmore West, Market St at South Van Ness Ave (the former Carousel Ballroom, V0106); the automatic OSM match was an unrelated conference center 1.3 km away"
+V0139,city_fallback,,city_fallback,low,,,"Shared name 'Veterans Memorial Auditorium': Columbus, Ohio (V0026 is Santa Rosa). Building demolished; no open coordinate found in this run"
+V0140,nominatim_query,Templeton-Blackburn Memorial Auditorium,exact_building,medium,,,Ohio University's Memorial Auditorium (Templeton-Blackburn Alumni Memorial Auditorium); automatic match was the College Green
+V0146,wikidata,Q5617636,exact_building,auto,,,Gulfstream Park racetrack
+V0152,keep_auto,,building_site,medium,,,"Kiel Auditorium (the south half of the Kiel complex) was demolished in 1992 for the arena now called Enterprise Center; the point is on the surviving opera house, about 150 m away"
+V0156,keep_auto,,exact_building,medium,,,"San Francisco Hilton, 333 O'Farrell St (opened 1964) per OSM; the Wikidata match was the later Parc 55 Hilton"
+V0159,keep_auto,,campus_or_grounds,low,,,Modesto Junior College campus; Wikidata coordinate is rounded; Student Center not located
+V0161,nominatim_query,"Centennial Hall, Tucson",exact_building,low,,,University of Arizona's auditorium is now Centennial Hall; the rename is not verified against a cited page
+V0162,nominatim_query,"University of Utah, Salt Lake City",campus_or_grounds,low,,,University of Utah campus; the Student Union building was not located in OSM
+V0163,nominatim_query,"University Memorial Center, Boulder",exact_building,medium,,,"University of Colorado ballroom, taken as the University Memorial Center (student union) ballroom"
+V0164,nominatim_query,"Brookings Quadrangle, St. Louis",exact_building,medium,,,"Brookings Quadrangle, Washington University; the automatic match was the campus"
+V0165,keep_auto,,exact_building,medium,,,The Memorial Union Ballroom is inside Purdue Memorial Union
+V0166,street_address,"15 Lansdowne Street, Boston",building_site,medium,,,"The Ark opened on Lansdowne Street on New Year's Day 1969; the Boston Tea Party (V0188) took over its space at 15 Lansdowne St that summer (Wikipedia: Boston Tea Party (concert venue)); demolished 2007, House of Blues on the site"
+V0167,keep_auto,,campus_or_grounds,medium,,,"Sierra College, Rocklin campus"
+V0168,nominatim_query,San Mateo County Event Center,campus_or_grounds,medium,,,Hall of Flowers is on the San Mateo County Fairgrounds (now San Mateo County Event Center); fairgrounds point
+V0169,keep_auto,,building_site,medium,,,"Aztec Bowl: Viejas Arena (1997) was built into the bowl; the reverse-lookup name hit was a convenience store, so no independent confirmation"
+V0175,nominatim_query,"Reed Hollow Ranch Airport, Colorado",campus_or_grounds,low,,,Ranch located through its private airstrip; spot of the 1969 show on the ranch not documented
+V0176,keep_auto,,exact_building,medium,,,OSM park point; the Wikidata match was a different item (apartments)
+V0177,wikidata,Q4284139,exact_building,auto,,,"The Rock Pile was in the Masonic Temple, 888 Yonge St (Wikipedia: Masonic Temple (Toronto))"
+V0179,wikidata,Q4571746,exact_building,auto,,,"New York State Pavilion, Flushing Meadows-Corona Park"
+V0180,street_address,"660 Great Highway, San Francisco",street_address,medium,,,"Family Dog on the Great Highway, the former Ocean Beach Pavilion ballroom at 660 Great Highway next to Playland (Wikipedia: Chet Helms); address point; the building's survival not verified"
+V0181,wikidata,Q164815,exact_building,medium,,,Woodstock festival field on Max Yasgur's farm (now the Bethel Woods site)
+V0185,nominatim_query,"Hippie Hill, San Francisco",exact_building,medium,,,Hippie Hill in Golden Gate Park
+V0188,street_address,"15 Lansdowne Street, Boston",building_site,medium,,,Boston Tea Party moved from 53 Berkeley St to 15 Lansdowne St (the former Ark) by summer 1969 (Wikipedia: Boston Tea Party (concert venue)); all six Dead shows are Oct-Dec 1969; the building was demolished in 2007 and House of Blues stands on the site. The automatic match was the 1773 event
+V0192,keep_auto,,campus_or_grounds,medium,,,Cal Expo grounds; Building A not located
+V0196,keep_auto,,exact_building,medium,,,"OSM point; the Wikidata match was the university, not the auditorium"
+V0198,nominatim_query,"202 C Street, San Diego",exact_building,medium,,,"Golden Hall in the San Diego Community Concourse (OSM building 'San Diego Concourse', 202 C Street); Wikidata Q5579537 has no coordinate"
+V0199,city_fallback,,city_fallback,low,,,"gdshowsdb names the Honolulu Civic Auditorium, which appears to be an older building than the Blaisdell Center (opened 1964 as the Honolulu International Center, per Wikipedia); it is not located in open data, so the city point is kept pending review"
+V0200,keep_auto,,building_site,medium,,,"The Warehouse, 1820 Tchoupitoulas St, demolished April 1989 (Wikipedia); the OSM match was an unrelated coworking office"
+V0204,wikidata,Q6672445,building_site,medium,,,"Lester Palmer Municipal Auditorium (1959) was recycled into the Long Center for the Performing Arts, which keeps its ring beam (Wikipedia: Long Center)"
+V0208,nominatim_query,"Fifth Third Arena, Cincinnati",exact_building,medium,,,The Armory Fieldhouse was rebuilt into Fifth Third Arena (1989); OSM point for the arena
+V0209,wikidata,Q5448849,exact_building,auto,,,Mammoth Gardens is today's Fillmore Auditorium (Denver) (Wikipedia: 'shortened the name to Mammoth Gardens' in 1968)
+V0211,nominatim_query,"Orvis Activities Center, Alfred",exact_building,medium,,,"Orvis Activities Center, Alfred State"
+V0213,nominatim_query,"Foss Hill, Middletown, Connecticut",exact_building,medium,,,"Foss Hill, Wesleyan University; the automatic match was the campus"
+V0214,nominatim_query,"Kresge Auditorium, Cambridge",exact_building,medium,,,Kresge Plaza adjoins Kresge Auditorium at MIT; OSM point for the auditorium
+V0220,wikidata,Q7698669,building_site,auto,,,"Temple Stadium, demolished"
+V0221,city_fallback,,city_fallback,low,,,"Hollywood Music Festival (Wikidata Q4274265) has only a rounded coordinate (53, -2.3); the Leycett hamlet point is kept. Automatic match (a parliamentary constituency) rejected"
+V0227,keep_auto,,campus_or_grounds,low,,,Mississippi River Festival grounds on the SIU Edwardsville campus; Wikidata coordinate is rounded to 0.01 degree
+V0230,city_fallback,,city_fallback,low,,,Automatic match 'Thee Experience' rejected (a different club); Thee Club not located in open data
+V0234,nominatim_query,"Shea Center for Performing Arts, Wayne",exact_building,medium,,,"Shea Auditorium, now the Shea Center for Performing Arts, William Paterson University (formerly Paterson State College)"
+V0236,wikidata,Q7257321,exact_building,medium,,,The Music Hall is a hall inside Cleveland Public Auditorium; point is the complex. Automatic match 'Cleveland Institute of Music' rejected
+V0237,nominatim_query,"Walker Art Center, Minneapolis",building_site,low,Guthrie Theater (Wikipedia) and OpenStreetMap,https://en.wikipedia.org/wiki/Guthrie_Theater,"Original Guthrie Theater (1963-2006) stood on Vineland Place on land donated by the Walker Art Center (Wikipedia); point is the Walker, beside the old site. Automatic match (the 2006 Guthrie on the riverfront) rejected"
+V0243,city_fallback,,city_fallback,low,,,Sargent Gym at Boston University not found in OSM or Wikidata
+V0248,wikidata,Q17317614,exact_building,medium,,,"Sonoma County Fairgrounds, Santa Rosa. Automatic match 'Santa Rosa Transit Mall' rejected"
+V0250,nominatim_query,"Lane Community College, Eugene",campus_or_grounds,medium,,,Lane Community College main campus; the gymnasium not located
+V0253,wikidata,Q8027171,exact_building,auto,,,"Wisconsin Field House, beside Camp Randall Stadium; the automatic match was Camp Randall Memorial Park"
+V0254,nominatim_query,"Field House, Iowa City",exact_building,medium,,,"University of Iowa Field House, South Grand Avenue; the automatic match was the campus"
+V0257,wikidata,Q7967635,exact_building,auto,Wang Theatre (Wikidata; Wikipedia),https://www.wikidata.org/wiki/Q7967635,"Shared name 'Music Hall': the Boston Music Hall of 1962-1980 is the former Metropolitan Theatre, now the Wang Theatre; Wikipedia says the Dead played it 16 times in 1971-1978. Automatic match (the 1852 Boston Music Hall) rejected"
+V0258,keep_auto,,exact_building,medium,,,"OSM point; the Wikidata match was the college, not the gym"
+V0268,wikidata,Q2968265,exact_building,auto,,,"Château d'Hérouville is in Hérouville-en-Vexin (Val-d'Oise), about 178 km from the city-level point, which is Hérouville-Saint-Clair in Normandy (wrong town)"
+V0281,wikidata,Q6936132,exact_building,auto,,,Atlanta Municipal Auditorium (now part of Georgia State University)
+V0288,keep_auto,,building_site,high,,,"Academy of Music / Palladium, 126 E 14th St, demolished 1997; NYU Palladium Hall stands on the site"
+V0292,nominatim_query,"Stakladen, Aarhus",exact_building,high,,,"Stakladen, Aarhus University; the automatic Wikidata match was the Faculty of Health Sciences"
+V0296,wikidata,Q881121,exact_building,auto,,,"Musikhalle Hamburg, now the Laeiszhalle"
+V0299,keep_auto,,exact_building,medium,,,OSM point; the Wikidata match was a tram stop
+V0300,wikidata,Q2237396,exact_building,auto,,,Grote Zaal is the main hall of De Doelen
+V0302,wikidata,Q1308887,exact_building,medium,,,Radio Luxembourg (CLT) headquarters and studios at Villa Louvigny. Automatic match (Luxembourg Airport) rejected
+V0303,wikidata,Q131617,campus_or_grounds,medium,,,Kongresssaal is a hall inside the Deutsches Museum complex; museum point
+V0310,wikidata,Q3355809,exact_building,medium,,,Renaissance Faire grounds near Veneta are the Oregon Country Fair site (same grounds as V0498)
+V0315,nominatim_query,"American University, Washington, DC",campus_or_grounds,low,,,Soccer field not identified; campus point. Automatic OSM match (an elementary-school field) rejected
+V0320,wikidata,Q7257321,exact_building,auto,,,Cleveland Public Hall = Public Auditorium
+V0325,wikidata,Q2893229,exact_building,medium,,,"Dallas Memorial Auditorium (1957) is the arena on the east side of the convention center, the same building as V0437 Dallas Convention Center Arena (Wikipedia: Kay Bailey Hutchison Convention Center)"
+V0327,wikidata,Q6754048,exact_building,auto,,,"Maples Pavilion, Stanford"
+V0328,wikidata,Q4732497,exact_building,medium,,,Dane County Coliseum is the arena of the Alliant Energy Center complex; point is the complex
+V0333,keep_auto,,building_site,high,,,The original Salt Palace arena was demolished in 1994; the Salt Palace Convention Center occupies the site
+V0338,keep_auto,,building_site,medium,,,"Boston Garden, demolished 1998; Wikidata point; the OSM match was a footbridge in the Public Garden"
+V0340,wikidata,Q5655918,exact_building,auto,,,"Harder Stadium, UC Santa Barbara"
+V0343,wikidata,Q832644,exact_building,auto,,,P.N.E. Coliseum = Pacific Coliseum
+V0344,wikidata,Q549437,exact_building,auto,,,Portland Memorial Coliseum = Veterans Memorial Coliseum
+V0347,wikidata,Q8003841,exact_building,auto,,,"William and Mary Hall, renamed Kaplan Arena. Automatic match 'Ewell Hall' rejected"
+V0349,keep_auto,,building_site,medium,,,Oklahoma State Fair Arena; OSM object at the point is named State Fair Arena
+V0352,wikidata,Q14688354,exact_building,auto,,,"Shared name 'State Fair Coliseum': Indiana State Fairgrounds Coliseum, now Corteva Coliseum (V0118 is Detroit)"
+V0353,nominatim_query,"Welsh-Ryan Arena, Evanston",exact_building,high,,,McGaw Memorial Hall (now Welsh-Ryan Arena); OSM carries the old name
+V0361,wikidata,Q632138,building_site,medium,,,"Charlotte Coliseum of 1988-2007 (demolished), for the 9 shows from 1989 on; the 1973, 1979 and 1984 shows are split off to V0595 at the original coliseum (decision D1)"
+V0362,keep_auto,,building_site,medium,,,"Omni Coliseum, demolished 1997; Wikidata point; the OSM match was an unrelated hotel"
+V0366,wikidata,Q5208874,exact_building,auto,,,"Adams Field House, now Dahlberg Arena"
+V0368,keep_auto,,exact_building,medium,,,OSM stadium point; the Wikidata match was the neighboring arena
+V0371,wikidata,Q7339778,exact_building,auto,,,Roanoke Civic Center (now Berglund Center); the automatic OSM match was a hotel named after it
+V0374,keep_auto,,exact_building,medium,,,OSM point; the Wikidata match was a road
+V0377,wikidata,Q2234305,exact_building,auto,,,"Palais des Sports, Porte de Versailles; the automatic OSM match was a bicycle-rental dock named after it"
+V0387,wikidata,Q1104711,exact_building,medium,,,Cobo Arena was part of Cobo Center (now Huntington Place); the arena became a ballroom in 2015; point is the complex. Automatic match (an event item) rejected
+V0389,keep_auto,,building_site,high,,,"Palladium (former Academy of Music), demolished 1997; NYU Palladium Hall stands on the site"
+V0390,keep_auto,,building_site,medium,,,"New Haven Coliseum, imploded 2007; Wikidata point; OSM at the point is the Square 10 redevelopment"
+V0393,wikidata,Q5142988,exact_building,auto,,,"University of Alabama Memorial Coliseum, now Coleman Coliseum. Automatic match (the law school) rejected"
+V0402,wikidata,Q7757281,exact_building,auto,,,"University Arena ('The Pit'), University of New Mexico"
+V0410,keep_auto,,campus_or_grounds,low,,,Seneca College campus; the Field House not located
+V0413,nominatim_query,"Arlington Theatre, 1317 State Street, Santa Barbara",exact_building,medium,,,"Arlington Theatre, 1317 State St; the Wikidata point is 1.2 km from the building"
+V0419,wikidata,Q6117940,building_site,auto,,,"Jacksonville Veterans Memorial Coliseum, demolished; Wikidata coordinate"
+V0421,wikidata,Q4906292,exact_building,auto,,,"Huntington Civic Center, now Marshall Health Network Arena"
+V0425,wikidata,Q7795691,exact_building,auto,,,"Thompson Arena, Dartmouth. Automatic match 'Davis Rink' rejected"
+V0427,wikidata,Q5916514,exact_building,auto,,,RPI Fieldhouse = Houston Field House
+V0432,nominatim_query,Sound & Light Giza,exact_building,medium,,,Sound and Light theater on the Giza pyramids plateau (OSM theatre)
+V0433,wikidata,Q3267643,exact_building,auto,,,"NBC Studios, 30 Rockefeller Plaza"
+V0438,wikidata,Q186125,exact_building,auto,,,Current Madison Square Garden (opened 1968). Automatic match (the 1890-1926 Garden) rejected
+V0446,nominatim_query,"Kirby Sports Center, Easton",exact_building,medium,,,"Allan P. Kirby Sports Center (Kirby Field House), Lafayette College"
+V0447,wikidata,Q15272115,exact_building,auto,,,"Rec Hall, Penn State"
+V0460,wikidata,Q16959044,building_site,medium,Compton Terrace (Wikidata; Wikipedia),https://www.wikidata.org/wiki/Q16959044,"First Compton Terrace (1979), on the Legend City grounds in Tempe (Wikipedia); later moved to Chandler (V0548)"
+V0465,wikidata,Q5244146,building_site,medium,,,Grand Center was rebuilt and renamed DeVos Place; Wikidata point for DeVos Place; the automatic OSM match was a college building
+V0467,city_fallback,,city_fallback,low,,,Automatic match (the town of Topsham) rejected; the Maine State Fair grounds in Lewiston have no open coordinate in this run
+V0476,wikidata,Q6686804,exact_building,auto,,,"Rutgers Athletic Center (Louis Brown Athletic Center), now Jersey Mike's Arena"
+V0477,keep_auto,,exact_building,medium,,,OSM point; the Wikidata match was the zoo
+V0478,wikidata,Q977529,exact_building,auto,,,"Seattle Center Coliseum, rebuilt inside its roof as Climate Pledge Arena. Automatic match (Seattle Convention Center) rejected"
+V0483,wikidata,Q315696,campus_or_grounds,medium,,,Hall IV of Stadthalle Bremen (now ÖVB Arena); point is the complex
+V0484,city_fallback,,city_fallback,low,,,Walter-Köbel-Halle is not in OSM or Wikidata under that name; city point kept
+V0490,nominatim_query,"CU Events Center, Boulder",exact_building,low,,,"'Activity Center, University of Colorado' taken as the CU Events Center (opened 1979); identity not verified"
+V0491,nominatim_query,San Mateo County Event Center,campus_or_grounds,medium,,,Fiesta Hall is on the San Mateo County Fairgrounds (now San Mateo County Event Center); fairgrounds point. Automatic match (a school district) rejected
+V0500,wikidata,Q7986139,exact_building,auto,,,"West Palm Beach Auditorium, now West Palm Beach Christian Convention Center"
+V0501,wikidata,Q7894717,building_site,auto,,,"University Hall, University of Virginia, demolished in 2019 (Wikipedia)"
+V0503,wikidata,Q5506146,exact_building,auto,,,"Frost Amphitheater, Stanford"
+V0505,city_fallback,"18.47116,-77.91883",city_fallback,low,GeoNames cities1000 (corrected city: Montego Bay),https://www.geonames.org/3489460,"Jamaica World Music Festival (1982-11-25) was held in Montego Bay (Wikipedia: 1982 in music), not Kingston (fix G03); city-level point for Montego Bay (GeoNames 3489460); the festival grounds not located"
+V0507,wikidata,Q3564821,exact_building,auto,,,"WVU Coliseum, now Hope Coliseum"
+V0515,wikidata,Q14687332,exact_building,auto,,,"Boise State University Pavilion, now ExtraMile Arena"
+V0516,wikidata,Q5034264,campus_or_grounds,low,,,"ParkWest ski area, later The Canyons; resort-level point"
+V0522,nominatim_query,"Marin Veterans Memorial Auditorium, San Rafael",exact_building,high,,,OSM theatre; Wikidata's matching item is the whole Marin County Civic Center campus 0.6 km away
+V0525,wikidata,Q5020478,campus_or_grounds,low,,,Cal Expo Amphitheatre's position inside the Cal Expo grounds is not in open data; grounds point. Automatic match (a soccer stadium) rejected
+V0530,wikidata,Q6348418,exact_building,auto,,,Henry J. Kaiser Convention Center = Oakland Municipal Auditorium (same building as V0075)
+V0532,wikidata,Q9283783,exact_building,auto,,,Hersheypark Stadium. Automatic match (the theme park) rejected
+V0533,nominatim_query,"Boreal Mountain Resort, Soda Springs, California",exact_building,low,,,Boreal ski area on Donner Summit. Automatic match 'Sugar Bowl Ski Resort' rejected
+V0535,nominatim_query,"DeVore Stadium, Chula Vista",exact_building,medium,,,"DeVore Stadium, Southwestern College; the automatic match was the campus"
+V0540,keep_auto,,building_site,medium,,,"Rich Stadium (later Highmark Stadium), Orchard Park; demolished in 2026 after its replacement opened next door (Wikipedia); the OSM match was an unrelated high-school field"
+V0547,nominatim_query,"Town Park, Telluride, Colorado",exact_building,medium,,,Telluride Town Park
+V0548,nominatim_query,"Wild Horse Pass Motorsports Park, Chandler, Arizona",building_site,low,Compton Terrace (Wikipedia) and OpenStreetMap,https://en.wikipedia.org/wiki/Compton_Terrace,"Second Compton Terrace (1985 on) at Firebird Lake 'next to Firebird International Raceway' (Wikipedia), now Wild Horse Pass Motorsports Park; raceway point, amphitheater site not mapped"
+V0549,nominatim_query,Calaveras County Fair & Jumping Frog Jubilee,exact_building,medium,,,"Calaveras County Fairgrounds (Frogtown), Gunclub Road"
+V0552,nominatim_query,"Legend Valley, Thornville, Ohio",exact_building,medium,,,"Buckeye Lake Music Center, now Legend Valley. Wikidata Q6517751 has a wrong coordinate (it plots in Illinois), so OSM is used"
+V0554,wikidata,Q1570942,exact_building,auto,,,Tacoma Dome. Automatic match (the Tacoma Dome transit station) rejected
+V0555,keep_auto,,building_site,medium,,,"Miami Arena, imploded 2008 (Wikipedia); Wikidata point; the OSM match was the newer Kaseya Center 0.8 km away"
+V0563,wikidata,Q1026909,campus_or_grounds,low,,,Campus point; which stadium or field on campus was used is not recorded here
+V0565,wikidata,Q5038613,building_site,auto,,,"Old Cardinal Stadium (1956) at the Kentucky Exposition Center, demolished 2019. Automatic match (the University of Louisville stadium, opened 1998) rejected"
+V0572,wikidata,Q59518,exact_building,auto,,,Festhalle Frankfurt. Automatic match (a light-rail station) rejected
+V0580,wikidata,Q1934586,building_site,medium,,,Mile High Stadium was demolished in 2002 and its site is now a parking lot for Empower Field at Mile High (Wikipedia); the automatic match was the new stadium next door
+V0586,wikidata,Q6588210,exact_building,auto,,,Seattle Center Memorial Stadium. Automatic match (Seattle Convention Center) rejected
+V0587,nominatim_query,"Franklin County State Airport, Highgate, Vermont",exact_building,medium,,,"Franklin County Field = Franklin County State Airport, Highgate"
+V0593,keep_auto,,building_site,medium,,,"Tampa Stadium, demolished 1999; Wikidata point; the OSM match was a racetrack"
+V0594,keep_auto,,building_site,medium,,,Portland Meadows closed in 2019 and its main building was demolished in February 2020 (Wikipedia)
+V0595,wikidata,Q4938627,exact_building,auto,,,"Original Charlotte Coliseum (opened 1955), later Independence Arena and Cricket Arena, now Bojangles Coliseum, 2700 E Independence Blvd (Wikipedia: Bojangles Coliseum); split from V0361 (decision D1)"

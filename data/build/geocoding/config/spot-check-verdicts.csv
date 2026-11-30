@@ -1,0 +1,46 @@
+venue_id,verdict,hand_note
+V0055,match,"2000 Post St address point 19 m away; Winterland site, now apartments"
+V0143,match,"Automatic OSM search hit a shop; by hand: Xfinity Live (1100 Pattison Ave), built on the Spectrum site, is 150 m away"
+V0006,match,Wikidata and OSM agree within 4 m
+V0132,match,Automatic search hit an unrelated conference center; by hand: the OSM building at 10 South Van Ness Ave (SVN West) is 72 m away
+V0128,match,Automatic search hit Fillmore Street; by hand: the OSM building at 105 Second Ave (surviving lobby building) is 16 m away
+V0021,match,1268 Sutter St address point 12 m away
+V0088,match,Wikidata and OSM agree within 7 m
+V0123,partial,Park-level point only; OSM and Wikidata agree on Central Park (70 m) but the spot in the park is not known
+V0068,match,Wikidata and OSM agree within 49 m
+V0126,match,Wikidata and OSM agree within 18 m
+V0443,match,Wikidata and OSM agree within 11 m
+V0438,match,"OSM Madison Square Garden 5 m from the Wikidata point (current Garden, opened 1968)"
+V0334,match,Wikidata and OSM agree within 22 m
+V0372,match,"OSM Carillon redevelopment on the Capital Centre site, 83 m"
+V0338,match,"Automatic search hit the Public Garden; by hand: TD Garden, built next to the old Garden, is 76 m away"
+V0362,match,"OSM State Farm Arena, built on the Omni site, 30 m"
+V0445,match,Wikidata and OSM agree within 6 m
+V0405,match,OSM Manor Downs track 203 m from the Wikidata point
+V0436,match,Lakewood Church occupies the former Summit; sources agree within 29 m
+V0447,match,OSM Rec Hall 75 m from the Wikidata point
+V0270,match,"OSM Federal Correctional Institution, Terminal Island, 150 m"
+V0376,unconfirmed,OSM only; no Wikidata item with coordinates found for the Dijon Parc des Expositions
+V0550,match,Wikidata and OSM agree within 22 m
+V0530,match,OSM bus stop named for the Kaiser Convention Center 116 m from the Wikidata point; same building as V0075
+V0525,partial,Grounds-level point; OSM Cal Expo 347 m away; the amphitheater itself not located
+V0464,match,OSM Alpine Valley Music Theatre 62 m from the Wikidata point
+V0468,match,Wikidata and OSM agree within 31 m
+V0508,match,Wikidata and OSM agree within 11 m
+V0552,match,Wikipedia and Wikidata coordinate is 6 degrees of longitude off (in Illinois); with that typo corrected it lies 361 m from the OSM point
+V0485,match,Wikidata and OSM agree within 18 m
+V0476,match,OSM Jersey Mike's Arena 23 m from the Wikidata point
+V0507,match,OSM WVU Coliseum 8 m from the Wikidata point
+V0577,match,Wikidata and OSM agree within 15 m
+V0562,match,Wikidata and OSM agree within 2 m
+V0569,match,OSM former-site conservation area 335 m from the Wikidata point
+V0579,match,Wikidata and OSM agree within 83 m
+V0581,match,"OSM construction site at the demolished Palace, 92 m"
+V0568,match,OSM Credit Union 1 Amphitheatre (renamed) 48 m
+V0571,match,Wikidata and OSM agree within 27 m
+V0594,match,"Automatic search hit an unrelated poker room; by hand: 1001 N Schmeer Rd address point 343 m away, inside the former track"
+V0236,match,"Music Hall is the theater wing of Cleveland Public Auditorium (Wikipedia: Public Auditorium); OSM outline of the auditorium complex 113 m from the Wikidata point, both on the same block"
+V0454,match,"OSM events_venue and Wikidata agree within 10 m on Community Drive, Augusta"
+V0481,match,"Edinburgh Playhouse, 18-22 Greenside Place; OSM theater outline and Wikidata agree within 10 m"
+V0512,match,"City Island in the Susquehanna River at Harrisburg; the show was on the island grounds, and the OSM islet and Wikidata points are 128 m apart on it"
+V0517,match,"The show was at the fairgrounds itself; OSM fairgrounds area and Wikidata 162 m apart, both inside the McCourtney Road grounds"
