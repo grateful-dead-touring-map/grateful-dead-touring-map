@@ -2,7 +2,7 @@
 
 An unofficial fan project. A hand-built Tableau map of Grateful Dead shows had no dates and no coordinates, so nothing in it could be checked. This repository rebuilds the data from public sources only, and publishes a static page with an interactive map, the cleaned dataset, the code, and a written record of every decision, including where an AI coding agent helped and where a person decided.
 
-- **Page:** `docs/index.html` (GitHub Pages serves `docs/` from `main`). One self-contained file plus `docs/assets/`; no build step, no server.
+- **Page:** `docs/index.html` (GitHub Pages serves `docs/` from `main`). One self-contained file plus `docs/assets/`; no build step. The map works from the file alone; setlists and the song filter load `docs/assets/setlists.json` on first use, so they need the page served over http (GitHub Pages, or `python3 -m http.server` in `docs/`).
 - **Before:** the [Tableau Public map](https://public.tableau.com/app/profile/erikainnovates/viz/GratefulDead/Dashboard1) (kept as the separate analytics piece).
 - **After:** the HTML map and dataset in this repository.
 
@@ -14,14 +14,18 @@ An unofficial fan project. A hand-built Tableau map of Grateful Dead shows had n
 | Rows in the source (gdshowsdb, pinned commit) | 2,358 (one row with no confirmed record was dropped; see `data/build/decision-log.md`, decision 13) |
 | Venues | 594 (one id per venue, city and state or country) |
 | Geocoded | 2,357 of 2,357: high 2,082, medium 271, low 4 (city centroids, not venue positions) |
-| Logged edits | 35 (`data/cleaning-log.csv`) |
-| Dates with an archive.org recording | 1,939 of 2,297 |
+| Logged edits | 57 (`data/cleaning-log.csv`): 35 on the show list and 22 on setlist song names |
+| Dates with an archive.org item (date cross-check) | 1,939 of 2,297 |
+| Shows with a setlist | 2,076 of 2,357 (281 have none in the source); 39,774 entries, 421 distinct songs |
+| Dates linked to one archive.org recording | 1,938 of 2,297 (covers 1,965 shows); 1,737 soundboard, 13 matrix, 186 audience, 2 type not stated |
+| Shows with a recording but no setlist | 21 (1966-1970; 17 soundboard, 4 audience); they still show the recording link, labeled "Recording, no setlist" |
+| Setlist spot check | 30 of 32 shows matched the recording's track list (`data/build/setlist-spot-check.csv`) |
 | Estimated miles between consecutive shows | about 850,000 (range roughly 800,000 to 1,030,000); an estimate, distance only, no emissions |
 
 ## Repository layout
 
 ```
-docs/                    GitHub Pages site: index.html, assets/ (logo, wordmark, Leaflet)
+docs/                    GitHub Pages site: index.html, assets/ (logo, wordmark, Leaflet, setlists.json)
 data/
   shows-clean.csv        main dataset, one row per show (29 columns)
   venues.csv             one row per venue id
@@ -31,8 +35,13 @@ data/
   geocode-city-lookup.csv   city -> GeoNames match, method and confidence
   gdshowsdb-shows.csv    snapshot of the master show list (MIT, see credits)
   gdshowsdb-incomplete-shows.csv   rows that needed research, with evidence
-  archive-org-*.csv      archive.org metadata used only to cross-check dates
-  build/                 build_dataset.py, config/*.csv (every rule), decision-log.md
+  archive-org-*.csv      archive.org metadata: date cross-check and recording choice (metadata only)
+  setlist-entries.csv    one row per song played, with set label and segue flag
+  songs.csv              normalized song list with show counts
+  recordings.csv         the one archive.org recording linked per date (identifier, URL, type)
+  setlist-summary.json   coverage numbers
+  build/                 build_dataset.py, build_setlists.py, fetch_archive_org.py, spot_check_setlists.py,
+                         config/*.csv (every rule, incl. song-name-map.csv), decision-log.md, setlist-spot-check.csv
 src/
   estimate_miles.py      distance estimate
   build_page.py          fills src/page-template.html with the data -> docs/index.html
@@ -45,10 +54,13 @@ src/
 pip install -r requirements.txt
 # optional: rebuild the dataset (downloads gdshowsdb and GeoNames; see note below)
 python3 data/build/build_dataset.py --cache /tmp/gd-build-cache
+python3 data/build/build_setlists.py --cache /tmp/gd-build-cache   # setlists and recording links
 python3 src/estimate_miles.py && python3 src/build_page.py
+# optional: refresh archive.org metadata and re-check setlists against it (network)
+python3 data/build/fetch_archive_org.py && python3 data/build/spot_check_setlists.py
 ```
 
-Open `docs/index.html` in a browser (basemap tiles need an internet connection).
+Open `docs/index.html` in a browser (basemap tiles need an internet connection). For setlists and the song filter, serve the folder instead, for example `cd docs && python3 -m http.server`, then open http://localhost:8000.
 
 Reproducibility note: the published dataset was built from gdshowsdb commit `2ccd86c1f0db284ed1f3967df17f8defc80a387e`. To reproduce it exactly, clone gdshowsdb into `/tmp/gd-build-cache/gdshowsdb` and check out that commit before running the build. GeoNames dumps are downloaded live and are not versioned, so coordinates could shift slightly if GeoNames changes.
 
@@ -61,6 +73,8 @@ Reproducibility note: the published dataset was built from gdshowsdb commit `2cc
 5. Geocoding: GeoNames at city level, with method and confidence per place; every non-high match reviewed by eye.
 6. Validation: dates cross-checked against the Internet Archive's Grateful Dead collection (metadata only).
 7. Miles: great-circle distance between consecutive shows, with stated assumptions about road versus air (see the page).
+8. Setlists: from gdshowsdb (same source, MIT). Song names are normalized with `config/song-name-map.csv`; set labels are inferred (the source has no labels). The page loads them lazily from `docs/assets/setlists.json`.
+9. Recordings: one archive.org item per date from the Grateful Dead collection (soundboard first, then matrix, then audience; most downloaded, then rating). Links only; no audio is stored, embedded or hosted. Details in decisions 14 to 19 of `data/build/decision-log.md`.
 
 ## AI-assisted workflow
 
@@ -68,15 +82,16 @@ An AI coding agent drafted rules and scripts, ran them, and reported counts and 
 
 ## Limitations
 
-City-level coordinates only; era-based keyboardist labels plus documented guests only; no hand-checked random sample and so no error rate; the miles model is deliberately simple and is not a record of actual travel.
+City-level coordinates only; era-based keyboardist labels plus documented guests only; no hand-checked random sample of the show list and so no error rate (setlists had a 32-show spot check); setlists are missing for 281 shows and recordings for 359 dates; a recording is matched by date, so on a date with two shows it may cover only one; the miles model is deliberately simple and is not a record of actual travel.
 
 ## Credits
 
 - Show list: [gdshowsdb](https://github.com/jefmsmit/gdshowsdb) by Jeff Smith, MIT license.
 - Coordinates and place names: [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- Date cross-check: Internet Archive collection metadata.
+- Setlists: [gdshowsdb](https://github.com/jefmsmit/gdshowsdb) (MIT), as above; no new license or API key is involved.
+- Recording links and date cross-check: [Internet Archive](https://archive.org/details/GratefulDead) Grateful Dead collection metadata. The page links to recordings on archive.org; it does not host or play audio. Item terms are set by the Archive and its uploaders.
 - Map library: [Leaflet](https://leafletjs.com/) 1.9.4, BSD-2-Clause (`docs/assets/vendor/leaflet/LICENSE`).
-- Basemap tiles: Esri World Light Gray Canvas (Esri, HERE, Garmin, FAO, NOAA, USGS), with data (c) [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
+- Basemap: [OpenStreetMap](https://www.openstreetmap.org/copyright) standard tiles, (c) OpenStreetMap contributors (ODbL data), loaded from the provider and shown in grayscale by a CSS filter; the attribution on the map is unfiltered. Heavy use should switch to a tile provider or self-hosted tiles (see the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/)).
 - Travel-mode research: sources linked from the page's miles section.
 
 ## Licenses
