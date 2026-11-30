@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Generate docs/index.html from src/page-template.html and the CSVs in data/.
 
-Run `python3 src/estimate_miles.py` first. The output is a single self-contained page
-(data inlined as JSON); readers of the page need no build step.
+Run `python3 src/estimate_miles.py` and `python3 data/build/build_setlists.py` first. The
+output is a single self-contained page (data inlined as JSON); setlists are loaded lazily by
+the page from docs/assets/setlists.json. Readers of the page need no build step.
 """
 import json
 import math
@@ -29,6 +30,10 @@ def main():
     legs = pd.read_csv(os.path.join(DATA, "travel-legs.csv")).set_index("show_id")
     summ = json.load(open(os.path.join(DATA, "travel-summary.json")))
     src_rows = len(pd.read_csv(os.path.join(DATA, "gdshowsdb-shows.csv")))
+    sl = json.load(open(os.path.join(ROOT, "docs", "assets", "setlists.json"), encoding="utf-8"))
+    sl_summ = json.load(open(os.path.join(DATA, "setlist-summary.json")))
+    spot = pd.read_csv(os.path.join(ROOT, "data", "build", "setlist-spot-check.csv"))
+    rec_types = pd.read_csv(os.path.join(DATA, "recordings.csv")).set_index("date").source_type
 
     # compact data for the page
     kb_labels = list(shows.groupby("keyboardist").date.min().sort_values().index)
@@ -44,10 +49,14 @@ def main():
     S = []
     for r in shows.itertuples():
         lg = legs.loc[r.show_id]
+        flags = (1 if r.show_id in sl["shows"] else 0) | (2 if r.date in sl["rec"] else 0)
+        if r.date in sl["rec"]:
+            flags |= sl["rec"][r.date][1] << 2
         S.append([r.date, vidx[r.venue_id], kb_labels.index(r.keyboardist),
                   guests.index(r.keyboardist_guests) if isinstance(r.keyboardist_guests, str) else 0,
                   1 if isinstance(r.show_note, str) else 0,
-                  round(float(lg.est_miles)), 1 if lg["mode"] == "air" else 0, 1 if lg["mode"] == "start" else 0])
+                  round(float(lg.est_miles)), 1 if lg["mode"] == "air" else 0, 1 if lg["mode"] == "start" else 0,
+                  int(r.show_seq), flags])
     eras = []
     for i, lab in enumerate(kb_labels):
         sub = shows[shows.keyboardist == lab]
@@ -89,6 +98,13 @@ def main():
         "air_share": f"{air / est * 100:.0f}",
         "g_lagin": int(guests_n.get("Ned Lagin", 0)), "g_hornsby": int(guests_n.get("Bruce Hornsby", 0)),
         "g_tc": int(guests_n.get("Tom Constanten", 0)),
+        "sl_shows": n(sl_summ["shows_with_setlist"]), "sl_pct": f"{sl_summ['shows_with_setlist'] / rows * 100:.0f}",
+        "sl_none": n(sl_summ["shows_without_setlist"]), "rec_only": sum(1 for x in S if x[9] & 3 == 2), "sl_entries": n(sl_summ["setlist_entries"]),
+        "songs_n": n(sl_summ["distinct_songs"]),
+        "rec_dates": n(sl_summ["dates_with_recording"]), "rec_dates_pct": f"{sl_summ['dates_with_recording'] / dates * 100:.0f}",
+        "rec_shows": n(sl_summ["shows_on_dates_with_recording"]),
+        "rec_sbd_pct": f"{(rec_types.loc[list(sl['rec'])] == 'sbd').mean() * 100:.0f}",
+        "spot_n": len(spot), "spot_ok": int((spot.match == "yes").sum()),
         "tableau_url": TABLEAU_URL, "repo_url": REPO_URL,
     }
     html = open(os.path.join(HERE, "page-template.html"), encoding="utf-8").read()

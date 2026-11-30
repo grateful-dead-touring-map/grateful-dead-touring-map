@@ -91,7 +91,7 @@ p{max-width:760px}
 .controls button{font:inherit;font-size:14px;padding:8px 14px;border:1px solid #000;background:#000;color:#fff;cursor:pointer;border-radius:0}
 .controls button:hover{background:#fff;color:#000}
 #map{height:600px;border:1px solid #000;background:#d9d9d9}
-.leaflet-tile-pane{filter:grayscale(1) contrast(1.05)}
+.leaflet-tile-pane{filter:grayscale(1) contrast(.85) brightness(1.12)}
 .leaflet-container{font:inherit}
 .leaflet-container a{color:#000}
 .leaflet-bar a{color:#000}
@@ -252,7 +252,49 @@ th{background:var(--blue);color:#fff;box-shadow:none}
 footer{background:var(--blue);color:#fff}
 footer a{color:#fff}
 footer :focus-visible{outline-color:#fff}
+.contact a{font-weight:700}
+.suggest{margin-top:4px}
 @media (max-width:760px){.band{padding:40px 0 12px;margin-bottom:28px}}
+
+/* setlists, recordings and the song filter */
+.field{display:flex;flex-direction:column;gap:4px;position:relative;flex:1 1 220px;max-width:340px}
+.field>label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--g5)}
+.combo{position:relative;display:flex}
+.combo input{width:100%;font:inherit;font-size:15px;padding:7px 8px;border:2px solid var(--blue);background:#fff;color:#000;border-radius:0;min-width:120px}
+#songList{position:absolute;top:100%;left:0;right:0;z-index:1500;margin:2px 0 0;padding:0;list-style:none;background:#fff;border:2px solid #000;max-height:280px;overflow:auto}
+#songList[hidden]{display:none}
+#songList li{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--g2)}
+#songList li:last-child{border-bottom:0}
+#songList li span:last-child{color:var(--g5);white-space:nowrap;font-size:12px}
+#songList li[aria-selected=true]{background:var(--blue);color:#fff}
+#songList li[aria-selected=true] span:last-child{color:#fff}
+#songList .hd{cursor:default;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--g5);background:var(--g1)}
+.songbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border:1px solid #000;border-bottom:0;padding:10px 16px;font-size:14px;background:#fff}
+.songbar[hidden]{display:none}
+.songchip{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;font-weight:700;padding:4px 4px 4px 10px}
+.songchip button,.linklike{font:inherit;font-size:13px;font-weight:700;cursor:pointer;border:0;padding:3px 9px;border-radius:0}
+.songchip button{background:#fff;color:var(--red)}
+.songchip button:hover{background:#000;color:#fff}
+.linklike{background:none;color:inherit;text-decoration:underline;padding:0}
+.songnote{color:var(--g5);font-size:13px}
+.pop-shows{max-height:min(300px,40vh);overflow:auto;border-top:1px solid #000;margin-top:4px}
+.pop details{border-bottom:1px solid var(--g2)}
+.pop summary{cursor:pointer;padding:5px 2px;font-size:13px}
+.pop summary .d{font-variant-numeric:tabular-nums;font-weight:700}
+.pop summary .tags{color:var(--g5);font-size:12px;margin-left:6px}
+.pop .sl{padding:2px 0 8px 14px}
+.pop .sl p{margin:4px 0;font-size:13px;line-height:1.45;max-width:none}
+.pop .sl .hit{background:#000;color:#fff;padding:0 3px}
+.pop .sl .rec a{font-weight:700}
+.pop a{text-decoration:underline;text-decoration-thickness:1px}
+main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.pop .sl .linklike{color:#000}
+@media (max-width:760px){
+  .field{flex:1 1 100%;max-width:none}
+  .pop-shows{max-height:none;overflow:visible}
+  .songbar{padding:10px 12px}
+}
+.pop .sl .muted{color:var(--g5)}
 </style>
 </head>
 <body>
@@ -321,33 +363,43 @@ footer :focus-visible{outline-color:#fff}
   <div class="wrap">
     <p class="eyebrow">After</p>
     <h2>Every show on one map</h2>
-    <p class="lede" style="margin-bottom:20px">One dot per venue. Size shows how many shows were played there; color shows the keyboardist era. Filter by year, search, or click an era in the legend; click a dot for its show count, dates and era split. The table underneath lists one row per show.</p>
+    <p class="lede" style="margin-bottom:20px">One dot per venue. Size shows how many shows were played there; color shows the keyboardist era. Filter by year, search, or click an era in the legend; click a dot for its show count, dates and era split, then open a date for its setlist and a link to a recording. Pick a song to see where it was played. The table underneath lists one row per show.</p>
 
     <form class="controls" id="controls" onsubmit="return false" aria-label="Map filters">
       <label>From year<select id="yFrom"></select></label>
       <label>To year<select id="yTo"></select></label>
       <label>Search venue or city<input type="search" id="q" placeholder="e.g. Winterland" autocomplete="off"></label>
+      <div class="field">
+        <label for="song" id="song-label">Song</label>
+        <div class="combo">
+          <input type="text" id="song" role="combobox" aria-expanded="false" aria-controls="songList" aria-autocomplete="list" aria-describedby="songHint" autocomplete="off" spellcheck="false" placeholder="e.g. Dark Star">
+          <ul id="songList" role="listbox" aria-labelledby="song-label" hidden></ul>
+        </div>
+        <span id="songHint" class="songnote">Type to search; arrow keys to choose, Enter to apply.</span>
+      </div>
       <label class="chk"><input type="checkbox" id="route"> Draw path between consecutive shows</label>
       <button type="button" id="reset">Reset</button>
     </form>
+    <div class="songbar" id="songBar" role="status" aria-live="polite" hidden></div>
     <div class="legend" id="legend">
       <div class="lg-eras">
         <span class="lg-title" id="lg-title">Keyboardist era <span class="muted">(click to filter)</span></span>
         <div class="lg-items" id="lgItems" role="group" aria-labelledby="lg-title"></div>
       </div>
       <div class="lg-size">
-        <span class="lg-title">Shows at the venue</span>
+        <span class="lg-title" id="lgSizeTitle">Shows at the venue</span>
         <div class="lg-sizes" id="lgSizes" aria-hidden="true"></div>
       </div>
     </div>
     <div id="map" role="region" aria-label="Interactive map of Grateful Dead shows"></div>
     <div class="statline" id="stats" aria-live="polite"></div>
+    <p class="mapnote"><strong>Setlists and recordings.</strong> Setlists are from gdshowsdb and load the first time you open a date or use the song filter. Each date links to one recording on the Internet Archive (soundboard first, then matrix, then audience; most downloaded within each); the page only links, it does not host or play audio. Dates with no setlist or no recording say so. On a date with two shows the recording may cover only one. Found a wrong setlist or recording? <span class="contact" data-short="1" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Email: gratefuldeadmap at gmail dot com</span></p>
     <p class="mapnote">Positions are the center of each show&rsquo;s <em>city</em> (GeoNames), not the venue. Venues in the same city are fanned out around that center so they do not overlap, so a dot&rsquo;s exact spot is not the venue&rsquo;s address. A dot is colored by the era with the most shows in the current selection; the popup shows the full split. Eras are the regular members for each date; documented guest keyboardists are footnoted (<a href="#fn-guests">&dagger;</a>) and do not change the color.</p>
 
     <p class="small muted" style="margin:24px 0 6px">Shows in the current selection (scroll inside the table; the header stays in view).</p>
     <div class="tablewrap scroll" id="tblwrap" tabindex="0" aria-label="Shows in the current selection">
       <table id="tbl">
-        <thead><tr><th>Date</th><th>Venue</th><th>Place</th><th>Keyboardist</th><th class="num" title="Estimated distance from the previous show in the full dataset">Est. miles from previous</th></tr></thead>
+        <thead><tr><th>Date</th><th>Venue</th><th>Place</th><th>Keyboardist</th><th>Setlist and recording</th><th class="num" title="Estimated distance from the previous show in the full dataset">Est. miles from previous</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -376,7 +428,7 @@ footer :focus-visible{outline-color:#fff}
           <tr><td>Typos in place names</td><td><code>Oakand</code>, <code>Glen Falls</code>, <code>Niagra Falls</code>, <code>Dekalb</code></td><td>Corrected by an explicit list only; other odd spellings (Foxboro, Dusseldorf) left as the source has them</td><td class="num">{{fix_typos}}</td></tr>
           <tr><td>Same venue name, different city</td><td>Capitol Theatre in Port Chester and in Passaic</td><td>Venue id is (venue, city, state or country), never the name alone. {{shared_names}} names are shared by several cities</td><td class="num">{{shared_rows}}</td></tr>
           <tr><td>Repeated rows that are real shows</td><td>Several nights at one venue</td><td>Kept. One row per show; nothing is de-duplicated. Roll-ups are computed from the rows</td><td class="num">{{rows}}</td></tr>
-          <tr><td>Unknown placeholder</td><td>1966-06-12, venue listed as &ldquo;Unknown,&rdquo; no city</td><td>Researched; kept as a private show (<a href="#fn-private">&Dagger;</a>), county-level location, medium confidence</td><td class="num">1</td></tr>
+          <tr><td>Unknown placeholder</td><td>1966-06-12, venue listed as &ldquo;Unknown,&rdquo; no city</td><td>Researched; kept as a private show (see its venue popup), county-level location, medium confidence</td><td class="num">1</td></tr>
           <tr><td>Row without a confirmed record</td><td>One placeholder row with no setlist and no corroboration</td><td>Dropped at my decision after checking several sources; logged. Source {{src_rows}} rows, published {{rows}}</td><td class="num">1</td></tr>
           <tr><td>Keyboardist changes mid-run</td><td>Pigpen &amp; Tom Constanten; Pigpen &amp; Keith Godchaux</td><td>Era rule from dates only, with boundary dates and sources in a config file. Guests go in a separate column</td><td class="num">{{kb_multi}} multi-member</td></tr>
         </tbody>
@@ -405,7 +457,7 @@ footer :focus-visible{outline-color:#fff}
       </div>
       <div class="box">
         <h3>Validation against a source</h3>
-        <p>The show list was cross-checked, by date, against the Internet Archive&rsquo;s Grateful Dead collection (metadata only; no recordings are copied here).</p>
+        <p>The show list was cross-checked, by date, against the Internet Archive&rsquo;s Grateful Dead collection (metadata only; no audio is copied or hosted here, and the page links to a recording per date).</p>
         <ul>
           <li>{{ia_have}} of {{dates}} dates ({{ia_pct}}%) have at least one recording.</li>
           <li>{{ia_missing}} dates have none, mostly 1966&ndash;1968, so they cannot be checked this way.</li>
@@ -413,9 +465,18 @@ footer :focus-visible{outline-color:#fff}
         </ul>
       </div>
       <div class="box">
+        <h3>Setlists and recordings</h3>
+        <p>Setlists come from the same open source as the show list (gdshowsdb), so no new license is involved. Song names were normalized with a mapping file, and each rule is in the log.</p>
+        <ul>
+          <li>{{sl_shows}} of {{rows}} shows ({{sl_pct}}%) have a setlist; {{sl_none}} do not, mostly 1965&ndash;1968. {{sl_entries}} entries, {{songs_n}} distinct songs.</li>
+          <li>{{rec_dates}} of {{dates}} dates ({{rec_dates_pct}}%) link to one Internet Archive recording; {{rec_sbd_pct}}% of those are soundboard. {{rec_only}} of the shows with no setlist still have a recording and link to it (labeled &ldquo;Recording, no setlist&rdquo;).</li>
+          <li>Spot check: {{spot_ok}} of {{spot_n}} shows sampled across the keyboardist eras had at least 80% of their songs in the recording&rsquo;s track list or description. The two misses were a partial recording and a date with two shows. <a href="{{repo_url}}/blob/main/data/build/setlist-spot-check.csv">Details</a>.</li>
+        </ul>
+      </div>
+      <div class="box">
         <h3>What is not verified</h3>
         <ul>
-          <li>No hand-checked random sample, so no error rate to quote.</li>
+          <li>No random sample of the show list itself, so no error rate to quote; the setlists had the spot check above.</li>
           <li>Venue-level positions, and anything about who played beyond the era rule and the documented guest lists.</li>
           <li>Show existence rests on gdshowsdb; two rows needed extra research (see the log).</li>
         </ul>
@@ -539,7 +600,6 @@ footer :focus-visible{outline-color:#fff}
     <h2>Notes</h2>
     <ol class="fn">
       <li id="fn-guests"><strong>&dagger; Guest keyboardists.</strong> Regular members define the keyboardist label. Documented guests are listed separately and do not change it: Ned Lagin ({{g_lagin}} shows, 1970&ndash;1974), Bruce Hornsby ({{g_hornsby}} sit-ins, 1988&ndash;1990 and 1992&ndash;1995) and Tom Constanten ({{g_tc}} sit-ins). The lists come from public performance histories and cover only guests that are documented there; other guests are not captured.</li>
-      <li id="fn-private"><strong>&Dagger; 1966-06-12.</strong> Kept as a private show timed around a local LSD conference, at a private residence in Marin County. Date, existence and county rest on secondary sources; the lineup is low confidence. Its coordinates are the Marin County center.</li>
       <li><strong>Era labels.</strong> Built from dates only (Pigpen to 1972-06-17; Tom Constanten 1968-11-23 to 1970-01-31; Keith Godchaux from 1971-10-19; Brent Mydland 1979-04-22 to 1990-07-23; Vince Welnick from 1990-09-07; Bruce Hornsby 1990-09-15 to 1992-03-24 except 22 dates he did not play). Rules and sources: <a href="{{repo_url}}/blob/main/data/build/config/keyboardist-eras.csv"><code>keyboardist-eras.csv</code></a>.</li>
       <li><strong>Miles.</strong> Sources [1]&ndash;[8] are linked in the miles section. They are blogs, interviews and recollections, not logistics records.</li>
     </ol>
@@ -553,7 +613,8 @@ footer :focus-visible{outline-color:#fff}
     <img src="assets/steal-your-face-white.png" alt="" width="80" height="81">
     <div>
       <p><strong>Unofficial fan project.</strong> This page is not affiliated with, authorized by or endorsed by the Grateful Dead, Grateful Dead Productions or any related rights holder. &ldquo;Grateful Dead,&rdquo; the wordmark lettering and the Steal Your Face logo are the property of their respective owners and appear here only to identify the subject. If a rights holder objects, they will be removed.</p>
-      <p><strong>Data and credits.</strong> Show list: <a href="https://github.com/jefmsmit/gdshowsdb">gdshowsdb</a> (MIT license). Coordinates and place names: <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Date cross-check: Internet Archive metadata. Map: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2-Clause); basemap tiles &copy; <a href="https://www.esri.com/">Esri</a> (Esri, HERE, Garmin, FAO, NOAA, USGS) and &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+      <p><strong>Data and credits.</strong> Show list: <a href="https://github.com/jefmsmit/gdshowsdb">gdshowsdb</a> (MIT license). Coordinates and place names: <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Setlists: gdshowsdb. Recording links and date cross-check: <a href="https://archive.org/details/GratefulDead">Internet Archive</a> metadata (links only; no audio is hosted here). Map: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2-Clause); basemap &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (tiles from the OpenStreetMap standard tile server, shown in grayscale).</p>
+      <p class="suggest"><span class="contact" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Suggestions or corrections? Email: gratefuldeadmap at gmail dot com</span></p>
       <p><strong>Author.</strong> Erika Rasmussen, data analyst &middot; <a href="https://www.linkedin.com/in/erikainnovates" target="_blank" rel="noopener">LinkedIn</a></p>
       <p><strong>License.</strong> Page text, figures and the derived dataset: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. See the <a href="{{repo_url}}">repository</a> for details.</p>
     </div>
@@ -562,6 +623,19 @@ footer :focus-visible{outline-color:#fff}
 
 <noscript><p style="padding:16px;border:1px solid #000;margin:16px">The map and table need JavaScript. The full data is in <code>data/shows-clean.csv</code> in the repository.</p></noscript>
 
+<script>
+(function(){
+  var slots = document.querySelectorAll(".contact");
+  for (var i = 0; i < slots.length; i++) {
+    var el = slots[i], to = el.getAttribute("data-u") + "@" + el.getAttribute("data-d") + "." + el.getAttribute("data-t");
+    var a = document.createElement("a");
+    a.href = "mailto:" + to + "?subject=" + encodeURIComponent("Grateful Dead tour map: suggestion or correction");
+    a.textContent = el.hasAttribute("data-short") ? "Email me" : "Suggestions or corrections? Email me";
+    a.setAttribute("aria-label", "Suggestions or corrections? Email me");
+    el.textContent = ""; el.appendChild(a);
+  }
+})();
+</script>
 <script src="assets/vendor/leaflet/leaflet.js"></script>
 <script>
 const D = __DATA__;
@@ -571,7 +645,7 @@ const D = __DATA__;
   var fmt = function(n){return Math.round(n).toLocaleString("en-US")};
   var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 
-  // S: [date, venueIdx, eraIdx, guestIdx, privateFlag, estMiles, airFlag, startFlag]
+  // S: [date, venueIdx, eraIdx, guestIdx, privateFlag, estMiles, airFlag, startFlag, showSeq, flags]  (flags: bit 1 setlist, bit 2 recording, bits 3-4 recording type 0-3)
   // V: [name, city, region, lat, lon, country, confidence]
   var S = D.S, V = D.V, K = D.K, G = D.G;
 
@@ -600,18 +674,105 @@ const D = __DATA__;
 
   var map = L.map("map", {preferCanvas:true, worldCopyJump:true, minZoom:2, zoomControl:true, attributionControl:false}).setView([39.5,-98], 4);
   L.control.attribution({prefix:false}).addTo(map);
-  var ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/";
-  L.tileLayer(ESRI + "World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", {
-    maxZoom:16,
-    attribution:'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Esri, HERE, Garmin, FAO, NOAA, USGS, &copy; OpenStreetMap contributors'
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom:18,
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
-  L.tileLayer(ESRI + "World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", {maxZoom:16, opacity:.9}).addTo(map);
   var layer = L.layerGroup().addTo(map);
   var routeLayer = L.layerGroup().addTo(map);
 
+  var songId = null, songName = "";
+  var dayCount = {}; S.forEach(function(s){ dayCount[s[0]] = (dayCount[s[0]] || 0) + 1; });
+  var sidOf = function(s){ return s[0] + "_" + s[8]; };
+  var TYPES = ["soundboard", "matrix", "audience", "type not stated"];
+
+  // ---------- setlists: one static file, loaded the first time it is needed
+  var SL = null, slPromise = null, slState = "idle", songShows = {}, songNorm = [];
+  function norm(t){ return String(t).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9 ]/g, "").replace(/\s+/g, " ").trim(); }
+  function loadSetlists(){
+    if (SL) return Promise.resolve(SL);
+    if (slPromise) return slPromise;
+    slState = "loading"; songBar();
+    slPromise = fetch("assets/setlists.json").then(function(r){
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(j){
+      SL = j; slState = "ready";
+      j.songs.forEach(function(sg, i){ songNorm[i] = norm(sg[0]); });
+      Object.keys(j.shows).forEach(function(sid){
+        j.shows[sid].forEach(function(st){ st[1].forEach(function(v){
+          var id = (v >> 1) >> 4, m = songShows[id] || (songShows[id] = {}); m[sid] = 1;
+        }); });
+      });
+      songBar();
+      return j;
+    }).catch(function(e){ slPromise = null; slState = "error"; songBar(); throw e; });
+    return slPromise;
+  }
+  function availText(f){
+    var q = ["soundboard", "matrix", "audience", "type not stated"][f >> 2];
+    return f & 1 ? (f & 2 ? "Setlist and recording (" + q + ")" : "Setlist, no recording") : (f & 2 ? "Recording, no setlist (" + q + ")" : "No setlist or recording");
+  }
+  function searchUrl(d){ return "https://archive.org/search?query=" + encodeURIComponent("collection:GratefulDead AND date:" + d) + "&sort=-downloads"; }
+  function setlistHtml(s){
+    var sid = sidOf(s), sets = SL.shows[sid], h = "";
+    if (sets) {
+      var total = 0;
+      sets.forEach(function(st){
+        total += st[1].length;
+        h += '<p><b>' + SL.labels[st[0]] + ':</b> ' + st[1].map(function(v, i){
+          var idx = v >> 1, id = idx >> 4, vr = idx & 15;
+          var name = SL.songs[id][0] + (vr ? " (" + SL.variants[vr] + ")" : "");
+          var out = (songId === id ? '<span class="hit">' + esc(name) + "</span>" : esc(name));
+          return out + (i < st[1].length - 1 ? ((v & 1) ? " &gt; " : ", ") : "");
+        }).join("") + "</p>";
+      });
+      if (total <= 4) h += '<p class="muted">Only ' + total + ' song' + (total === 1 ? "" : "s") + ' in the source; this list may be partial.</p>';
+    } else if (s[4]) {
+      h += '<p>Private show: no setlist is known.</p>';
+    } else {
+      h += '<p>No setlist for this show in the source (gdshowsdb).</p>';
+    }
+    var r = SL.rec[s[0]];
+    if (r) {
+      h += '<p class="rec"><a href="https://archive.org/details/' + encodeURIComponent(r[0]) + '" target="_blank" rel="noopener">Recording on Archive.org</a> (' + TYPES[r[1]] + '). ' +
+           '<a href="' + searchUrl(s[0]) + '" target="_blank" rel="noopener">More recordings on Archive.org</a>' + (r[2] > 1 ? " (" + r[2] + " items)" : "") + '.</p>';
+    } else {
+      h += '<p>No recording for this date in the Archive.org Grateful Dead collection. <a href="' + searchUrl(s[0]) + '" target="_blank" rel="noopener">Search Archive.org</a>.</p>';
+    }
+    if (dayCount[s[0]] > 1) h += '<p class="muted">Two shows on this date; a recording may cover only one.</p>';
+    return h;
+  }
+  function relayout(popup){
+    // Popup.update() would re-render the original content and close the open dates, so only re-measure.
+    popup._updateLayout(); popup._updatePosition(); popup._adjustPan();
+  }
+  function fillShow(d, popup){
+    var box = d.querySelector(".sl"), s = S[+d.getAttribute("data-i")];
+    box.innerHTML = '<p class="muted" role="status">Loading setlist\u2026</p>';
+    loadSetlists().then(function(){ box.innerHTML = setlistHtml(s); d.setAttribute("data-done", "1"); relayout(popup); d.scrollIntoView({block:"nearest"}); })
+      .catch(function(){
+        box.innerHTML = '<p role="alert">Could not load the setlists (assets/setlists.json). <button type="button" class="linklike retry">Try again</button></p>';
+        relayout(popup);
+      });
+  }
+  function wirePopup(popup){
+    var el = popup.getElement();
+    if (!el || el.__wired) return;
+    el.__wired = true;
+    el.addEventListener("toggle", function(ev){
+      var d = ev.target;
+      if (d.tagName === "DETAILS" && d.open && !d.getAttribute("data-done")) fillShow(d, popup);
+      else relayout(popup);
+    }, true);
+    el.addEventListener("click", function(ev){
+      var b = ev.target.closest(".retry"); if (b) fillShow(b.closest("details"), popup);
+    });
+  }
+
   var sel = [];       // indices into S in the current selection
   var venues = [];    // aggregates for the current selection, one per venue_id
-  var locCount = 0, shown = 0, PAGE = 50;
+  var locCount = 0, shown = 0, PAGE = 50, noSetlist = 0;
 
   function place(v){ return V[v][1] + ", " + V[v][2]; }
   function allOn(){ return on.every(Boolean); }
@@ -652,7 +813,7 @@ const D = __DATA__;
     var a = +yFrom.value, b = +yTo.value;
     if (a > b) { var t = a; a = b; b = t; }
     var term = q.value.trim().toLowerCase();
-    sel = [];
+    sel = []; noSetlist = 0;
     var eraCounts = K.map(function(){ return 0; });
     for (var i = 0; i < S.length; i++) {
       var s = S[i], yr = +s[0].slice(0,4);
@@ -660,6 +821,11 @@ const D = __DATA__;
       if (term) {
         var v = V[s[1]];
         if ((v[0] + " " + v[1] + " " + v[2]).toLowerCase().indexOf(term) < 0) continue;
+      }
+      if (songId !== null) {
+        var ss = songShows[songId];
+        if (!(s[9] & 1)) { noSetlist++; continue; }
+        if (!ss || !ss[sidOf(s)]) continue;
       }
       eraCounts[s[2]]++;                       // legend counts ignore the era filter itself
       if (!on[s[2]]) continue;
@@ -672,8 +838,8 @@ const D = __DATA__;
     var byV = {};
     sel.forEach(function(i){
       var s = S[i], o = byV[s[1]];
-      if (!o) o = byV[s[1]] = {v:s[1], n:0, eras:{}, first:s[0], last:s[0], guests:{}, priv:false};
-      o.n++; o.eras[s[2]] = (o.eras[s[2]] || 0) + 1;
+      if (!o) o = byV[s[1]] = {v:s[1], n:0, eras:{}, first:s[0], last:s[0], guests:{}, priv:false, list:[]};
+      o.n++; o.list.push(i); o.eras[s[2]] = (o.eras[s[2]] || 0) + 1;
       if (s[0] < o.first) o.first = s[0];
       if (s[0] > o.last) o.last = s[0];
       if (s[3]) o.guests[s[3]] = (o.guests[s[3]] || 0) + 1;
@@ -711,13 +877,19 @@ const D = __DATA__;
     });
   }
 
+  function popupOpts(){
+    var sz = map.getSize(), o = {maxWidth:Math.min(340, sz.x - 100), minWidth:Math.min(250, sz.x - 110), autoPanPaddingTopLeft:L.point(54, 10), autoPanPaddingBottomRight:L.point(10, 10)};
+    // On phones the whole popup scrolls inside the map instead of nesting a second scroll area.
+    if (window.matchMedia("(max-width:760px)").matches) o.maxHeight = sz.y - 110;
+    return o;
+  }
   function draw(){
     layer.clearLayers();
     layout();
     venues.forEach(function(o){
       var m = L.circleMarker(o.ll, {radius:o.r, color:"#000", weight:1, opacity:.85, fillColor:COL[o.era], fillOpacity:.88});
       m.bindTooltip(esc(V[o.v][0]) + " \u00b7 " + o.n + " show" + (o.n === 1 ? "" : "s"), {sticky:true, direction:"top"});
-      m.on("click", function(){ m.unbindTooltip(); m.bindPopup(popup(o), {maxWidth:340}).openPopup(); });
+      m.on("click", function(){ m.unbindTooltip(); m.bindPopup(popup(o), popupOpts()).openPopup(); wirePopup(m.getPopup()); });
       m.addTo(layer);
       o.m = m;
     });
@@ -743,8 +915,15 @@ const D = __DATA__;
     h += "</ul>";
     var gk = Object.keys(o.guests);
     if (gk.length) h += '<div class="small" style="margin-top:4px">Guest keyboardist' + (gk.length > 1 ? "s" : "") + ': ' + gk.map(function(g){ return esc(G[g]) + " (" + o.guests[g] + ")"; }).join(", ") + ' <sup><a href="#fn-guests">\u2020</a></sup></div>';
-    if (o.priv) h += '<div class="small" style="margin-top:4px">Private show <sup><a href="#fn-private">\u2021</a></sup></div>';
-    return h + '<div class="small muted" style="margin-top:6px">Located at the city center (' + esc(v[6]) + ' confidence); dot offset from it when several venues share a city.</div></div>';
+    if (o.priv) h += '<div class="small" style="margin-top:4px"><strong>1966-06-12.</strong> Kept as a private show timed around a local LSD conference, at a private residence in Marin County. Date, existence and county rest on secondary sources; the lineup is low confidence. Its coordinates are the Marin County center.</div>';
+    h += '<div class="small muted" style="margin-top:6px">Located at the city center (' + esc(v[6]) + ' confidence); dot offset from it when several venues share a city.</div>';
+    h += '<div class="small" style="margin-top:8px"><b>Dates</b> &ndash; open one for its setlist and a recording link</div><div class="pop-shows" role="group" aria-label="Show dates; open a date for its setlist and recording">';
+    o.list.forEach(function(i){
+      var s = S[i];
+      h += '<details data-i="' + i + '"><summary><span class="d">' + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + '</span><span class="tags">' + availText(s[9]) + '</span></summary><div class="sl"></div></details>';
+    });
+    h += "</div>";
+    return h + '</div>';
   }
 
   function render(){
@@ -768,7 +947,8 @@ const D = __DATA__;
     $("selMiles").textContent = "~" + fmt(Math.round(miles/100)*100);
     shown = 0; $("tbl").tBodies[0].innerHTML = ""; $("tblwrap").scrollTop = 0; more();
     shade(f.a, f.b);
-    var full = +yFrom.value === D.y0 && +yTo.value === D.y1 && allOn() && !q.value.trim();
+    songBar();
+    var full = +yFrom.value === D.y0 && +yTo.value === D.y1 && allOn() && !q.value.trim() && songId === null;
     if (full) map.setView([39.5, -98], map.getSize().x < 600 ? 3 : 4, {animate:false});
     else if (venues.length) {
       var pts2 = venues.map(function(o){ var v = V[o.v]; return [v[3], v[4]]; });
@@ -779,9 +959,8 @@ const D = __DATA__;
   function row(i){
     var s = S[i], v = V[s[1]];
     var g = s[3] ? '<span class="guest">+ ' + esc(G[s[3]]) + ' (guest) <sup><a href="#fn-guests" aria-label="Guest keyboardist footnote">\u2020</a></sup></span>' : "";
-    var note = s[4] ? ' <sup><a href="#fn-private" aria-label="Private show footnote">\u2021</a></sup>' : "";
     var mi = s[7] ? "&ndash;" : (s[5] ? fmt(s[5]) + ' <span class="muted">' + (s[6] ? "air" : "road") + "</span>" : "0");
-    return '<tr><td class="date">' + s[0] + "</td><td>" + esc(v[0]) + note + "</td><td>" + esc(place(s[1])) + '</td><td><span class="chip" style="background:' + COL[s[2]] + '"></span>' + esc(K[s[2]]) + g + '</td><td class="num">' + mi + "</td></tr>";
+    return '<tr><td class="date">' + s[0] + "</td><td>" + esc(v[0]) + "</td><td>" + esc(place(s[1])) + '</td><td><span class="chip" style="background:' + COL[s[2]] + '"></span>' + esc(K[s[2]]) + g + '</td><td>' + availText(s[9]) + '</td><td class="num">' + mi + "</td></tr>";
   }
 
   function more(){
@@ -791,7 +970,7 @@ const D = __DATA__;
     shown = end;
     $("more").style.display = shown < sel.length ? "block" : "none";
     $("more").textContent = "Show more rows (" + fmt(sel.length - shown) + " left)";
-    if (!sel.length) tb.innerHTML = '<tr><td colspan="5" class="muted">No shows match this filter.</td></tr>';
+    if (!sel.length) tb.innerHTML = '<tr><td colspan="6" class="muted">No shows match this filter.</td></tr>';
   }
 
   function buildChart(){
@@ -814,12 +993,93 @@ const D = __DATA__;
   var timer; q.addEventListener("input", function(){ clearTimeout(timer); timer = setTimeout(render, 200); });
   map.on("zoomend", function(){ if (venues.length) reposition(); });
   $("more").addEventListener("click", more);
-  $("reset").addEventListener("click", function(){ yFrom.value = D.y0; yTo.value = D.y1; on = K.map(function(){ return true; }); q.value = ""; route.checked = false; render(); });
+  $("reset").addEventListener("click", function(){ yFrom.value = D.y0; yTo.value = D.y1; on = K.map(function(){ return true; }); q.value = ""; route.checked = false; songId = null; songName = ""; songIn.value = ""; closeList(); render(); });
+
+  // ---------- song filter: an ARIA combobox with autocomplete over song names
+  var songIn = $("song"), songList = $("songList"), opts = [], act = -1;
+  function candidates(text){
+    var nq = norm(text), alt = nq.replace(/\bst\b/g, "saint"), out = [];
+    SL.songs.forEach(function(sg, i){
+      if (sg[1] > 1 || (!nq && sg[1] === 1)) return;
+      var nm = songNorm[i], rank = -1;
+      if (!nq) rank = 3;
+      else if (nm.indexOf(nq) === 0 || nm.indexOf(alt) === 0) rank = 0;
+      else if (nm.indexOf(" " + nq) >= 0 || nm.indexOf(" " + alt) >= 0) rank = 1;
+      else if (nm.indexOf(nq) >= 0 || nm.indexOf(alt) >= 0) rank = 2;
+      if (rank >= 0) out.push({i:i, rank:rank, n:sg[2]});
+    });
+    out.sort(function(a, b){ return a.rank - b.rank || b.n - a.n; });
+    return out.slice(0, 12);
+  }
+  function openList(){
+    if (!SL) return;
+    opts = candidates(songIn.value); act = -1;
+    var h = !songIn.value.trim() && opts.length ? '<li class="hd" role="presentation">Most played</li>' : "";
+    opts.forEach(function(o, k){
+      var sg = SL.songs[o.i];
+      h += '<li role="option" id="so' + k + '" data-k="' + k + '" aria-selected="false"><span>' + esc(sg[0]) + (sg[1] === 1 ? " (segment)" : "") + '</span><span>' + fmt(sg[2]) + " show" + (sg[2] === 1 ? "" : "s") + "</span></li>";
+    });
+    if (!opts.length) h = '<li class="hd" role="presentation">No song matches &ldquo;' + esc(songIn.value) + '&rdquo;</li>';
+    songList.innerHTML = h; songList.hidden = false;
+    songIn.setAttribute("aria-expanded", "true"); songIn.removeAttribute("aria-activedescendant");
+  }
+  function closeList(){ songList.hidden = true; songIn.setAttribute("aria-expanded", "false"); songIn.removeAttribute("aria-activedescendant"); act = -1; }
+  function mark(k){
+    var items = songList.querySelectorAll('[role="option"]');
+    for (var i = 0; i < items.length; i++) items[i].setAttribute("aria-selected", i === k ? "true" : "false");
+    act = k;
+    if (k >= 0) { songIn.setAttribute("aria-activedescendant", "so" + k); items[k].scrollIntoView({block:"nearest"}); }
+    else songIn.removeAttribute("aria-activedescendant");
+  }
+  function chooseSong(k){
+    var o = opts[k]; if (!o) return;
+    songId = o.i; songName = SL.songs[o.i][0]; songIn.value = songName;
+    closeList(); render();
+  }
+  function clearSong(){ songId = null; songName = ""; songIn.value = ""; closeList(); render(); }
+  function songBar(){
+    var bar = $("songBar"), h = "";
+    $("lgSizeTitle").textContent = songId === null ? "Shows at the venue" : "Shows with this song at the venue";
+    if (songId !== null) {
+      h = '<span class="songchip">Song: ' + esc(songName) + ' <button type="button" id="songClear" aria-label="Clear the song filter">Clear</button></span>' +
+          '<span><b>' + fmt(sel.length) + '</b> show' + (sel.length === 1 ? "" : "s") + ' at <b>' + fmt(venues.length) + '</b> venue' + (venues.length === 1 ? "" : "s") + ' match the song and the other filters.</span>' +
+          (noSetlist ? '<span class="songnote">' + fmt(noSetlist) + ' show' + (noSetlist === 1 ? " in range has" : "s in range have") + ' no setlist in the source, so ' + (noSetlist === 1 ? "it cannot" : "they cannot") + ' match.</span>' : "");
+    } else if (slState === "loading") h = '<span role="status">Loading setlists\u2026</span>';
+    else if (slState === "error") h = '<span role="alert">Could not load the setlists (assets/setlists.json). Songs and setlists need the page to be served over http, such as GitHub Pages or <code>python3 -m http.server</code>. <button type="button" class="linklike" id="songRetry">Try again</button></span>';
+    bar.innerHTML = h; bar.hidden = !h;
+  }
+  $("songBar").addEventListener("click", function(ev){
+    if (ev.target.id === "songClear") { clearSong(); songIn.focus(); }
+    else if (ev.target.id === "songRetry") loadSetlists().then(function(){ if (document.activeElement === songIn) openList(); }).catch(function(){});
+  });
+  songIn.addEventListener("focus", function(){ loadSetlists().then(function(){ if (document.activeElement === songIn && songList.hidden) openList(); }).catch(function(){}); });
+  songIn.addEventListener("input", function(){
+    if (!songIn.value.trim() && songId !== null) { songId = null; songName = ""; render(); }
+    loadSetlists().then(openList).catch(function(){});
+  });
+  songIn.addEventListener("keydown", function(ev){
+    var k = ev.key;
+    if (k === "ArrowDown" || k === "ArrowUp") {
+      ev.preventDefault();
+      if (!SL) { loadSetlists().then(openList).catch(function(){}); return; }
+      if (songList.hidden) openList();
+      if (!opts.length) return;
+      mark(k === "ArrowDown" ? Math.min(act + 1, opts.length - 1) : Math.max(act - 1, 0));
+    } else if (k === "Enter") {
+      if (!songList.hidden) { ev.preventDefault(); if (act >= 0) chooseSong(act); else if (opts.length === 1) chooseSong(0); }
+    } else if (k === "Escape") {
+      if (!songList.hidden) { ev.preventDefault(); closeList(); }
+      else if (songId !== null) { ev.preventDefault(); clearSong(); }
+    } else if (k === "Tab") closeList();
+  });
+  songIn.addEventListener("blur", function(){ setTimeout(function(){ if (document.activeElement !== songIn) closeList(); }, 120); });
+  songList.addEventListener("mousedown", function(ev){ ev.preventDefault(); });
+  songList.addEventListener("click", function(ev){ var li = ev.target.closest('[role="option"]'); if (li) { chooseSong(+li.getAttribute("data-k")); songIn.focus(); } });
 
   buildLegend();
   buildChart();
   render();
-  window.__gdmap = {map: map, render: render, layer: layer, routeLayer: routeLayer, venues: function(){ return venues; }};
+  window.__gdmap = {map: map, render: render, layer: layer, routeLayer: routeLayer, venues: function(){ return venues; }, selection: function(){ return sel; }};
 })();
 </script>
 </body>
