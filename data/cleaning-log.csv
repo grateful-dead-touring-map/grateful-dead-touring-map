@@ -30,7 +30,7 @@ show_id,date,field,old_value,new_value,fix_id,reason
 1981-05-05_0,1981-05-05,city,Glen Falls,Glens Falls,F07,Typo in gdshowsdb source; the city is Glens Falls NY
 1982-04-14_0,1982-04-14,city,Glen Falls,Glens Falls,F07,Typo in gdshowsdb source; the city is Glens Falls NY
 1984-04-17_0,1984-04-17,city,Niagra Falls,Niagara Falls,F08,Typo in gdshowsdb source
-1977-10-29_0,1977-10-29,city,Dekalb,DeKalb,F09,Capitalisation of the proper name DeKalb IL
+1977-10-29_0,1977-10-29,city,Dekalb,DeKalb,F09,Capitalization of the proper name DeKalb IL
 1966-06-12_0,1966-06-12,venue,Unknown,Private residence (LSD conference pre-party),O01,"User decision 2026-11-28 after evidence review (internal/incomplete-shows-evidence-review.md): replaces gdshowsdb venue ""Unknown"""
 1966-06-12_0,1966-06-12,city,,Marin County,O01,User decision 2026-11-28: county-level location; gdshowsdb city was blank
 1969-02-03_0,1969-02-03,(row),Unknown; Lincoln; NE,dropped,O02,"User decision 2026-11-28: dropped; no confirmed record of a show (gdshowsdb row has venue Unknown, no setlist; see decision 13)"
