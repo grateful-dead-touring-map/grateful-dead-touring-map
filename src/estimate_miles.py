@@ -6,8 +6,9 @@ Writes data/travel-legs.csv   one row per show: leg from the previous show
        data/travel-summary.json  totals and sensitivity range used by docs/index.html
 
 Method (all assumptions are stated on the page):
-  * Distance = great-circle (haversine) between the city-centroid coordinates of
-    consecutive shows in date order. Same-city moves are 0.
+  * Distance = great-circle (haversine) between the coordinates of consecutive shows in
+    date order: venue-level points where the venue was located, the GeoNames city point
+    otherwise. Moves between venues at the same point are 0.
   * Mode only chooses a route-inefficiency factor: ground legs x GROUND_FACTOR,
     air legs x AIR_FACTOR. The mode rule is by era and leg length (see ERAS).
   * Band travel only. Equipment trucks, crew, side trips and returns home between

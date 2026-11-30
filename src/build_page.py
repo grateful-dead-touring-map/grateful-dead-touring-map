@@ -42,10 +42,13 @@ def main():
     vidx = {v: i for i, v in enumerate(vids)}
 
 
+    labels = list(venues.location_label.drop_duplicates())
     V = []
     for r in venues.itertuples():
         reg = r.state_abbr if r.country_name == "United States" else r.country_name
-        V.append([r.venue, r.city, reg, round(r.lat, 4), round(r.lon, 4), r.country_name, r.geocode_confidence])
+        src = r.geocode_source_url if r.geocode_source_url != "https://www.geonames.org/" else ""
+        V.append([r.venue, r.city, reg, round(r.lat, 4), round(r.lon, 4), r.country_name, r.geocode_confidence,
+                  labels.index(r.location_label), src])
     S = []
     for r in shows.itertuples():
         lg = legs.loc[r.show_id]
@@ -62,10 +65,12 @@ def main():
         sub = shows[shows.keyboardist == lab]
         eras.append([i, sub.date.min()[:4], sub.date.max()[:4]])
     by_year = [[int(y), v["est"]] for y, v in sorted(summ["by_year"].items(), key=lambda kv: int(kv[0]))]
-    data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, S=S, E=eras, Y=by_year)
+    data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, P=labels, S=S, E=eras, Y=by_year)
 
     # numbers for the text
     conf = shows.geocode_confidence.value_counts()
+    prec = shows.location_precision.value_counts()
+    vl = ["building", "site", "address", "approximate"]
     rows = len(shows)
     dates = shows.date.nunique()
     ia_have = int((shows.drop_duplicates("date").archive_org_recordings > 0).sum())
@@ -82,7 +87,12 @@ def main():
     ten = lambda x: n(round(x, -4))
     vals = {
         "rows": n(rows), "dates": n(dates), "venues": n(venues.venue_id.nunique()),
-        "places": n(shows.groupby(["lat", "lon"]).ngroups),
+        "places": n(shows.groupby(["city", "state_region", "country_name"]).ngroups),
+        "vl_venues": n((venues.location_precision.isin(vl)).sum()), "vl_venues_pct": f"{venues.location_precision.isin(vl).mean() * 100:.0f}",
+        "vl_shows": n(shows.location_precision.isin(vl).sum()), "vl_pct": f"{shows.location_precision.isin(vl).mean() * 100:.0f}",
+        "city_venues": n((~venues.location_precision.isin(vl)).sum()),
+        "p_building": n(prec.get("building", 0)), "p_site": n(prec.get("site", 0)), "p_approx": n(prec.get("approximate", 0)),
+        "p_address": n(prec.get("address", 0)), "p_city": n(prec.get("city", 0)), "p_county": n(prec.get("county", 0)),
         "y0": data["y0"], "y1": data["y1"], "src_rows": n(src_rows),
         "hi_n": n(conf.get("high", 0)), "hi_pct": f"{conf.get('high', 0) / rows * 100:.1f}",
         "med_n": n(conf.get("medium", 0)), "med_pct": f"{conf.get('medium', 0) / rows * 100:.1f}",
