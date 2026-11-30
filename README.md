@@ -52,6 +52,8 @@ src/
 
 ```bash
 pip install -r requirements.txt
+# the raw archive.org export is stored in two halves because of file size; rejoin before building
+cat data/archive-org-gd-items-raw.csv.part-1 data/archive-org-gd-items-raw.csv.part-2 > data/archive-org-gd-items-raw.csv
 # optional: rebuild the dataset (downloads gdshowsdb and GeoNames; see note below)
 python3 data/build/build_dataset.py --cache /tmp/gd-build-cache
 python3 data/build/build_setlists.py --cache /tmp/gd-build-cache   # setlists and recording links
