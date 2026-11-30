@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" href="assets/steal-your-face-black.png">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <style>
-:root{--rainbow:linear-gradient(90deg,#f28b82,#f8b878,#f6e27a,#8fd19e,#7fb7e6,#b9a2e0);--ink:#000;--paper:#fff;--g1:#f3f3f3;--g2:#e2e2e2;--g3:#bdbdbd;--g4:#767676;--g5:#3a3a3a;--max:1120px}
+:root{--red:#d10f2f;--blue:#1740d6;--ink:#000;--paper:#fff;--g1:#f3f3f3;--g2:#e2e2e2;--g3:#bdbdbd;--g4:#767676;--g5:#3a3a3a;--max:1120px}
 *{box-sizing:border-box}
 input,select,button{accent-color:#000}
 html{scroll-behavior:smooth}
@@ -44,15 +44,10 @@ a:hover{text-decoration-thickness:2px}
 .banner p{grid-area:tag;margin:calc(var(--h) * .2) 0 0;padding:0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#d0d0d0}
 .nav{background:#000;border-top:1px solid #2a2a2a}
 .nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
-.nav::after{content:"";display:block;height:4px;background:var(--rainbow)}
-.nav a{color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-style:none none solid none;border-width:2px;border-color:transparent}
-.nav a:hover{border-image:var(--rainbow) 1}
+.nav a{color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid transparent}
+.nav a:hover{border-bottom-color:#fff}
 
-/* decorative rainbow accents: 5 places only (nav rule, hero underline, link hover, one divider, footer bar) */
-#top h1::after{content:"";display:block;width:72px;height:4px;background:var(--rainbow);margin-top:16px}
-main a:not(.btn):hover{text-decoration:none;background-image:var(--rainbow);background-repeat:no-repeat;background-size:100% 3px;background-position:0 100%}
-main .leaflet-container a:hover{background:none;text-decoration:none}
-.rainbow-rule{height:3px;background:var(--rainbow)}
+main .leaflet-container a:hover{text-decoration:none}
 
 /* type */
 h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
@@ -61,7 +56,6 @@ h3{font-size:16px;margin:24px 0 6px;letter-spacing:.02em}
 .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--g4);margin:0 0 10px}
 section{padding:56px 0;border-bottom:1px solid var(--g2)}
 section:last-of-type{border-bottom:0}
-#map-section{border-bottom:0}
 .lede{font-size:clamp(18px,2.2vw,21px);max-width:760px;margin:0 0 28px;color:var(--g5)}
 p{max-width:760px}
 .muted{color:var(--g4)}
@@ -174,10 +168,9 @@ sup a{text-decoration:none;font-weight:700}
 /* footnotes + footer */
 .fn{font-size:14px;max-width:860px}
 .fn li{margin:8px 0}
-footer{background:#000;color:#d6d6d6;padding:0 0 48px;font-size:14px}
-footer::before{content:"";display:block;height:6px;background:var(--rainbow)}
+footer{background:#000;color:#d6d6d6;padding:40px 0 48px;font-size:14px}
 footer a{color:#fff}
-footer .wrap{display:grid;grid-template-columns:90px 1fr;gap:24px;padding-top:36px}
+footer .wrap{display:grid;grid-template-columns:90px 1fr;gap:24px}
 footer img{width:80px;height:auto}
 footer p{max-width:820px;margin:0 0 10px}
 code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--g1);padding:1px 5px}
@@ -206,6 +199,60 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
   .lg-eras{width:100%}
 }
 @media print{.banner,.nav,.controls,#map,.more{break-inside:avoid}}
+
+/* red and blue page chrome: flat, solid, squares/bars/fills only; never inside the map canvas or legend */
+.pipeline b{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:#000}
+.pipeline .n{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;background:var(--red);color:#fff;font-size:20px;font-weight:700;letter-spacing:0;line-height:1}
+.pipeline div:last-child .n{background:var(--blue)}
+main .leaflet-container a:hover{color:#000;text-decoration:none}
+.card.dark a{color:#fff}
+.card.dark .btn:hover{color:#000}
+
+/* VARIANT A: color blocks */
+input,select,button{accent-color:var(--blue)}
+a{text-decoration-color:var(--blue);text-decoration-thickness:2px}
+main a:not(.btn):hover{color:var(--red);text-decoration-color:var(--red)}
+.nav{border-bottom:6px solid var(--red)}
+.eyebrow{display:inline-block;background:var(--red);color:#fff;font-weight:700;padding:5px 10px;letter-spacing:.16em}
+#before-after .eyebrow,#geocode .eyebrow,#notes .eyebrow{background:var(--blue)}
+#top .tiles{border:0}
+#top .tile{border:0;color:#fff}
+#top .tile span{color:#fff}
+#top .tile:nth-child(1),#top .tile:nth-child(4){background:var(--red)}
+#top .tile:nth-child(2){background:var(--blue)}
+#top .tile:nth-child(3){background:#000}
+.card:not(.dark){background:var(--red);border-color:var(--red);color:#fff}
+.card:not(.dark) .muted{color:#fff}
+.card.dark{background:var(--blue);border-color:var(--blue)}
+.card.dark p.small{color:#fff!important}
+.card .btn{background:#fff;border-color:#fff}
+.card:not(.dark) .btn{color:var(--red)}
+.card.dark .btn{color:var(--blue)}
+.card .btn:hover,.card.dark .btn:hover{background:#000;color:#fff;border-color:#000}
+.controls select,.controls input[type=search]{border:2px solid var(--blue)}
+.controls .chk{background:var(--blue);color:#fff;padding:8px 12px;align-self:end}
+.controls .chk input{accent-color:#fff}
+.controls button{background:var(--red);border-color:var(--red);font-weight:700}
+.controls button:hover{background:#000;border-color:#000;color:#fff}
+.more{background:var(--red);border-color:var(--red);color:#fff;font-weight:700}
+.more:hover{background:#000;border-color:#000}
+th{background:var(--blue);color:#fff;box-shadow:none}
+.skills th{background:var(--red)}
+.band{background:var(--blue);color:#fff;padding:56px 0 20px;margin-bottom:40px}
+.band .eyebrow{background:#fff;color:var(--blue)}
+.band .lede,.band h2{color:#fff}
+.band :focus-visible{outline-color:#fff}
+#miles{padding-top:0}
+#miles .tiles{border-top:8px solid var(--blue)}
+#miles .tile:first-child b{color:var(--red)}
+.chart{border-bottom:4px solid var(--blue)}
+.box{border-top:6px solid var(--blue)}
+.box:nth-child(3){border-top-color:var(--red)}
+#notes .fn li::marker{color:var(--red);font-weight:700}
+footer{background:var(--blue);color:#fff}
+footer a{color:#fff}
+footer :focus-visible{outline-color:#fff}
+@media (max-width:760px){.band{padding:40px 0 12px;margin-bottom:28px}}
 </style>
 </head>
 <body>
@@ -308,20 +355,18 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
   </div>
 </section>
 
-<div class="wrap" aria-hidden="true"><div class="rainbow-rule"></div></div>
-
 <section id="cleanup">
   <div class="wrap">
     <p class="eyebrow">Method</p>
     <h2>The messy data, and what was done about it</h2>
     <p class="lede">The master list is the open <a href="https://github.com/jefmsmit/gdshowsdb">gdshowsdb</a> project. It is good, and it still had the usual problems of a hand-compiled table. Each fix is a line in a config file, logged per row.</p>
     <div class="pipeline" aria-label="Pipeline">
-      <div><b>1 Load</b>gdshowsdb at a pinned commit: 2,358 rows</div>
-      <div><b>2 Clean</b>value-for-value fixes from a reviewed list</div>
-      <div><b>3 Label</b>venue ids, state and country, keyboardist era</div>
-      <div><b>4 Geocode</b>city centroids from GeoNames, with a tier</div>
-      <div><b>5 Check</b>dates against archive.org; review of every non-high match</div>
-      <div><b>6 Publish</b>CSV, log, decision log, this page</div>
+      <div><b><i class="n">1</i>Load</b>gdshowsdb at a pinned commit: 2,358 rows</div>
+      <div><b><i class="n">2</i>Clean</b>value-for-value fixes from a reviewed list</div>
+      <div><b><i class="n">3</i>Label</b>venue ids, state and country, keyboardist era</div>
+      <div><b><i class="n">4</i>Geocode</b>city centroids from GeoNames, with a tier</div>
+      <div><b><i class="n">5</i>Check</b>dates against archive.org; review of every non-high match</div>
+      <div><b><i class="n">6</i>Publish</b>CSV, log, decision log, this page</div>
     </div>
     <div class="tablewrap">
       <table class="rules">
@@ -417,10 +462,12 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
 </section>
 
 <section id="miles">
-  <div class="wrap">
+  <div class="band"><div class="wrap">
     <p class="eyebrow">Takeaway</p>
     <h2>About 850,000 miles between shows (an estimate)</h2>
     <p class="lede">Adding up the distance between each show and the next gives a rough measure of how far the band traveled to play. This is a back-of-envelope estimate built on stated assumptions, not a record, and it covers distance only. <strong>It does not estimate emissions.</strong></p>
+  </div></div>
+  <div class="wrap">
     <div class="tiles">
       <div class="tile"><b>~850,000</b><span>central estimate, miles (2,356 legs)</span></div>
       <div class="tile"><b>800,000&ndash;1,030,000</b><span>plausible range under looser and stricter assumptions</span></div>
@@ -528,7 +575,7 @@ const D = {"y0":1965,"y1":1995,"K":["Pigpen","Pigpen & Tom Constanten","Pigpen &
   // V: [name, city, region, lat, lon, country, confidence]
   var S = D.S, V = D.V, K = D.K, G = D.G;
 
-  // Okabe-Ito color-blind-safe palette; the only data color (the soft rainbow accents are decorative).
+  // Okabe-Ito color-blind-safe palette; the only data color (the red and blue page chrome is decorative and kept out of the map).
   var PAL = {
     "Pigpen": "#0072B2",
     "Pigpen & Tom Constanten": "#56B4E9",
