@@ -1,0 +1,20 @@
+{
+ "city_level": {
+  "central": 849225,
+  "low": 804967,
+  "high": 1034193
+ },
+ "published_file": "published-shows-clean.csv",
+ "venue_level": {
+  "central": 849498,
+  "low": 805198,
+  "high": 1034792
+ },
+ "change_central_miles": 273,
+ "change_central_pct": 0.032,
+ "change_low_miles": 231,
+ "change_high_miles": 599,
+ "change_central_from_city_fixes_only": 43,
+ "same_city_legs_now_nonzero": 87,
+ "shows": 2357
+}

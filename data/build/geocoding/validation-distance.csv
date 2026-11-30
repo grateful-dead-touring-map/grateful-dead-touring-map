@@ -1,0 +1,32 @@
+venue_id,venue,city,state,dist_city_km,flag,match_type,confidence,source,verdict,explanation
+V0219,Meramec Community College,St. Louis,MO,20.42,check,exact_building,high,OpenStreetMap (Nominatim),ok,"Meramec campus is in Kirkwood, St. Louis County"
+V0039,"Mount Tamalpais, Cushing Memorial Amphitheatre",Marin County,CA,20.05,check,exact_building,high,OpenStreetMap (Nominatim),ok,City point is a Marin County centroid; the amphitheater is on Mount Tamalpais
+V0405,Manor Downs,Austin,TX,18.98,check,exact_building,high,Wikidata,ok,"Manor Downs is in Manor, east of Austin"
+V0285,"Pauley Pavilion, UCLA",Los Angeles,CA,18.82,check,exact_building,high,OpenStreetMap (Nominatim),ok,UCLA in Westwood; Los Angeles centroid is downtown
+V0504,Downs of Santa Fe,Santa Fe,NM,16.48,check,exact_building,medium,Wikidata,ok,The Downs is south of Santa Fe
+V0410,"Field House, Seneca College",Toronto,Ontario,16.18,check,campus_or_grounds,low,OpenStreetMap (Nominatim),ok,Seneca Newnham campus in North York; campus-level point
+V0396,Sportatorium,Pembroke Pines,FL,15.13,check,building_site,medium,Wikidata,ok,Hollywood Sportatorium site in western Broward County
+V0585,Blockbuster Desert Sky Pavilion,Phoenix,AZ,14.97,check,exact_building,high,Wikidata,ok,Desert Sky Pavilion in west Phoenix
+V0577,Sam Boyd Silver Bowl,Las Vegas,NV,14.64,check,exact_building,high,OpenStreetMap (Nominatim),ok,"Sam Boyd Stadium in Whitney, southeast Las Vegas Valley"
+V0540,Rich Stadium,Buffalo,NY,14.6,check,building_site,medium,Wikidata,ok,"Rich Stadium in Orchard Park, south of Buffalo"
+V0197,Miami-Hollywood Speedway Park,Pembroke Pines,FL,14.57,check,exact_building,low,Wikidata,ok,Speedway in western Broward County
+V0432,Gizah Sound and Light Theater,Cairo,Cairo,14.43,check,exact_building,medium,OpenStreetMap (Nominatim),ok,"Giza plateau, across the Nile from the Cairo centroid"
+V0179,"NY State Pavilion, Flushing Meadows Park",New York,NY,14.01,check,exact_building,medium,Wikidata,ok,"Flushing Meadows, Queens; New York centroid is in Manhattan"
+V0118,State Fair Coliseum,Detroit,MI,13.77,check,exact_building,medium,Wikidata,ok,"State Fairgrounds at Eight Mile Road, north Detroit"
+V0220,"Temple Stadium, Temple University",Philadelphia,PA,13.75,check,building_site,medium,Wikidata,ok,"Temple Stadium was in West Oak Lane, far from the main campus"
+V0542,Laguna Seca Raceway,Salinas,CA,13.5,check,exact_building,high,Wikidata,ok,Laguna Seca is between Salinas and Monterey
+V0536,"Sun Dome, University of South Florida",Tampa,FL,13.42,check,exact_building,high,OpenStreetMap (Nominatim),ok,USF campus in north Tampa
+V0141,Kinetic Playground,Chicago,IL,13.34,check,building_site,medium,Wikidata,ok,"Kinetic Playground on North Clark St, north side of Chicago"
+V0416,Uptown Theatre,Chicago,IL,13.31,check,exact_building,high,OpenStreetMap (Nominatim),ok,"Uptown, north side of Chicago"
+V0548,Compton Terrace Amphitheatre,Chandler,AZ,12.3,check,building_site,low,Compton Terrace (Wikipedia) and OpenStreetMap,ok,Compton Terrace (1990s site) on the Gila River reservation near Chandler
+V0289,Empire Pool,London,England,12.18,check,exact_building,high,OpenStreetMap (Nominatim),ok,"Wembley, northwest London"
+V0575,Wembley Arena,London,England,12.18,check,exact_building,high,OpenStreetMap (Nominatim),ok,"Wembley, northwest London"
+V0295,Jahrhunderthalle,Frankfurt,Hesse,11.92,check,exact_building,high,OpenStreetMap (Nominatim),ok,"Jahrhunderthalle in Höchst, west Frankfurt"
+V0531,Riverbend Music Center,Cincinnati,OH,11.74,check,exact_building,high,OpenStreetMap (Nominatim),ok,Riverbend on the Ohio River east of Cincinnati
+V0169,"Aztec Bowl, San Diego State University",San Diego,CA,11.02,check,building_site,medium,Wikidata,ok,"SDSU campus, east San Diego"
+V0497,Starlight Theatre,Kansas City,MO,10.98,check,exact_building,high,OpenStreetMap (Nominatim),ok,Starlight Theatre in Swope Park
+V0082,Golden Gardens Park,Seattle,WA,10.94,check,exact_building,high,OpenStreetMap (Nominatim),ok,Golden Gardens in Ballard
+V0122,"Ferris Booth Hall terrace, Columbia University",New York,NY,10.88,check,building_site,medium,OpenStreetMap (Nominatim),ok,"Columbia, Morningside Heights; New York centroid is in lower Manhattan"
+V0119,Thee Image,Sunny Isles Beach,FL,10.84,check,building_site,medium,Wikidata,ok,Sunny Isles Beach
+V0534,Southern Star Amphitheater,Houston,TX,10.65,check,exact_building,medium,Wikidata,ok,"AstroWorld site, southwest Houston"
+V0513,Poplar Creek Music Theatre,Hoffman Estates,IL,10.11,check,exact_building,medium,Wikidata,ok,"Hoffman Estates, northwest suburbs"
