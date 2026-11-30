@@ -1,0 +1,4 @@
+venue_id,fix_id,city_old,city_new,state_region_old,state_region_new,geoname_id,geoname_name,lat,lon,evidence
+V0091,G01,Lake Tahoe,Kings Beach,California,California,5363364,Kings Beach,39.23768,-120.02658,"'Lake Tahoe' is not a town; Kings Beach Bowl was in Kings Beach, Placer County (OSM node 141038084; GeoNames cities1000)"
+V0268,G02,Herouville,Hérouville-en-Vexin,Normandy,Île-de-France,3013404,Hérouville,49.10132,2.13237,"The Château d'Hérouville is in Hérouville-en-Vexin (Val-d'Oise), 178 km from Hérouville-Saint-Clair (Wikidata Q2968265; GeoNames cities500 lists the commune as Hérouville)"
+V0505,G03,Kingston,Montego Bay,Kingston,Saint James Parish,3489460,Montego Bay,18.47116,-77.91883,"The 1982 Jamaica World Music Festival was held in Montego Bay (Wikipedia: 1982 in music; GeoNames cities1000)"
