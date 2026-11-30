@@ -1,0 +1,898 @@
+venue_id,venue,city,kind,cand_source,cand_id,cand_name,cand_desc,lat,lon,score,dist_city_km,demolished,n_wd,n_osm
+V0004,Matrix,San Francisco,wikidata_best,wikidata,Q10578364,The Matrix,former nightclub in San Francisco,37.7987,-122.436,1.0,3.02,False,1,1
+V0004,Matrix,San Francisco,osm_best,osm,node/5612938167,Matrix Partners,office=yes,37.7889271,-122.3982193,1.0,2.43,,1,1
+V0006,Fillmore Auditorium,San Francisco,wikidata_best,wikidata,Q1348537,The Fillmore,"historic music venue in San Francisco, California",37.784098,-122.433132,1.0,1.58,False,2,0
+V0006,Fillmore Auditorium,San Francisco,osm_best,osm,node/368171371,The Fillmore,amenity=theatre,37.7840838,-122.433171,1.0,1.58,,2,0
+V0011,Valley Unitarian Universalist Church,North Hills,wikidata_best,wikidata,Q28104145,Sepulveda Unitarian Universalist Society,"church building in North Hills, United States of America",34.24416667,-118.47555556,0.5,1.21,False,1,0
+V0011,Valley Unitarian Universalist Church,North Hills,osm_best,osm,relation/7420002,Sepulveda Unitarian Universalist Society,amenity=place_of_worship,34.2442059,-118.475591,1.0,1.21,,1,0
+V0013,Empire Studios,Los Angeles,osm_best,osm,node/10774482008,MSG Sphere Studios,office=company,34.192914,-118.3482679,0.5,18.37,,0,1
+V0017,Carthay Studios,Los Angeles,wikidata_best,wikidata,Q2940590,Carthay Circle Theatre,"former movie theater in Hollywood, Los Angeles, United States",34.0608,-118.368,0.5,11.49,True,1,0
+V0017,Carthay Studios,Los Angeles,osm_reverse,osm-reverse,way/81749839,White Esplanade,highway=footway,34.0608196,-118.3680204,0.0,,,1,0
+V0019,"Harmon Gym, UC Berkeley",Berkeley,wikidata_best,wikidata,Q19878638,Harmon Gym,"gymnasium in Berkeley, California",37.8703,-122.26,1.0,1.13,False,2,0
+V0019,"Harmon Gym, UC Berkeley",Berkeley,osm_reverse,osm-reverse,way/109191620,Dwinelle Plaza,highway=pedestrian,37.8706094,-122.259964,0.0,,,2,0
+V0021,Avalon Ballroom,San Francisco,wikidata_best,wikidata,Q2873262,Avalon Ballroom,"former ballroom, movie theater and music venue in San Francisco, California, United States",37.78783333333333,-122.42094444444444,1.0,1.44,False,1,0
+V0021,Avalon Ballroom,San Francisco,osm_reverse,osm-reverse,node/5312654321,Glass Key Photo,shop=photo,37.787833,-122.4206926,0.0,,,1,0
+V0022,Rancho Olompali,Novato,wikidata_best,wikidata,Q14683772,Rancho Olompali,Mexican land grant in California,38.16,-122.62,1.0,7.32,False,2,0
+V0022,Rancho Olompali,Novato,osm_reverse,osm-reverse,relation/396461,Marin County,boundary=administrative,38.0409144,-122.6199638,0.0,,,2,0
+V0023,California Hall,San Francisco,wikidata_best,wikidata,Q115478071,California Hall,"historic commercial building in San Francisco, California",37.782667,-122.419362,1.0,0.86,False,2,0
+V0023,California Hall,San Francisco,osm_reverse,osm-reverse,way/1156811812,Academy of Art University,amenity=university,37.7823993,-122.4194146,0.0,,,2,0
+V0026,Veterans Memorial Auditorium,Santa Rosa,osm_best,osm,way/106610206,Veterans Memorial Auditorium,amenity=theatre,38.4343013,-122.7011741,1.0,1.34,,0,1
+V0029,Haywood Bandstand,Vancouver,osm_best,osm,way/328336840,Haywood Bandstand,leisure=bandstand,49.2855186,-123.1420877,1.0,4.32,,0,1
+V0031,I.D.E.S. Hall,Pescadero,osm_best,osm,way/292498196,I.D.E.S. Hall,building=yes,37.2497954,-122.3822374,1.0,0.58,,0,1
+V0033,Strawberry Canyon,Berkeley,wikidata_best,wikidata,Q7622412,Strawberry Creek,"principal watercourse running through the city of Berkeley, California",37.880833333333,-122.23166666667,0.5,3.75,False,1,3
+V0033,Strawberry Canyon,Berkeley,osm_best,osm,relation/10589381,Strawberry Canyon Recreation Center,leisure=sports_centre,37.8715497,-122.2479707,1.0,2.18,,1,3
+V0035,"International Room, San Francisco State University",San Francisco,wikidata_best,wikidata,Q7414066,San Francisco Mechanics' Institute,"historic membership library, cultural event center, and chess club in San Francisco",37.7888,-122.403,0.7,2.11,False,6,0
+V0035,"International Room, San Francisco State University",San Francisco,osm_best,osm,node/392199341,Mechanics' Institute Library and Chess Room,amenity=library,37.7888454,-122.403035,0.5,2.11,,6,0
+V0036,"Women's Gym, San Francisco State University",San Francisco,wikidata_best,wikidata,Q7413920,San Francisco Armory,place in California listed on National Register of Historic Places,37.7678,-122.421,0.5,0.8,False,3,0
+V0036,"Women's Gym, San Francisco State University",San Francisco,osm_best,osm,way/35973054,San Francisco Armory,building=office,37.7678406,-122.4206062,1.0,0.8,,3,0
+V0037,"Commons, San Francisco State University",San Francisco,wikidata_best,wikidata,Q7413920,San Francisco Armory,place in California listed on National Register of Historic Places,37.7678,-122.421,0.545,0.8,False,5,4
+V0037,"Commons, San Francisco State University",San Francisco,osm_best,osm,way/35973054,San Francisco Armory,building=office,37.7678406,-122.4206062,1.0,0.8,,5,4
+V0038,"Panhandle, Golden Gate Park",San Francisco,wikidata_best,wikidata,Q7131005,Panhandle,"park in San Francisco, California",37.772,-122.45,1.0,2.71,False,3,1
+V0038,"Panhandle, Golden Gate Park",San Francisco,osm_best,osm,way/16751151,Panhandle,leisure=park,37.7724029,-122.4469588,1.0,2.44,,3,1
+V0039,"Mount Tamalpais, Cushing Memorial Amphitheatre",Marin County,wikidata_best,wikidata,Q16988928,Cushing Memorial Amphitheatre,open-air theater in California,37.9128,-122.609,1.0,20.02,False,3,1
+V0039,"Mount Tamalpais, Cushing Memorial Amphitheatre",Marin County,osm_best,osm,way/31481704,Cushing Memorial Amphitheatre,amenity=theatre,37.9127194,-122.6086179,1.0,20.05,,3,1
+V0044,"Freeborn Hall, UC Davis",Davis,osm_best,osm,way/25229419,Stanley B. Freeborn Hall,building=university,38.5425925,-121.7502459,1.0,0.88,,0,1
+V0046,The Old Cheese Factory,San Francisco,wikidata_best,wikidata,Q135117029,Old Spaghetti Factory Cafe,San Francisco restaurant (1956–1984),37.7999,-122.4071,0.571,2.98,False,1,0
+V0046,The Old Cheese Factory,San Francisco,osm_reverse,osm-reverse,node/331665706,Bocce Cafe,amenity=restaurant,37.7998993,-122.4070903,0.3,,,1,0
+V0052,Berkeley Community Theater,Berkeley,wikidata_best,wikidata,Q4892000,Berkeley Community Theater,"theater on the campus of Berkeley High School in Berkeley, California, United States",37.8685,-122.271,1.0,0.38,False,4,1
+V0052,Berkeley Community Theater,Berkeley,osm_best,osm,node/14072062757,Berkeley Community Theater,amenity=theatre,37.8684275,-122.2715005,1.0,0.37,,4,1
+V0053,"Polo Field, Golden Gate Park",San Francisco,wikidata_best,wikidata,Q635559,Golden Gate Park,"public park in San Francisco, California, USA",37.769722222222,-122.47694444444,0.636,5.09,False,1,1
+V0053,"Polo Field, Golden Gate Park",San Francisco,osm_best,osm,way/158602261,Golden Gate Park,leisure=park,37.7693681,-122.4821837,1.0,5.55,,1,1
+V0054,Santa Monica Civic Auditorium,Santa Monica,wikidata_best,wikidata,Q954549,Santa Monica Civic Auditorium,"multi-purpose convention center at 1855 Main Street in Santa Monica, California, owned by the City of Santa Monica",34.0089,-118.489,1.0,1.2,False,2,1
+V0054,Santa Monica Civic Auditorium,Santa Monica,osm_best,osm,way/43972406,Santa Monica Civic Auditorium,amenity=theatre,34.0090592,-118.4893052,1.0,1.18,,2,1
+V0055,Winterland,San Francisco,wikidata_best,wikidata,Q1423180,Winterland Ballroom,"ice skating rink and music venue in San Francisco, California, USA",37.785036111111,-122.43488888889,1.0,1.76,True,1,0
+V0055,Winterland,San Francisco,osm_reverse,osm-reverse,way/263283883,,building=yes,37.7851192,-122.4350775,0,,,1,0
+V0057,Fugazi Hall,San Francisco,wikidata_best,wikidata,Q5136250,Club Fugazi,theater and nightclub in San Francisco,37.7992,-122.41,1.0,2.82,False,1,1
+V0057,Fugazi Hall,San Francisco,osm_best,osm,way/32866034,Club Fugazi,amenity=theatre,37.7996455,-122.4102779,1.0,2.86,,1,1
+V0059,KPIX-TV Studios,San Francisco,osm_best,osm,way/32947763,KPIX TV,amenity=studio,37.7990302,-122.401521,0.667,3.11,,0,1
+V0060,San Quentin State Prison,San Quentin,wikidata_best,wikidata,Q912407,San Quentin Rehabilitation Center,California Department of Corrections and Rehabilitation state prison for men,37.9375,-122.4891,1.0,0.56,False,1,1
+V0060,San Quentin State Prison,San Quentin,osm_best,osm,way/304320226,San Quentin State Prison,amenity=prison,37.9398653,-122.4899525,1.0,0.48,,1,1
+V0061,"Embassy Ballroom (a.k.a. ""Banana Grove""), Ambassador Hotel",Los Angeles,wikidata_best,wikidata,Q456685,Ambassador Hotel,"defunct hotel in Los Angeles, California, United States",34.05972222222222,-118.29722222222222,0.6,5.0,False,1,0
+V0061,"Embassy Ballroom (a.k.a. ""Banana Grove""), Ambassador Hotel",Los Angeles,osm_best,osm,node/10933394774,Ambassador Hotel,information=board,34.0616616,-118.2965508,1.0,4.98,,1,0
+V0062,Earl Warren Showgrounds,Santa Barbara,wikidata_best,wikipedia,Earl Warren Showgrounds,Earl Warren Showgrounds,"Fairground and event venue in Santa Barbara, California",34.430154,-119.735679,1.0,3.59,False,1,1
+V0062,Earl Warren Showgrounds,Santa Barbara,osm_best,osm,way/50860506,Earl Warren Showgrounds Exhibit Hall,building=yes,34.4303865,-119.7348446,1.0,3.53,,1,1
+V0068,Tompkins Square Park,New York,wikidata_best,wikidata,Q1310674,Tompkins Square Park,"park East Village, Manhattan in New York City",40.726111111111,-73.981388888889,1.0,2.45,False,4,1
+V0068,Tompkins Square Park,New York,osm_best,osm,way/25162896,Tompkins Square Park,leisure=park,40.7264858,-73.9816843,1.0,2.46,,4,1
+V0069,"Pritchard Gym, S.U.N.Y.",Stony Brook,wikidata_best,wikidata,Q16601999,Pritchard Gymnasium,"Multi-purpose gymnasium in Stony Brook, New York",40.9172,-73.1246,1.0,1.66,False,2,0
+V0069,"Pritchard Gym, S.U.N.Y.",Stony Brook,osm_reverse,osm-reverse,way/361436298,Paul Simons Memorial Path,highway=cycleway,40.9169218,-73.1246349,0.0,,,2,0
+V0070,"Naumburg Bandshell, Central Park",New York,wikidata_best,wikidata,Q124784443,Naumburg Bandshell,,40.77266,-73.97101,1.0,7.13,False,3,1
+V0070,"Naumburg Bandshell, Central Park",New York,osm_best,osm,way/265347581,Naumburg Bandshell,leisure=bandstand,40.7726811,-73.971019,1.0,7.13,,3,1
+V0071,Cheetah,New York,wikidata_best,wikidata,Q5089451,Cheetah,nightclub,40.7634,-73.9829,1.0,5.8,False,1,0
+V0071,Cheetah,New York,osm_reverse,osm-reverse,node/2717355332,Food City Cafe & Pizza,amenity=fast_food,40.7635422,-73.9829571,0.0,,,1,0
+V0074,Monterey County Fairgrounds,Monterey,wikidata_best,wikidata,Q6905302,Monterey County Fairgrounds,"historic site in California, United States",36.5944,-121.863,1.0,2.9,False,5,1
+V0074,Monterey County Fairgrounds,Monterey,osm_best,osm,way/152019970,Monterey County Fairgrounds,tourism=attraction,36.5944591,-121.8623782,1.0,2.95,,5,1
+V0075,Oakland Auditorium,Oakland,wikidata_best,wikidata,Q4992429,Oakland Unified School District,"school district in Oakland, California, United States",37.8001,-122.267,0.75,0.58,False,5,1
+V0075,Oakland Auditorium,Oakland,osm_best,osm,way/23593180,Henry J. Kaiser Center for the Arts,amenity=arts_centre,37.7975777,-122.2615697,1.0,1.11,,5,1
+V0076,El Camino Park,Palo Alto,osm_best,osm,way/30767596,El Camino Park,leisure=park,37.4453159,-122.168564,1.0,2.29,,0,1
+V0077,"Speedway Meadows, Golden Gate Park",San Francisco,wikidata_best,wikidata,Q635559,Golden Gate Park,"public park in San Francisco, California, USA",37.769722222222,-122.47694444444,0.6,5.09,False,2,1
+V0077,"Speedway Meadows, Golden Gate Park",San Francisco,osm_best,osm,way/158602261,Golden Gate Park,leisure=park,37.7693681,-122.4821837,1.0,5.55,,2,1
+V0078,"Spreckles Temple of Music Bandshell, Golden Gate Park",San Francisco,wikidata_best,wikidata,Q110559749,Spreckels Temple of Music,bandstand in Golden Gate Park in San Francisco,37.76986111111111,-122.46861111111112,1.0,4.36,False,2,0
+V0078,"Spreckles Temple of Music Bandshell, Golden Gate Park",San Francisco,osm_best,osm,way/30896932,Spreckels Temple of Music,amenity=theatre,37.7698795,-122.4685913,1.0,4.36,,2,0
+V0081,Eagles Auditorium,Seattle,wikidata_best,wikidata,Q5325344,Eagles Auditorium Building,"building in Seattle, Washington, United States",47.6108,-122.332,1.0,0.51,False,1,0
+V0081,Eagles Auditorium,Seattle,osm_reverse,osm-reverse,node/2404211323,,place=house,47.6109499,-122.3320619,0,,,1,0
+V0082,Golden Gardens Park,Seattle,wikidata_best,wikidata,Q5579416,Golden Gardens Park,"beach park in Seattle, Washington, U.S.; also includes a wooded hillside",47.6901,-122.40041,1.0,10.64,False,1,1
+V0082,Golden Gardens Park,Seattle,osm_best,osm,way/159483662,Golden Gardens Park,leisure=park,47.6921997,-122.4029796,1.0,10.94,,1,1
+V0083,Masonic Temple,Portland,wikidata_best,wikidata,Q6921253,Mount Hood Masonic Temple,"Historic building in Portland, Oregon",45.56186111,-122.67080556,1.0,4.29,False,1,1
+V0083,Masonic Temple,Portland,osm_best,osm,way/31742333,North Wing,building=yes,45.5168888,-122.6832507,1.0,0.91,,1,1
+V0084,O'Keefe Centre,Toronto,wikidata_best,wikidata,Q2302468,Sony Centre for the Performing Arts,"performing arts building in Toronto, Ontario, Canada",43.646665,-79.37603,1.0,0.97,False,2,1
+V0084,O'Keefe Centre,Toronto,osm_best,osm,way/42334918,Meridian Hall,amenity=theatre,43.6466648,-79.3760653,1.0,0.97,,2,1
+V0085,Place Ville Marie,Montreal,wikidata_best,wikidata,Q1344856,Place Ville Marie,building complex,45.5015,-73.5684,1.0,1.72,False,3,2
+V0085,Place Ville Marie,Montreal,osm_best,osm,node/8688293260,Place Ville-Marie,amenity=parking,45.5013274,-73.5701952,1.0,1.61,,3,2
+V0086,"Youth Pavilion, Expo '67",Montreal,wikidata_best,wikidata,Q1344988,Expo 67,"International and Universal Exposition from April 27 to October 29, 1967, in Montreal, Quebec, Canada",45.5167,-73.5356,0.6,4.16,False,2,0
+V0086,"Youth Pavilion, Expo '67",Montreal,osm_best,osm,way/26288030,Biosphère,tourism=museum,45.5140865,-73.5314268,1.0,4.43,,2,0
+V0087,Chelsea Hotel Roof,New York,wikidata_best,wikidata,Q240711,Hotel Chelsea,"hotel in Manhattan, New York City",40.74444444444445,-73.99694444444444,0.667,3.44,False,5,0
+V0087,Chelsea Hotel Roof,New York,osm_best,osm,node/2325990473,Hotel Chelsea,tourism=hotel,40.7443742,-73.9968175,1.0,3.44,,5,0
+V0088,Grande Ballroom,Detroit,wikidata_best,wikidata,Q5595302,Grande Ballroom,"live music venue in Detroit, Michigan, US",42.3648,-83.1285,1.0,7.75,False,1,1
+V0088,Grande Ballroom,Detroit,osm_best,osm,way/136541439,Grande Ballroom,historic=ruins,42.3648471,-83.1284436,1.0,7.75,,1,1
+V0089,West Park,Ann Arbor,osm_best,osm,way/193802646,West Park,leisure=park,42.2836157,-83.7559381,1.0,1.41,,0,1
+V0092,"Lindley Meadow, Golden Gate Park",San Francisco,wikidata_best,wikidata,Q635559,Golden Gate Park,"public park in San Francisco, California, USA",37.769722222222,-122.47694444444,0.6,5.09,False,1,1
+V0092,"Lindley Meadow, Golden Gate Park",San Francisco,osm_best,osm,way/158602261,Golden Gate Park,leisure=park,37.7693681,-122.4821837,1.0,5.55,,1,1
+V0094,Volunteer Park,Seattle,wikidata_best,wikidata,Q7941040,Volunteer Park,"park in Seattle, Washington, USA",47.630416666667,-122.31558333333,1.0,2.96,False,2,1
+V0094,Volunteer Park,Seattle,osm_best,osm,way/13800188,Volunteer Park,leisure=park,47.6295663,-122.3156138,1.0,2.88,,2,1
+V0095,Hollywood Bowl,Hollywood,wikidata_best,wikidata,Q976218,Hollywood Bowl,"open-air theatre in Hollywood, Los Angeles, California, USA",34.112777777778,-118.33888888889,1.0,1.96,False,4,1
+V0095,Hollywood Bowl,Hollywood,osm_best,osm,way/133701914,Hollywood Bowl,amenity=theatre,34.1121836,-118.3392774,1.0,1.92,,4,1
+V0096,Elysian Park,Los Angeles,wikidata_best,wikidata,Q85759085,Elysian Park Fault,,34.06666666666667,-118.23333333333333,1.0,1.87,False,1,1
+V0096,Elysian Park,Los Angeles,osm_best,osm,relation/12496528,Elysian Park,leisure=nature_reserve,34.0828982,-118.2344137,1.0,3.52,,1,1
+V0097,Las Vegas Convention Center,Las Vegas,wikidata_best,wikidata,Q106520630,Vegas Loop,Underground public transit system in Nevada,36.133434,-115.15527,1.0,4.89,False,6,2
+V0097,Las Vegas Convention Center,Las Vegas,osm_best,osm,relation/20015682,Las Vegas Convention Center,landuse=commercial,36.1314766,-115.1512278,1.0,5.0,,6,2
+V0099,City Park,Denver,wikidata_best,wikidata,Q2974574,City Park,"park in Denver, Colorado, United States of America",39.747222,-104.950556,1.0,3.05,False,1,0
+V0099,City Park,Denver,osm_reverse,osm-reverse,way/39129230,City Park Lake Loop,highway=footway,39.746082,-104.9493403,1.0,,,1,0
+V0100,"William Randolph Hearst Greek Theatre, UC Berkeley",Berkeley,wikidata_best,wikidata,Q5028719,"campus of the University of California, Berkeley","university campus in Berkeley, California",37.8741,-122.262,0.6,0.98,False,4,1
+V0100,"William Randolph Hearst Greek Theatre, UC Berkeley",Berkeley,osm_best,osm,way/24025050,Hearst Greek Theatre,amenity=theatre,37.8736749,-122.2542407,1.0,1.64,,4,1
+V0101,Shrine Exhibition Hall,Los Angeles,wikidata_best,wikidata,Q731437,Shrine Auditorium and Expo Hall,"large event venue in Los Angeles, California",34.02333333333333,-118.28166666666667,0.8,4.75,False,1,0
+V0101,Shrine Exhibition Hall,Los Angeles,osm_reverse,osm-reverse,way/407613039,Shrine Auditorium,amenity=theatre,34.0234368,-118.2814016,0.667,,,1,0
+V0102,Psychedelic Supermarket,Boston,wikidata_best,wikidata,Q23018403,The Psychedelic Supermarket,"music venue in Boston, Massachusetts",42.349,-71.1,1.0,3.47,False,1,0
+V0102,Psychedelic Supermarket,Boston,osm_reverse,osm-reverse,way/695644696,,place=square,42.3488201,-71.1001798,0,,,1,0
+V0103,"Atwood Hall, Clark University",Worcester,wikidata_best,wikidata,Q1095773,Clark University,"American private university and liberal arts college in Worcester, Massachusetts",42.250977,-71.823169,0.6,2.15,False,1,1
+V0103,"Atwood Hall, Clark University",Worcester,osm_best,osm,way/87750434,Atwood Hall,building=yes,42.2513808,-71.8220388,1.0,2.05,,1,1
+V0104,Palm Gardens,New York,osm_best,osm,way/241828403,Palm Gardens Center for Nursing and Rehabilitation,building=yes,40.6414925,-73.9725796,1.0,8.57,,0,1
+V0105,Village Theater,New York,wikidata_best,wikidata,Q3072023,Fillmore East,"former music venue, formerly theatre and cinema, in the East Village, Manhattan, New York City, United States",40.7276,-73.9886,1.0,2.08,True,1,0
+V0105,Village Theater,New York,osm_reverse,osm-reverse,way/241833298,,building=apartments,40.7276966,-73.9887391,0,,,1,0
+V0106,Carousel Ballroom,San Francisco,wikidata_best,wikidata,Q3495868,Fillmore West,"historic rock and roll music venue in San Francisco, California, USA",37.774742,-122.419433,1.0,0.02,False,1,0
+V0106,Carousel Ballroom,San Francisco,osm_reverse,osm-reverse,node/9659642111,SVN West,amenity=events_venue,37.7746657,-122.419476,0.5,,,1,0
+V0107,Eureka Municipal Auditorium,Eureka,wikidata_best,wikidata,Q5411204,Eureka Municipal Auditorium,"building in California, United States",40.7966,-124.165,1.0,0.62,False,1,1
+V0107,Eureka Municipal Auditorium,Eureka,osm_best,osm,node/368171054,Eureka Municipal Auditorium,building=public,40.7965157,-124.1653394,1.0,0.63,,1,1
+V0109,"EMU Ballroom, University of Oregon",Eugene,wikidata_best,wikidata,Q19867906,Erb Memorial Union,University of Oregon student center,44.0447,-123.074,0.75,1.31,False,1,0
+V0109,"EMU Ballroom, University of Oregon",Eugene,osm_best,osm,way/155173382,Erb Memorial Union,building=university,44.0446867,-123.073945,1.0,1.31,,1,0
+V0110,Crystal Ballroom,Portland,wikidata_best,wikidata,Q5191122,Crystal Ballroom,"historic building in Portland, Oregon, U.S",45.522756,-122.684863,1.0,0.68,False,1,1
+V0110,Crystal Ballroom,Portland,osm_best,osm,way/152299843,Crystal Ballroom,amenity=theatre,45.5226821,-122.6847689,1.0,0.67,,1,1
+V0112,Stanislaus County Fairgrounds,Turlock,wikidata_best,wikidata,Q49565216,Stanislaus County Fairgrounds,park in the United States of America,37.501944444444,-120.86,1.0,1.43,False,2,1
+V0112,Stanislaus County Fairgrounds,Turlock,osm_best,osm,way/44043791,Stanislaus County Fairgrounds,landuse=fairground,37.5035209,-120.8606131,1.0,1.58,,2,1
+V0113,Selland Arena,Fresno,wikidata_best,wikidata,Q2268406,Selland Arena,"multi-purpose arena in Fresno, California",36.733093,-119.78271,1.0,1.87,False,1,1
+V0113,Selland Arena,Fresno,osm_best,osm,way/436810030,Selland Arena,leisure=stadium,36.7329391,-119.7827459,1.0,1.89,,1,1
+V0115,Haight Street,San Francisco,wikidata_best,wikidata,Q719317,Haight Street,"street in San Francisco, California",37.7701,-122.446,1.0,2.4,False,3,0
+V0115,Haight Street,San Francisco,osm_reverse,osm-reverse,way/264356936,,building=yes,37.7699827,-122.4459194,0,,,3,0
+V0116,Melodyland Theatre,Anaheim,wikidata_best,wikidata,Q6813504,Melodyland Christian Center,"church in Anaheim, California, United States",33.80643383896952,-117.91248944964269,0.75,3.21,False,1,0
+V0116,Melodyland Theatre,Anaheim,osm_reverse,osm-reverse,node/4748243588,House of Blues Anaheim,amenity=theatre,33.8064033,-117.912267,0.0,,,1,0
+V0117,Sacramento Memorial Auditorium,Sacramento,wikidata_best,wikidata,Q125912237,Sacramento Memorial Auditorium,"auditorium in Sacramento, California, United States",38.578916666666665,-121.48569444444445,1.0,0.81,False,3,1
+V0117,Sacramento Memorial Auditorium,Sacramento,osm_best,osm,way/120726088,Sacramento Memorial Auditorium,amenity=theatre,38.5789153,-121.4856188,1.0,0.82,,3,1
+V0119,Thee Image,Sunny Isles Beach,wikidata_best,wikidata,Q7777706,Thee Image Club,,25.8532,-80.1206,1.0,10.84,False,1,0
+V0119,Thee Image,Sunny Isles Beach,osm_reverse,osm-reverse,node/4039215225,Publix,shop=supermarket,25.8532,-80.1207712,0.0,,,1,0
+V0120,Greynolds Park,North Miami Beach,wikidata_best,wikidata,Q5608466,Greynolds Park,"park in Florida, United States of America, United States of America",25.9417,-80.1533,1.0,1.33,False,1,1
+V0120,Greynolds Park,North Miami Beach,osm_best,osm,way/106173363,Greynolds Park,leisure=park,25.9417356,-80.1542155,1.0,1.27,,1,1
+V0121,Electric Factory,Philadelphia,wikidata_best,wikidata,Q5357373,Electric Factory,"concert venue in Philadelphia, PA, US",39.95919444444445,-75.14969444444445,1.0,1.41,False,1,1
+V0121,Electric Factory,Philadelphia,osm_best,osm,way/92484922,Franklin Music Hall,amenity=theatre,39.9591981,-75.1496846,1.0,1.41,,1,1
+V0122,"Ferris Booth Hall terrace, Columbia University",New York,wikidata_best,wikidata,Q5149910,Columbia University tunnels,System of service tunnels connecting the buildings,40.809,-73.961,0.6,11.19,False,1,0
+V0122,"Ferris Booth Hall terrace, Columbia University",New York,osm_reverse,osm-reverse,node/6919167827,,place=house,40.8087738,-73.9614334,0,,,1,0
+V0123,Central Park,New York,wikidata_best,wikidata,Q96398432,Thompson Central Park New York,"hotel in Manhattan, New York",40.76441666666667,-73.97847222222222,1.0,6.04,False,4,1
+V0123,Central Park,New York,osm_best,osm,way/265148531,Thompson Central Park New York,tourism=hotel,40.7643285,-73.978572,1.0,6.03,,4,1
+V0124,Electric Circus,New York,wikidata_best,wikidata,Q5357333,Electric Circus,nightclub in Manhattan,40.7292,-73.9887,1.0,2.21,False,1,0
+V0124,Electric Circus,New York,osm_reverse,osm-reverse,node/9472863017,Che Li,amenity=restaurant,40.7292178,-73.9886913,0.0,,,1,0
+V0125,Virginia Beach Civic Center,Virginia Beach,wikidata_best,wikidata,Q5435470,Veterans Ampitheater,"seasonal, outdoor theater in Virginia Beach, Virginia that seats 20,000",36.7691923,-76.1039771,0.75,14.58,False,1,0
+V0125,Virginia Beach Civic Center,Virginia Beach,osm_reverse,osm-reverse,way/402703878,Veterans United Home Loans Amphitheater,amenity=theatre,36.7691008,-76.1039149,0.0,,,1,0
+V0126,Santa Clara County Fairgrounds,San Jose,wikidata_best,wikidata,Q96404960,Santa Clara County Fairgrounds,"fairground in San Jose, California, United States",37.3,-121.85138888888889,1.0,5.83,False,1,1
+V0126,Santa Clara County Fairgrounds,San Jose,osm_best,osm,way/86483249,Santa Clara County Fairgrounds,leisure=sports_centre,37.2999593,-121.8511955,1.0,5.85,,1,1
+V0127,National Guard Armory,St. Louis,osm_best,osm,way/397577827,Armory,building=commercial,38.6315537,-90.237659,1.0,3.49,,0,1
+V0128,Fillmore East,New York,wikidata_best,wikidata,Q3072023,Fillmore East,"former music venue, formerly theatre and cinema, in the East Village, Manhattan, New York City, United States",40.7276,-73.9886,1.0,2.08,True,1,1
+V0128,Fillmore East,New York,osm_best,osm,way/244163829,East Gatehouse,building=yes,40.6432513,-74.100281,0.5,11.21,,1,1
+V0129,Phoenix Star Theatre,Phoenix,wikidata_best,wikidata,Q5057770,Celebrity Theatre,"theatre in Phoenix, Arizona, United States",33.4544,-112.015,1.0,5.52,False,1,0
+V0129,Phoenix Star Theatre,Phoenix,osm_best,osm,way/136607087,Celebrity Theatre,amenity=events_venue,33.4544193,-112.0147473,1.0,5.54,,1,0
+V0131,Orange County Fairgrounds,Costa Mesa,osm_best,osm,way/158613364,Orange County Fair and Events Center,landuse=recreation_ground,33.6663549,-117.9014814,1.0,3.22,,0,1
+V0132,Fillmore West,San Francisco,wikidata_best,wikidata,Q3495868,Fillmore West,"historic rock and roll music venue in San Francisco, California, USA",37.774742,-122.419433,1.0,0.02,False,2,2
+V0132,Fillmore West,San Francisco,osm_best,osm,way/261268621,West Bay Conference Center,amenity=conference_centre,37.7812803,-122.4318963,0.5,1.3,,2,2
+V0133,Palace of Fine Arts Theatre,San Francisco,wikidata_best,wikidata,Q966263,Palace of Fine Arts,structure in San Francisco,37.802778,-122.448333,1.0,4.01,False,1,1
+V0133,Palace of Fine Arts Theatre,San Francisco,osm_best,osm,node/10110433994,Palace of Fine Arts Theatre,amenity=theatre,37.8023338,-122.4492258,1.0,4.02,,1,1
+V0135,Del Mar Fairgrounds,Del Mar,wikidata_best,wikidata,Q5252914,Del Mar Fairgrounds,"event venue in Del Mar, California, USA",32.9761,-117.262,1.0,1.87,False,2,0
+V0135,Del Mar Fairgrounds,Del Mar,osm_reverse,osm-reverse,node/14085804814,,amenity=fountain,32.9763435,-117.2625725,0,,,2,0
+V0137,Silver Dollar Fairgrounds,Chico,wikidata_best,wikidata,Q49561716,Silver Dollar Fairgrounds,park in the United States of America,39.7175,-121.81138888889,1.0,2.54,False,1,1
+V0137,Silver Dollar Fairgrounds,Chico,osm_best,osm,way/1458913514,Silver Dollar Fairgrounds,landuse=fairground,39.7177155,-121.8116555,1.0,2.51,,1,1
+V0138,"Gill Coliseum, Oregon State University",Corvallis,wikidata_best,wikidata,Q3106019,Gill Coliseum,multi-purpose hall belonging to Oregon State University in Corvallis,44.561262,-123.280597,1.0,1.52,False,1,1
+V0138,"Gill Coliseum, Oregon State University",Corvallis,osm_best,osm,way/41376076,Gill Coliseum,building=yes,44.5612668,-123.2805799,1.0,1.51,,1,1
+V0140,"Memorial Auditorium, Ohio University",Athens,wikidata_best,wikidata,Q5146399,College Green of Ohio University,quadrangle of Ohio University,39.326388888889,-82.100555555556,0.667,0.32,False,1,0
+V0140,"Memorial Auditorium, Ohio University",Athens,osm_reverse,osm-reverse,node/1475172201,,amenity=bench,39.3264186,-82.1008504,0,,,1,0
+V0141,Kinetic Playground,Chicago,wikidata_best,wikidata,Q6410756,Kinetic Playground,"former nightclub in Chicago, Illinois",41.9693,-87.6677,1.0,13.34,False,1,0
+V0141,Kinetic Playground,Chicago,osm_reverse,osm-reverse,way/555283497,Andersonville Gateway,building=apartments,41.9693067,-87.6679104,0.0,,,1,0
+V0143,Spectrum,Philadelphia,wikidata_best,wikidata,Q2085822,Spectrum,"former indoor arena in Philadelphia, Pennsylvania",39.904166666667,-75.171111111111,1.0,5.4,False,1,0
+V0143,Spectrum,Philadelphia,osm_reverse,osm-reverse,way/286151289,Lot G,amenity=parking,39.9042046,-75.1712951,0.0,,,1,0
+V0144,"Knight's Hall, Bellarmine College",Louisville,wikidata_best,wikidata,Q132797927,Knights Hall,multi-purpose arena,38.221535,-85.705177,1.0,5.97,False,1,0
+V0144,"Knight's Hall, Bellarmine College",Louisville,osm_best,osm,way/544891607,Knights Hall,building=university,38.2215512,-85.7051739,1.0,5.97,,1,0
+V0147,"Robertson Gym, UC Santa Barbara",Goleta,wikidata_best,wikidata,Q7352101,Robertson Gymnasium,"University of California, Santa Barbara",34.4158,-119.8492,1.0,2.98,False,1,0
+V0147,"Robertson Gym, UC Santa Barbara",Goleta,osm_best,osm,way/221239778,Robertson Gymnasium,leisure=sports_centre,34.4161607,-119.8493819,1.0,2.96,,1,0
+V0151,Soldiers & Sailors Memorial Hall,Kansas City,wikidata_best,wikidata,Q6815429,Memorial Hall,"auditorium in Kansas City, Kansas, United States",39.112352,-94.62761,1.0,0.2,False,1,0
+V0151,Soldiers & Sailors Memorial Hall,Kansas City,osm_best,osm,way/461600608,Memorial Hall,amenity=community_centre,39.1121637,-94.627626,1.0,0.22,,1,0
+V0152,Kiel Auditorium,St. Louis,wikidata_best,wikidata,Q3024991,Kiel Auditorium,"former multi-purpose hall and indoor arena in St. Louis, Missouri, United States",38.627972,-90.201782,1.0,0.35,False,1,0
+V0152,Kiel Auditorium,St. Louis,osm_reverse,osm-reverse,way/108705184,Stifel Theatre,amenity=theatre,38.6275198,-90.202049,0.75,,,1,0
+V0153,Stanley Theatre,Pittsburgh,wikidata_best,wikidata,Q817087,Benedum Center,"theater and concert hall, formerly a movie theater, in Pittsburgh, United States",40.4428,-79.9997,1.0,0.4,False,1,1
+V0153,Stanley Theatre,Pittsburgh,osm_best,osm,way/363387892,Benedum Center,amenity=theatre,40.4430914,-79.9996284,1.0,0.42,,1,1
+V0154,Lyric Theater,Baltimore,wikidata_best,wikidata,Q3269695,Lyric Performing Arts Center,"music venue in Baltimore, Maryland, United States",39.3056,-76.6192,1.0,1.8,False,1,1
+V0154,Lyric Theater,Baltimore,osm_best,osm,way/337052126,The Patricia and Arthur Modell Performing Arts Center at the Lyric,amenity=theatre,39.3059761,-76.6182009,0.75,1.81,,1,1
+V0156,Hilton Hotel,San Francisco,wikidata_best,wikidata,Q81772191,Parc 55 Hilton Hotel,hotel in San Francisco,37.784867,-122.408802,1.0,1.45,False,4,3
+V0156,Hilton Hotel,San Francisco,osm_best,osm,way/700791868,Hilton San Francisco Union Square,tourism=hotel,37.7857343,-122.4104369,0.5,1.44,,4,3
+V0157,Rose Palace,Pasadena,wikidata_best,wikidata,Q7367880,Rose Palace,,34.13138888888889,-118.14916666666667,1.0,1.87,False,1,0
+V0157,Rose Palace,Pasadena,osm_reverse,osm-reverse,way/167089714,,place=house,34.1313909,-118.1494034,0,,,1,0
+V0158,Thee Experience,West Hollywood,wikidata_best,wikidata,Q7777702,Thee Experience,Hollywood night club in 1969,34.0984,-118.354,1.0,1.17,False,1,0
+V0158,Thee Experience,West Hollywood,osm_reverse,osm-reverse,way/13356425,,place=house,34.0984082,-118.3540241,0,,,1,0
+V0159,"Student Center, Modesto Jr. College",Modesto,wikidata_best,wikidata,Q6889228,Modesto Junior College,"Public community college in Modesto, California, United States",37.65,-121,0.714,1.24,False,1,0
+V0159,"Student Center, Modesto Jr. College",Modesto,osm_best,osm,way/1283371520,Modesto Junior College,amenity=college,37.6512949,-121.00976,1.0,1.77,,1,0
+V0162,"Student Union Ballroom, University of Utah",Salt Lake City,wikidata_best,wikidata,Q168515,University of Utah,"public coeducational space-grant research university in Salt Lake City, Utah, United States",40.76416666666667,-111.8463888888889,0.6,3.78,False,1,0
+V0162,"Student Union Ballroom, University of Utah",Salt Lake City,osm_best,osm,way/238655718,University of Utah,amenity=university,40.7628137,-111.8368719,1.0,4.57,,1,0
+V0164,"Quadrangle, Washington University",St. Louis,wikidata_best,wikidata,Q777403,Washington University in St. Louis,"private research university in St. Louis, Missouri, United States",38.648,-90.305,0.6,9.58,False,2,0
+V0164,"Quadrangle, Washington University",St. Louis,osm_best,osm,relation/18459816,Washington University in St. Louis,amenity=university,38.6472402,-90.3084017,1.0,9.85,,2,0
+V0165,"Memorial Union Ballroom, Purdue University",Lafayette,wikidata_best,wikidata,Q7260979,Purdue Memorial Union,"student union in West Lafayette, Indiana",40.4248,-86.911,0.714,3.15,False,1,0
+V0165,"Memorial Union Ballroom, Purdue University",Lafayette,osm_reverse,osm-reverse,node/9418236861,Walk On's Sports Bistreaux,amenity=restaurant,40.424674,-86.911108,0.0,,,1,0
+V0167,Sierra College,Rocklin,wikidata_best,wikidata,Q7511366,Sierra College,"community college located in Rocklin, California, United States",38.7886,-121.209,1.0,2.33,False,1,1
+V0167,Sierra College,Rocklin,osm_best,osm,way/505429855,Sierra College - Rocklin Campus,amenity=college,38.7944398,-121.210556,1.0,2.22,,1,1
+V0169,"Aztec Bowl, San Diego State University",San Diego,wikidata_best,wikidata,Q8210904,Aztec Bowl,former stadium in San Diego,32.775833,-117.071111,1.0,11.02,False,4,0
+V0169,"Aztec Bowl, San Diego State University",San Diego,osm_reverse,osm-reverse,node/3298795387,Aztec Market & Convenience Store,shop=convenience,32.7756598,-117.0703566,0.5,,,4,0
+V0170,Campolindo High School,Moraga,wikidata_best,wikidata,Q5028490,Campolindo High School,"Moraga, California",37.8669,-122.127,1.0,3.56,False,1,1
+V0170,Campolindo High School,Moraga,osm_best,osm,relation/7397566,Campolindo High School,amenity=school,37.8663368,-122.1271194,1.0,3.5,,1,1
+V0173,"MacArthur Court, University of Oregon",Eugene,wikidata_best,wikidata,Q6799976,McArthur Court,"building in Oregon, United States",44.0416,-123.074,0.5,1.55,False,1,0
+V0173,"MacArthur Court, University of Oregon",Eugene,osm_best,osm,way/78898473,McArthur Court,leisure=stadium,44.041654,-123.074143,1.0,1.54,,1,0
+V0174,Monterey Peninsula College,Monterey,wikidata_best,wikidata,Q6905338,Monterey Peninsula College,"public community college in Monterey, California, United States",36.5922,-121.884,1.0,1.31,False,5,1
+V0174,Monterey Peninsula College,Monterey,osm_best,osm,way/36308479,Monterey Peninsula College,amenity=college,36.5909278,-121.8848368,1.0,1.36,,5,1
+V0175,Reed Hollow Ranch,Franktown,osm_best,osm,way/340706393,Reed Hollow Ranch Airport,aeroway=aerodrome,39.3720166,-104.7433854,1.0,2.3,,0,1
+V0176,Piedmont Park,Atlanta,wikidata_best,wikidata,Q60763585,Piedmont Park Apartments,"apartment building in Atlanta, Georgia",33.78277777777778,-84.37861111111111,1.0,3.85,False,3,1
+V0176,Piedmont Park,Atlanta,osm_best,osm,way/208357832,Piedmont Park,leisure=park,33.7890478,-84.3718862,1.0,4.7,,3,1
+V0179,"NY State Pavilion, Flushing Meadows Park",New York,wikidata_best,wikidata,Q745296,Flushing Meadows–Corona Park,"large public park in Queens, New York",40.743746,-73.84479,0.6,13.97,False,2,0
+V0179,"NY State Pavilion, Flushing Meadows Park",New York,osm_best,osm,relation/14402283,Flushing Meadows-Corona Park,leisure=park,40.7405689,-73.8428304,1.0,14.05,,2,0
+V0183,Green Lake Aqua Theatre,Seattle,wikidata_best,wikidata,Q5602755,Green Lake Aqua Theater,"open-air theatre in Seattle, Washington, United States",47.6716,-122.343,1.0,7.32,False,2,0
+V0183,Green Lake Aqua Theatre,Seattle,osm_best,osm,way/54581255,Green Lake Aqua Theater,building=grandstand,47.6715091,-122.3425131,1.0,7.3,,2,0
+V0188,Boston Tea Party,Boston,wikidata_best,wikidata,Q19024,Boston Tea Party,1773 American protest against British taxation,42.3536,-71.0524,1.0,0.81,False,2,2
+V0188,Boston Tea Party,Boston,osm_best,osm,node/10957745697,The Boston Tea Party,information=board,42.3532717,-71.0514918,1.0,0.89,,2,2
+V0189,Sam Houston Coliseum,Houston,wikidata_best,wikidata,Q7407650,Sam Houston Coliseum and Music Hall,"former arena and theatre in Houston, Texas, United States",29.7615,-95.3695,1.0,0.63,True,2,0
+V0189,Sam Houston Coliseum,Houston,osm_reverse,osm-reverse,node/4324603879,Wall Drawing 2002,tourism=artwork,29.7615674,-95.3695554,0.0,,,2,0
+V0192,"Cal Expo, Building A",Sacramento,wikidata_best,wikidata,Q17182433,Heart Health Park,"association football stadium in Sacramento, California",38.5911,-121.438,0.8,5.02,False,2,1
+V0192,"Cal Expo, Building A",Sacramento,osm_best,osm,way/226891766,Cal Expo,tourism=theme_park,38.5913703,-121.4309217,0.8,5.62,,2,1
+V0194,Swing Auditorium,San Bernardino,wikidata_best,wikidata,Q7658535,Swing Auditorium,"Indoor arena in San Bernardino, California (1949–1981)",34.1121,-117.2939,1.0,0.57,False,1,0
+V0194,Swing Auditorium,San Bernardino,osm_reverse,osm-reverse,way/777593194,,place=house,34.1121386,-117.2939003,0,,,1,0
+V0195,Aquarius Theater,Hollywood,wikidata_best,wikidata,Q10336724,Earl Carroll Theatre,"former theater and TV studio in Hollywood, California, USA",34.09825,-118.32398,1.0,0.25,False,1,0
+V0195,Aquarius Theater,Hollywood,osm_best,osm,way/422841944,Earl Carroll Theatre Building,historic=building,34.0974392,-118.324706,1.0,0.21,,1,0
+V0196,"McFarlin Auditorium, Southern Methodist University (SMU)",Dallas,wikidata_best,wikidata,Q1536258,Southern Methodist University,"private university in Dallas, Texas, United States",32.844114,-96.784874,0.636,7.09,False,2,1
+V0196,"McFarlin Auditorium, Southern Methodist University (SMU)",Dallas,osm_best,osm,way/288522428,McFarlin Memorial Auditorium,amenity=theatre,32.8441985,-96.7861766,1.0,7.06,,2,1
+V0197,Miami-Hollywood Speedway Park,Pembroke Pines,wikidata_best,wikidata,Q6827244,Miami-Hollywood Motorsports Park,"auto racing complex in Pembroke Pines, Florida",26.0088,-80.3696,0.7,14.57,False,2,0
+V0197,Miami-Hollywood Speedway Park,Pembroke Pines,osm_reverse,osm-reverse,way/1150393358,Pines Boulevard,highway=trunk,26.0077422,-80.3696039,0.0,,,2,0
+V0200,The Warehouse,New Orleans,wikidata_best,wikidata,Q7773540,The Warehouse,rock music venue in New Orleans during the 1970s,29.9267,-90.0678,1.0,3.19,False,1,1
+V0200,The Warehouse,New Orleans,osm_best,osm,node/5194455611,The Warehouse,office=coworking,29.9646279,-90.0465397,1.0,2.96,,1,1
+V0201,Fox Theatre,St. Louis,wikidata_best,wikidata,Q5477004,Fox Theatre,"theater and former movie theater in St. Louis, Missouri, United States",38.638611,-90.231667,1.0,3.19,False,1,1
+V0201,Fox Theatre,St. Louis,osm_best,osm,way/202419428,The Fabulous Fox,amenity=theatre,38.6391224,-90.2323843,1.0,3.27,,1,1
+V0203,Hemisfair Arena,San Antonio,wikidata_best,wikidata,Q1145169,HemisFair Arena,"San Antonio arena, standing from 1968 to 1995",29.420134,-98.483299,1.0,1.09,False,2,0
+V0203,Hemisfair Arena,San Antonio,osm_reverse,osm-reverse,way/78485782,Henry B. González Convention Center,amenity=conference_centre,29.4205326,-98.4836466,0.0,,,2,0
+V0205,Kleinhans Music Hall,Buffalo,wikidata_best,wikidata,Q6420299,Kleinhans Music Hall,"concert hall in Buffalo, New York",42.901944,-78.883611,1.0,1.77,False,1,1
+V0205,Kleinhans Music Hall,Buffalo,osm_best,osm,way/119504315,Kleinhans Music Hall,amenity=theatre,42.9017139,-78.883479,1.0,1.75,,1,1
+V0206,Capitol Theatre,Port Chester,wikidata_best,wikidata,Q5035944,Capitol Theatre,"theater and music venue in Port Chester, New York, United States",41.001667,-73.665556,1.0,0.01,False,1,1
+V0206,Capitol Theatre,Port Chester,osm_best,osm,relation/12045867,The Capitol Theatre,amenity=theatre,41.0016815,-73.6650454,1.0,0.05,,1,1
+V0207,Pirates World,Dania,wikidata_best,wikidata,Q7197870,Pirates World,former amusement park,26.04,-80.13,1.0,1.95,False,1,0
+V0207,Pirates World,Dania,osm_reverse,osm-reverse,way/10806390,,place=house,26.039482,-80.130688,0,,,1,0
+V0208,"Armory Field House, University of Cincinnati",Cincinnati,wikidata_best,wikidata,Q153265,University of Cincinnati,"public research university in Cincinnati, Ohio, USA",39.132777777777775,-84.51527777777778,0.6,0.63,False,1,0
+V0208,"Armory Field House, University of Cincinnati",Cincinnati,osm_best,osm,way/225009998,University of Cincinnati Uptown (West) Campus,amenity=university,39.1318888,-84.5157831,1.0,0.54,,1,0
+V0212,"West Gym, Harpur College",Binghamton,osm_best,osm,way/544692752,West Gym,building=university,42.0922109,-75.9707146,1.0,4.41,,0,1
+V0213,"Foss Hill, Wesleyan University",Middletown,wikidata_best,wikidata,Q49167,Wesleyan University,"private liberal arts college in Middletown, Connecticut, United States",41.55562,-72.655844,0.6,0.86,False,1,0
+V0213,"Foss Hill, Wesleyan University",Middletown,osm_best,osm,relation/9212411,Wesleyan University,amenity=university,41.5558546,-72.6561136,1.0,0.85,,1,0
+V0214,"Kresge Plaza, Massachusetts Institute of Technology",Cambridge,wikidata_best,wikidata,Q4180921,campus of the Massachusetts Institute of Technology,"campus in Cambridge, Massachusetts",42.3591,-71.0934,0.6,2.04,False,1,0
+V0214,"Kresge Plaza, Massachusetts Institute of Technology",Cambridge,osm_reverse,osm-reverse,node/12094251601,,amenity=bicycle_parking,42.3589943,-71.093287,0,,,1,0
+V0216,"Farrell Hall, SUNY",Delhi,osm_best,osm,node/368059812,Farrell Hall,building=yes,42.2697222,-74.9244444,1.0,1.17,,0,1
+V0217,"Harrington Auditorium, Worcester Polytechnic Institute",Worcester,osm_best,osm,way/87658294,Harrington Auditorium,leisure=sports_centre,42.2744466,-71.8096511,1.0,1.45,,0,1
+V0219,Meramec Community College,St. Louis,wikidata_best,wikidata,Q7589602,St. Louis Community College–Meramec,"College in Kirkwood, Misouri, U.S.",38.5684,-90.4205,1.0,20.42,False,1,1
+V0219,Meramec Community College,St. Louis,osm_best,osm,way/394250460,St. Louis Community College-Meramec,amenity=college,38.5687883,-90.4206622,1.0,20.42,,1,1
+V0220,"Temple Stadium, Temple University",Philadelphia,wikidata_best,wikidata,Q30254036,Temple University Hospital,"healthcare organization in Philadelphia, United States",40.005089,-75.151595,0.6,5.95,False,1,0
+V0220,"Temple Stadium, Temple University",Philadelphia,osm_best,osm,way/351470477,Temple University Hospital,amenity=hospital,40.0053079,-75.1508235,1.0,5.99,,1,0
+V0221,Holly Wood (Newcastle-Under-Lyme),Leycett,wikidata_best,wikidata,Q1052362,Newcastle-under-Lyme,"Parliamentary constituency in the United Kingdom, 1885 onwards",53.04,-2.3,1.0,2.43,False,5,0
+V0221,Holly Wood (Newcastle-Under-Lyme),Leycett,osm_reverse,osm-reverse,way/463330469,Sir Thomas Boughey Academy,amenity=school,53.0399376,-2.3025867,0.0,,,5,0
+V0222,Mid-South Coliseum,Memphis,wikidata_best,wikidata,Q6840793,Mid-South Coliseum,"arena in Tennessee, United States",35.1184,-89.9804,1.0,7.13,False,1,1
+V0222,Mid-South Coliseum,Memphis,osm_best,osm,way/127425996,Mid-South Coliseum,historic=building,35.1183455,-89.9803012,1.0,7.14,,1,1
+V0223,Canadian National Exhibition Stadium,Toronto,wikidata_best,wikidata,Q1383747,Exhibition Stadium,"multi-purpose stadium in Toronto, Ontario, Canada",43.631944444444,-79.417777777778,1.0,3.62,False,1,0
+V0223,Canadian National Exhibition Stadium,Toronto,osm_reverse,osm-reverse,way/1262663811,Lot 852,amenity=parking,43.6319472,-79.4175981,0.0,,,1,0
+V0224,Coronation Park,Toronto,wikidata_best,wikidata,Q65058760,Coronation Park (Toronto),park,43.633055555556,-79.406111111111,1.0,2.88,False,1,4
+V0224,Coronation Park,Toronto,osm_best,osm,way/185914131,Coronation Park,leisure=park,43.6342618,-79.40609,1.0,2.77,,1,4
+V0226,McMahon Stadium,Calgary,wikidata_best,wikidata,Q1810204,McMahon Stadium,"stadium at Calgary, Alberta Canada",51.070327777778,-114.12138888889,1.0,3.38,False,1,1
+V0226,McMahon Stadium,Calgary,osm_best,osm,way/427304042,McMahon Stadium,leisure=stadium,51.0704233,-114.1214899,1.0,3.39,,1,1
+V0227,"Southern Illinois University, Mississippi River Festival",Edwardsville,wikidata_best,wikidata,Q6879277,Mississippi River Festival,festival in Illinois,38.81,-90,1.0,4.06,False,1,1
+V0227,"Southern Illinois University, Mississippi River Festival",Edwardsville,osm_best,osm,relation/12443611,Southern Illinois University Edwardsville,amenity=university,38.7941616,-90.0002789,0.6,4.51,,1,1
+V0230,Thee Club,Los Angeles,wikidata_best,wikidata,Q7777702,Thee Experience,Hollywood night club in 1969,34.0984,-118.354,0.75,11.38,False,1,0
+V0230,Thee Club,Los Angeles,osm_reverse,osm-reverse,way/13356425,,place=house,34.0984082,-118.3540241,0,,,1,0
+V0231,Pasadena Civic Auditorium,Pasadena,wikidata_best,wikidata,Q1660503,Pasadena Conference Center,convention center in United States,34.1434,-118.144,1.0,0.49,False,2,1
+V0231,Pasadena Civic Auditorium,Pasadena,osm_best,osm,way/209720648,Pasadena Civic Auditorium,amenity=theatre,34.1438464,-118.1442654,1.0,0.44,,2,1
+V0232,Terrace Ballroom,Salt Lake City,wikidata_best,wikidata,Q7703172,Terrace Ballroom,"historic ballroom in Salt Lake City, Utah",40.7595,-111.893,1.0,0.22,False,1,0
+V0232,Terrace Ballroom,Salt Lake City,osm_reverse,osm-reverse,way/35920308,500 South Lot,amenity=parking,40.7592255,-111.8925649,0.0,,,1,0
+V0233,"Colden Auditorium, Queens College",Queens,wikidata_best,wikidata,Q29468886,Colden Auditorium,"auditorium in Queens, New York, United States",40.737854,-73.815746,1.0,6.51,False,1,1
+V0233,"Colden Auditorium, Queens College",Queens,osm_best,osm,way/283205497,Colden Auditorium (CA),building=yes,40.7379741,-73.8158483,1.0,6.52,,1,1
+V0235,"Irvine Auditorium, University of Pennsylvania",Philadelphia,wikidata_best,wikidata,Q15228822,Irvine Auditorium,"concert hall and multi-use auditorium in Philadelphia, Pennsylvania, United States",39.9509,-75.193,1.0,2.51,False,2,1
+V0235,"Irvine Auditorium, University of Pennsylvania",Philadelphia,osm_best,osm,way/51469206,Irvine Auditorium,amenity=theatre,39.9509138,-75.1929938,1.0,2.51,,2,1
+V0236,Cleveland Music Hall,Cleveland,wikidata_best,wikidata,Q5132172,Cleveland Institute of Music,private music conservatory,41.512,-81.6091,0.8,7.32,False,3,0
+V0236,Cleveland Music Hall,Cleveland,osm_best,osm,way/408704608,Cleveland Institute of Music,amenity=university,41.5124656,-81.608822,1.0,7.35,,3,0
+V0237,Tyrone Guthrie Theater,Minneapolis,wikidata_best,wikidata,Q2027239,Guthrie Theater,"center for theater performance, production, education, and professional training in Minneapolis, Minnesota",44.9781,-93.2553,0.571,0.7,False,1,0
+V0237,Tyrone Guthrie Theater,Minneapolis,osm_best,osm,way/129937715,Guthrie Theater,amenity=theatre,44.9782261,-93.2555191,1.0,0.68,,1,0
+V0238,"McDonough Arena, Georgetown University",Washington,wikidata_best,wikidata,Q6800979,McDonough Gymnasium,arena on the campus of Georgetown University,38.9075,-77.0775,1.0,3.82,False,3,1
+V0238,"McDonough Arena, Georgetown University",Washington,osm_best,osm,way/67521460,McDonough Arena,leisure=sports_centre,38.9077168,-77.077429,1.0,3.82,,3,1
+V0239,Kiel Opera House,St. Louis,wikidata_best,wikidata,Q7157257,Stifel Theatre,"performing arts center in St. Louis, Missouri, United States",38.6277,-90.2019,1.0,0.35,False,2,1
+V0239,Kiel Opera House,St. Louis,osm_best,osm,way/108705184,Stifel Theatre,amenity=theatre,38.6275198,-90.202049,1.0,0.36,,2,1
+V0243,"Sargent Gym, Boston University",Boston,wikidata_best,wikidata,Q4948185,Boston University School of Public Health,Graduate school at Boston University,42.335588,-71.070653,0.6,2.69,False,3,0
+V0243,"Sargent Gym, Boston University",Boston,osm_reverse,osm-reverse,node/1399775546,Albany St opp E Newton St,highway=bus_stop,42.335815,-71.070137,0.0,,,3,0
+V0244,Middlesex County Community College,Edison,wikidata_best,wikidata,Q6841902,Middlesex College,"community college in New Jersey, United States",40.506,-74.366,0.833,4.15,False,1,0
+V0244,Middlesex County Community College,Edison,osm_best,osm,way/29273201,Middlesex College,amenity=college,40.5054276,-74.3663357,1.0,4.14,,1,0
+V0245,Anderson Theatre,New York,wikidata_best,wikidata,Q45107286,Anderson Theatre,"former movie theater in the East Village of Manhattan, New York City, United States",40.725865,-73.989274,1.0,1.91,True,1,0
+V0245,Anderson Theatre,New York,osm_reverse,osm-reverse,node/5792838043,NYC Velo,shop=bicycle,40.7259156,-73.9893924,0.0,,,1,0
+V0247,Club Agora,Columbus,wikidata_best,wikidata,Q14716756,Newport Music Hall,"theater in Columbus, Ohio, United States",39.99746,-83.00741,0.75,4.1,False,1,0
+V0247,Club Agora,Columbus,osm_best,osm,way/391600642,Newport Music Hall,amenity=theatre,39.997465,-83.0070925,1.0,4.1,,1,0
+V0248,Santa Rosa Fairgrounds,Santa Rosa,wikidata_best,wikidata,Q7419917,Santa Rosa Transit Mall,"major transfer point for buses in Santa Rosa, California",38.4386,-122.714,0.857,0.21,False,1,0
+V0248,Santa Rosa Fairgrounds,Santa Rosa,osm_best,osm,node/5043822002,Santa Rosa Transit Mall,amenity=bus_station,38.4386479,-122.7138224,1.0,0.21,,1,0
+V0251,Seattle Center Arena,Seattle,wikidata_best,wikidata,Q6818257,Mercer Arena,"demolished entertainment venue in Seattle, Washington",47.6239,-122.349,1.0,2.34,True,4,1
+V0251,Seattle Center Arena,Seattle,osm_best,osm,way/56629825,Seattle Opera at the Center,amenity=arts_centre,47.6240043,-122.3494507,1.0,2.37,,4,1
+V0252,"Jenison Field House, Michigan State University",East Lansing,wikidata_best,wikidata,Q6177526,Jenison Fieldhouse,multi-purpose arena at Michigan State University,42.730843,-84.489928,1.0,0.84,False,2,1
+V0252,"Jenison Field House, Michigan State University",East Lansing,osm_best,osm,way/26072751,Frederick Cowles Jenison Gymnasium & Field House,leisure=stadium,42.7309395,-84.4900002,1.0,0.84,,2,1
+V0253,"Camp Randall Field House, University of Wisconsin",Madison,wikidata_best,wikidata,Q12054109,Camp Randall,"Madison, Wisconsin",43.069722,-89.409444,0.75,0.76,False,3,0
+V0253,"Camp Randall Field House, University of Wisconsin",Madison,osm_best,osm,way/99961517,Camp Randall Memorial Park,leisure=park,43.0704671,-89.4098013,1.0,0.75,,3,0
+V0254,"Fieldhouse, University of Iowa",Iowa City,wikidata_best,wikidata,Q182973,University of Iowa,"public research university in Iowa City, Iowa, United States",41.66166666666667,-91.5363888888889,0.8,0.52,False,1,0
+V0254,"Fieldhouse, University of Iowa",Iowa City,osm_reverse,osm-reverse,way/102239316,Jessup Hall,building=university,41.6618662,-91.536512,0.0,,,1,0
+V0256,Manhattan Center,New York,wikidata_best,wikidata,Q3844593,Manhattan Center,"building in Manhattan, NYC, USA",40.7529,-73.9942,1.0,4.41,False,5,1
+V0256,Manhattan Center,New York,osm_best,osm,way/287686136,Manhattan Center,amenity=theatre,40.7529437,-73.9941199,1.0,4.41,,5,1
+V0257,Music Hall,Boston,wikidata_best,wikidata,Q14715412,Boston Music Hall,original home of the Boston Symphony Orchestra,42.3562,-71.0608,1.0,0.26,False,3,0
+V0257,Music Hall,Boston,osm_reverse,osm-reverse,way/29650688,Orpheum Theatre,amenity=theatre,42.3562342,-71.0608194,0.0,,,3,0
+V0258,"Mayser Center, Franklin & Marshall College",Lancaster,wikidata_best,wikidata,Q664881,Franklin & Marshall College,"private liberal arts college in Lancaster, Pennsylvania, U.S.",40.0469,-76.3206,0.636,1.63,False,1,1
+V0258,"Mayser Center, Franklin & Marshall College",Lancaster,osm_best,osm,way/33298707,Mayser Physical Education Center,leisure=sports_centre,40.0478672,-76.3189944,1.0,1.6,,1,1
+V0259,Pittsburgh Civic Arena,Pittsburgh,wikidata_best,wikidata,Q1237181,Civic Arena,arena in Pittsburgh,40.441666666667,-79.99,1.0,0.51,False,1,0
+V0259,Pittsburgh Civic Arena,Pittsburgh,osm_reverse,osm-reverse,way/1466955605,Citizens Live at the Wylie,amenity=theatre,40.4420619,-79.9897353,0.0,,,1,0
+V0261,"Davis Gym, Bucknell University",Lewisburg,wikidata_best,wikidata,Q15213163,Davis Gym,indoor athletic facility in Bucknell University,40.9561,-76.888,1.0,0.98,False,2,0
+V0261,"Davis Gym, Bucknell University",Lewisburg,osm_reverse,osm-reverse,node/367975101,Davis Gymnasium,leisure=sports_centre,40.9561135,-76.8881556,1.0,,,2,0
+V0263,"Dillon Gym, Princeton University",Princeton,wikidata_best,wikidata,Q5276932,Dillon Gymnasium,multi-purpose hall belonging to Princeton University in the US city of Princeton,40.345646,-74.658867,1.0,0.34,False,2,0
+V0263,"Dillon Gym, Princeton University",Princeton,osm_best,osm,way/27341417,Dillon Gymnasium,leisure=sports_centre,40.3456105,-74.6587402,1.0,0.35,,2,0
+V0264,"Lusk Field House, SUNY",Cortland,osm_best,osm,way/814274665,Lusk Field House,leisure=fitness_centre,42.5920711,-76.1966724,1.0,1.67,,0,1
+V0265,Rhode Island Auditorium,Providence,wikidata_best,wikidata,Q7320897,Rhode Island Auditorium,"building in Rhode Island, United States",41.8507,-71.4018,1.0,3.11,True,1,0
+V0265,Rhode Island Auditorium,Providence,osm_reverse,osm-reverse,way/661024899,,place=house,41.8510666,-71.4016863,0,,,1,0
+V0266,Bangor Auditorium,Bangor,wikidata_best,wikidata,Q4855545,Bangor Auditorium,"sports arena in Bangor, Maine",44.7897,-68.7802,1.0,1.18,True,3,0
+V0266,Bangor Auditorium,Bangor,osm_reverse,osm-reverse,way/1029460279,,amenity=parking,44.7897826,-68.7800096,0,,,3,0
+V0267,"Wallace Wade Stadium, Duke University",Durham,wikidata_best,wikidata,Q3565475,Wallace Wade Stadium,"American football stadium at Duke University in Durham, North Carolina, U.S.",35.995278,-78.941667,1.0,3.88,False,1,1
+V0267,"Wallace Wade Stadium, Duke University",Durham,osm_best,osm,way/664165390,Wallace Wade Stadium,leisure=stadium,35.9954458,-78.9418892,1.0,3.9,,1,1
+V0268,Chateau d'Herouville,Herouville,osm_best,osm,node/13474144827,Hérouville Château d'Eau,amenity=bicycle_rental,49.2026443,-0.3406718,1.0,2.64,,0,2
+V0269,Yale Bowl,New Haven,wikidata_best,wikidata,Q1535796,Yale Bowl,"sports stadium in New Haven, Connecticut, USA",41.313056,-72.960556,1.0,2.76,False,1,1
+V0269,Yale Bowl,New Haven,osm_best,osm,way/50065087,Yale Bowl,leisure=stadium,41.3132269,-72.9604854,1.0,2.76,,1,1
+V0270,Terminal Island Correctional Facility,San Pedro,wikidata_best,wikidata,Q5440156,"Federal Correctional Institution, Terminal Island",federal prison in California,33.7279,-118.2675,0.75,2.46,False,1,0
+V0270,Terminal Island Correctional Facility,San Pedro,osm_reverse,osm-reverse,relation/14286091,"Federal Correctional Institution, Terminal Island",amenity=prison,33.7265919,-118.2671044,1.0,,,1,0
+V0271,Hollywood Palladium,Hollywood,wikidata_best,wikidata,Q4244839,Hollywood Palladium,"music and theatre venue in Hollywood, Los Angeles, California, United States",34.09829,-118.32426,1.0,0.23,False,3,1
+V0271,Hollywood Palladium,Hollywood,osm_best,osm,way/422145235,Hollywood Palladium,amenity=theatre,34.0984937,-118.3242932,1.0,0.23,,3,1
+V0272,Auditorium Theatre,Chicago,wikidata_best,wikidata,Q546009,Auditorium Building,"building in Chicago, Illinois",41.876111,-87.625278,1.0,3.55,False,2,0
+V0272,Auditorium Theatre,Chicago,osm_reverse,osm-reverse,way/1269032994,Auditorium Theatre,amenity=theatre,41.8760769,-87.6252708,0.0,,,2,0
+V0273,Gaelic Park,Bronx,wikidata_best,wikidata,Q5516613,Gaelic Park,"stadium in The Bronx, New York, USA",40.8875,-73.901389,1.0,5.12,False,1,1
+V0273,Gaelic Park,Bronx,osm_best,osm,way/194908520,Gaelic Park,leisure=pitch,40.8876782,-73.9014564,1.0,5.14,,1,1
+V0274,"Northrop Auditorium, University of Minnesota",Minneapolis,wikidata_best,wikidata,Q7059663,Northrop Auditorium,performing arts and multipurpose venue at the University of Minnesota in Minneapolis,44.9764,-93.2354,1.0,2.27,False,4,1
+V0274,"Northrop Auditorium, University of Minnesota",Minneapolis,osm_best,osm,way/255808964,Northrop Memorial Auditorium,amenity=theatre,44.9764788,-93.2353693,1.0,2.27,,4,1
+V0275,Eastown Theatre,Detroit,wikidata_best,wikidata,Q5330881,Eastown Theatre,"former movie theater and music venue in Detroit, Michigan, United States",42.38869,-83.02013,1.0,6.71,True,1,0
+V0275,Eastown Theatre,Detroit,osm_reverse,osm-reverse,way/219838859,,place=house,42.3885852,-83.0200867,0,,,1,0
+V0276,Onondaga County War Memorial,Syracuse,wikidata_best,wikidata,Q3566224,Oncenter War Memorial Arena,"arena in Syracuse, New York",43.044722,-76.148333,0.5,0.39,False,1,2
+V0276,Onondaga County War Memorial,Syracuse,osm_best,osm,way/200830231,War Memorial Arena,leisure=stadium,43.0448919,-76.1481773,0.5,0.36,,1,2
+V0277,Allen Theatre,Cleveland,wikidata_best,wikidata,Q4731901,Allen Theatre,"theater and former movie theater in Cleveland, Ohio, part of Playhouse Square",41.5011,-81.6814,1.0,1.18,False,1,1
+V0277,Allen Theatre,Cleveland,osm_best,osm,node/1736377001,Allen Theatre,amenity=theatre,41.5014856,-81.6815074,1.0,1.18,,1,1
+V0278,Taft Auditorium,Cincinnati,wikidata_best,wikidata,Q14691320,Taft Theatre,"theater in Cincinnati, Ohio, United States",39.10164,-84.50772,0.75,2.89,False,1,1
+V0278,Taft Auditorium,Cincinnati,osm_best,osm,way/46129058,Taft Theatre,amenity=theatre,39.1015996,-84.5077045,1.0,2.89,,1,1
+V0279,Ohio Theatre,Columbus,wikidata_best,wikidata,Q7080981,Ohio Theatre,"theater and former movie theater in Columbus, Ohio",39.95988,-82.99894,1.0,0.15,False,2,1
+V0279,Ohio Theatre,Columbus,osm_best,osm,way/38020837,Ohio Theatre,amenity=theatre,39.9598912,-82.9989419,1.0,0.14,,2,1
+V0280,Harding Theater,San Francisco,wikidata_best,wikidata,Q14682103,Harding Theatre,"former movie theater in San Francisco, California, United States, later used as a church, then as a bar",37.77551,-122.43767,1.0,1.61,False,1,1
+V0280,Harding Theater,San Francisco,osm_best,osm,way/220522604,Harding Theater,building=yes,37.7753573,-122.4375032,1.0,1.59,,1,1
+V0282,San Antonio Municipal Auditorium,San Antonio,wikidata_best,wikidata,Q16899688,San Antonio Municipal Auditorium,"former multi-purpose hall in San Antonio, Texas, United States",29.4306,-98.4889,1.0,0.85,False,4,1
+V0282,San Antonio Municipal Auditorium,San Antonio,osm_best,osm,way/296769581,Tobin Center for the Performing Arts,amenity=theatre,29.430651,-98.4887624,1.0,0.87,,4,1
+V0283,"Daniel-Meyer Coliseum, Texas Christian University",Fort Worth,wikidata_best,wikidata,Q5219503,Schollmaier Arena,"basketball arena in Fort Worth, Texas",32.708774,-97.36673,1.0,4.67,False,2,0
+V0283,"Daniel-Meyer Coliseum, Texas Christian University",Fort Worth,osm_best,osm,way/75641973,Ed and Rae Schollmaier Arena,leisure=sports_centre,32.7088303,-97.3666973,1.0,4.67,,2,0
+V0284,Albuquerque Civic Auditorium,Albuquerque,wikidata_best,wikidata,Q4712810,Albuquerque Civic Auditorium,"former arena in Albuquerque, NM",35.0875,-106.637,1.0,1.33,False,2,0
+V0284,Albuquerque Civic Auditorium,Albuquerque,osm_reverse,osm-reverse,way/193416992,Heart Hospital of New Mexico,amenity=hospital,35.0878673,-106.6368983,0.0,,,2,0
+V0285,"Pauley Pavilion, UCLA",Los Angeles,wikidata_best,wikidata,Q1126193,Pauley Pavilion,"sporting arena on the University of California, Los Angeles campus",34.0702,-118.447,1.0,18.84,False,3,1
+V0285,"Pauley Pavilion, UCLA",Los Angeles,osm_best,osm,way/422876622,Edwin W. Pauley Pavilion,leisure=sports_centre,34.0704877,-118.4467863,1.0,18.82,,3,1
+V0286,"Felt Forum, Madison Square Garden",New York,wikidata_best,wikidata,Q17089953,Infosys Theater,"theater in Manhattan, New York City, United States",40.75063,-73.993744,1.0,4.17,False,2,0
+V0286,"Felt Forum, Madison Square Garden",New York,osm_reverse,osm-reverse,node/11868084318,,amenity=shelter,40.7505085,-73.9935443,0,,,2,0
+V0287,Hill Auditorium,Ann Arbor,wikidata_best,wikidata,Q5762046,Hill Auditorium,"theater and auditorium on the University of Michigan campus in Ann Arbor, Michigan, United States",42.279,-83.739,1.0,0.22,False,1,1
+V0287,Hill Auditorium,Ann Arbor,osm_best,osm,way/154203557,Hill Auditorium,amenity=concert_hall,42.279178,-83.7390789,1.0,0.23,,1,1
+V0288,Academy of Music,New York,wikidata_best,wikidata,Q7127710,Palladium,"concert hall, later a nightclub, in New York City",40.7333,-73.9882,1.0,2.59,False,3,1
+V0288,Academy of Music,New York,osm_best,osm,way/586442726,Palladium Hall,building=dormitory,40.7333091,-73.9884066,1.0,2.58,,3,1
+V0289,Empire Pool,London,wikidata_best,wikidata,Q815571,Wembley Arena,"indoor arena adjacent to Wembley Stadium in Wembley, London",51.558081,-0.282773,1.0,12.18,False,1,1
+V0289,Empire Pool,London,osm_best,osm,relation/12935232,OVO Arena Wembley,leisure=music_venue,51.5579996,-0.2827922,1.0,12.18,,1,1
+V0290,City Hall,Newcastle,wikidata_best,wikidata,Q26534848,Northumberland Baths/City Hall,"building in Newcastle upon Tyne, Tyne and Wear, England, UK",54.977354,-1.610391,1.0,0.51,False,2,1
+V0290,City Hall,Newcastle,osm_best,osm,way/147021120,O2 City Hall,amenity=theatre,54.977377,-1.6102258,1.0,0.51,,2,1
+V0291,Tivoli Concert Hall,Copenhagen,wikidata_best,wikidata,Q9108317,Tivoli Concert Hall,"concert venue in Copenhagen, Denmark",55.67264,12.56868,1.0,0.42,False,3,0
+V0291,Tivoli Concert Hall,Copenhagen,osm_reverse,osm-reverse,node/10828202002,Original Coffee Koncertsalen,amenity=cafe,55.672758,12.5686877,0.0,,,3,0
+V0292,Stakladen Cafeteria (Aarhus University),Aarhus,wikidata_best,wikidata,Q4661705,Aarhus University Faculty of Health Sciences,,56.1666443,10.2046306,1.0,1.16,False,5,0
+V0292,Stakladen Cafeteria (Aarhus University),Aarhus,osm_reverse,osm-reverse,node/5664916640,,place=house,56.166564,10.204255,0,,,5,0
+V0294,Rheinhalle,Dusseldorf,wikidata_best,wikidata,Q139206,Tonhalle Düsseldorf,"concert hall in Düsseldorf, Germany",51.2319,6.77278,1.0,1.07,False,1,2
+V0294,Rheinhalle,Dusseldorf,osm_best,osm,way/300707026,Tonhalle Düsseldorf,building=civic,51.2321639,6.7725429,1.0,1.1,,1,2
+V0295,Jahrhunderthalle,Frankfurt,wikidata_best,wikidata,Q1678687,Jahrhunderthalle,"event venue in Unterliederbach (near Höchst), Frankfurt am Main, Germany",50.0992,8.51889,1.0,11.93,False,1,1
+V0295,Jahrhunderthalle,Frankfurt,osm_best,osm,way/10870297,Jahrhunderthalle,amenity=theatre,50.0994964,8.5189652,1.0,11.92,,1,1
+V0296,Musikhalle,Hamburg,osm_best,osm,node/4485836459,Kleiner Saal,amenity=theatre,53.55629,9.9814367,1.0,0.98,,0,3
+V0297,Olympia,Paris,wikidata_best,wikidata,Q915451,Olympia,music hall in the 9th arrondissement of Paris,48.870277777778,2.3283333333333,1.0,2.4,False,1,1
+V0297,Olympia,Paris,osm_best,osm,node/251758260,L'Olympia,amenity=theatre,48.8702443,2.3283595,1.0,2.4,,1,1
+V0298,Bickershaw Festival,Wigan,wikidata_best,wikidata,Q4903656,Bickershaw Festival,"1972 rock festival in Bickershaw, Lancashire",53.51067,-2.571042,1.0,5.65,False,1,0
+V0298,Bickershaw Festival,Wigan,osm_reverse,osm-reverse,way/469062193,,amenity=parking,53.5115249,-2.5680424,0,,,1,0
+V0299,Concertgebouw,Amsterdam,wikidata_best,wikidata,Q111307976,Tram stop Concertgebouw,"tram stop in Amsterdam, Netherlands",52.3564107,4.8798,1.0,2.07,False,2,1
+V0299,Concertgebouw,Amsterdam,osm_best,osm,way/46696080,Concertgebouw,amenity=theatre,52.3561982,4.8790448,1.0,2.11,,2,1
+V0300,"Grote Zaal, De Doelen",Rotterdam,wikidata_best,wikidata,Q2237396,De Doelen,"concert hall in Rotterdam, the Netherlands",51.921667,4.473056,0.6,0.43,False,1,0
+V0300,"Grote Zaal, De Doelen",Rotterdam,osm_best,osm,node/10617829822,de Doelen,amenity=theatre,51.9220495,4.4726898,1.0,0.45,,1,0
+V0302,Radio Luxembourg,Luxembourg,wikidata_best,wikidata,Q872186,Luxembourg Airport,airport in Luxembourg,49.623333333333,6.2044444444444,0.5,5.38,False,1,1
+V0302,Radio Luxembourg,Luxembourg,osm_best,osm,node/1982753115,Radio ARA,amenity=studio,49.6014255,6.1362153,0.5,0.97,,1,1
+V0304,Lyceum,London,wikidata_best,wikidata,Q1661445,Lyceum Theatre,theatre in London,51.5116,-0.11975,1.0,0.54,False,1,4
+V0304,Lyceum,London,osm_best,osm,way/27163672,Lyceum Theatre,amenity=theatre,51.5114809,-0.1200585,1.0,0.51,,1,4
+V0305,Dillon Stadium,Hartford,wikidata_best,wikidata,Q5276946,Trinity Health Stadium,"sports venue in Hartford, Connecticut, USA",41.753783,-72.661061,1.0,2.28,False,1,1
+V0305,Dillon Stadium,Hartford,osm_best,osm,way/1062235640,Trinity Health Stadium,leisure=stadium,41.7539074,-72.661055,1.0,2.27,,1,1
+V0306,Roosevelt Stadium,Jersey City,wikidata_best,wikidata,Q7366501,Roosevelt Stadium,"defunct sports stadium in Jersey City, New Jersey",40.706388888889,-74.104166666667,1.0,3.3,False,2,0
+V0306,Roosevelt Stadium,Jersey City,osm_reverse,osm-reverse,relation/2993711,,amenity=parking,40.7059716,-74.1018469,0,,,2,0
+V0307,Paramount Northwest Theatre,Seattle,wikidata_best,wikidata,Q3363536,Paramount Theatre,"theatre and movie theater in Seattle, Washington, United States",47.6131,-122.331,1.0,0.77,False,1,0
+V0307,Paramount Northwest Theatre,Seattle,osm_best,osm,way/115042486,Paramount Theatre,amenity=theatre,47.6132449,-122.331356,1.0,0.78,,1,0
+V0308,Paramount Theatre,Portland,wikidata_best,wikidata,Q4792174,Arlene Schnitzer Concert Hall,"historic theater building and performing arts center in Portland, Oregon, United States",45.516972,-122.681722,1.0,0.84,False,1,0
+V0308,Paramount Theatre,Portland,osm_best,osm,way/141453095,Arlene Schnitzer Concert Hall,amenity=theatre,45.5171493,-122.6815601,1.0,0.82,,1,0
+V0309,San Jose Civic Auditorium,San Jose,wikidata_best,wikidata,Q7414441,San Jose Civic,"building in California, United States",37.331,-121.89,1.0,1.03,False,5,2
+V0309,San Jose Civic Auditorium,San Jose,osm_best,osm,node/9115664372,San Jose Civic,amenity=theatre,37.3307938,-121.8897013,1.0,1.06,,5,2
+V0311,"Folsom Field, University of Colorado Boulder",Boulder,wikidata_best,wikidata,Q3075131,Folsom Field,"stadium in Colorado, USA",40.009444,-105.266944,1.0,0.69,False,2,2
+V0311,"Folsom Field, University of Colorado Boulder",Boulder,osm_best,osm,relation/18555106,Folsom Field,leisure=stadium,40.0093353,-105.2660699,1.0,0.74,,2,2
+V0312,Baltimore Civic Center,Baltimore,wikidata_best,wikidata,Q2739940,CFG Bank Arena,"arena located in Baltimore, Maryland",39.288611111111,-76.618888888889,1.0,0.61,False,2,0
+V0312,Baltimore Civic Center,Baltimore,osm_best,osm,way/337906758,CFG Bank Arena,leisure=stadium,39.2886044,-76.6187088,1.0,0.59,,2,0
+V0313,Palace Theater,Waterbury,wikidata_best,wikidata,Q42399993,Palace Theater,"movie theater in Waterbury, Connecticut, United States",41.5549,-73.0393,1.0,1.08,False,1,1
+V0313,Palace Theater,Waterbury,osm_best,osm,way/382133407,Palace Theater,amenity=theatre,41.5549611,-73.0392823,1.0,1.08,,1,1
+V0314,Stanley Theatre,Jersey City,wikidata_best,wikidata,Q1281874,Stanley Theater,"theater and movie theater in Jersey City, New Jersey, United States",40.7332,-74.0621,1.0,1.42,False,3,0
+V0314,Stanley Theatre,Jersey City,osm_best,osm,node/560933513,Assembly Hall of Jehovah's Witnesses (Stanley Theater),amenity=place_of_worship,40.733259,-74.0625585,1.0,1.39,,3,0
+V0315,"Soccer Field, American University",Washington,osm_best,osm,way/266432484,Community Soccer Field at Marie Reed Elementary,leisure=pitch,38.9182485,-77.0406877,1.0,2.6,,0,2
+V0316,Springfield Civic Center Arena,Springfield,wikidata_best,wikidata,Q6783965,MassMutual Center,"multi-purpose arena in Springfield, Massachusetts",42.102222,-72.586944,0.833,0.25,False,1,0
+V0316,Springfield Civic Center Arena,Springfield,osm_best,osm,way/118853526,MassMutual Center,leisure=stadium,42.1019127,-72.587235,1.0,0.22,,1,0
+V0317,"Alumni Lawn, Vanderbilt University",Nashville,wikidata_best,wikidata,Q34811458,Alumni Lawn,park in the United States of America,36.1475,-86.804166666667,1.0,2.71,False,3,1
+V0317,"Alumni Lawn, Vanderbilt University",Nashville,osm_best,osm,way/259811259,Alumni Lawn,leisure=park,36.147452,-86.8039543,1.0,2.7,,3,1
+V0318,Performing Arts Center,Milwaukee,wikidata_best,wikidata,Q6758076,Marcus Performing Arts Center,"performing arts center in Milwaukee, Wisconsin",43.0428,-87.9114,1.0,0.59,False,2,1
+V0318,Performing Arts Center,Milwaukee,osm_best,osm,way/68762980,Marcus Center for the Performing Arts,amenity=arts_centre,43.0428642,-87.9116462,1.0,0.61,,2,1
+V0319,Music Hall,Cincinnati,wikidata_best,wikidata,Q9289351,Cincinnati Music Hall,"concert hall and opera house in Cincinnati, Ohio, United States",39.109444,-84.518889,1.0,2.0,False,2,0
+V0319,Music Hall,Cincinnati,osm_reverse,osm-reverse,way/40047145,Music Hall,amenity=theatre,39.1093865,-84.5191887,0.0,,,2,0
+V0320,Cleveland Public Hall,Cleveland,osm_best,osm,way/131556737,Cleveland Public Auditorium,amenity=community_centre,41.5035164,-81.6928913,1.0,0.49,,3,1
+V0321,Ford Auditorium,Detroit,wikidata_best,wikidata,Q5467652,Ford Auditorium,"former multi-use auditorium and theater in Detroit, Michigan, United States",42.3278,-83.043,1.0,0.46,True,3,0
+V0321,Ford Auditorium,Detroit,osm_reverse,osm-reverse,way/475334648,Bates Street,highway=tertiary,42.3280152,-83.0427252,0.0,,,3,0
+V0322,Civic Center Music Hall,Oklahoma City,wikidata_best,wikidata,Q5124287,Civic Center Music Hall,"performing arts center located in Oklahoma City, Oklahoma",35.469,-97.5234,1.0,0.65,False,1,1
+V0322,Civic Center Music Hall,Oklahoma City,osm_best,osm,way/113737417,Civic Center Music Hall,amenity=theatre,35.4690667,-97.5234798,1.0,0.66,,1,1
+V0323,Century II Convention Hall,Wichita,wikidata_best,wikidata,Q5063170,Century II Convention Hall,,37.6849,-97.3403,1.0,0.85,False,2,0
+V0323,Century II Convention Hall,Wichita,osm_reverse,osm-reverse,way/125704201,Century II Performing Arts & Convention Center,amenity=conference_centre,37.684845,-97.3404927,0.875,,,2,0
+V0324,Hofheinz Pavilion,Houston,wikidata_best,wikidata,Q5876764,Fertitta Center,"multi-purpose arena on the University of Houston campus in Houston, Texas",29.724722,-95.346944,1.0,4.57,False,1,0
+V0324,Hofheinz Pavilion,Houston,osm_best,osm,relation/6699367,Fertitta Center,leisure=sports_centre,29.7247367,-95.346961,1.0,4.57,,1,0
+V0325,Dallas Memorial Auditorium,Dallas,wikidata_best,wikidata,Q3012439,Kay Bailey Hutchison Convention Center,"convention center in Dallas, Texas, US",32.7746,-96.8015,0.6,1.06,False,2,0
+V0325,Dallas Memorial Auditorium,Dallas,osm_reverse,osm-reverse,node/12459843653,,amenity=bicycle_parking,32.7748465,-96.8019776,0,,,2,0
+V0326,Long Beach Arena,Long Beach,wikidata_best,wikidata,Q1757660,Long Beach Convention and Entertainment Center,"convention center in Long Beach, California, United States",33.7639,-118.188,0.857,0.36,False,3,1
+V0326,Long Beach Arena,Long Beach,osm_best,osm,way/27525583,Long Beach Arena,leisure=stadium,33.7640942,-118.1883741,1.0,0.33,,3,1
+V0329,St. Paul Civic Center Arena,St. Paul,wikidata_best,wikidata,Q85802941,St. Paul Civic Center,"an indoor arena in Saint Paul, Minnesota demolished in 1998",44.9448,-93.0994,0.857,0.48,True,1,0
+V0329,St. Paul Civic Center Arena,St. Paul,osm_reverse,osm-reverse,node/13807282200,Roy Wilkins Box Office,shop=ticket,44.9443804,-93.0989365,0.0,,,1,0
+V0330,International Amphitheatre,Chicago,wikidata_best,wikidata,Q1666325,International Amphitheatre,"former arena in Chicago, Illinois, United States of America",41.81614,-87.64616,1.0,3.78,False,1,0
+V0330,International Amphitheatre,Chicago,osm_reverse,osm-reverse,way/210164714,,building=industrial,41.8147663,-87.6463973,0,,,1,0
+V0331,"Assembly Hall, UIUC",Champaign,wikidata_best,wikidata,Q2867017,State Farm Center,basketball arena at the University of Illinois at Urbana–Champaign,40.0963,-88.236,1.0,2.32,False,6,1
+V0331,"Assembly Hall, UIUC",Champaign,osm_best,osm,way/899034633,State Farm Center,building=stadium,40.0962914,-88.2358969,1.0,2.33,,6,1
+V0332,Pershing Auditorium,Lincoln,wikidata_best,wikidata,Q7170162,Pershing Center,"arena in Lincoln, Nebraska USA",40.811667,-96.698611,1.0,2.96,False,1,0
+V0332,Pershing Auditorium,Lincoln,osm_reverse,osm-reverse,way/185928142,,amenity=parking,40.811056,-96.6989016,0,,,1,0
+V0333,Salt Palace,Salt Lake City,wikidata_best,wikidata,Q17030210,Salt Palace,former arena in Salt Lake City,40.766,-111.895,1.0,0.67,False,3,1
+V0333,Salt Palace,Salt Lake City,osm_best,osm,way/33149360,Salt Palace Convention Center,amenity=conference_centre,40.7672426,-111.8953825,1.0,0.81,,3,1
+V0334,Nassau Veterans Memorial Coliseum,Uniondale,wikidata_best,wikidata,Q1048921,Nassau Veterans Memorial Coliseum,"Indoor arena on Long Island, New York",40.722777777778,-73.590555555556,1.0,2.5,False,1,1
+V0334,Nassau Veterans Memorial Coliseum,Uniondale,osm_best,osm,way/149077761,Nassau Veterans Memorial Coliseum,leisure=stadium,40.7229344,-73.5907243,1.0,2.51,,1,1
+V0335,Utica Memorial Auditorium,Utica,wikidata_best,wikidata,Q7902793,Utica Memorial Auditorium,multi-purpose arena,43.104982,-75.233492,1.0,0.46,False,1,1
+V0335,Utica Memorial Auditorium,Utica,osm_best,osm,way/125832856,Utica Memorial Auditorium,building=stadium,43.1049452,-75.2334291,1.0,0.45,,1,1
+V0336,Rochester Community War Memorial,Rochester,wikidata_best,wikidata,Q885674,Blue Cross Arena,"multi-purpose indoor arena located in Rochester, New York",43.153888888889,-77.610833333333,1.0,0.4,False,1,1
+V0336,Rochester Community War Memorial,Rochester,osm_best,osm,way/108282606,The Blue Cross Arena at the War Memorial,leisure=stadium,43.1537479,-77.6108263,1.0,0.4,,1,1
+V0337,Buffalo Memorial Auditorium,Buffalo,wikidata_best,wikidata,Q2927640,Buffalo Memorial Auditorium,"former multipurpose arena in Buffalo, New York",42.878055555556,-78.8775,1.0,0.94,False,1,0
+V0337,Buffalo Memorial Auditorium,Buffalo,osm_reverse,osm-reverse,way/933936965,,man_made=bridge,42.8780264,-78.8776481,0,,,1,0
+V0338,Boston Garden,Boston,wikidata_best,wikidata,Q894567,Boston Garden,"indoor arena in Boston, Massachusetts, USA between 1928-1997",42.365697222222,-71.061716666667,1.0,0.82,True,3,3
+V0338,Boston Garden,Boston,osm_best,osm,way/822707193,Boston Public Garden Foot Bridge,man_made=bridge,42.354128,-71.0698989,1.0,0.96,,3,3
+V0339,State Fairgrounds,Des Moines,wikidata_best,wikidata,Q6064640,Iowa State Fairgrounds,,41.595278,-93.549444,1.0,5.0,False,1,0
+V0339,State Fairgrounds,Des Moines,osm_best,osm,relation/11821954,Iowa State Fairgrounds,landuse=recreation_ground,41.5954105,-93.5464497,1.0,5.24,,1,0
+V0340,"Harder Stadium, UC Santa Barbara",Goleta,osm_best,osm,way/466470269,Harder Stadium,leisure=stadium,34.4205207,-119.8543994,1.0,2.99,,1,1
+V0341,Kezar Stadium,San Francisco,wikidata_best,wikidata,Q4263361,Kezar Stadium,outdoor athletic stadium in San Francisco,37.766944444444,-122.45611111111,1.0,3.35,False,2,1
+V0341,Kezar Stadium,San Francisco,osm_best,osm,way/30675203,Kezar Stadium,leisure=stadium,37.766867,-122.4560097,1.0,3.34,,2,1
+V0342,Robert F. Kennedy Stadium,Washington,wikidata_best,wikidata,Q153312,Robert F. Kennedy Memorial Stadium,"former stadium in Washington, D.C.",38.89,-76.97194444444445,1.0,5.6,False,2,0
+V0342,Robert F. Kennedy Stadium,Washington,osm_reverse,osm-reverse,way/1525006157,,place=house,38.8897883,-76.9718823,0,,,2,0
+V0345,Universal Amphitheatre,Universal City,wikidata_best,wikidata,Q1010349,Gibson Amphitheatre,"former concert venue located in Los Angeles, California, United States of America",34.1382,-118.353,1.0,0.09,False,3,0
+V0345,Universal Amphitheatre,Universal City,osm_reverse,osm-reverse,node/4757145087,Flich's Emporium of Confiscated Goods,shop=gift,34.1378858,-118.3532845,0.0,,,3,0
+V0346,Grand Prix Racecourse,Watkins Glen,wikidata_best,wikidata,Q171449,Watkins Glen International,motorsport track in the United States,42.336944444444,-76.927222222222,0.667,6.58,False,1,0
+V0346,Grand Prix Racecourse,Watkins Glen,osm_best,osm,way/702671615,Watkins Glen International,leisure=sports_centre,42.3363805,-76.9250488,1.0,6.5,,1,0
+V0347,"William and Mary Hall, College Of William and Mary",Williamsburg,wikidata_best,wikidata,Q124381852,Ewell Hall (College of William & Mary),"building on the campus of the College of William & Mary, Virginia",37.27027777777778,-76.71,1.0,0.23,False,4,0
+V0347,"William and Mary Hall, College Of William and Mary",Williamsburg,osm_reverse,osm-reverse,way/41263694,Ewell Hall,building=university,37.2701808,-76.7100782,1.0,,,4,0
+V0348,Providence Civic Center,Providence,wikidata_best,wikidata,Q1266006,Amica Mutual Pavilion,"indoor arena in Providence, Rhode Island, U.S.",41.8236,-71.4183,1.0,0.46,False,1,1
+V0348,Providence Civic Center,Providence,osm_best,osm,way/121498412,Amica Mutual Pavilion,leisure=stadium,41.8236194,-71.4180896,1.0,0.44,,1,1
+V0349,Oklahoma City Fairgrounds Arena,Oklahoma City,wikidata_best,wikidata,Q2017347,Oklahoma State Fair Arena,"multi-purpose arena in Oklahoma City, Oklahoma",35.470604,-97.573438,0.667,5.17,False,1,0
+V0349,Oklahoma City Fairgrounds Arena,Oklahoma City,osm_reverse,osm-reverse,way/132545789,State Fair Arena,leisure=stadium,35.4705529,-97.5734907,0.0,,,1,0
+V0350,Omaha Civic Auditorium,Omaha,wikidata_best,wikidata,Q7089414,Omaha Civic Auditorium,"former multi-purpose hall and convention center in Omaha, Nebraska, United States",41.261667,-95.94,1.0,0.6,True,2,0
+V0350,Omaha Civic Auditorium,Omaha,osm_reverse,osm-reverse,way/693661195,19th & Capitol,amenity=parking,41.2611534,-95.940778,0.0,,,2,0
+V0351,Metropolitan Sports Center,Bloomington,wikidata_best,wikidata,Q3307175,Met Center,"demolished indoor arena in Bloomington, Minnesota, United States",44.858333333333,-93.24,1.0,4.99,True,2,0
+V0351,Metropolitan Sports Center,Bloomington,osm_reverse,osm-reverse,way/332488728,,amenity=parking,44.8589862,-93.2403294,0,,,2,0
+V0353,"McGaw Hall, Northwestern University",Evanston,wikidata_best,wikidata,Q309350,Northwestern University,"private university in Evanston, Illinois, U.S.",42.05645939999999,-87.67526699999999,0.6,2.1,False,2,1
+V0353,"McGaw Hall, Northwestern University",Evanston,osm_best,osm,relation/2105485,Northwestern University,amenity=university,42.0557157,-87.6752945,1.0,2.03,,2,1
+V0354,San Diego Sports Arena,San Diego,wikidata_best,wikidata,Q3106621,Pechanga Arena,"arena in San Diego, California, United States",32.755278,-117.212222,1.0,6.25,False,3,1
+V0354,San Diego Sports Arena,San Diego,osm_best,osm,way/121777136,Pechanga Arena,leisure=stadium,32.7553042,-117.2122696,1.0,6.26,,3,1
+V0355,Denver Coliseum,Denver,wikidata_best,wikidata,Q5259698,Denver Coliseum,indoor arena,39.7791279,-104.9707305,1.0,4.6,False,2,1
+V0355,Denver Coliseum,Denver,osm_best,osm,way/700608215,Denver Coliseum,building=commercial,39.7791138,-104.9705743,1.0,4.6,,2,1
+V0356,El Paso County Coliseum,El Paso,wikidata_best,wikidata,Q5351766,El Paso County Coliseum,"arena in El Paso, Texas",31.766389,-106.443056,1.0,4.23,False,1,1
+V0356,El Paso County Coliseum,El Paso,osm_best,osm,way/669873079,El Paso County Coliseum,leisure=stadium,31.7665258,-106.4431429,1.0,4.23,,1,1
+V0358,Cincinnati Gardens,Cincinnati,wikidata_best,wikidata,Q1092220,Cincinnati Gardens,"indoor arena located in Cincinnati, Ohio, USA; demolished March 2018",39.181111111111,-84.455277777778,1.0,7.88,True,2,1
+V0358,Cincinnati Gardens,Cincinnati,osm_best,osm,way/43541266,Cincinnati Gardens,historic=sports_centre,39.1810764,-84.4551412,1.0,7.88,,2,1
+V0359,Cleveland Convention Center,Cleveland,wikidata_best,wikidata,Q28114235,Huntington Convention Center of Cleveland,"convention center in Cleveland, Ohio, United States",41.503082,-81.696004,1.0,0.4,False,2,1
+V0359,Cleveland Convention Center,Cleveland,osm_best,osm,way/687157423,Huntington Convention Center of Cleveland,tourism=attraction,41.5032195,-81.6942895,1.0,0.42,,2,1
+V0360,"Cameron Indoor Stadium, Duke University",Durham,wikidata_best,wikidata,Q2934766,Cameron Indoor Stadium,indoor basketball arena at Duke University,35.997527777778,-78.942305555556,1.0,3.95,False,2,1
+V0360,"Cameron Indoor Stadium, Duke University",Durham,osm_best,osm,way/625303119,Cameron Indoor Stadium,leisure=pitch,35.9974496,-78.9422669,1.0,3.94,,2,1
+V0361,Charlotte Coliseum,Charlotte,wikidata_best,wikidata,Q4938627,Bojangles Coliseum,"arena in North Carolina, United States",35.205164,-80.795103,1.0,5.0,False,3,0
+V0361,Charlotte Coliseum,Charlotte,osm_best,osm,way/323383462,Bojangles Coliseum,building=stadium,35.2050177,-80.7951707,1.0,5.0,,3,0
+V0362,The Omni,Atlanta,wikidata_best,wikidata,Q1970067,Omni Coliseum,"Defunct multi-purpose arena in Atlanta, Georgia, United States",33.7575,-84.396666666667,1.0,1.24,False,1,1
+V0362,The Omni,Atlanta,osm_best,osm,way/561602031,Omni Hotel at The Battery,tourism=hotel,33.8893737,-84.4676616,1.0,17.26,,1,1
+V0363,Curtis Hixon Convention Hall,Tampa,wikidata_best,wikidata,Q5195766,Curtis Hixon Hall,"Multipurpose venue in Tampa, Florida",27.9492,-82.4619,0.875,0.39,False,2,0
+V0363,Curtis Hixon Convention Hall,Tampa,osm_reverse,osm-reverse,relation/12307377,,highway=pedestrian,27.9493961,-82.4614892,0,,,2,0
+V0364,Cow Palace,Daly City,wikidata_best,wikidata,Q604015,Cow Palace,"indoor arena located in Daly City, California, USA",37.706666666667,-122.41861111111,1.0,3.81,False,1,2
+V0364,Cow Palace,Daly City,osm_best,osm,way/24539226,Cow Palace,landuse=commercial,37.7061821,-122.4202102,1.0,3.67,,1,2
+V0365,"Mackay Stadium, University of Nevada",Reno,wikidata_best,wikidata,Q6588235,Mackay Stadium,"Outdoor athletic stadium in Reno, Nevada",39.546944,-119.8175,1.0,1.95,False,2,1
+V0365,"Mackay Stadium, University of Nevada",Reno,osm_best,osm,way/354410114,Mackay Stadium,leisure=stadium,39.5468915,-119.817398,1.0,1.94,,2,1
+V0367,"Hec S. Edmundson Pavilion, University of Washington",Seattle,wikidata_best,wikidata,Q4708490,Hec Edmundson Pavilion,"indoor arena in Seattle, Washington, United States",47.652,-122.302,1.0,5.57,False,1,1
+V0367,"Hec S. Edmundson Pavilion, University of Washington",Seattle,osm_best,osm,way/160544279,"Clarence S. ""Hec"" Edmundson Pavilion",leisure=stadium,47.6521785,-122.3021248,1.0,5.58,,1,1
+V0368,Oakland-Alameda County Coliseum Stadium,Oakland,wikidata_best,wikidata,Q1139021,Oakland Arena,"architectural structure in Oakland, California, USA",37.750277777778,-122.20305555556,0.889,8.46,False,3,1
+V0368,Oakland-Alameda County Coliseum Stadium,Oakland,osm_best,osm,way/23426664,Oakland-Alameda County Coliseum,leisure=stadium,37.7516333,-122.2004749,0.889,8.52,,3,1
+V0369,Freedom Hall,Louisville,wikidata_best,wikidata,Q842991,Freedom Hall,"indoor arena in Louisville, Kentucky",38.200294,-85.741886,1.0,6.19,False,1,3
+V0369,Freedom Hall,Louisville,osm_best,osm,node/6489208395,Freedom Hall Main Ticket Window,shop=ticket,38.1996184,-85.741011,1.0,6.28,,1,3
+V0370,Jai-Alai Fronton,Miami,wikidata_best,wikidata,Q17182494,Casino Miami Jai-Alai,multi purpose arena in Florida,25.807336111111,-80.256811111111,0.667,7.31,False,1,3
+V0370,Jai-Alai Fronton,Miami,osm_best,osm,way/396424953,Casino Miami,amenity=casino,25.8073186,-80.2572639,0.667,7.35,,1,3
+V0371,Roanoke Civic Center,Roanoke,wikidata_best,wikidata,Q7339778,Roanoke Civic Center,"building in Virginia, United States",37.2802,-79.9357,1.0,1.14,False,2,2
+V0371,Roanoke Civic Center,Roanoke,osm_best,osm,way/921148468,Spark by Hilton Roanoke Civic Center,tourism=hotel,37.2817352,-79.9405044,1.0,1.2,,2,2
+V0372,Capital Centre,Landover,wikidata_best,wikidata,Q3656844,Capital Centre,"demolished arena in Landover, Maryland",38.9025,-76.846944444444,1.0,5.55,True,1,0
+V0372,Capital Centre,Landover,osm_reverse,osm-reverse,way/1200931207,,amenity=parking,38.9021662,-76.8474312,0,,,1,0
+V0373,Civic Convention Hall Auditorium,Philadelphia,wikidata_best,wikidata,Q3378843,Philadelphia Convention Hall and Civic Center,indoor arena,39.9474,-75.195,1.0,2.73,False,1,0
+V0373,Civic Convention Hall Auditorium,Philadelphia,osm_reverse,osm-reverse,way/50033035,Children's Hospital of Philadelphia,amenity=hospital,39.9476976,-75.1949802,0.429,,,1,0
+V0374,Alexandra Palace,London,wikidata_best,wikidata,Q104055856,Alexandra Palace Way,"street in Alexandra Park, London Borough of Haringey",51.59037,-0.13351,1.0,9.12,False,7,1
+V0374,Alexandra Palace,London,osm_best,osm,way/4768526,Alexandra Palace,amenity=exhibition_centre,51.5943495,-0.1306402,1.0,9.55,,7,1
+V0375,Olympiahalle,Munich,wikidata_best,wikidata,Q48849,Olympiahalle,"Indoor multi-purpose arena in Munich, Bavaria, Germany",48.175,11.55,1.0,4.59,False,1,1
+V0375,Olympiahalle,Munich,osm_best,osm,way/303099272,Olympiahalle,amenity=events_centre,48.1748975,11.5500161,1.0,4.57,,1,1
+V0376,Parc des Expositions,Dijon,osm_best,osm,node/14099515712,Parc des Expositions et Congrès de Dijon,amenity=conference_centre,47.3297673,5.0543877,1.0,3.55,,0,1
+V0377,Palais des Sports,Paris,wikidata_best,wikidata,Q2234305,Palais des Sports,"indoor arena located in the 15th arrondissement of Paris, France",48.8325,2.28611111,1.0,5.14,False,2,1
+V0377,Palais des Sports,Paris,osm_best,osm,node/6424172986,Palais des Sports,amenity=bicycle_rental,48.8334608,2.2858724,1.0,5.11,,2,1
+V0378,Great American Music Hall,San Francisco,wikidata_best,wikidata,Q5598638,Great American Music Hall,San Francisco music venue,37.785,-122.419,1.0,1.12,False,1,1
+V0378,Great American Music Hall,San Francisco,osm_best,osm,way/260131753,Great American Music Hall,amenity=theatre,37.7847659,-122.4188356,1.0,1.09,,1,1
+V0379,Beacon Theatre,New York,wikidata_best,wikidata,Q264186,Beacon Theatre,"theater at 2124 Broadway, Manhattan",40.7805,-73.98108,1.0,7.66,False,1,1
+V0379,Beacon Theatre,New York,osm_best,osm,node/368052754,Beacon Theater,amenity=theatre,40.7804903,-73.9811314,1.0,7.65,,1,1
+V0380,Capitol Theatre,Passaic,wikidata_best,wikidata,Q5035942,Capitol Theatre,"former movie theater in Passaic, New Jersey, United States",40.8642,-74.1282,1.0,0.83,True,1,0
+V0380,Capitol Theatre,Passaic,osm_reverse,osm-reverse,way/584073760,,place=house,40.864325,-74.128187,0,,,1,0
+V0381,Tower Theater,Upper Darby,wikidata_best,wikidata,Q7829738,Tower Theater,"music venue and former movie theater in Upper Darby, Pennsylvania, United States",39.9612,-75.2589,1.0,3.86,False,1,1
+V0381,Tower Theater,Upper Darby,osm_best,osm,way/434649437,The Tower Theater,amenity=theatre,39.9607987,-75.2582095,1.0,3.83,,1,1
+V0382,Orpheum Theatre,San Francisco,wikidata_best,wikidata,Q7103971,Orpheum Theatre,"theater and former movie theater in San Francisco, California, United States",37.7791,-122.415,1.0,0.6,False,1,1
+V0382,Orpheum Theatre,San Francisco,osm_best,osm,node/11100318800,Orpheum Theatre,amenity=theatre,37.7791619,-122.4147347,1.0,0.63,,1,1
+V0383,Colt Park,Hartford,wikidata_best,wikidata,Q17510596,Colt Park,,41.7519,-72.6711,1.0,1.75,False,2,1
+V0383,Colt Park,Hartford,osm_best,osm,relation/16167228,Colt Park,leisure=park,41.7525001,-72.6688532,1.0,1.84,,2,1
+V0384,"Mershon Auditorium, Ohio State University",Columbus,osm_best,osm,way/154204611,Mershon Auditorium,amenity=theatre,40.0005152,-83.008963,1.0,4.46,,1,1
+V0385,Market Square Arena,Indianapolis,wikidata_best,wikidata,Q3294309,Market Square Arena,"former indoor stadium in Indianapolis, Indiana, USA",39.768333333333,-86.151944444444,1.0,0.52,False,1,0
+V0385,Market Square Arena,Indianapolis,osm_reverse,osm-reverse,node/9853805689,Whole Foods Market,shop=supermarket,39.7685741,-86.152032,0.429,,,1,0
+V0386,Riverfront Arena,Cincinnati,wikidata_best,wikidata,Q2790698,Heritage Bank Center,"multipurpose indoor arena in Cincinnati, Ohio, United States",39.097777777778,-84.504444444444,1.0,3.37,False,1,1
+V0386,Riverfront Arena,Cincinnati,osm_best,osm,way/25564082,Heritage Bank Center,leisure=stadium,39.0979262,-84.5044458,1.0,3.36,,1,1
+V0387,Cobo Arena,Detroit,wikidata_best,wikidata,Q95521351,Assault of Nancy Kerrigan,"assault in Detroit, Michigan on January 6, 1994",42.32638888888889,-83.04694444444445,1.0,0.57,False,2,0
+V0387,Cobo Arena,Detroit,osm_reverse,osm-reverse,node/5959928385,North American Car Of the Year,historic=memorial,42.3262906,-83.0478168,0.0,,,2,0
+V0388,Shrine Auditorium,Los Angeles,wikidata_best,wikidata,Q731437,Shrine Auditorium and Expo Hall,"large event venue in Los Angeles, California",34.02333333333333,-118.28166666666667,1.0,4.75,False,1,1
+V0388,Shrine Auditorium,Los Angeles,osm_best,osm,way/407613039,Shrine Auditorium,amenity=theatre,34.0234368,-118.2814016,1.0,4.73,,1,1
+V0389,The Palladium,New York,wikidata_best,wikidata,Q7127710,Palladium,"concert hall, later a nightclub, in New York City",40.7333,-73.9882,1.0,2.59,False,1,0
+V0389,The Palladium,New York,osm_best,osm,way/586442726,Palladium Hall,building=dormitory,40.7333091,-73.9884066,1.0,2.58,,1,0
+V0390,New Haven Coliseum Veterans Memorial Coliseum,New Haven,wikidata_best,wikidata,Q7008508,New Haven Coliseum,"New Haven, Connecticut",41.3025,-72.9255,0.75,0.67,False,1,0
+V0390,New Haven Coliseum Veterans Memorial Coliseum,New Haven,osm_reverse,osm-reverse,way/1160590729,Anthem at Square 10,building=apartments,41.3026582,-72.9252231,0.0,,,1,0
+V0391,"Barton Hall, Cornell University",Ithaca,wikidata_best,wikidata,Q4865629,Barton Hall,"historic field house on the campus of Cornell University, Ithaca, New York",42.446,-76.4808,1.0,1.43,False,2,1
+V0391,"Barton Hall, Cornell University",Ithaca,osm_best,osm,way/107457269,Barton Hall,building=university,42.4459365,-76.4807087,1.0,1.43,,2,1
+V0392,St. Louis Arena,St. Louis,wikidata_best,wikidata,Q3495282,St. Louis Arena,"former indoor multi-purpose arena in St. Louis, Missouri, US",38.629166666667,-90.282777777778,1.0,7.38,False,2,0
+V0392,St. Louis Arena,St. Louis,osm_reverse,osm-reverse,way/914565746,,amenity=fountain,38.6290389,-90.282898,0,,,2,0
+V0393,"University of Alabama, Memorial Coliseum",Tuscaloosa,wikidata_best,wikidata,Q7895034,University of Alabama School of Law,American public law school,33.2109,-87.5462,0.667,2.14,False,1,1
+V0393,"University of Alabama, Memorial Coliseum",Tuscaloosa,osm_best,osm,way/89748187,University of Alabama,amenity=university,33.2120822,-87.5396735,0.667,2.76,,1,1
+V0394,Fox Theatre,Atlanta,wikidata_best,wikidata,Q5477007,Fox Theatre Historic District,"historic district in Georgia, United States",33.7725,-84.385556,1.0,2.62,False,2,1
+V0394,Fox Theatre,Atlanta,osm_best,osm,way/208355446,Fox Theatre,amenity=theatre,33.7726429,-84.3855618,1.0,2.64,,2,1
+V0395,Lakeland Civic Center Arena,Lakeland,wikidata_best,wikidata,Q6478771,RP Funding Center,venue,28.041053,-81.963619,0.833,1.37,False,1,0
+V0395,Lakeland Civic Center Arena,Lakeland,osm_reverse,osm-reverse,way/375930187,The Lakeland Center,building=yes,28.0412953,-81.9631757,0.0,,,1,0
+V0396,Sportatorium,Pembroke Pines,wikidata_best,wikidata,Q5882939,Hollywood Sportatorium,"in Hollywood, Florida",26.009019,-80.375219,1.0,15.13,False,1,0
+V0396,Sportatorium,Pembroke Pines,osm_reverse,osm-reverse,way/164881280,Panther Run Elementary School,amenity=school,26.0113006,-80.3755454,0.0,,,1,0
+V0397,Mosque,Richmond,wikidata_best,wikidata,Q6484803,Altria Theater,"historic theater in Richmond, Virginia",37.5462,-77.4522,1.0,1.1,False,1,1
+V0397,Mosque,Richmond,osm_best,osm,way/229623395,Altria Theater,amenity=theatre,37.546203,-77.4521083,1.0,1.11,,1,1
+V0398,Hartford Civic Center,Hartford,wikidata_best,wikidata,Q1783634,PeoplesBank Arena,"arena and convention center in Hartford, Connecticut",41.7683,-72.6769,1.0,0.85,False,1,1
+V0398,Hartford Civic Center,Hartford,osm_best,osm,way/28824918,PeoplesBank Arena,building=stadium,41.7684583,-72.6770261,1.0,0.85,,1,1
+V0399,Great Western Forum,Inglewood,wikidata_best,wikidata,Q639129,Kia Forum,"multi-purpose indoor arena in Inglewood, California, United States",33.95821,-118.342,1.0,1.1,False,1,1
+V0399,Great Western Forum,Inglewood,osm_best,osm,way/26320999,Kia Forum,building=stadium,33.9582157,-118.341972,1.0,1.1,,1,1
+V0400,Raceway Park,Englishtown,wikidata_best,wikidata,Q7083538,Old Bridge Township Raceway Park,Auto racing facility in New Jersey,40.33632,-74.35057,1.0,4.38,False,1,1
+V0400,Raceway Park,Englishtown,osm_best,osm,way/40180907,Raceway Park,leisure=sports_centre,40.336322,-74.3507337,1.0,4.38,,1,1
+V0401,"Activity Center, Arizona State University",Tempe,wikidata_best,wikidata,Q770570,Desert Financial Arena,"14,000-seat multi-purpose arena in Tempe, Arizona, USA",33.4245,-111.931,1.0,2.29,False,1,1
+V0401,"Activity Center, Arizona State University",Tempe,osm_best,osm,way/28753079,Desert Financial Arena,leisure=stadium,33.4245079,-111.93101,1.0,2.29,,1,1
+V0402,"University Arena, University of New Mexico",Albuquerque,wikidata_best,wikidata,Q1190812,University of New Mexico,"public research university in Albuquerque, New Mexico, United States",35.08389,-106.61861,0.857,2.96,False,1,0
+V0402,"University Arena, University of New Mexico",Albuquerque,osm_best,osm,way/305072242,University of New Mexico,amenity=university,35.0866328,-106.6202094,1.0,2.82,,1,0
+V0403,McNichols Sports Arena,Denver,wikidata_best,wikidata,Q2081796,McNichols Sports Arena,demolished indoor arena,39.742777777778,-105.0225,1.0,3.26,True,1,0
+V0403,McNichols Sports Arena,Denver,osm_reverse,osm-reverse,way/545608103,"Mile High Stadium Parking Lot ""C VIP""",amenity=parking,39.74296,-105.0221956,0.0,,,1,0
+V0404,"Lloyd Noble Center, University of Oklahoma",Norman,wikidata_best,wikidata,Q6662666,Lloyd Noble Center,"arena in Norman, Oklahoma, US",35.1875,-97.44444444444444,1.0,3.93,False,1,1
+V0404,"Lloyd Noble Center, University of Oklahoma",Norman,osm_best,osm,way/162153700,Lloyd Noble Center,leisure=stadium,35.1870199,-97.444314,1.0,3.98,,1,1
+V0405,Manor Downs,Austin,wikidata_best,wikidata,Q6751316,Manor Downs,"horse racetrack in Texas, United States",30.3607,-97.5777,1.0,18.98,False,1,0
+V0405,Manor Downs,Austin,osm_reverse,osm-reverse,way/323729588,Manor Downs,highway=track,30.3601537,-97.5756832,1.0,,,1,0
+V0406,"Moody Coliseum, Southern Methodist University (SMU)",Dallas,wikidata_best,wikidata,Q9035055,Moody Coliseum,arena at Southern Methodist University,32.840431,-96.780659,1.0,6.83,False,3,1
+V0406,"Moody Coliseum, Southern Methodist University (SMU)",Dallas,osm_best,osm,way/26565948,Moody Coliseum,leisure=stadium,32.8403971,-96.7806817,1.0,6.82,,3,1
+V0407,"Assembly Center, Louisiana State University",Baton Rouge,osm_best,osm,way/133751599,Pete Maravich Assembly Center,leisure=stadium,30.4144753,-91.1844894,1.0,3.22,,0,2
+V0408,"Evans Field House, Northern Illinois University",DeKalb,wikidata_best,wikidata,Q5096104,Chick Evans Field House,"building in Illinois, United States",41.9355,-88.7723,1.0,1.93,False,2,1
+V0408,"Evans Field House, Northern Illinois University",DeKalb,osm_best,osm,way/194235263,Chick Evans Field House,building=yes,41.9356158,-88.7723163,1.0,1.94,,2,1
+V0409,"Assembly Hall, Indiana University",Bloomington,wikidata_best,wikidata,Q4808661,Simon Skjodt Assembly Hall,basketball arena at Indiana University Bloomington,39.180833,-86.522222,1.0,1.76,False,3,1
+V0409,"Assembly Hall, Indiana University",Bloomington,osm_best,osm,way/104956220,Simon Skjodt Assembly Hall,leisure=sports_centre,39.1808741,-86.5222591,1.0,1.76,,3,1
+V0410,"Field House, Seneca College",Toronto,wikidata_best,wikidata,Q7450279,Seneca Polytechnic,"public college in Toronto, Ontario, Canada",43.79395,-79.349047222222,0.667,15.88,False,1,0
+V0410,"Field House, Seneca College",Toronto,osm_best,osm,way/703666033,Seneca Polytechnic,amenity=college,43.7967304,-79.3493774,1.0,16.18,,1,0
+V0411,"Cotterell Gym, Colgate University",Hamilton,wikidata_best,wikidata,Q5175589,Cotterell Court,"arena at Colgate University in Hamilton, New York",42.815,-75.5428,0.75,1.34,False,2,0
+V0411,"Cotterell Gym, Colgate University",Hamilton,osm_reverse,osm-reverse,node/8805036536,,place=house,42.8153344,-75.542474,0,,,2,0
+V0412,Broome County Arena,Binghamton,wikidata_best,wikidata,Q990628,Broome County Veterans Memorial Arena,architectural structure,42.095556,-75.913056,1.0,0.53,False,1,0
+V0412,Broome County Arena,Binghamton,osm_reverse,osm-reverse,way/120750326,Visions Veterans Memorial Arena,leisure=stadium,42.0957335,-75.9131945,0.0,,,1,0
+V0413,Arlington Theatre,Santa Barbara,wikidata_best,wikidata,Q4792404,Arlington Theatre,"movie theater in Santa Barbara, California, United States",34.4179,-119.697,1.0,0.34,False,1,1
+V0413,Arlington Theatre,Santa Barbara,osm_best,osm,way/54676718,Arlington Theatre,amenity=cinema,34.4242051,-119.7069644,1.0,0.89,,1,1
+V0414,Bakersfield Civic Auditorium,Bakersfield,osm_best,osm,node/368171657,Bakersfield Civic Auditorium,amenity=theatre,35.3724587,-119.0128789,1.0,0.54,,0,1
+V0415,Stockton Civic Auditorium,Stockton,wikidata_best,wikidata,Q7618237,Stockton Memorial Civic Auditorium,"multi-purpose hall in Stockton, California, United States",37.9578,-121.293,1.0,0.19,False,2,1
+V0415,Stockton Civic Auditorium,Stockton,osm_best,osm,way/184266425,Stockton Memorial Civic Auditorium,amenity=theatre,37.9578794,-121.2933098,1.0,0.22,,2,1
+V0416,Uptown Theatre,Chicago,wikidata_best,wikidata,Q7899457,Uptown Theatre,"former movie theater, theater and music venue in Chicago, Illinois",41.969639,-87.659917,1.0,13.32,False,2,2
+V0416,Uptown Theatre,Chicago,osm_best,osm,node/368069220,Uptown Theatre,amenity=theatre,41.9694501,-87.6605129,1.0,13.31,,2,2
+V0417,Milwaukee Auditorium,Milwaukee,wikidata_best,wikidata,Q6861840,Miller High Life Theatre,"theater in Milwaukee, Wisconsin",43.0418,-87.9174,1.0,0.94,False,3,1
+V0417,Milwaukee Auditorium,Milwaukee,osm_best,osm,way/53256283,Miller High Life Theatre,amenity=theatre,43.0422794,-87.9181594,1.0,1.02,,3,1
+V0418,"Uni-Dome, University of Northern Iowa",Cedar Falls,wikidata_best,wikidata,Q7865270,UNI-Dome,"stadium in Iowa, USA",42.5156,-92.4673,1.0,2.24,False,1,1
+V0418,"Uni-Dome, University of Northern Iowa",Cedar Falls,osm_best,osm,way/200169856,UNI-Dome,leisure=stadium,42.5156866,-92.4672611,1.0,2.23,,1,1
+V0420,"Cassell Coliseum, Virginia Tech",Blacksburg,wikidata_best,wikidata,Q5049290,Cassell Coliseum,indoor arena at Virginia Tech,37.222222,-80.418889,1.0,0.93,False,2,1
+V0420,"Cassell Coliseum, Virginia Tech",Blacksburg,osm_best,osm,relation/2422983,Cassell Coliseum,leisure=stadium,37.222507,-80.4189121,1.0,0.9,,2,1
+V0422,"Rupp Arena, University of Kentucky",Lexington,wikidata_best,wikidata,Q842965,Rupp Arena,"indoor arena in Lexington, Kentucky",38.049444444444,-84.502777777778,1.0,7.1,False,1,2
+V0422,"Rupp Arena, University of Kentucky",Lexington,osm_best,osm,way/311672565,Rupp Arena,leisure=stadium,38.0494124,-84.5023586,1.0,7.09,,1,2
+V0423,Nashville Municipal Auditorium,Nashville,wikidata_best,wikidata,Q6966981,Nashville Municipal Auditorium,"Sports and concert venue in Nashville, Tennessee",36.167580555556,-86.782244444444,1.0,0.27,False,2,1
+V0423,Nashville Municipal Auditorium,Nashville,osm_best,osm,way/249147627,Nashville Municipal Auditorium,amenity=theatre,36.1673832,-86.7821984,1.0,0.26,,2,1
+V0424,"Horton Field House, Illinois State University",Normal,osm_best,osm,relation/13670653,Horton Field House,leisure=sports_centre,40.5122061,-88.9982035,1.0,0.68,,0,1
+V0425,"Thompson Arena, Dartmouth College",Hanover,wikidata_best,wikidata,Q65044199,Davis Rink,"an indoor ice rink in Hanover, New Hampshire.",43.7010167,-72.2814949,1.0,0.66,False,3,1
+V0425,"Thompson Arena, Dartmouth College",Hanover,osm_best,osm,way/48465832,Thompson Arena,leisure=ice_rink,43.7010426,-72.2801947,1.0,0.76,,3,1
+V0426,"Patrick Gymnasium, University of Vermont",Burlington,wikidata_best,wikidata,Q7146623,Patrick Gym,"arena in Burlington, Vermont; Home of the Vermont Catamounts",44.4703,-73.1947,1.0,1.51,False,1,1
+V0426,"Patrick Gymnasium, University of Vermont",Burlington,osm_best,osm,way/235381083,Patrick Gymnasium,leisure=fitness_centre,44.4700892,-73.1947872,1.0,1.51,,1,1
+V0428,"Autzen Stadium, University of Oregon",Eugene,wikidata_best,wikidata,Q2873102,Autzen Stadium,"stadium in Oregon, USA",44.058333333333,-123.06861111111,1.0,1.61,False,1,1
+V0428,"Autzen Stadium, University of Oregon",Eugene,osm_best,osm,way/1021825978,Autzen Stadium,leisure=stadium,44.0582178,-123.0684379,1.0,1.62,,1,1
+V0429,Arrowhead Stadium,Kansas City,wikidata_best,wikidata,Q544553,Arrowhead Stadium,home venue of the Kansas City Chiefs,39.048888888889,-94.483888888889,1.0,9.94,False,1,1
+V0429,Arrowhead Stadium,Kansas City,osm_best,osm,way/65960012,Arrowhead Stadium,leisure=stadium,39.0489358,-94.4839993,1.0,9.93,,1,1
+V0430,Red Rocks Amphitheatre,Morrison,wikidata_best,wikidata,Q2182648,Red Rocks Amphitheatre,"concert venue near Morrison, Colorado, United States of America",39.665277777778,-105.20583333333,1.0,1.81,False,1,1
+V0430,Red Rocks Amphitheatre,Morrison,osm_best,osm,way/229359697,Red Rocks Amphitheatre,amenity=theatre,39.6653917,-105.2057171,1.0,1.81,,1,1
+V0431,Giants Stadium,East Rutherford,wikidata_best,wikidata,Q375365,Giants Stadium,"former stadium located in East Rutherford, New Jersey, U.S.",40.813726,-74.074433,1.0,2.95,False,1,0
+V0431,Giants Stadium,East Rutherford,osm_reverse,osm-reverse,way/180559973,,leisure=pitch,40.8135279,-74.0743623,0,,,1,0
+V0433,NBC Studios,New York,osm_best,osm,node/6052834698,NBC Studios,tourism=attraction,40.7591424,-73.9796681,1.0,5.46,,0,1
+V0434,Boutwell Auditorium,Birmingham,wikidata_best,wikidata,Q4950473,Boutwell Memorial Auditorium,"multi-purpose hall in Birmingham, Alabama, United States",33.5216,-86.811,1.0,0.8,False,1,1
+V0434,Boutwell Auditorium,Birmingham,osm_best,osm,way/54778069,Boutwell Auditorium,amenity=theatre,33.5217981,-86.811186,1.0,0.82,,1,1
+V0435,Mississippi Coliseum,Jackson,wikidata_best,wikidata,Q6879095,Mississippi Coliseum,"Jackson, Mississippi",32.3001,-90.1721,1.0,1.2,False,1,1
+V0435,Mississippi Coliseum,Jackson,osm_best,osm,way/30458218,Mississippi Coliseum,leisure=stadium,32.3001616,-90.1720282,1.0,1.21,,1,1
+V0436,The Summit,Houston,wikidata_best,wikidata,Q2435324,Lakewood Church Central Campus,"former sports arena and current megachurch in Houston, Texas",29.730277777778,-95.435,1.0,7.84,False,1,0
+V0436,The Summit,Houston,osm_best,osm,way/118780514,Lakewood Church Central Campus,amenity=place_of_worship,29.7303601,-95.434718,1.0,7.81,,1,0
+V0437,Dallas Convention Center Arena,Dallas,wikidata_best,wikidata,Q2893229,Dallas Convention Center Arena,,32.7748,-96.7985,1.0,1.19,False,2,0
+V0437,Dallas Convention Center Arena,Dallas,osm_reverse,osm-reverse,relation/1479857,Kay Bailey Hutchinson Convention Center,amenity=events_centre,32.7739782,-96.8017506,0.0,,,2,0
+V0438,Madison Square Garden,New York,wikidata_best,wikidata,Q9026714,Madison Square Garden,"(1890-1926) defunct arena in Manhattan, New York City",40.742778,-73.985556,1.0,3.61,False,6,1
+V0438,Madison Square Garden,New York,osm_best,osm,way/138141251,Madison Square Garden,leisure=stadium,40.7505129,-73.9935159,1.0,4.16,,6,1
+V0439,Shea's Buffalo Theater,Buffalo,wikidata_best,wikidata,Q7492114,Shea's Performing Arts Center,"theater in Buffalo, New York, United States",42.891389,-78.873611,1.0,0.67,False,3,1
+V0439,Shea's Buffalo Theater,Buffalo,osm_best,osm,way/119487733,Shea's Buffalo Theater,amenity=theatre,42.8918573,-78.8731925,1.0,0.73,,3,1
+V0440,Masonic Temple,Detroit,wikidata_best,wikidata,Q1907270,Detroit Masonic Temple,"masonic building in Detroit, Michigan",42.341419,-83.060156,1.0,1.62,False,1,2
+V0440,Masonic Temple,Detroit,osm_best,osm,way/68995397,Detroit Masonic Temple,building=yes,42.3417465,-83.0600967,1.0,1.65,,1,2
+V0441,Tulsa Fairgrounds Pavilion,Tulsa,wikidata_best,wikidata,Q5421499,Expo Square Pavilion,multi-purpose arena,36.1367,-95.9328,1.0,5.72,False,2,0
+V0441,Tulsa Fairgrounds Pavilion,Tulsa,osm_best,osm,way/252794644,Expo Square Pavilion,building=pavilion,36.1369167,-95.9329267,1.0,5.7,,2,0
+V0442,"SIU Arena, Southern Illinois University",Carbondale,wikidata_best,wikidata,Q7390519,Banterra Center,"arena in Illinois, United States",37.7083,-89.2186,1.0,2.12,False,1,1
+V0442,"SIU Arena, Southern Illinois University",Carbondale,osm_best,osm,way/179913365,Banterra Center,leisure=stadium,37.7082751,-89.2187176,1.0,2.12,,1,1
+V0443,Oakland-Alameda County Coliseum Arena,Oakland,wikidata_best,wikidata,Q1139021,Oakland Arena,"architectural structure in Oakland, California, USA",37.750277777778,-122.20305555556,1.0,8.46,False,3,3
+V0443,Oakland-Alameda County Coliseum Arena,Oakland,osm_best,osm,way/23426633,Oakland Arena,leisure=stadium,37.7502734,-122.2029323,0.444,8.47,,3,3
+V0444,"Spartan Stadium, San Jose State University",San Jose,wikidata_best,wikidata,Q2165358,CEFCU Stadium,stadium at San Jose State University,37.319722222222,-121.86833333333,1.0,3.21,False,2,1
+V0444,"Spartan Stadium, San Jose State University",San Jose,osm_best,osm,way/28462717,CEFCU Stadium,leisure=stadium,37.3196895,-121.8683139,1.0,3.22,,2,1
+V0445,Hampton Coliseum,Hampton,wikidata_best,wikidata,Q5646168,Hampton Coliseum,"multi-purpose hall in Hamptron, Virginia, United States",37.0347,-76.3813,1.0,3.25,False,2,1
+V0445,Hampton Coliseum,Hampton,osm_best,osm,way/388598106,Hampton Coliseum,amenity=events_centre,37.0347001,-76.3813675,1.0,3.25,,2,1
+V0447,"Recreation Hall, Pennsylvania State University",University Park,osm_best,osm,relation/362636,Rec Hall,building=university,40.795443,-77.8686329,1.0,1.26,,0,1
+V0448,Billerica Forum,North Billerica,wikidata_best,wikidata,Q5089956,Chelmsford Forum,"building in Massachusetts, United States",42.5888,-71.3078,0.5,2.0,False,1,1
+V0448,Billerica Forum,North Billerica,osm_best,osm,way/212095890,Chelmsford Forum,leisure=ice_rink,42.5888408,-71.3078044,0.5,2.0,,1,1
+V0449,"Alumni Stadium, University of Massachusetts",Amherst,wikidata_best,wikidata,Q6588293,Warren McGuirk Alumni Stadium,"venue in Amherst, Massachusetts",42.3773,-72.536,1.0,1.82,False,2,1
+V0449,"Alumni Stadium, University of Massachusetts",Amherst,osm_best,osm,way/182055816,Warren P. McGuirk Alumni Stadium,leisure=stadium,42.3772646,-72.5360241,1.0,1.82,,2,1
+V0450,Cumberland County Civic Center,Portland,wikidata_best,wikidata,Q145530,Cumberland County Civic Center,architectural structure,43.655556,-70.259167,1.0,0.2,False,1,1
+V0450,Cumberland County Civic Center,Portland,osm_best,osm,way/368084276,Cross Insurance Arena,leisure=arena,43.6555281,-70.2593331,1.0,0.21,,1,1
+V0451,Portland International Raceway,Portland,wikidata_best,wikidata,Q2662150,Portland International Raceway,motorsport track in the United States,45.596944,-122.695833,1.0,8.31,False,4,1
+V0451,Portland International Raceway,Portland,osm_best,osm,relation/21054682,Portland International Raceway,leisure=sports_centre,45.5965509,-122.6965718,1.0,8.28,,4,1
+V0452,Glens Falls Civic Center,Glens Falls,wikidata_best,wikidata,Q1531160,Cool Insuring Arena,"multi-purpose arena located in downtown Glens Falls, New York, USA",43.308169,-73.641782,1.0,0.23,False,1,0
+V0452,Glens Falls Civic Center,Glens Falls,osm_best,osm,node/11822867551,SeatGeek Box Office at Cool Insuring Arena,shop=ticket,43.3084158,-73.6421076,1.0,0.2,,1,0
+V0453,Holleder Memorial Stadium,Rochester,wikidata_best,wikidata,Q5881204,Holleder Memorial Stadium,"park in New York, United States of America, United States of America",43.193,-77.657,1.0,5.42,False,1,0
+V0453,Holleder Memorial Stadium,Rochester,osm_reverse,osm-reverse,node/8785936453,,place=house,43.1937093,-77.6569147,0,,,1,0
+V0454,Augusta Civic Center,Augusta,wikidata_best,wikidata,Q14715172,Augusta Civic Center,multi purpose arena in Maine,44.3425,-69.79888888888888,1.0,3.87,False,1,2
+V0454,Augusta Civic Center,Augusta,osm_best,osm,way/408674880,Augusta Civic Center,amenity=events_venue,44.3425925,-69.7988986,1.0,3.88,,1,2
+V0455,Cape Cod Coliseum,South Yarmouth,wikidata_best,wikidata,Q5034679,Cape Cod Coliseum,"arena in South Yarmouth, Massachusetts, US",41.69,-70.1962,1.0,2.75,False,1,1
+V0455,Cape Cod Coliseum,South Yarmouth,osm_best,osm,node/367781392,Cape Cod Coliseum,leisure=stadium,41.6903884,-70.1911306,1.0,2.68,,1,1
+V0456,"Crisler Arena, University of Michigan",Ann Arbor,wikidata_best,wikidata,Q3091213,Crisler Center,basketball arena at the University of Michigan,42.265037,-83.746768,1.0,1.47,False,3,0
+V0456,"Crisler Arena, University of Michigan",Ann Arbor,osm_best,osm,way/128634617,Crisler Center,leisure=stadium,42.2650414,-83.7466711,1.0,1.47,,3,0
+V0457,Indiana Convention Center,Indianapolis,wikidata_best,wikidata,Q6023120,Indiana Convention Center,convention center in Indiana,39.7653,-86.1625,1.0,0.51,False,1,1
+V0457,Indiana Convention Center,Indianapolis,osm_best,osm,relation/9680937,Indiana Convention Center,amenity=conference_centre,39.7636517,-86.1640106,1.0,0.73,,1,1
+V0458,Greensboro Coliseum,Greensboro,wikidata_best,wikidata,Q842952,Greensboro Coliseum Complex,"arena in North Carolina, United States",36.059722222222,-79.825555555556,1.0,3.34,False,1,0
+V0458,Greensboro Coliseum,Greensboro,osm_reverse,osm-reverse,node/367910967,,place=house,36.0598579,-79.8258655,0,,,1,0
+V0459,Des Moines Civic Center,Des Moines,wikidata_best,wikidata,Q5124292,Civic Center of Greater Des Moines,"performing arts center in Des Moines, Iowa, United States",41.5874,-93.6204,1.0,1.74,False,1,1
+V0459,Des Moines Civic Center,Des Moines,osm_best,osm,way/37355818,Civic Center of Greater Des Moines,amenity=theatre,41.5871908,-93.620488,1.0,1.76,,1,1
+V0460,Compton Terrace,Tempe,wikidata_best,wikidata,Q16959044,Compton Terrace,"former venue in Phoenix, Arizona",33.447012,-111.957577,1.0,5.74,False,1,0
+V0460,Compton Terrace,Tempe,osm_reverse,osm-reverse,way/136668843,,amenity=parking,33.4468816,-111.9582929,0,,,1,0
+V0461,Spokane Coliseum,Spokane,wikidata_best,wikidata,Q14713903,Spokane Coliseum,"indoor arena in Spokane, Washington",47.66642,-117.421562,1.0,0.94,False,2,0
+V0461,Spokane Coliseum,Spokane,osm_reverse,osm-reverse,node/12675152342,,amenity=bicycle_parking,47.6663876,-117.421698,0,,,2,0
+V0462,West High Auditorium,Anchorage,wikidata_best,wikidata,Q7984309,West Anchorage High School,"high school in Alaska, United States",61.2006,-149.916,0.8,2.12,False,1,0
+V0462,West High Auditorium,Anchorage,osm_best,osm,relation/6684557,West Anchorage High School,amenity=school,61.2000266,-149.9174611,1.0,2.21,,1,0
+V0463,Music Hall (Municipal Auditorium),Kansas City,wikidata_best,wikidata,Q14704450,Municipal Auditorium,"multi-purpose hall in Kansas City, Missouri",39.0984,-94.5864,1.0,0.69,False,1,1
+V0463,Music Hall (Municipal Auditorium),Kansas City,osm_best,osm,node/5336083455,Music Hall,amenity=theatre,39.0985136,-94.5867058,1.0,0.71,,1,1
+V0464,Alpine Valley Music Theatre,East Troy,wikidata_best,wikidata,Q1265153,Alpine Valley Music Theatre,amphitheatre,42.73777777777778,-88.4336111111111,1.0,5.77,False,1,0
+V0464,Alpine Valley Music Theatre,East Troy,osm_reverse,osm-reverse,way/758644689,Alpine Valley Resort,leisure=golf_course,42.7381877,-88.429212,0.75,,,1,0
+V0465,Grand Center,Grand Rapids,wikidata_best,wikidata,Q5244146,DeVos Place,"convention center in Grand Rapids, Michigan",42.9693,-85.6734,1.0,0.79,False,2,5
+V0465,Grand Center,Grand Rapids,osm_best,osm,way/162810278,GRCC Applied Technology Center,building=university,42.9659487,-85.663915,1.0,0.45,,2,5
+V0466,Pine Knob Music Theatre,Clarkston,wikidata_best,wikidata,Q5206234,Pine Knob Music Theatre,"open-air theater in Independence Township, Michigan",42.74527777777778,-83.3725,1.0,3.93,False,1,1
+V0466,Pine Knob Music Theatre,Clarkston,osm_best,osm,way/278384485,Pine Knob Music Theatre,amenity=theatre,42.7450652,-83.3723229,1.0,3.93,,1,1
+V0467,Maine State Fairgrounds,Lewiston,wikidata_best,wikidata,Q2713328,Topsham,"town in Maine, United States",43.92472222222222,-69.9636111111111,0.6,28.01,False,1,0
+V0467,Maine State Fairgrounds,Lewiston,osm_reverse,osm-reverse,node/7270631688,,building=detached,43.9246245,-69.9637415,0,,,1,0
+V0468,Warfield Theatre,San Francisco,wikidata_best,wikidata,Q7773549,The Warfield,"music venue, former theater and movie theater, in San Francisco, California",37.7827,-122.41,1.0,1.2,False,1,1
+V0468,Warfield Theatre,San Francisco,osm_best,osm,way/206723692,Warfield Theatre,amenity=theatre,37.7826223,-122.4103381,1.0,1.17,,1,1
+V0469,Saenger Performing Arts Center,New Orleans,wikidata_best,wikidata,Q7398302,Saenger Theatre,"theater in New Orleans, Louisiana, United States",29.955797,-90.072844,0.5,0.25,False,1,0
+V0469,Saenger Performing Arts Center,New Orleans,osm_best,osm,way/367725783,Saenger Theatre,amenity=theatre,29.9563933,-90.0725759,1.0,0.31,,1,0
+V0470,Radio City Music Hall,New York,wikidata_best,wikidata,Q753437,Radio City Music Hall,"concert hall and music venue in New York City, United States",40.759722,-73.979167,1.0,5.54,False,1,1
+V0470,Radio City Music Hall,New York,osm_best,osm,way/266170808,Radio City Music Hall,amenity=theatre,40.7598116,-73.9792791,1.0,5.54,,1,1
+V0471,"Florida Gymnasium, University of Florida",Gainesville,wikidata_best,wikidata,Q5461434,Florida Gymnasium,,29.648889,-82.347222,1.0,2.19,False,3,1
+V0471,"Florida Gymnasium, University of Florida",Gainesville,osm_best,osm,way/45719891,Florida Gym,building=university,29.6493436,-82.3472722,1.0,2.18,,3,1
+V0473,"Cole Field House, University of Maryland",College Park,wikidata_best,wikidata,Q5142641,Jones-Hill House,collegiate sports training complex and former basketball arena at the University of Maryland,38.9879,-76.9467,1.0,1.17,False,1,0
+V0473,"Cole Field House, University of Maryland",College Park,osm_best,osm,way/23502754,Jones-Hill House,building=yes,38.9881854,-76.9468943,1.0,1.2,,1,0
+V0474,Rainbow Theatre,London,wikidata_best,wikidata,Q3288732,Rainbow Theatre,"former cinema and music venue in London, England, later used as a church",51.5623,-0.108346,1.0,6.1,False,1,0
+V0474,Rainbow Theatre,London,osm_reverse,osm-reverse,way/210322343,Isledon Road,highway=trunk,51.562029,-0.1080769,0.0,,,1,0
+V0475,Grugahalle,Essen,wikidata_best,wikidata,Q176751,Grugahalle,"multi-purpose hall in Essen, Germany",51.431,6.99767,1.0,3.02,False,1,1
+V0475,Grugahalle,Essen,osm_best,osm,way/25702418,Grugahalle,amenity=events_centre,51.4311176,6.997577,1.0,3.01,,1,1
+V0476,"Athletic Center, Rutgers University",Piscataway,wikidata_best,wikidata,Q499451,Rutgers University,"multi-campus public research university in New Jersey, United States",40.501666666667,-74.448055555556,0.6,4.15,False,2,0
+V0476,"Athletic Center, Rutgers University",Piscataway,osm_reverse,osm-reverse,way/441863926,Rutgers Academic Building - West Wing,building=university,40.5018426,-74.4483467,0.75,,,2,0
+V0477,Zoo Amphitheatre,Oklahoma City,wikidata_best,wikidata,Q7082160,Oklahoma City Zoo and Botanical Garden,"zoo and botanical garden in Oklahoma City, Oklahoma",35.5212,-97.4724,0.75,7.17,False,1,1
+V0477,Zoo Amphitheatre,Oklahoma City,osm_best,osm,way/248853664,The Zoo Amphitheatre,amenity=theatre,35.5178392,-97.4746583,1.0,6.75,,1,1
+V0478,Seattle Center Memorial Coliseum,Seattle,wikidata_best,wikidata,Q7972232,Seattle Convention Center,convention center in Seattle,47.6119,-122.331,0.667,0.64,False,2,0
+V0478,Seattle Center Memorial Coliseum,Seattle,osm_best,osm,node/10593034789,Seattle Convention Center Arch at 705 Pike,amenity=conference_centre,47.6113891,-122.3325491,1.0,0.58,,2,0
+V0479,Aladdin Theater,Las Vegas,wikidata_best,wikidata,Q7119284,PH Live,"theater in Las Vegas, Nevada, USA",36.109866,-115.17015,1.0,7.82,False,3,0
+V0479,Aladdin Theater,Las Vegas,osm_reverse,osm-reverse,node/13724259560,3D Crystal 4u,shop=gift,36.1099125,-115.170574,0.0,,,3,0
+V0480,"Stabler Arena, Lehigh University",Bethlehem,wikidata_best,wikidata,Q7595785,Stabler Arena,"sports center at Lehigh University, Bethlehem, Pennsylvania",40.585277777777776,-75.3575,1.0,4.65,False,1,1
+V0480,"Stabler Arena, Lehigh University",Bethlehem,osm_best,osm,way/26647415,Stabler Arena,building=stadium,40.5852915,-75.3573986,1.0,4.65,,1,1
+V0481,Playhouse Theatre,Edinburgh,wikidata_best,wikidata,Q5338244,Edinburgh Playhouse,"theatre and music venue in Edinburgh, Scotland, a former cinema",55.9568,-3.18484,0.75,0.9,False,1,1
+V0481,Playhouse Theatre,Edinburgh,osm_best,osm,way/320954869,Edinburgh Playhouse,amenity=theatre,55.9567684,-3.1849837,0.75,0.89,,1,1
+V0482,Forum Theatre,Copenhagen,wikidata_best,wikidata,Q2879779,Forum Copenhagen,indoor arena,55.681087,12.552963,0.75,0.97,False,1,0
+V0482,Forum Theatre,Copenhagen,osm_best,osm,way/25421853,Forum,building=commercial,55.6812917,12.5524508,1.0,1.01,,1,0
+V0485,Melk Weg,Amsterdam,wikidata_best,wikidata,Q60481,Melkweg,music venue and cultural center in Amsterdam,52.364778,4.881336,1.0,1.17,False,3,1
+V0485,Melk Weg,Amsterdam,osm_best,osm,way/267565714,Melkweg,amenity=theatre,52.3647777,4.8810734,1.0,1.18,,3,1
+V0486,Hippodrome de Pantin,Paris,wikidata_best,wikidata,Q692642,Hippodrome de Pantin,former circus and concert venue in Paris,48.894,2.393,1.0,5.55,False,1,0
+V0486,Hippodrome de Pantin,Paris,osm_reverse,osm-reverse,way/63971432,Le Zénith,amenity=theatre,48.8942078,2.3931778,0.0,,,1,0
+V0487,Palau dels Esports de Barcelona,Barcelona,wikidata_best,wikidata,Q4889424,Palau dels Esports de Barcelona,"building in Barcelona Province, Spain",41.37163333,2.15521944,1.0,1.93,False,4,0
+V0487,Palau dels Esports de Barcelona,Barcelona,osm_reverse,osm-reverse,node/8030026838,Segons Jocs Mediterranis - Lleida,highway=bus_stop,41.3712693,2.1553536,0.0,,,4,0
+V0488,Hara Arena,Dayton,wikidata_best,wikidata,Q5653501,Hara Arena,"multi-purpose arena in Ohio, United States",39.8211,-84.2561,1.0,8.84,False,1,0
+V0488,Hara Arena,Dayton,osm_reverse,osm-reverse,way/929497543,Shiloh Springs Road,highway=secondary,39.819798,-84.256059,0.0,,,1,0
+V0489,Rosemont Horizon,Rosemont,wikidata_best,wikidata,Q1336027,Allstate Arena,"arena in Rosemont, Illinois, USA",42.0053,-87.8878,1.0,1.14,False,1,0
+V0489,Rosemont Horizon,Rosemont,osm_best,osm,way/33837716,Allstate Arena,leisure=stadium,42.0052767,-87.8877714,1.0,1.14,,1,0
+V0491,"Fiesta Hall, San Mateo County Fairgrounds",San Mateo,wikidata_best,wikidata,Q7414896,San Mateo-Foster City School District,school district in California,37.55,-122.308,0.5,2.12,False,1,1
+V0491,"Fiesta Hall, San Mateo County Fairgrounds",San Mateo,osm_best,osm,way/93685831,Fiesta Hall,building=yes,37.5461174,-122.3020468,1.0,2.79,,1,1
+V0492,Centennial Coliseum,Reno,wikidata_best,wikidata,Q7313367,Reno-Sparks Convention Center,convention center in Nevada,39.4857,-119.791,1.0,5.26,False,1,0
+V0492,Centennial Coliseum,Reno,osm_best,osm,way/34614781,Reno-Sparks Convention Center,amenity=exhibition_centre,39.4855432,-119.7912686,1.0,5.27,,1,0
+V0493,"Recreation Hall, UC Davis",Davis,wikidata_best,wikidata,Q7756394,University Credit Union Center,"multi-purpose arena on the campus of the University of California, Davis",38.541859,-121.759629,1.0,1.7,False,1,0
+V0493,"Recreation Hall, UC Davis",Davis,osm_best,osm,way/25229170,University Credit Union Center,leisure=sports_centre,38.5416786,-121.7596452,1.0,1.7,,1,0
+V0494,Scope,Norfolk,wikidata_best,wikidata,Q1131230,Norfolk Scope,"multi-purpose hall complex in Norfolk, Virginia, United States",36.8533,-76.2867,1.0,0.73,False,1,1
+V0494,Scope,Norfolk,osm_best,osm,way/407402676,Scope Arena,leisure=sports_centre,36.853259,-76.2868936,1.0,0.73,,1,1
+V0495,Moscone Convention Center,San Francisco,wikidata_best,wikidata,Q1752484,Moscone Center,"convention and exhibition complex in San Francisco, California, USA",37.7842,-122.402,1.0,1.85,False,1,3
+V0495,Moscone Convention Center,San Francisco,osm_best,osm,way/426708093,George R Moscone Convention Center,amenity=conference_centre,37.7843988,-122.4005843,1.0,1.96,,1,3
+V0496,Ventura County Fairgrounds,Ventura,wikidata_best,wikidata,Q49574315,Ventura County Fairgrounds,park in the United States of America,34.275,-119.30361111111,1.0,1.03,False,5,1
+V0496,Ventura County Fairgrounds,Ventura,osm_best,osm,relation/19175949,Ventura County Fairgrounds,leisure=park,34.2756169,-119.3022499,1.0,0.89,,5,1
+V0497,Starlight Theatre,Kansas City,wikidata_best,wikidata,Q14704492,Starlight Theatre,"outdoor theater in Kansas City, Missouri",39.00745,-94.53282,1.0,11.0,False,1,1
+V0497,Starlight Theatre,Kansas City,osm_best,osm,way/496249332,Starlight Theatre,amenity=theatre,39.0075805,-94.5328099,1.0,10.98,,1,1
+V0498,Oregon Country Fairgrounds,Veneta,wikidata_best,wikidata,Q3355809,Oregon Country Fair,"annual event in Veneta, Oregon",44.055688888889,-123.37291944444,0.857,1.92,False,1,0
+V0498,Oregon Country Fairgrounds,Veneta,osm_best,osm,way/1124289901,Oregon Country Fair,landuse=recreation_ground,44.057196,-123.3706617,1.0,1.84,,1,0
+V0499,Glen Helen Regional Park,Devore,wikidata_best,wikidata,Q7414785,Glen Helen Amphitheater,"65,000-capacity amphitheater located in the hills of Glen Helen Regional Park in San Bernardino, California, United States",34.204472222222,-117.40233333333,0.6,1.33,False,1,1
+V0499,Glen Helen Regional Park,Devore,osm_best,osm,way/481618407,Glen Helen Regional Park,leisure=park,34.2088253,-117.4062493,1.0,0.95,,1,1
+V0501,"University Hall, University of Virginia",Charlottesville,wikidata_best,wikidata,Q213439,University of Virginia,"public university in Charlottesville, Virginia",38.035555555555554,-78.50333333333333,0.833,2.44,False,2,1
+V0501,"University Hall, University of Virginia",Charlottesville,osm_best,osm,relation/9390079,Alumni Hall - University of Virginia,building=university,38.038206,-78.5081822,1.0,2.93,,2,1
+V0502,"Carrier Dome, Syracuse University",Syracuse,wikidata_best,wikidata,Q2739617,JMA Wireless Dome,"domed stadium at Syracuse University, New York",43.036111111111,-76.136388888889,1.0,1.61,False,3,1
+V0502,"Carrier Dome, Syracuse University",Syracuse,osm_best,osm,way/97100885,JMA Wireless Dome,leisure=stadium,43.0362837,-76.1363603,1.0,1.59,,3,1
+V0503,"Frost Amphitheatre, Stanford University",Palo Alto,osm_best,osm,way/26250717,Frost Amphitheatre,amenity=theatre,37.4306612,-122.1659566,1.0,2.38,,0,1
+V0504,Downs of Santa Fe,Santa Fe,wikidata_best,wikidata,Q17060379,The Downs at Santa Fe,"horse racing facility near Santa Fe, New Mexico",35.58883333,-106.07447222,1.0,16.48,False,1,0
+V0504,Downs of Santa Fe,Santa Fe,osm_reverse,osm-reverse,way/14596671,,highway=residential,35.5894629,-106.076052,0,,,1,0
+V0506,Irvine Meadows Amphitheatre,Irvine,wikidata_best,wikidata,Q7921446,Irvine Meadows Amphitheatre,"former open-air concert venue in Irvine, California, United States of America",33.6375,-117.75,1.0,7.64,True,1,0
+V0506,Irvine Meadows Amphitheatre,Irvine,osm_reverse,osm-reverse,way/429016423,San Diego Creek Trail,highway=cycleway,33.6387741,-117.7494422,0.0,,,1,0
+V0507,"Coliseum, West Virginia University",Morgantown,wikidata_best,wikidata,Q115376,West Virginia University,"public university in Morgantown, West Virginia, United States",39.63582,-79.95453,0.875,0.71,False,1,0
+V0507,"Coliseum, West Virginia University",Morgantown,osm_best,osm,relation/15630375,West Virginia University,amenity=university,39.6348398,-79.9542095,1.0,0.61,,1,0
+V0508,Meadowlands Arena,East Rutherford,wikidata_best,wikidata,Q538218,Meadowlands Arena,architectural structure,40.811666666667,-74.0675,1.0,3.52,False,4,1
+V0508,Meadowlands Arena,East Rutherford,osm_best,osm,way/959819314,Meadowlands Arena,leisure=stadium,40.8116021,-74.0675967,1.0,3.52,,4,1
+V0509,"Alfond Arena, University of Maine",Orono,wikidata_best,wikidata,Q4721945,Alfond Arena,"Ice hockey arena in Orono, Maine, U.S.",44.904539,-68.673617,1.0,2.39,False,3,2
+V0509,"Alfond Arena, University of Maine",Orono,osm_best,osm,way/143617158,Alfond Sports Arena,building=stadium,44.9043328,-68.6734305,1.0,2.36,,3,2
+V0510,Saratoga Performing Arts Center,Saratoga Springs,wikidata_best,wikidata,Q7423369,Saratoga Performing Arts Center,"theatre in Saratoga Springs, New York, United States",43.0553,-73.8058,1.0,3.54,False,2,3
+V0510,Saratoga Performing Arts Center,Saratoga Springs,osm_best,osm,way/1222371754,Saratoga Performing Arts Center,amenity=arts_centre,43.05426,-73.8063329,1.0,3.66,,2,3
+V0511,Merriweather Post Pavilion,Columbia,wikidata_best,wikidata,Q3306612,Merriweather Post Pavilion,outdoor concert venue,39.209329,-76.862952,1.0,4.0,False,1,1
+V0511,Merriweather Post Pavilion,Columbia,osm_best,osm,way/146407104,Merriweather Post Pavilion,amenity=arts_centre,39.2088352,-76.8625061,1.0,4.03,,1,1
+V0512,City Island,Harrisburg,wikidata_best,wikidata,Q5123247,City Island,"island in the Susquehanna River in Harrisburg, Pennsylvania, United States",40.2551,-76.888,1.0,2.09,False,1,0
+V0512,City Island,Harrisburg,osm_reverse,osm-reverse,way/252705910,National Hall Of Fame Drive,highway=service,40.2550997,-76.8879997,0.0,,,1,0
+V0513,Poplar Creek Music Theatre,Hoffman Estates,wikidata_best,wikidata,Q7229392,Poplar Creek Music Theater,"concert venue in Illinois, USA",42.0687,-88.1972,1.0,10.11,False,1,0
+V0513,Poplar Creek Music Theatre,Hoffman Estates,osm_reverse,osm-reverse,way/1092511214,Forbs Avenue,highway=residential,42.0686276,-88.1973441,0.0,,,1,0
+V0514,"Silva Concert Hall, Hult Center For The Performing Arts",Eugene,wikidata_best,wikidata,Q14708927,Hult Center for the Performing Arts,"performing arts center in Eugene, Oregon, United States",44.0525,-123.093,0.643,0.5,False,1,0
+V0514,"Silva Concert Hall, Hult Center For The Performing Arts",Eugene,osm_best,osm,way/412267069,Hult Center for the Performing Arts,building=yes,44.0526859,-123.0931975,1.0,0.52,,1,0
+V0515,Boise State University Pavilion,Boise,wikidata_best,wikidata,Q4938475,Boise greenbelt,"urban trail system in Boise, Idaho, U.S",43.6124,-116.216,0.5,1.02,False,1,0
+V0515,Boise State University Pavilion,Boise,osm_reverse,osm-reverse,way/225081774,Boise River Greenbelt,highway=cycleway,43.6123713,-116.2160099,1.0,,,1,0
+V0517,Nevada County Fairgrounds,Grass Valley,wikidata_best,wikidata,Q49531066,Nevada County Fairgrounds,park in the United States of America,39.206944444444,-121.07805555556,1.0,1.99,False,1,1
+V0517,Nevada County Fairgrounds,Grass Valley,osm_best,osm,way/751124347,Nevada County Fairgrounds,leisure=park,39.2062548,-121.0797122,1.0,2.15,,1,1
+V0518,Santa Cruz County Fairgrounds,Watsonville,wikidata_best,wikidata,Q16899767,Santa Cruz County Fairgrounds,,36.951307,-121.735949,1.0,4.93,False,1,1
+V0518,Santa Cruz County Fairgrounds,Watsonville,osm_best,osm,way/282390769,Santa Cruz County Fairgrounds,landuse=recreation_ground,36.9515923,-121.7355769,1.0,4.97,,1,1
+V0519,Richmond Coliseum,Richmond,wikidata_best,wikidata,Q4394998,Richmond Coliseum,"arena in Richmond, Virginia, United States",37.5447,-77.4345,1.0,2.48,False,2,1
+V0519,Richmond Coliseum,Richmond,osm_best,osm,way/321367756,The Richmond Coliseum,building=yes,37.5446366,-77.4344429,1.0,2.49,,2,1
+V0520,Olympic Center,Lake Placid,wikidata_best,wikidata,Q22137273,Olympic Center,"sports complex in Lake Placid, New York",44.2832,-73.9856,1.0,0.49,False,5,1
+V0520,Olympic Center,Lake Placid,osm_best,osm,way/108641379,Olympic Center,leisure=sports_centre,44.2836556,-73.9853014,1.0,0.52,,5,1
+V0521,Centrum,Worcester,wikidata_best,wikidata,Q912283,DCU Center,"arena and convention in Worcester, Massachusetts",42.265,-71.798889,1.0,0.39,False,1,1
+V0521,Centrum,Worcester,osm_best,osm,relation/13812385,DCU Center,leisure=stadium,42.2654897,-71.7988026,1.0,0.43,,1,1
+V0522,Marin Veterans Memorial Auditorium,San Rafael,wikidata_best,wikidata,Q1150950,Marin County Civic Center,"building in California, designed by F.L.Wright",37.9975,-122.53027777777778,0.5,2.67,False,1,1
+V0522,Marin Veterans Memorial Auditorium,San Rafael,osm_best,osm,way/48675204,Marin Veterans' Memorial Auditorium,amenity=theatre,38.0023822,-122.5335691,1.0,3.22,,1,1
+V0523,San Francisco Civic Auditorium,San Francisco,wikidata_best,wikidata,Q4909197,Bill Graham Civic Auditorium,"multi-purpose arena in San Francisco, California, USA",37.7785,-122.417,1.0,0.45,False,3,1
+V0523,San Francisco Civic Auditorium,San Francisco,osm_best,osm,way/25759141,Bill Graham Civic Auditorium,amenity=theatre,37.7780501,-122.4173077,1.0,0.39,,3,1
+V0524,Niagra Falls Convention Center,Niagara Falls,wikidata_best,wikidata,Q7023678,Niagara Falls Convention and Civic Center,"former multi-purpose venue in Niagara Falls, New York",43.086,-79.057,1.0,0.95,False,2,1
+V0524,Niagra Falls Convention Center,Niagara Falls,osm_best,osm,way/393292762,Niagara Falls Convention Center,amenity=conference_centre,43.085735,-79.0604616,1.0,1.02,,2,1
+V0525,Cal Expo Amphitheatre,Sacramento,wikidata_best,wikidata,Q17182433,Heart Health Park,"association football stadium in Sacramento, California",38.5911,-121.438,0.8,5.02,False,1,0
+V0525,Cal Expo Amphitheatre,Sacramento,osm_best,osm,way/305787387,Heart Health Park,leisure=pitch,38.5913512,-121.4380099,1.0,5.02,,1,0
+V0526,Kingswood Music Theatre,Maple,wikidata_best,wikidata,Q14875242,Kingswood Music Theatre,"15,000-seat amphitheatre at Canada's Wonderland in Vaughan, Ontario, Canada",43.8396,-79.5393,1.0,2.18,False,1,1
+V0526,Kingswood Music Theatre,Maple,osm_best,osm,way/189872020,Kingswood Music Theatre,amenity=theatre,43.8393973,-79.5393025,1.0,2.2,,1,1
+V0527,Blossom Music Center,Cuyahoga Falls,wikidata_best,wikidata,Q4928440,Blossom Music Center,"outdoor amphitheatre in Cuyahoga Falls, Ohio",41.1913,-81.5607,1.0,9.02,False,1,1
+V0527,Blossom Music Center,Cuyahoga Falls,osm_best,osm,way/86578574,Blossom Music Center,amenity=arts_centre,41.1912205,-81.5606779,1.0,9.01,,1,1
+V0528,Indianapolis Sports Center,Indianapolis,wikidata_best,wikidata,Q6023935,Indianapolis Tennis Center,"former tennis stadium in Indianapolis, Indiana, U.S",39.77,-86.1724,1.0,1.24,False,4,0
+V0528,Indianapolis Sports Center,Indianapolis,osm_reverse,osm-reverse,relation/21386893,Indiana University Indianapolis,amenity=university,39.7744829,-86.1765471,0.429,,,4,0
+V0529,Five Seasons Center,Cedar Rapids,wikidata_best,wikidata,Q7863111,Alliant Energy PowerHouse,"multi-purpose arena in Cedar Rapids, Iowa, United States",41.9802,-91.6674,1.0,3.67,False,1,0
+V0529,Five Seasons Center,Cedar Rapids,osm_best,osm,way/185161674,Alliant Energy PowerHouse,leisure=stadium,41.9802456,-91.6675161,1.0,3.68,,1,0
+V0530,Henry J. Kaiser Convention Center,Oakland,osm_best,osm,way/23593180,Henry J. Kaiser Center for the Arts,amenity=arts_centre,37.7975777,-122.2615697,1.0,1.11,,1,1
+V0531,Riverbend Music Center,Cincinnati,wikidata_best,wikidata,Q10363114,Riverbend Music Center,outdoor amphitheater,39.0521,-84.4187,1.0,11.74,False,1,1
+V0531,Riverbend Music Center,Cincinnati,osm_best,osm,way/37094033,Riverbend Music Center,building=roof,39.0519365,-84.4188631,1.0,11.74,,1,1
+V0532,Hershey Park Stadium,Hershey,wikidata_best,wikidata,Q3107826,Hersheypark,"theme park in Hershey, Pennsylvania, United States",40.288055555556,-76.656944444444,0.8,0.62,False,3,0
+V0532,Hershey Park Stadium,Hershey,osm_best,osm,relation/19325315,Hersheypark,tourism=theme_park,40.2883986,-76.6619309,1.0,1.03,,3,0
+V0533,Boreal Ridge Ski Resort,Donner Summit,wikidata_best,wikidata,Q14684041,Sugar Bowl Ski Resort,"Ski area near Donner Pass, CA",39.3044,-120.336,0.5,5.49,False,2,0
+V0533,Boreal Ridge Ski Resort,Donner Summit,osm_reverse,osm-reverse,way/577600999,,place=house,39.304466,-120.335532,0,,,2,0
+V0534,Southern Star Amphitheater,Houston,wikidata_best,wikidata,Q17062101,Southern Star Amphitheater,closed amphitheatre,29.6755,-95.4074,1.0,10.65,False,1,0
+V0534,Southern Star Amphitheater,Houston,osm_reverse,osm-reverse,way/775142748,Astroworld,amenity=parking,29.6742369,-95.408355,0.0,,,1,0
+V0535,"Devore Field, Southwestern College",Chula Vista,wikidata_best,wikidata,Q7571404,Southwestern College,"community college in Chula Vista, California, United States",32.6403,-116.997,0.6,8.16,False,1,0
+V0535,"Devore Field, Southwestern College",Chula Vista,osm_best,osm,way/44500616,Southwestern College,amenity=university,32.6399476,-116.9980493,1.0,8.07,,1,0
+V0536,"Sun Dome, University of South Florida",Tampa,wikidata_best,wikidata,Q7866414,Yuengling Center,"arena in Tampa, Florida",28.059236,-82.406472,1.0,13.43,False,1,1
+V0536,"Sun Dome, University of South Florida",Tampa,osm_best,osm,way/436806216,Yuengling Center,leisure=stadium,28.0592444,-82.4066241,1.0,13.42,,1,1
+V0537,"Carolina Coliseum Arena, Univ. of S. Carolina",Columbia,wikidata_best,wikidata,Q5044798,Carolina Coliseum,"arena in Columbia, South Carolina",33.993611,-81.0325,0.8,0.82,False,1,0
+V0537,"Carolina Coliseum Arena, Univ. of S. Carolina",Columbia,osm_best,osm,way/329014176,Carolina Coliseum,building=university,33.9936254,-81.0330961,1.0,0.8,,1,0
+V0538,Hubert H. Humphrey Metrodome,Minneapolis,wikidata_best,wikidata,Q1072186,Hubert H. Humphrey Metrodome,"former stadium in Minneapolis, Minnesota",44.973888888889,-93.258055555556,1.0,0.82,False,1,0
+V0538,Hubert H. Humphrey Metrodome,Minneapolis,osm_reverse,osm-reverse,way/743461508,US Bank Stadium,leisure=stadium,44.9736154,-93.2574663,0.0,,,1,0
+V0539,"Rubber Bowl, University of Akron",Akron,wikidata_best,wikidata,Q7375798,Rubber Bowl,"former stadium in Akron, Ohio",41.0394,-81.4561,1.0,7.05,False,2,1
+V0539,"Rubber Bowl, University of Akron",Akron,osm_best,osm,node/13237769433,Former Akron Rubber Bowl Site,historic=ruins,41.0394205,-81.4561285,1.0,7.04,,2,1
+V0540,Rich Stadium,Buffalo,wikidata_best,wikidata,Q1475645,Ralph Wilson Stadium,"stadium in Orchard Park, NY",42.773611111111,-78.786944444444,1.0,14.6,False,1,1
+V0540,Rich Stadium,Buffalo,osm_best,osm,way/136787550,Robert Rich Senior All High Stadium,leisure=pitch,42.943023,-78.831002,1.0,7.38,,1,1
+V0541,"UIC Pavilion, University of Illinois, Chicago",Chicago,wikidata_best,wikidata,Q3547208,Credit Union 1 Arena,multi-purpose arena,41.8747,-87.6561,1.0,2.79,False,1,1
+V0541,"UIC Pavilion, University of Illinois, Chicago",Chicago,osm_best,osm,way/205221992,Credit Union 1 Arena,leisure=stadium,41.8746993,-87.6561358,1.0,2.79,,1,1
+V0542,Laguna Seca Raceway,Salinas,wikidata_best,wikidata,Q1423481,WeatherTech Raceway Laguna Seca,motorsport track in the United States,36.584722222222,-121.75277777778,1.0,13.5,False,1,0
+V0542,Laguna Seca Raceway,Salinas,osm_reverse,osm-reverse,way/41229940,WeatherTech Raceway Laguna Seca,leisure=sports_centre,36.5844132,-121.7533871,1.0,,,1,0
+V0543,Silver Stadium,Rochester,wikidata_best,wikidata,Q7516362,Silver Stadium,park in the United States of America,43.18755,-77.61099,1.0,3.66,False,1,2
+V0543,Silver Stadium,Rochester,osm_best,osm,node/10899902412,Home Plate (Silver Stadium),historic=monument,43.1875721,-77.6113524,1.0,3.66,,1,2
+V0544,Sullivan Stadium,Foxboro,wikidata_best,wikidata,Q339850,Foxboro Stadium,"American football and soccer stadium in Foxborough, Massachusetts, United States",42.0927,-71.267441666667,1.0,3.44,False,1,0
+V0544,Sullivan Stadium,Foxboro,osm_reverse,osm-reverse,node/11264710221,Wormtown Brewery - Foxborough Taproom,craft=brewery,42.0926488,-71.2675317,0.0,,,1,0
+V0545,John F. Kennedy Stadium,Philadelphia,wikidata_best,wikidata,Q2390739,John F. Kennedy Stadium,formerly an open-air stadium in Philadelphia,39.9014,-75.1719,1.0,5.71,False,2,0
+V0545,John F. Kennedy Stadium,Philadelphia,osm_reverse,osm-reverse,relation/20144168,Philadelphia Wings Lacrosse Floor,leisure=pitch,39.9011936,-75.171952,0.0,,,2,0
+V0546,Anaheim Stadium,Anaheim,wikidata_best,wikidata,Q531897,Angel Stadium of Anaheim,"baseball stadium in Anaheim, California, United States",33.800277777778,-117.88277777778,1.0,4.87,False,2,1
+V0546,Anaheim Stadium,Anaheim,osm_best,osm,way/23973377,Angel Stadium of Anaheim,leisure=stadium,33.8002599,-117.8817426,1.0,4.93,,2,1
+V0547,Town Park,Telluride,osm_best,osm,way/230253280,Town Park,leisure=park,37.9341937,-107.8058925,1.0,0.67,,0,1
+V0550,Shoreline Amphitheatre,Mountain View,wikidata_best,wikidata,Q7501435,Shoreline Amphitheatre,"concert venue in Mountain View, California, United States of America",37.42669,-122.08074,1.0,4.53,False,2,1
+V0550,Shoreline Amphitheatre,Mountain View,osm_best,osm,way/23630706,Shoreline Amphitheatre,amenity=theatre,37.4268616,-122.0806072,1.0,4.55,,2,1
+V0551,Joe Louis Arena,Detroit,wikidata_best,wikidata,Q168579,Joe Louis Arena,"arena located in Detroit, Michigan",42.325277777778,-83.051388888889,1.0,0.83,False,2,0
+V0551,Joe Louis Arena,Detroit,osm_reverse,osm-reverse,way/1422517487,2nd Avenue,highway=unclassified,42.3255125,-83.0510809,0.0,,,2,0
+V0553,Oxford Plains Speedway,Oxford,wikidata_best,wikidata,Q925630,Oxford Plains Speedway,"3/8 mile racetrack in Oxford, Maine, USA",44.153805555556,-70.484569444444,1.0,2.55,False,1,0
+V0553,Oxford Plains Speedway,Oxford,osm_reverse,osm-reverse,way/395173456,Oxford Plains Speedway,highway=raceway,44.1537974,-70.4845299,1.0,,,1,0
+V0554,Tacoma Dome,Tacoma,wikidata_best,wikidata,Q7673991,Tacoma Dome Station,"Amtrak and Sounder station in Tacoma, Washington",47.2396,-122.427,1.0,1.97,False,2,1
+V0554,Tacoma Dome,Tacoma,osm_best,osm,way/32660308,Tacoma Dome,leisure=stadium,47.2368872,-122.4269522,1.0,2.21,,2,1
+V0555,Miami Arena,Miami,wikidata_best,wikidata,Q1857422,Miami Arena,"arena in Florida, United States",25.780833333333,-80.195555555556,1.0,0.75,True,2,1
+V0555,Miami Arena,Miami,osm_best,osm,way/25312625,Kaseya Center,leisure=stadium,25.7813595,-80.1879435,1.0,0.97,,2,1
+V0556,Bayfront Center Arena,St. Petersburg,wikidata_best,wikidata,Q4874520,Bayfront Center,"arena in Florida, United States",27.76638889,-82.63194444,0.8,4.68,False,1,0
+V0556,Bayfront Center Arena,St. Petersburg,osm_reverse,osm-reverse,way/52427317,,amenity=parking,27.7659939,-82.6327774,0,,,1,0
+V0557,"Kiefer Lakefront Arena, University of New Orleans",New Orleans,wikidata_best,wikidata,Q6478725,Lakefront Arena,"multi-purpose arena in New Orleans, Louisiana",30.03,-90.050556,1.0,8.7,False,1,1
+V0557,"Kiefer Lakefront Arena, University of New Orleans",New Orleans,osm_best,osm,way/326406507,Senator Nat G. Kiefer University of New Orleans Lakefront Arena,leisure=stadium,30.030105,-90.0505067,1.0,8.72,,1,1
+V0558,Reunion Arena,Dallas,wikidata_best,wikidata,Q1859962,Reunion Arena,"demolished indoor arena in Dallas, Texas",32.772777777778,-96.808055555556,1.0,1.15,True,1,0
+V0558,Reunion Arena,Dallas,osm_reverse,osm-reverse,way/9969024,,place=house,32.7733732,-96.8081602,0,,,1,0
+V0559,Mecca,Milwaukee,wikidata_best,wikidata,Q1142808,UW–Milwaukee Panther Arena,architectural structure,43.042222222222,-87.916944444444,1.0,0.93,False,1,2
+V0559,Mecca,Milwaukee,osm_best,osm,way/53256305,UW-Milwaukee Panther Arena,leisure=stadium,43.0422882,-87.916952,1.0,0.93,,1,2
+V0560,Deer Creek Music Center,Noblesville,wikidata_best,wikidata,Q6421127,Ruoff Music Center,"amphitheater in Noblesville, Indiana",40.0052,-85.9311,1.0,7.98,False,1,0
+V0560,Deer Creek Music Center,Noblesville,osm_best,osm,way/741340912,Ruoff Home Mortgage Music Center,amenity=theatre,40.0044065,-85.9284362,1.0,8.22,,1,0
+V0561,Copps Coliseum,Hamilton,wikidata_best,wikidata,Q1131541,TD Coliseum,"sports and entertainment arena in Hamilton, Ontario",43.259166666667,-79.8725,1.0,2.11,False,1,1
+V0561,Copps Coliseum,Hamilton,osm_best,osm,way/166293307,TD Coliseum,leisure=stadium,43.2590945,-79.8721959,1.0,2.08,,1,1
+V0562,Knickerbocker Arena,Albany,wikidata_best,wikidata,Q1143334,MVP Arena,"Indoor arena located in Albany, New York",42.648611,-73.754722,1.0,0.46,False,1,1
+V0562,Knickerbocker Arena,Albany,osm_best,osm,way/88968221,MVP Arena,leisure=stadium,42.6486276,-73.754719,1.0,0.46,,1,1
+V0564,Sandstone Amphitheater,Bonner Springs,wikidata_best,wikidata,Q7416948,Sandstone Amphitheater,"open-air amphitheater in Bonner Springs, Kansas",39.1138,-94.8767,1.0,6.04,False,1,1
+V0564,Sandstone Amphitheater,Bonner Springs,osm_best,osm,way/568690320,Azura Ampitheater,amenity=theatre,39.1138158,-94.8773837,1.0,6.04,,1,1
+V0565,Cardinal Stadium,Louisville,wikidata_best,wikidata,Q3362725,L&N Federal Credit Union Stadium,stadium at the University of Louisville,38.205833333333,-85.758888888889,1.0,5.38,False,2,1
+V0565,Cardinal Stadium,Louisville,osm_best,osm,way/663916139,L&N Federal Credit Union Stadium,leisure=stadium,38.2060161,-85.7587734,1.0,5.36,,2,1
+V0566,Three Rivers Stadium,Pittsburgh,wikidata_best,wikidata,Q1189339,Three Rivers Stadium,"stadium in Pittsburgh, Pennsylvania, US",40.446666666667,-80.012777777778,1.0,1.58,False,1,0
+V0566,Three Rivers Stadium,Pittsburgh,osm_reverse,osm-reverse,way/210654310,,amenity=parking,40.44602,-80.013404,0,,,1,0
+V0567,"Carter-Finley Stadium, North Carolina State University",Raleigh,wikidata_best,wikidata,Q945172,Carter–Finley Stadium,"stadium in Raleigh, North Carolina, USA",35.800833333333,-78.719444444444,1.0,7.96,False,2,1
+V0567,"Carter-Finley Stadium, North Carolina State University",Raleigh,osm_best,osm,way/33077391,Carter-Finley Stadium,leisure=stadium,35.8008464,-78.7196045,1.0,7.97,,2,1
+V0568,World Music Theatre,Tinley Park,wikidata_best,wikidata,Q5453333,Credit Union 1 Amphitheatre,"concert venue in Chicago, Illinois, United States of America",41.544033333333,-87.775986111111,1.0,3.34,False,1,0
+V0568,World Music Theatre,Tinley Park,osm_reverse,osm-reverse,way/74975522,Credit Union 1,amenity=theatre,41.5440192,-87.7754081,0.875,,,1,0
+V0569,Richfield Coliseum,Richfield,wikidata_best,wikidata,Q2982682,Coliseum at Richfield,"building in Ohio, United States",41.245277777778,-81.593888888889,1.0,3.75,True,1,1
+V0569,Richfield Coliseum,Richfield,osm_best,osm,way/86576113,Nature Conservation Area - Former site of Coliseum at Richfield,landuse=meadow,41.2481643,-81.5950353,1.0,3.73,,1,1
+V0570,Johanneshov Isstadion,Stockholm,wikidata_best,wikidata,Q304362,Hovet,"indoor ice hockey venue in Stockholm, Sweden",59.294861111111,18.081944444444,1.0,3.91,False,2,0
+V0570,Johanneshov Isstadion,Stockholm,osm_best,osm,way/112501537,Hovet,leisure=stadium,59.2949275,18.0818829,1.0,3.9,,2,0
+V0571,Internationales Congress Centrum,Berlin,wikidata_best,wikidata,Q820164,Internationales Congress Centrum Berlin,"architectural structure in Berlin, Germany",52.5044,13.2806,1.0,9.07,False,1,1
+V0571,Internationales Congress Centrum,Berlin,osm_best,osm,way/4706588,Internationales Congress Centrum Berlin,building=conference_centre,52.5041863,13.2804204,1.0,9.09,,1,1
+V0572,Festhalle,Frankfurt,wikidata_best,wikidata,Q822563,Festhalle/Messe,underground light rail station in Frankfurt,50.111944,8.655,1.0,2.12,False,2,1
+V0572,Festhalle,Frankfurt,osm_best,osm,way/1390237893,Festhalle,building=exhibition_hall,50.1118463,8.6508513,1.0,2.41,,2,1
+V0573,Sporthalle,Hamburg,wikidata_best,wikidata,Q875318,Alsterdorfer Sporthalle,architectural structure,53.60277778,10.00194444,1.0,5.82,False,1,5
+V0573,Sporthalle,Hamburg,osm_best,osm,way/33769387,Sporthalle Hamburg,leisure=sports_centre,53.6027248,10.0020622,1.0,5.81,,1,5
+V0574,Zénith Paris,Paris,wikidata_best,wikidata,Q247566,Zénith Paris,"multi-purpose indoor arena in Paris, France",48.89416667,2.39333333,1.0,5.58,False,2,1
+V0574,Zénith Paris,Paris,osm_best,osm,way/63971432,Le Zénith,amenity=theatre,48.8942078,2.3931778,1.0,5.58,,2,1
+V0575,Wembley Arena,London,wikidata_best,wikidata,Q815571,Wembley Arena,"indoor arena adjacent to Wembley Stadium in Wembley, London",51.558081,-0.282773,1.0,12.18,False,1,1
+V0575,Wembley Arena,London,osm_best,osm,relation/12935232,OVO Arena Wembley,amenity=arena,51.5579996,-0.2827922,1.0,12.18,,1,1
+V0576,Orlando Arena,Orlando,wikidata_best,wikidata,Q481794,Amway Arena,"former indoor arena in Orlando, Florida",28.548888888889,-81.386666666667,1.0,1.38,True,3,0
+V0576,Orlando Arena,Orlando,osm_reverse,osm-reverse,node/13008494801,,amenity=bicycle_parking,28.5486461,-81.3868608,0,,,3,0
+V0577,Sam Boyd Silver Bowl,Las Vegas,wikidata_best,wikidata,Q3470457,Sam Boyd Stadium,football stadium,36.086388888889,-115.01666666667,1.0,14.64,False,1,1
+V0577,Sam Boyd Silver Bowl,Las Vegas,osm_best,osm,way/133899849,Sam Boyd Stadium,leisure=stadium,36.0862687,-115.0167365,1.0,14.64,,1,1
+V0578,Los Angeles Memorial Coliseum,Los Angeles,wikidata_best,wikidata,Q849784,Los Angeles Memorial Coliseum,"stadium in Los Angeles, California, USA",34.014167,-118.287778,1.0,5.87,False,2,1
+V0578,Los Angeles Memorial Coliseum,Los Angeles,osm_best,osm,way/443675312,Los Angeles Memorial Coliseum,leisure=stadium,34.0139159,-118.2877996,1.0,5.89,,2,1
+V0579,Soldier Field,Chicago,wikidata_best,wikidata,Q1132413,Soldier Field,"Football stadium in Chicago, Illinois, United States",41.8625,-87.616666666667,1.0,3.09,False,1,2
+V0579,Soldier Field,Chicago,osm_best,osm,relation/16699535,Soldier Field,building=stadium,41.8623356,-87.6176477,1.0,3.01,,1,2
+V0580,Mile High Stadium,Denver,wikidata_best,wikidata,Q1046135,Empower Field at Mile High,home venue of the Denver Broncos,39.743888888889,-105.02,1.0,3.06,False,2,1
+V0580,Mile High Stadium,Denver,osm_best,osm,relation/4423254,Empower Field at Mile High,leisure=stadium,39.743952,-105.0192228,0.8,3.0,,2,1
+V0581,The Palace,Auburn Hills,wikidata_best,wikidata,Q1327633,The Palace of Auburn Hills,architectural structure,42.696944444444,-83.245555555556,1.0,1.4,False,1,0
+V0581,The Palace,Auburn Hills,osm_reverse,osm-reverse,way/8685106,,highway=construction,42.6964753,-83.2446322,0,,,1,0
+V0582,Star Lake Amphitheater,Burgettstown,wikidata_best,wikidata,Q5453451,The Pavilion at Star Lake,"outdoor amphitheater in Burgettstown, Pennsylvania",40.4201,-80.434,1.0,5.49,False,1,0
+V0582,Star Lake Amphitheater,Burgettstown,osm_best,osm,way/224704823,The Pavilion at Star Lake,amenity=arts_centre,40.41959,-80.4336303,1.0,5.42,,1,0
+V0583,"Dean E. Smith Center, Unversity of North Carolina",Chapel Hill,wikidata_best,wikidata,Q3020664,Dean Smith Center,"multi-purpose arena in Chapel Hill, North Carolina, used primarily as the home for the University of North Carolina at Chapel Hill Tar Heels men's basketball team",35.899722,-79.043889,0.7,1.85,False,2,1
+V0583,"Dean E. Smith Center, Unversity of North Carolina",Chapel Hill,osm_best,osm,way/44345694,Dean E. Smith Student Activities Center,leisure=stadium,35.8994837,-79.0438119,1.0,1.87,,2,1
+V0584,Los Angeles Memorial Sports Arena,Los Angeles,wikidata_best,wikidata,Q1571403,Los Angeles Memorial Sports Arena,"former indoor arena in Los Angeles, California, US",34.013055555556,-118.28444444444,1.0,5.75,False,1,0
+V0584,Los Angeles Memorial Sports Arena,Los Angeles,osm_reverse,osm-reverse,way/1136555448,BMO Stadium,leisure=stadium,34.012814,-118.2840892,0.0,,,1,0
+V0585,Blockbuster Desert Sky Pavilion,Phoenix,wikidata_best,wikidata,Q5264017,Desert Sky Pavilion,"Music venue in Phoenix, Arizona",33.4718,-112.233,1.0,14.97,False,1,0
+V0585,Blockbuster Desert Sky Pavilion,Phoenix,osm_reverse,osm-reverse,way/130284747,Talking Stick Resort Amphitheater,amenity=theatre,33.4715227,-112.2328666,0.0,,,1,0
+V0586,Seattle Center Memorial Stadium,Seattle,wikidata_best,wikidata,Q7972232,Seattle Convention Center,convention center in Seattle,47.6119,-122.331,0.667,0.64,False,2,0
+V0586,Seattle Center Memorial Stadium,Seattle,osm_best,osm,node/10593034789,Seattle Convention Center Arch at 705 Pike,amenity=conference_centre,47.6113891,-122.3325491,1.0,0.58,,2,0
+V0588,Riverport Amphitheatre,Maryland Heights,wikidata_best,wikidata,Q7921444,Hollywood Casino Amphitheatre,"outdoor concert venue in Maryland Heights bei St. Louis, Missouri",38.7443,-90.4695,1.0,4.89,False,1,0
+V0588,Riverport Amphitheatre,Maryland Heights,osm_best,osm,way/157480498,Hollywood Casino Amphitheatre,amenity=theatre,38.7448102,-90.4700936,1.0,4.96,,1,0
+V0589,USAir Arena,Landover,wikidata_best,wikidata,Q3656844,Capital Centre,"demolished arena in Landover, Maryland",38.9025,-76.846944444444,1.0,5.55,True,1,0
+V0589,USAir Arena,Landover,osm_reverse,osm-reverse,way/1200931207,,amenity=parking,38.9021662,-76.8474312,0,,,1,0
+V0590,Delta Center,Salt Lake City,wikidata_best,wikidata,Q82294,Delta Center,"indoor arena in Salt Lake City, Utah, United States",40.768333,-111.901111,1.0,1.19,False,1,1
+V0590,Delta Center,Salt Lake City,osm_best,osm,way/23335190,Delta Center,leisure=stadium,40.7683274,-111.9010551,1.0,1.19,,1,1
+V0591,The Pyramid,Memphis,wikidata_best,wikidata,Q2226897,Pyramid Arena,"arena in Tennessee, United States",35.155555555556,-90.051944444444,1.0,0.72,False,1,2
+V0591,The Pyramid,Memphis,osm_best,osm,way/118647101,Memphis Pyramid,building=retail,35.1559726,-90.0519146,1.0,0.76,,1,2
+V0592,Birmingham Jefferson Convention Complex Coliseum,Birmingham,wikidata_best,wikidata,Q865715,Birmingham–Jefferson Convention Complex,architectural structure,33.524,-86.812,0.909,0.96,False,1,0
+V0592,Birmingham Jefferson Convention Complex Coliseum,Birmingham,osm_best,osm,relation/1748169,Birmingham Jefferson Convention Complex,amenity=conference_centre,33.524957,-86.8135807,1.0,1.13,,1,0
+V0593,Tampa Stadium,Tampa,wikidata_best,wikidata,Q2095984,Tampa Stadium,"demolished stadium in Florida, USA",27.978888888889,-82.503611111111,1.0,5.64,True,2,1
+V0593,Tampa Stadium,Tampa,osm_best,osm,node/1951919390,Tampa Bay Downs,leisure=stadium,28.0498681,-82.6480005,0.75,21.82,,2,1
+V0594,Portland Meadows,Portland,wikidata_best,wikidata,Q7231978,Portland Meadows,"Horse racing venue in Portland, Oregon, U.S.",45.59138889,-122.67277778,1.0,7.56,False,1,1
+V0594,Portland Meadows,Portland,osm_best,osm,way/368219110,Portland Meadows Poker,amenity=gambling,45.5623678,-122.5791968,1.0,8.71,,1,1
+V0595,Charlotte Coliseum (Independence Boulevard),Charlotte,wikidata_best,wikidata,Q4938627,Bojangles Coliseum,"arena in North Carolina, United States",35.205164,-80.795103,1.0,5.0,False,3,0
+V0595,Charlotte Coliseum (Independence Boulevard),Charlotte,osm_best,osm,way/323383462,Bojangles Coliseum,building=stadium,35.2050177,-80.7951707,1.0,5.0,,3,0
