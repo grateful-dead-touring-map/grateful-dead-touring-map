@@ -34,3 +34,25 @@ show_id,date,field,old_value,new_value,fix_id,reason
 1966-06-12_0,1966-06-12,venue,Unknown,Private residence (LSD conference pre-party),O01,"User decision 2026-11-28 after evidence review (internal/incomplete-shows-evidence-review.md): replaces gdshowsdb venue ""Unknown"""
 1966-06-12_0,1966-06-12,city,,Marin County,O01,User decision 2026-11-28: county-level location; gdshowsdb city was blank
 1969-02-03_0,1969-02-03,(row),Unknown; Lincoln; NE,dropped,O02,"User decision 2026-11-28: dropped; no confirmed record of a show (gdshowsdb row has venue Unknown, no setlist; see decision 13)"
+1966-03-12_0,1966-03-12,setlist song,unidentified-19660312-02 (blues instrumental),Unidentified song (blues instrumental),S05,Placeholder id in the source replaced by a plain label; the dated id is not a title. Applied to 1 setlist entry in 1 show; first one shown
+1966-03-25_0,1966-03-25,setlist song,unidentified-19660325-01,Unidentified song,S05,Placeholder id in the source replaced by a plain label; the dated id is not a title. Applied to 1 setlist entry in 1 show; first one shown
+1967-04-09_0,1967-04-09,setlist song,unidentified-19670409-01 (blues),Unidentified song (blues),S05,Placeholder id in the source replaced by a plain label; the dated id is not a title. Applied to 1 setlist entry in 1 show; first one shown
+1969-04-21_0,1969-04-21,setlist song,Foxy Lady Jam,Foxy Lady (jam),S03,Jam on a song; kept as a variant so the song filter finds it. Applied to 1 setlist entry in 1 show; first one shown
+1969-05-07_0,1969-05-07,setlist song,unidentified-19690507-01,Unidentified song,S05,Placeholder id in the source replaced by a plain label; the dated id is not a title. Applied to 2 setlist entries in 2 shows; first one shown
+1970-05-07_0,1970-05-07,setlist song,"Darkness, Darkness Jam","Darkness, Darkness (jam)",S03,Jam on a song; kept as a variant so the song filter finds it. Applied to 7 setlist entries in 7 shows; first one shown
+1970-11-20_0,1970-11-20,setlist song,unidentified-19701120-01,Unidentified song,S05,Placeholder id in the source replaced by a plain label; the dated id is not a title. Applied to 1 setlist entry in 1 show; first one shown
+1972-07-21_0,1972-07-21,setlist song,Weather Report Suite Prelude,Weather Report Suite (prelude),S02,Section of one suite; the filter should find it under the suite name. Applied to 53 setlist entries in 53 shows; first one shown
+1973-09-08_0,1973-09-08,setlist song,Weather Report Suite Part 1,Weather Report Suite (part 1),S02,Section of one suite; the filter should find it under the suite name. Applied to 47 setlist entries in 47 shows; first one shown
+1978-04-21_0,1978-04-21,setlist song,Stayin' Alive Jam,Stayin' Alive (jam),S03,Jam on a song; kept as a variant so the song filter finds it. Applied to 1 setlist entry in 1 show; first one shown
+1981-11-30_0,1981-11-30,setlist song,Mack The Knife Tease,Mack The Knife (tease),S04,Tease of a song; kept as a variant so the song filter finds it. Applied to 1 setlist entry in 1 show; first one shown
+1984-10-12_0,1984-10-12,setlist song,Playing In The Band Reprise,Playing In The Band (reprise),S01,Reprise of a song already in the show; the filter should find it under the song name. Applied to 18 setlist entries in 18 shows; first one shown
+1985-09-07_0,1985-09-07,setlist song,Hey Jude Reprise,Hey Jude (reprise),S01,Reprise of a song already in the show; the filter should find it under the song name. Applied to 28 setlist entries in 28 shows; first one shown
+1987-09-22_0,1987-09-22,setlist song,Handsome Cabin Boy Jam,Handsome Cabin Boy (jam),S03,Jam on a song; kept as a variant so the song filter finds it. Applied to 3 setlist entries in 3 shows; first one shown
+1968-05-07_1,1968-05-07,setlist segue,segue out of the last song of a set,no segue,S07,A segue flag on the last song of a set has nothing to lead into; flag cleared
+1970-04-03_0,1970-04-03,setlist segue,segue out of the last song of a set,no segue,S07,A segue flag on the last song of a set has nothing to lead into; flag cleared
+1979-04-22_0,1979-04-22,setlist segue,segue out of the last song of a set,no segue,S07,A segue flag on the last song of a set has nothing to lead into; flag cleared
+1984-12-29_0,1984-12-29,setlist segue,segue out of the last song of a set,no segue,S07,A segue flag on the last song of a set has nothing to lead into; flag cleared
+1985-04-13_0,1985-04-13,setlist segue,segue out of the last song of a set,no segue,S07,A segue flag on the last song of a set has nothing to lead into; flag cleared
+1985-12-31_0,1985-12-31,setlist segue,segue out of the last song of a set,no segue,S07,A segue flag on the last song of a set has nothing to lead into; flag cleared
+1986-02-11_0,1986-02-11,setlist segue,segue out of the last song of a set,no segue,S07,A segue flag on the last song of a set has nothing to lead into; flag cleared
+1990-06-16_0,1990-06-16,setlist segue,segue out of the last song of a set,no segue,S07,A segue flag on the last song of a set has nothing to lead into; flag cleared

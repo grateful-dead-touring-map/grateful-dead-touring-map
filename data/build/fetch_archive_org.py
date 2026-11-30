@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Fetch archive.org GratefulDead collection metadata (date cross-check only).
+"""Fetch archive.org GratefulDead collection metadata.
 
+Used for the date cross-check and to pick one linked recording per date
+(see build_setlists.py). Metadata only; no audio is downloaded.
 Uses the public scrape API (no key). Writes ../archive-org-gd-items-raw.csv.
 Run with --force to refresh an existing file.
 """
@@ -23,7 +25,7 @@ def main():
     rows, cursor = [], None
     while True:
         params = {"q": "collection:GratefulDead",
-                  "fields": "identifier,date,venue,coverage,title,creator,licenseurl,mediatype",
+                  "fields": "identifier,date,venue,coverage,title,creator,mediatype,downloads,avg_rating,num_reviews,source,subject",
                   "count": 5000}
         if cursor:
             params["cursor"] = cursor
@@ -32,7 +34,12 @@ def main():
         cursor = r.get("cursor")
         if not cursor:
             break
-    pd.DataFrame(rows).drop(columns=["mediatype"], errors="ignore").to_csv(OUT, index=False)
+    df = pd.DataFrame(rows).drop(columns=["mediatype"], errors="ignore")
+    df["d"] = df["date"].astype(str).str[:10].where(df["date"].notna())
+    df["subject"] = df["subject"].map(lambda x: "; ".join(x) if isinstance(x, list) else x)
+    cols = ["identifier", "creator", "date", "title", "venue", "coverage", "d",
+            "downloads", "avg_rating", "num_reviews", "source", "subject"]
+    df.reindex(columns=cols).to_csv(OUT, index=False)
     print(f"wrote {len(rows)} items to {OUT}")
 
 
