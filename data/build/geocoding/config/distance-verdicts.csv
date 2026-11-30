@@ -1,0 +1,35 @@
+venue_id,verdict,explanation
+V0268,wrong_city,"City-level geocode is wrong: Hérouville-Saint-Clair (Normandy); the château is in Hérouville-en-Vexin (Val-d'Oise), about 178 km away. Venue point is right; the city field needs a fix"
+V0505,wrong_city,"venues.csv has Kingston, but the 1982 Jamaica World Music Festival was in Montego Bay (Wikipedia: 1982 in music); point moved there; the city field needs a fix"
+V0219,ok,"Meramec campus is in Kirkwood, St. Louis County"
+V0039,ok,City point is a Marin County centroid; the amphitheater is on Mount Tamalpais
+V0405,ok,"Manor Downs is in Manor, east of Austin"
+V0285,ok,UCLA in Westwood; Los Angeles centroid is downtown
+V0504,ok,The Downs is south of Santa Fe
+V0410,ok,Seneca Newnham campus in North York; campus-level point
+V0396,ok,Hollywood Sportatorium site in western Broward County
+V0585,ok,Desert Sky Pavilion in west Phoenix
+V0577,ok,"Sam Boyd Stadium in Whitney, southeast Las Vegas Valley"
+V0540,ok,"Rich Stadium in Orchard Park, south of Buffalo"
+V0197,ok,Speedway in western Broward County
+V0432,ok,"Giza plateau, across the Nile from the Cairo centroid"
+V0179,ok,"Flushing Meadows, Queens; New York centroid is in Manhattan"
+V0118,ok,"State Fairgrounds at Eight Mile Road, north Detroit"
+V0220,ok,"Temple Stadium was in West Oak Lane, far from the main campus"
+V0542,ok,Laguna Seca is between Salinas and Monterey
+V0536,ok,USF campus in north Tampa
+V0141,ok,"Kinetic Playground on North Clark St, north side of Chicago"
+V0416,ok,"Uptown, north side of Chicago"
+V0548,ok,Compton Terrace (1990s site) on the Gila River reservation near Chandler
+V0289,ok,"Wembley, northwest London"
+V0575,ok,"Wembley, northwest London"
+V0295,ok,"Jahrhunderthalle in Höchst, west Frankfurt"
+V0091,wrong_city,"City is the generic ""Lake Tahoe""; point moved to Kings Beach village (still city level)"
+V0531,ok,Riverbend on the Ohio River east of Cincinnati
+V0169,ok,"SDSU campus, east San Diego"
+V0497,ok,Starlight Theatre in Swope Park
+V0082,ok,Golden Gardens in Ballard
+V0122,ok,"Columbia, Morningside Heights; New York centroid is in lower Manhattan"
+V0119,ok,Sunny Isles Beach
+V0534,ok,"AstroWorld site, southwest Houston"
+V0513,ok,"Hoffman Estates, northwest suburbs"
