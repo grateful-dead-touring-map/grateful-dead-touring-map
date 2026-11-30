@@ -1,0 +1,36 @@
+{
+  "gdshowsdb_commit": "2ccd86c1f0db284ed1f3967df17f8defc80a387e",
+  "shows": 2357,
+  "shows_with_setlist": 2076,
+  "shows_without_setlist": 281,
+  "setlist_entries": 39774,
+  "distinct_songs": 421,
+  "distinct_entries_all_kinds": 429,
+  "kinds": {
+    "song": 421,
+    "segment": 4,
+    "jam": 3,
+    "unidentified": 1
+  },
+  "dates": 2297,
+  "dates_with_recording": 1938,
+  "shows_on_dates_with_recording": 1965,
+  "items_excluded_not_a_show": 70,
+  "recordings_by_type": {
+    "sbd": 1737,
+    "aud": 186,
+    "matrix": 13,
+    "unknown": 2
+  },
+  "short_setlists_le4": 87,
+  "segue_flags_cleared": 8,
+  "variants": [
+    "blues instrumental",
+    "blues",
+    "jam",
+    "prelude",
+    "part 1",
+    "tease",
+    "reprise"
+  ]
+}

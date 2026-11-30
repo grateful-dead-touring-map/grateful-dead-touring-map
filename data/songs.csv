@@ -1,0 +1,430 @@
+song_id,song,kind,n_shows,n_entries,first_date,last_date
+0,(I'm A) Road Runner,song,2,2,1986-03-21,1986-03-31
+1,A Day In the Life,song,1,1,1994-07-26,1994-07-26
+2,A Mind To Give Up Livin',song,1,1,1982-05-28,1982-05-28
+3,A Voice From On High,song,3,3,1970-05-15,1970-07-28
+4,Ain't That Peculiar,song,1,1,1993-06-25,1993-06-25
+5,Alabama Bound,song,1,1,1993-03-28,1993-03-28
+6,Alabama Getaway,song,142,142,1979-11-04,1995-06-02
+7,Alhambra,song,1,1,1977-03-18,1977-03-18
+8,Alice D. Millionaire,song,2,2,1966-10-31,1966-12-01
+9,All Along The Watchtower,song,117,117,1987-06-20,1995-06-22
+10,All Of My Love,song,1,1,1966-01-13,1966-01-13
+11,Alligator,song,69,107,1967-06-01,1971-04-29
+12,Althea,song,271,272,1979-08-04,1995-07-08
+13,And We Bid You Good Night,song,71,72,1968-03-08,1991-09-26
+14,Are You Lonely For Me,song,1,1,1972-03-25,1972-03-25
+15,Around And Around,song,421,422,1970-11-08,1995-07-06
+16,Attics Of My Life,song,53,53,1970-05-14,1995-07-02
+17,Baba O'Riley,song,12,12,1992-05-19,1994-11-29
+18,Baby What You Want Me To Do?,song,4,4,1982-12-31,1985-11-08
+19,Bad Moon Rising,song,1,1,1991-11-03,1991-11-03
+20,Ballad Of A Thin Man,song,2,2,1988-03-27,1988-04-01
+21,Ballad Of Casey Jones,song,1,1,1970-05-15,1970-05-15
+22,Beat It On Down The Line,song,345,345,1966-02-06,1994-10-03
+23,Beautiful Jam,jam,1,1,1971-02-18,1971-02-18
+24,Believe It Or Not,song,7,7,1988-06-23,1990-03-22
+25,Bertha,song,404,404,1971-02-18,1995-06-27
+26,Betty And Dupree,song,1,1,1966-12-01,1966-12-01
+27,Big Boss Man,song,82,82,1966-07-03,1995-07-06
+28,Big Boy Pete,song,8,8,1966-11-29,1985-11-21
+29,Big Breasa,song,1,1,1970-04-19,1970-04-19
+30,Big Railroad Blues,song,177,177,1970-06-24,1995-06-28
+31,Big River,song,400,400,1971-12-31,1995-07-06
+32,Bird Song,song,299,299,1971-02-19,1995-06-30
+33,Black Muddy River,song,66,67,1986-12-15,1995-07-09
+34,Black Peter,song,353,353,1969-12-04,1995-06-22
+35,Black Queen,song,2,2,1969-12-10,1983-04-16
+36,Black Throated Wind,song,162,162,1972-03-05,1995-06-28
+37,Blackbird,song,2,2,1988-06-23,1988-07-17
+38,Blow Away,song,23,23,1988-06-20,1990-07-16
+39,Blue Suede Shoes,song,2,2,1973-12-01,1973-12-12
+40,Blues For Allah,song,3,5,1975-03-23,1975-08-13
+41,Blues Jam,jam,2,2,1966-04-24,1970-03-08
+42,Born Cross-Eyed,song,12,12,1968-01-17,1968-06-01
+43,Born On The Bayou,song,1,1,1991-11-03,1991-11-03
+44,Box Of Rain,song,164,165,1970-09-17,1995-07-09
+45,Bridging The Gap,song,1,1,1980-01-13,1980-01-13
+46,Bring Me My Shotgun,song,1,1,1970-07-11,1970-07-11
+47,Brokedown Palace,song,219,220,1970-08-18,1995-06-25
+48,Broken Arrow,song,35,35,1993-02-23,1995-07-02
+49,Brown Eyed Women,song,349,349,1971-08-24,1995-07-06
+50,Built To Last,song,18,18,1988-10-20,1990-03-26
+51,C.C. Rider,song,127,127,1979-12-01,1992-03-16
+52,California Earthquake,song,2,2,1989-10-20,1989-10-23
+53,Can't Come Down,song,1,1,1966-01-07,1966-01-07
+54,Candyman,song,286,287,1970-04-03,1995-06-30
+55,Cardboard Cowboy,song,3,3,1966-07-03,1966-07-29
+56,Casey Jones,song,335,335,1969-06-20,1993-03-27
+57,Cassidy,song,335,336,1974-03-23,1995-07-06
+58,Cathy's Clown,song,1,1,1970-04-17,1970-04-17
+59,Caution,song,67,72,1966-01-08,1981-05-06
+60,Childhood's End,song,13,14,1994-07-20,1995-07-09
+61,China Cat Sunflower,song,574,575,1968-01-17,1995-07-08
+62,China Doll,song,115,115,1973-02-09,1994-10-11
+63,Chinatown Shuffle,song,28,28,1971-12-31,1972-05-26
+64,Chinese Bones,song,1,1,1988-09-24,1988-09-24
+65,Clementine,song,3,3,1968-01-20,1969-01-26
+66,Cold Jordan,song,15,15,1969-06-20,1970-09-19
+67,Cold Rain And Snow,song,257,258,1966-03-25,1995-06-19
+68,Come Back Baby,song,1,1,1970-11-11,1970-11-11
+69,Comes A Time,song,69,69,1971-10-19,1994-10-09
+70,Corrina,song,78,78,1992-02-23,1995-07-09
+71,Cosmic Charlie,song,43,43,1969-01-17,1976-09-25
+72,Cowboy Song,song,1,1,1970-04-09,1970-04-09
+73,Crazy Fingers,song,144,144,1975-06-17,1995-07-05
+74,Cream Puff War,song,11,11,1966-05-19,1967-04-28
+75,Cryptical Envelopment,song,151,273,1967-08-05,1985-09-03
+76,Cumberland Blues,song,239,241,1969-11-08,1995-07-09
+77,Dancin' In The Streets,song,138,145,1966-05-29,1987-04-06
+78,Dark Hollow,song,30,30,1970-02-14,1980-10-30
+79,Dark Star,song,245,276,1968-01-17,1994-03-30
+80,"Darkness, Darkness",song,7,7,1970-05-07,1971-07-31
+81,Darlin' Corey,song,1,1,1970-11-20,1970-11-20
+82,Day Job,song,57,57,1982-08-28,1986-04-04
+83,Day Tripper,song,5,5,1984-12-28,1985-08-24
+84,Day-O,song,2,2,1987-07-06,1987-12-31
+85,Deal,song,428,428,1971-02-19,1995-06-18
+86,Dear Mr. Fantasy,song,58,59,1984-06-14,1990-07-21
+87,Death Don't Have No Mercy,song,50,50,1966-01-07,1995-07-02
+88,Deep Elem Blues,song,48,48,1966-12-01,1983-09-24
+89,Desolation Row,song,58,58,1986-03-25,1995-07-02
+90,Devil With The Blue Dress,song,3,6,1987-09-09,1987-10-04
+91,Dire Wolf,song,233,233,1969-06-07,1995-07-02
+92,Do You Wanna Dance?,song,1,1,1987-12-31,1987-12-31
+93,Doin' That Rag,song,44,44,1969-01-24,1969-10-26
+94,Don't Ease Me In,song,321,321,1966-07-16,1995-07-08
+95,Don't Mess Up A Good Thing,song,1,1,1966-07-03,1966-07-03
+96,Don't Need Love,song,16,16,1984-03-28,1986-04-13
+97,Don't Think Twice It's Alright,song,1,1,1986-07-02,1986-07-02
+98,Down In The Bottom,song,9,9,1984-11-03,1985-06-28
+99,Down So Long,song,2,2,1966-11-29,1966-12-01
+100,Drums,segment,1654,1777,1967-08-06,1995-07-09
+101,Dupree's Diamond Blues,song,80,80,1969-01-24,1994-10-13
+102,Early Morning Rain,song,2,2,1966-01-07,1966-11-29
+103,Easy Answers,song,45,45,1993-06-05,1995-06-28
+104,Easy To Love You,song,45,45,1979-08-14,1990-07-18
+105,Easy Wind,song,49,49,1969-08-21,1971-04-04
+106,El Paso,song,396,396,1969-07-08,1995-07-05
+107,Electricity Blues,song,1,1,1972-10-09,1972-10-09
+108,Empty Pages,song,2,2,1971-08-24,1971-08-26
+109,Estimated Prophet,song,392,392,1974-02-22,1995-06-28
+110,Eternity,song,44,44,1993-02-21,1995-07-08
+111,Every Time You Go Away,song,2,2,1988-09-23,1988-09-24
+112,Eyes Of The World,song,382,382,1973-02-09,1995-07-06
+113,Far From Me,song,74,74,1980-03-30,1990-07-22
+114,Feedback,segment,70,76,1967-08-04,1971-03-18
+115,Feel Like A Stranger,song,207,207,1980-03-31,1995-07-05
+116,Fever,song,1,1,1987-09-13,1987-09-13
+117,Fire On The Mountain,song,253,253,1977-03-18,1995-07-02
+118,Foolish Heart,song,87,87,1988-06-19,1995-06-27
+119,Forever Young,song,1,1,1991-11-03,1991-11-03
+120,Foxy Lady,song,1,1,1969-04-21,1969-04-21
+121,Franklin's Tower,song,221,221,1975-06-17,1995-06-22
+122,Friend Of The Devil,song,308,308,1970-03-20,1995-06-24
+123,From The Heart Of Me,song,26,26,1978-08-31,1979-02-17
+124,Frozen Logger,song,8,8,1970-05-07,1985-09-07
+125,Gangster Of Love,song,1,1,1966-07-03,1966-07-03
+126,Gathering Flowers For The Master's Bouquet,song,1,1,1969-12-26,1969-12-26
+127,Gentlemen Start Your Engines,song,2,2,1988-06-26,1988-07-31
+128,Get Back,song,2,2,1971-10-21,1987-01-28
+129,Gimme Some Lovin',song,87,87,1984-11-02,1990-09-15
+130,Gloria,song,17,17,1967-04-09,1995-06-30
+131,Goin' Down The Road Feelin' Bad,song,302,302,1970-10-10,1995-07-05
+132,Golden Road To Unlimited Devotion,song,9,9,1967-03-18,1967-09-29
+133,Good Golly Miss Molly,song,3,3,1987-09-09,1987-10-04
+134,Good Lovin',song,444,536,1966-05-19,1995-06-28
+135,Good Morning Little Schoolgirl,song,86,87,1966-04-22,1995-06-28
+136,Good Time Blues,song,42,42,1981-08-28,1990-07-23
+137,Goodnight Irene,song,1,1,1983-12-31,1983-12-31
+138,Greatest Story Ever Told,song,282,282,1971-02-18,1995-06-27
+139,Green Green Grass Of Home,song,7,7,1969-05-31,1970-02-07
+140,Green Onions,song,1,1,1988-06-30,1988-06-30
+141,Green River,song,1,1,1991-11-03,1991-11-03
+142,Handsome Cabin Boy,song,3,3,1987-09-22,1993-03-17
+143,Happiness Is Drumming,song,1,1,1976-06-28,1976-06-28
+144,Hard To Handle,song,123,123,1969-03-15,1982-12-31
+145,He Was A Friend Of Mine,song,25,25,1966-07-03,1970-03-21
+146,He's Gone,song,329,329,1972-04-17,1995-07-06
+147,Heads Up,song,1,1,1966-03-12,1966-03-12
+148,Heaven Help The Fool,song,17,17,1980-09-29,1980-10-31
+149,Hell In A Bucket,song,216,216,1983-05-13,1995-06-30
+150,Help Me Rhonda,song,1,1,1971-04-27,1971-04-27
+151,Help On The Way,song,110,110,1975-06-17,1995-06-22
+152,Here Comes Sunshine,song,66,67,1973-02-09,1995-07-02
+153,Hey Bo Diddley,song,6,6,1970-11-11,1986-02-11
+154,Hey Jude,song,30,31,1969-02-11,1990-07-12
+155,Hey Little One,song,2,2,1966-03-25,1966-07-30
+156,Hey Pocky Way,song,26,26,1987-09-09,1990-07-22
+157,Hi-Heel Sneakers,song,3,3,1966-11-19,1969-08-03
+158,Hideaway,song,2,2,1971-11-07,1989-06-21
+159,High Time,song,138,138,1969-06-20,1995-03-24
+160,Hog For You Baby,song,4,4,1966-01-08,1971-04-06
+161,Hoochie Coochie Man,song,1,1,1995-07-02,1995-07-02
+162,How Long Blues,song,5,5,1970-07-11,1989-02-12
+163,How Sweet It Is (To Be Loved By You),song,1,1,1972-03-25,1972-03-25
+164,Hully Gully,song,1,1,1981-10-16,1981-10-16
+165,Hurts Me Too,song,60,60,1966-05-19,1972-05-24
+166,I Ain't Superstitious,song,9,9,1984-10-31,1985-06-28
+167,I Fought The Law,song,38,39,1993-03-14,1995-06-22
+168,I Got My Mojo Workin',song,2,2,1977-04-22,1978-10-21
+169,I Heard It Through The Grapevine,song,1,1,1986-03-23,1986-03-23
+170,I Just Want To Make Love To You,song,4,4,1966-11-29,1995-02-21
+171,I Know It's A Sin,song,13,13,1966-01-07,1974-06-18
+172,I Know You Rider,song,566,567,1966-01-28,1995-07-08
+173,I Need A Miracle,song,272,272,1978-08-30,1995-06-30
+174,I Second That Emotion,song,7,7,1971-04-08,1971-04-29
+175,I Want To Tell You,song,8,8,1994-07-01,1995-05-24
+176,I Will Take You Home,song,34,34,1988-06-22,1990-07-14
+177,I'll Go Crazy,song,1,1,1966-01-07,1966-01-07
+178,I'm A King Bee,song,40,40,1965-05-26,1994-03-31
+179,I'm A Man,song,1,1,1989-12-10,1989-12-10
+180,I've Been All Around This World,song,20,20,1969-12-19,1980-12-31
+181,If I Had The World To Give,song,3,3,1978-08-30,1978-11-20
+182,If The Shoe Fits,song,17,17,1994-06-09,1995-03-24
+183,Iko Iko,song,185,185,1977-05-15,1995-07-05
+184,In The Pines,song,1,1,1966-07-16,1966-07-16
+185,Into The Mystic,song,1,1,1995-06-24,1995-06-24
+186,It Must Have Been The Roses,song,159,160,1974-02-22,1995-06-22
+187,"It Takes A Lot To Laugh, It Takes A Train To Cry",song,8,8,1973-06-10,1994-09-16
+188,It's A Man's World,song,16,16,1970-04-09,1995-06-30
+189,It's All Over Now,song,160,160,1969-09-06,1995-07-02
+190,It's All Over Now Baby Blue,song,146,146,1966-01-07,1995-02-19
+191,It's All Too Much,song,6,7,1995-03-18,1995-07-08
+192,Jack Straw,song,479,483,1971-10-19,1995-07-08
+193,Jack-A-Roe,song,115,115,1977-05-13,1995-06-25
+194,Jam,jam,297,315,1968-06-01,1995-07-08
+195,John's Other,song,1,1,1970-11-11,1970-11-11
+196,Johnny B. Goode,song,287,287,1971-01-22,1995-04-05
+197,Just A Little Light,song,21,21,1989-02-07,1990-07-21
+198,Just Like Tom Thumb's Blues,song,58,58,1985-03-27,1995-06-28
+199,Kansas City,song,2,2,1985-10-28,1985-11-05
+200,Katie Mae,song,11,11,1970-01-31,1970-07-11
+201,Keep On Growing,song,4,4,1985-06-14,1986-02-14
+202,Keep Rolling By,song,3,3,1966-07-03,1966-07-17
+203,Knockin' On Heaven's Door,song,72,72,1987-07-06,1994-07-23
+204,La Bamba,song,5,5,1970-11-11,1987-09-23
+205,Lazy Lightning,song,111,111,1976-06-03,1984-10-31
+206,Lazy River Road,song,66,67,1993-02-21,1995-07-09
+207,Let It Grow,song,278,288,1973-09-07,1995-07-02
+208,Let It Rock,song,1,1,1974-06-23,1974-06-23
+209,Let Me In,song,2,2,1969-07-04,1970-06-24
+210,Let Me Sing Your Blues Away,song,6,6,1973-09-08,1973-09-21
+211,Let The Good Times Roll,song,47,47,1988-04-30,1995-05-29
+212,Liberty,song,57,57,1993-02-21,1995-07-06
+213,Like A Rolling Stone,song,1,1,1994-02-25,1994-02-25
+214,Lindy,song,4,4,1966-11-29,1967-08-04
+215,Little Red Rooster,song,272,272,1980-08-19,1995-07-09
+216,Little Sadie,song,7,7,1969-12-19,1980-10-31
+217,Little Star,song,4,4,1983-04-09,1983-06-20
+218,Long Black Limousine,song,5,5,1969-12-19,1970-05-15
+219,Look On Yonder's Wall,song,1,1,1966-12-01,1966-12-01
+220,Looks Like Rain,song,419,419,1972-03-21,1995-06-30
+221,Loose Lucy,song,98,98,1973-02-09,1995-07-05
+222,Loser,song,353,353,1971-02-18,1995-06-28
+223,Lost Sailor,song,146,147,1979-08-04,1989-04-17
+224,Louie Louie,song,9,9,1967-05-18,1989-04-09
+225,Love The One You're With,song,1,1,1983-04-17,1983-04-17
+226,Lucy In The Sky With Diamonds,song,21,22,1993-03-17,1995-06-28
+227,Mack The Knife,song,1,1,1981-11-30,1981-11-30
+228,Maggie's Farm,song,40,40,1987-09-19,1995-04-05
+229,Mama Tried,song,310,310,1969-06-20,1995-06-25
+230,Man Smart (Woman Smarter),song,200,200,1981-03-20,1995-06-21
+231,Mannish Boy (I'm A Man),song,1,1,1971-12-15,1971-12-15
+232,Mason's Children,song,19,19,1969-12-19,1970-02-28
+233,Matilda,song,7,7,1994-03-21,1995-06-19
+234,Maybe You Know,song,6,6,1983-04-13,1986-04-21
+235,Me And Bobby McGee,song,125,125,1970-11-23,1974-10-16
+236,Me And My Uncle,song,638,640,1966-11-29,1995-07-06
+237,Mean Woman Blues,song,1,1,1995-07-02,1995-07-02
+238,Mexicali Blues,song,442,442,1971-10-19,1995-06-25
+239,Midnight Hour,song,61,61,1965-12-18,1994-10-17
+240,Might As Well,song,111,113,1976-06-03,1994-03-23
+241,Mind Left Body Jam,song,29,29,1972-03-05,1993-03-10
+242,Mindbender,song,4,4,1966-01-07,1966-06-03
+243,Minglewood Blues,song,437,437,1966-05-19,1995-06-27
+244,Mission In The Rain,song,5,5,1976-06-04,1976-06-29
+245,Mississippi Half Step,song,235,237,1972-07-16,1995-07-06
+246,Mona,song,3,3,1970-09-25,1991-10-27
+247,Money Money,song,3,3,1974-05-17,1974-05-21
+248,Monkey And The Engineer,song,39,39,1969-12-19,1989-02-12
+249,Morning Dew,song,282,282,1967-03-18,1995-06-21
+250,Mountain Jam,song,2,2,1970-05-10,1970-11-06
+251,Mountains Of The Moon,song,15,15,1968-12-20,1969-07-12
+252,Mr. Charlie,song,52,53,1971-07-31,1972-05-26
+253,Muddy Water,song,1,1,1971-12-05,1971-12-05
+254,My Babe,song,1,1,1970-11-08,1970-11-08
+255,My Baby Left Me,song,1,1,1986-04-18,1986-04-18
+256,My Brother Esau,song,104,104,1983-03-25,1987-10-03
+257,My Own Fault,song,1,1,1966-12-01,1966-12-01
+258,Mystery Train,song,1,1,1970-11-08,1970-11-08
+259,Neighborhood Girls,song,1,1,1988-09-24,1988-09-24
+260,New Orleans,song,6,6,1969-08-29,1984-06-21
+261,New Potato Caboose,song,33,33,1967-08-04,1969-07-08
+262,New Speedway Boogie,song,60,61,1969-12-20,1995-07-02
+263,Next Time You See Me,song,83,83,1966-03-12,1972-05-26
+264,Nobody's Fault But Mine,song,45,45,1966-07-03,1994-12-19
+265,Non-Improvisation,segment,1,1,1970-03-17,1970-03-17
+266,Not Fade Away,song,554,664,1969-02-19,1995-07-05
+267,Ode For Billie Dean,song,1,1,1970-11-11,1970-11-11
+268,"Oh Babe, It Ain't No Lie",song,13,13,1980-09-25,1984-03-28
+269,Oh Boy,song,1,1,1971-04-06,1971-04-06
+270,Okie From Muskogee,song,1,1,1971-04-27,1971-04-27
+271,Old Old House,song,2,2,1969-06-20,1970-01-31
+272,Ollin Arageed,song,13,13,1978-08-31,1985-03-13
+273,On The Road Again,song,38,38,1966-01-07,1984-10-12
+274,One Kind Favor,song,7,7,1966-02-06,1966-12-01
+275,One More Saturday Night,song,345,346,1971-10-19,1995-07-08
+276,Only A Fool,song,1,1,1984-04-23,1984-04-23
+277,Operator,song,4,4,1970-08-18,1970-11-08
+278,Pain In My Heart,song,2,2,1966-07-16,1966-11-19
+279,Parchman Farm,song,1,1,1966-01-07,1966-01-07
+280,Passenger,song,99,99,1977-05-15,1981-12-27
+281,Peggy-O,song,264,265,1973-12-10,1995-07-05
+282,Picasso Moon,song,77,77,1989-04-28,1995-06-25
+283,Playing In The Band,song,611,768,1971-02-18,1995-07-05
+284,Promised Land,song,434,434,1971-05-29,1995-07-09
+285,Proud Mary,song,1,1,1991-11-03,1991-11-03
+286,Queen Jane Approximately,song,124,124,1987-09-08,1995-07-08
+287,Quinn The Eskimo,song,59,59,1985-12-30,1995-07-02
+288,Rain,song,22,22,1992-12-02,1995-06-30
+289,Rainy Day Women #12 and 35,song,1,1,1994-10-17,1994-10-17
+290,Ramble On Rose,song,318,318,1971-10-19,1995-06-27
+291,Reuben And Cherise,song,4,4,1991-03-17,1991-06-09
+292,Revolution,song,11,11,1983-10-12,1990-03-28
+293,Revolutionary Hamstrung Blues,song,1,1,1986-03-27,1986-03-27
+294,Riot In Cell Block #9,song,1,1,1971-04-27,1971-04-27
+295,Rip It Up,song,1,1,1973-12-12,1973-12-12
+296,Ripple,song,40,40,1970-08-18,1988-09-03
+297,"River Deep, Mountain High",song,1,1,1976-12-31,1976-12-31
+298,Roberta,song,1,1,1970-04-19,1970-04-19
+299,Rockin' Pneumonia,song,4,4,1972-05-23,1972-10-23
+300,Rollin' And Tumblin',song,2,2,1995-06-15,1995-06-25
+301,Rosa Lee McFall,song,17,17,1970-07-11,1980-10-27
+302,Rosemary,song,1,1,1968-12-07,1968-12-07
+303,Row Jimmy,song,277,277,1973-02-09,1995-06-21
+304,Run Rudolph Run,song,7,7,1971-12-04,1971-12-15
+305,Sage And Spirit,song,2,2,1975-08-13,1980-10-31
+306,Saint Of Circumstance,song,223,224,1979-08-31,1995-07-08
+307,Saint Stephen,song,184,201,1968-06-07,1994-12-11
+308,Salt Lake City,song,2,2,1978-04-10,1995-02-21
+309,Samba In The Rain,song,38,38,1994-06-08,1995-07-09
+310,Samson And Delilah,song,364,364,1976-06-03,1995-07-09
+311,Satisfaction,song,31,31,1980-11-26,1994-08-01
+312,Sawmill,song,3,3,1970-01-31,1970-04-19
+313,Scarlet Begonias,song,316,316,1974-03-23,1995-07-02
+314,Searchin',song,4,4,1969-08-29,1980-12-30
+315,Seasons Of My Heart,song,7,7,1969-08-02,1970-02-23
+316,Seastones,song,23,24,1974-06-23,1974-10-20
+317,Shakedown Street,song,163,163,1978-08-31,1995-07-09
+318,She Belongs To Me,song,10,10,1966-01-07,1985-11-21
+319,She's Mine,song,3,3,1970-04-19,1970-07-11
+320,Ship Of Fools,song,226,226,1974-02-22,1995-06-25
+321,Sick And Tired,song,2,2,1966-01-07,1966-05-19
+322,Sidewalks Of New York,song,1,1,1972-03-28,1972-03-28
+323,Silver Threads And Golden Needles,song,18,18,1966-05-19,1970-09-19
+324,Sing Me Back Home,song,41,41,1971-04-05,1973-09-26
+325,Sitting On Top Of The World,song,48,48,1966-05-19,1987-12-28
+326,Sleigh Ride,song,1,1,1973-12-12,1973-12-12
+327,Slewfoot,song,8,8,1969-06-21,1969-12-31
+328,Slipknot!,song,110,113,1975-06-17,1995-06-22
+329,Smokestack Lightning,song,60,62,1966-11-19,1994-10-18
+330,So Many Roads,song,55,55,1992-02-22,1995-07-09
+331,So Sad (To See Good Love Go Bad),song,1,1,1970-07-12,1970-07-12
+332,So What?,song,1,1,1988-03-27,1988-03-27
+333,Space,segment,1225,1247,1967-07-23,1995-07-09
+334,Spanish Jam,song,54,54,1968-01-17,1995-06-18
+335,Spoonful,song,53,53,1981-10-15,1994-12-08
+336,Stagger Lee,song,146,146,1978-08-30,1995-06-18
+337,Stander On The Mountain,song,3,3,1990-10-28,1990-12-03
+338,Standing On The Corner,song,3,3,1966-05-19,1966-07-29
+339,Standing On The Moon,song,76,76,1989-02-05,1995-06-30
+340,Star Spangled Banner,song,1,1,1966-01-08,1966-01-08
+341,Start Me Up,song,1,1,1994-09-16,1994-09-16
+342,Stayin' Alive,song,1,1,1978-04-21,1978-04-21
+343,Stealin',song,4,4,1966-03-25,1966-11-29
+344,Stella Blue,song,330,330,1972-06-17,1995-07-06
+345,Stir It Up,song,3,3,1988-03-26,1991-04-05
+346,Stronger Than Dirt,song,5,6,1975-03-23,1976-07-16
+347,Stuck Inside Of Mobile With The Memphis Blues Again,song,70,70,1988-03-17,1995-04-02
+348,Sugar Magnolia,song,605,606,1970-06-07,1995-07-09
+349,Sugaree,song,364,364,1971-07-31,1995-07-08
+350,Sunrise,song,30,30,1977-05-01,1978-09-16
+351,Sunshine Daydream,song,31,31,1973-12-10,1994-06-10
+352,Supplication,song,126,126,1976-06-03,1995-06-21
+353,"Swing Low, Sweet Chariot",song,10,10,1970-06-04,1970-09-19
+354,Take Me To The River,song,4,4,1995-04-01,1995-07-06
+355,Tastebud,song,4,4,1966-02-06,1966-07-31
+356,Tell It To Me,song,2,2,1970-07-11,1970-08-19
+357,Tell Mama,song,2,2,1982-12-30,1982-12-31
+358,Tennessee Jed,song,436,437,1971-10-19,1995-07-08
+359,Terrapin Station,song,302,302,1977-02-26,1995-07-08
+360,That Would Be Something,song,17,17,1991-09-25,1995-06-24
+361,That's Alright Mama,song,2,2,1973-06-10,1986-04-18
+362,The Days Between,song,41,43,1993-02-22,1995-06-24
+363,The Eleven,song,102,103,1968-01-17,1970-04-26
+364,The Last Time,song,70,70,1990-02-25,1995-07-06
+365,The Main Ten,song,8,8,1969-02-19,1970-11-08
+366,The Music Never Stopped,song,234,238,1975-08-13,1995-06-28
+367,The Only Time Is Now,song,2,2,1966-01-07,1966-02-06
+368,The Other One,song,619,664,1967-08-05,1995-07-08
+369,The Race Is On,song,58,58,1969-12-31,1995-05-20
+370,The Rub,song,13,13,1970-04-19,1971-12-01
+371,The Same Thing,song,46,46,1966-11-18,1995-07-05
+372,The Seven,song,2,2,1969-09-29,1970-03-21
+373,The Weight,song,42,42,1990-03-24,1995-03-23
+374,The Wheel,song,258,258,1976-06-03,1995-05-25
+375,There's Something On Your Mind,song,2,2,1966-11-29,1966-12-01
+376,They Love Each Other,song,229,230,1973-02-09,1994-09-27
+377,Thirty Days (To Come Back Home),song,1,1,1973-12-12,1973-12-12
+378,Throwing Stones,song,265,266,1982-09-17,1995-07-05
+379,Till The Morning Comes,song,7,7,1970-09-18,1970-12-26
+380,To Lay Me Down,song,63,63,1970-07-28,1992-06-28
+381,Tomorrow Is Forever,song,10,10,1972-09-24,1974-10-19
+382,Tomorrow Never Knows,song,12,12,1992-05-19,1994-11-29
+383,Tons Of Steel,song,29,29,1984-12-28,1987-09-23
+384,Touch Of Grey,song,208,208,1982-09-15,1995-07-09
+385,Tough Mama,song,1,1,1995-05-24,1995-05-24
+386,Truckin',song,535,538,1970-08-17,1995-07-06
+387,Turn On Your Lovelight,song,376,430,1967-06-01,1995-06-19
+388,Twist And Shout,song,1,1,1966-02-12,1966-02-12
+389,Two Souls In Communion,song,13,13,1972-03-21,1972-05-26
+390,U.S. Blues,song,325,327,1974-02-22,1995-07-08
+391,Unbroken Chain,song,11,11,1995-03-17,1995-07-09
+392,Uncle John's Band,song,355,368,1969-09-27,1995-06-28
+393,Uncle Sam Blues,song,1,1,1970-11-11,1970-11-11
+394,Unidentified song,unidentified,6,6,1966-03-12,1970-11-20
+395,Valley Road,song,6,6,1990-10-22,1990-12-30
+396,Victim Or The Crime,song,96,96,1988-06-17,1995-07-02
+397,Viola Lee Blues,song,51,52,1966-01-28,1970-10-31
+398,Visions Of Johanna,song,9,9,1986-03-19,1995-07-08
+399,Wake Up Little Susie,song,15,15,1970-02-13,1970-11-08
+400,Walkin' Blues,song,140,140,1967-04-08,1995-07-02
+401,Walking The Dog,song,5,5,1970-03-21,1985-11-21
+402,Wang Dang Doodle,song,97,97,1973-10-23,1995-07-08
+403,Watchin' The Wheels,song,1,1,1995-03-22,1995-03-22
+404,Wave That Flag,song,15,15,1973-02-09,1973-06-10
+405,Wave To The Wind,song,22,22,1992-02-22,1993-12-09
+406,Way To Go Home,song,92,92,1992-02-23,1995-06-28
+407,We Can Run,song,22,22,1989-02-05,1990-07-10
+408,Weather Report Suite,song,53,100,1972-07-21,1974-10-18
+409,Werewolves Of London,song,12,12,1978-04-19,1991-10-31
+410,West L.A. Fadeaway,song,140,140,1982-08-28,1995-06-30
+411,Wharf Rat,song,398,398,1971-02-18,1995-06-25
+412,What's Become Of The Baby,song,1,1,1969-04-26,1969-04-26
+413,What's Going On,song,2,2,1988-09-23,1988-09-24
+414,When I Paint My Masterpiece,song,144,144,1987-06-13,1995-07-09
+415,When Push Comes To Shove,song,58,58,1986-12-15,1989-07-17
+416,Whiskey In The Jar,song,2,2,1993-03-24,1993-03-28
+417,Who Do You Love,song,3,3,1970-11-11,1972-05-11
+418,Why Don't We Do It In The Road,song,7,7,1984-06-27,1986-03-30
+419,Will The Circle Be Unbroken,song,1,1,1970-05-10,1970-05-10
+420,Willie And The Hand Jive,song,6,6,1986-02-12,1987-04-04
+421,Workin' Man Blues,song,1,1,1973-12-01,1973-12-01
+422,Yellow Moon,song,1,1,1973-03-26,1973-03-26
+423,You Ain't Woman Enough,song,17,17,1973-02-15,1973-10-21
+424,You Don't Have To Ask,song,7,7,1966-01-28,1966-07-30
+425,You Don't Love Me,song,2,2,1966-04-22,1966-12-01
+426,You See A Broken Heart,song,1,1,1966-03-12,1966-03-12
+427,You Win Again,song,25,25,1971-11-14,1972-09-26
+428,Young Blood,song,2,2,1980-12-30,1980-12-31
