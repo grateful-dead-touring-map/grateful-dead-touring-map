@@ -1,26 +1,26 @@
-# Data and content licence
+# Data and content license
 
 ## What this covers
 
 Unless stated otherwise below, the following are licensed under the
-[Creative Commons Attribution 4.0 International licence (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/legalcode):
+[Creative Commons Attribution 4.0 International license (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/legalcode):
 
 - the derived dataset and logs in `data/` (`shows-clean.csv`, `venues.csv`, `cleaning-log.csv`, `travel-legs.csv`, `travel-summary.json`, `geocode-city-lookup.csv`, `gdshowsdb-incomplete-shows.csv`, `data/build/config/*.csv`, `data/build/decision-log.md`);
 - the text, tables and figures of the case-study page (`docs/index.html`) and `README.md`.
 
-You may share and adapt this material for any purpose, including commercially, as long as you give appropriate credit, link to the licence and indicate if changes were made.
+You may share and adapt this material for any purpose, including commercially, as long as you give appropriate credit, link to the license and indicate if changes were made.
 
 Suggested attribution:
 
-> "Grateful Dead touring map: a data-cleanup case study", derived from gdshowsdb (MIT) and GeoNames (CC BY 4.0). Licensed under CC BY 4.0. https://github.com/grateful-dead-touring-map/grateful-dead-touring-map
+> "Grateful Dead touring map: a data-cleanup case study," derived from gdshowsdb (MIT) and GeoNames (CC BY 4.0). Licensed under CC BY 4.0. https://github.com/grateful-dead-touring-map/grateful-dead-touring-map
 
-The code (`src/`, `data/build/*.py`) is licensed separately under the MIT licence in `LICENSE`.
+The code (`src/`, `data/build/*.py`) is licensed separately under the MIT license in `LICENSE`.
 
 ## Upstream material and its terms
 
 | Material | Source | Terms |
 |---|---|---|
-| Show list (`data/gdshowsdb-shows.csv` and the show, venue and city facts in the derived files) | [gdshowsdb](https://github.com/jefmsmit/gdshowsdb), Copyright (c) 2013 Jeff Smith | MIT licence. The copyright notice and permission notice must be kept with copies of the substantial portions: see below |
+| Show list (`data/gdshowsdb-shows.csv` and the show, venue and city facts in the derived files) | [gdshowsdb](https://github.com/jefmsmit/gdshowsdb), Copyright (c) 2013 Jeff Smith | MIT license. The copyright notice and permission notice must be kept with copies of the substantial portions: see below |
 | City coordinates, GeoNames ids, region names | [GeoNames](https://www.geonames.org/) | CC BY 4.0. Attribution: "GeoNames, https://www.geonames.org/, CC BY 4.0" |
 | Recording counts per date (`archive_org_recordings`, `data/archive-org-*.csv`) | Internet Archive Grateful Dead collection metadata | Metadata only; no recordings or recording content are included |
 | Leaflet | Vladimir Agafonkin and contributors | BSD-2-Clause (`docs/assets/vendor/leaflet/LICENSE`) |

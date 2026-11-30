@@ -72,18 +72,18 @@ City-level coordinates only; era-based keyboardist labels plus documented guests
 
 ## Credits
 
-- Show list: [gdshowsdb](https://github.com/jefmsmit/gdshowsdb) by Jeff Smith, MIT licence.
+- Show list: [gdshowsdb](https://github.com/jefmsmit/gdshowsdb) by Jeff Smith, MIT license.
 - Coordinates and place names: [GeoNames](https://www.geonames.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Date cross-check: Internet Archive collection metadata.
 - Map library: [Leaflet](https://leafletjs.com/) 1.9.4, BSD-2-Clause (`docs/assets/vendor/leaflet/LICENSE`).
 - Basemap tiles: Esri World Light Gray Canvas (Esri, HERE, Garmin, FAO, NOAA, USGS), with data (c) [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors.
 - Travel-mode research: sources linked from the page's miles section.
 
-## Licences
+## Licenses
 
 - Code: MIT (`LICENSE`).
 - Page text, figures and the derived dataset: CC BY 4.0 (`LICENSE-DATA.md`).
 
 ## Trademark and non-affiliation
 
-This is an unofficial fan project. It is not affiliated with, authorised by or endorsed by the Grateful Dead, Grateful Dead Productions or any related rights holder. The band name, the wordmark lettering and the Steal Your Face logo belong to their respective owners and appear only to identify the subject; they are not covered by this repository's licences. They will be removed on request.
+This is an unofficial fan project. It is not affiliated with, authorized by or endorsed by the Grateful Dead, Grateful Dead Productions or any related rights holder. The band name, the wordmark lettering and the Steal Your Face logo belong to their respective owners and appear only to identify the subject; they are not covered by this repository's licenses. They will be removed on request.

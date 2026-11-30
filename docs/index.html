@@ -23,7 +23,7 @@
 <link rel="icon" type="image/png" href="assets/steal-your-face-black.png">
 <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
 <style>
-:root{--ink:#000;--paper:#fff;--g1:#f3f3f3;--g2:#e2e2e2;--g3:#bdbdbd;--g4:#767676;--g5:#3a3a3a;--max:1120px}
+:root{--rainbow:linear-gradient(90deg,#f28b82,#f8b878,#f6e27a,#8fd19e,#7fb7e6,#b9a2e0);--ink:#000;--paper:#fff;--g1:#f3f3f3;--g2:#e2e2e2;--g3:#bdbdbd;--g4:#767676;--g5:#3a3a3a;--max:1120px}
 *{box-sizing:border-box}
 input,select,button{accent-color:#000}
 html{scroll-behavior:smooth}
@@ -35,7 +35,7 @@ a:hover{text-decoration-thickness:2px}
 .skip{position:absolute;left:-999px;top:0;background:#fff;color:#000;padding:8px 12px;z-index:100}
 .skip:focus{left:8px;top:8px}
 
-/* banner: --h is the wordmark letter height; the logo is 1.12x that, centred on the letters */
+/* banner: --h is the wordmark letter height; the logo is 1.12x that, centered on the letters */
 .banner{--h:min(98px,calc((100vw - 48px) / 8));--gap:calc(var(--h) * .28);background:#000;color:#fff;padding:28px 0 22px;border-bottom:1px solid #000}
 .banner .wrap{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"logo wm" ". tag";column-gap:var(--gap);align-items:center}
 .banner .logo{grid-area:logo;display:block;width:calc(var(--h) * 1.12);height:calc(var(--h) * 1.12);align-self:center}
@@ -44,8 +44,15 @@ a:hover{text-decoration-thickness:2px}
 .banner p{grid-area:tag;margin:calc(var(--h) * .2) 0 0;padding:0;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#d0d0d0}
 .nav{background:#000;border-top:1px solid #2a2a2a}
 .nav .wrap{display:flex;gap:22px;overflow-x:auto;padding-top:10px;padding-bottom:10px;white-space:nowrap}
-.nav a{color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid transparent}
-.nav a:hover{border-bottom-color:#fff}
+.nav::after{content:"";display:block;height:4px;background:var(--rainbow)}
+.nav a{color:#fff;font-size:13px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border-style:none none solid none;border-width:2px;border-color:transparent}
+.nav a:hover{border-image:var(--rainbow) 1}
+
+/* decorative rainbow accents: 5 places only (nav rule, hero underline, link hover, one divider, footer bar) */
+#top h1::after{content:"";display:block;width:72px;height:4px;background:var(--rainbow);margin-top:16px}
+main a:not(.btn):hover{text-decoration:none;background-image:var(--rainbow);background-repeat:no-repeat;background-size:100% 3px;background-position:0 100%}
+main .leaflet-container a:hover{background:none;text-decoration:none}
+.rainbow-rule{height:3px;background:var(--rainbow)}
 
 /* type */
 h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
@@ -54,6 +61,7 @@ h3{font-size:16px;margin:24px 0 6px;letter-spacing:.02em}
 .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--g4);margin:0 0 10px}
 section{padding:56px 0;border-bottom:1px solid var(--g2)}
 section:last-of-type{border-bottom:0}
+#map-section{border-bottom:0}
 .lede{font-size:clamp(18px,2.2vw,21px);max-width:760px;margin:0 0 28px;color:var(--g5)}
 p{max-width:760px}
 .muted{color:var(--g4)}
@@ -102,7 +110,7 @@ p{max-width:760px}
 .statline b{font-size:18px}
 .mapnote{font-size:13px;color:var(--g5);margin:10px 0 0;max-width:none}
 
-/* legend (the only colour on the page) */
+/* legend (the only data color on the page) */
 .legend{display:flex;flex-wrap:wrap;gap:12px 36px;border:1px solid #000;border-bottom:0;padding:12px 16px;background:#fff;align-items:flex-start}
 .lg-title{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--g5);margin-bottom:6px}
 .lg-items{display:flex;flex-wrap:wrap;gap:6px}
@@ -166,9 +174,10 @@ sup a{text-decoration:none;font-weight:700}
 /* footnotes + footer */
 .fn{font-size:14px;max-width:860px}
 .fn li{margin:8px 0}
-footer{background:#000;color:#d6d6d6;padding:40px 0 48px;font-size:14px}
+footer{background:#000;color:#d6d6d6;padding:0 0 48px;font-size:14px}
+footer::before{content:"";display:block;height:6px;background:var(--rainbow)}
 footer a{color:#fff}
-footer .wrap{display:grid;grid-template-columns:90px 1fr;gap:24px}
+footer .wrap{display:grid;grid-template-columns:90px 1fr;gap:24px;padding-top:36px}
 footer img{width:80px;height:auto}
 footer p{max-width:820px;margin:0 0 10px}
 code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--g1);padding:1px 5px}
@@ -265,7 +274,7 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
   <div class="wrap">
     <p class="eyebrow">After</p>
     <h2>Every show on one map</h2>
-    <p class="lede" style="margin-bottom:20px">One dot per venue. Size shows how many shows were played there; colour shows the keyboardist era. Filter by year, search, or click an era in the legend; click a dot for its show count, dates and era split. The table underneath lists one row per show.</p>
+    <p class="lede" style="margin-bottom:20px">One dot per venue. Size shows how many shows were played there; color shows the keyboardist era. Filter by year, search, or click an era in the legend; click a dot for its show count, dates and era split. The table underneath lists one row per show.</p>
 
     <form class="controls" id="controls" onsubmit="return false" aria-label="Map filters">
       <label>From year<select id="yFrom"></select></label>
@@ -286,7 +295,7 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
     </div>
     <div id="map" role="region" aria-label="Interactive map of Grateful Dead shows"></div>
     <div class="statline" id="stats" aria-live="polite"></div>
-    <p class="mapnote">Positions are the centre of each show&rsquo;s <em>city</em> (GeoNames), not the venue. Venues in the same city are fanned out around that centre so they do not overlap, so a dot&rsquo;s exact spot is not the venue&rsquo;s address. A dot is coloured by the era with the most shows in the current selection; the popup shows the full split. Eras are the regular members for each date; documented guest keyboardists are footnoted (<a href="#fn-guests">&dagger;</a>) and do not change the colour.</p>
+    <p class="mapnote">Positions are the center of each show&rsquo;s <em>city</em> (GeoNames), not the venue. Venues in the same city are fanned out around that center so they do not overlap, so a dot&rsquo;s exact spot is not the venue&rsquo;s address. A dot is colored by the era with the most shows in the current selection; the popup shows the full split. Eras are the regular members for each date; documented guest keyboardists are footnoted (<a href="#fn-guests">&dagger;</a>) and do not change the color.</p>
 
     <p class="small muted" style="margin:24px 0 6px">Shows in the current selection (scroll inside the table; the header stays in view).</p>
     <div class="tablewrap scroll" id="tblwrap" tabindex="0" aria-label="Shows in the current selection">
@@ -298,6 +307,8 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
     <button class="more" id="more" type="button">Show more rows</button>
   </div>
 </section>
+
+<div class="wrap" aria-hidden="true"><div class="rainbow-rule"></div></div>
 
 <section id="cleanup">
   <div class="wrap">
@@ -320,7 +331,7 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
           <tr><td>Typos in place names</td><td><code>Oakand</code>, <code>Glen Falls</code>, <code>Niagra Falls</code>, <code>Dekalb</code></td><td>Corrected by an explicit list only; other odd spellings (Foxboro, Dusseldorf) left as the source has them</td><td class="num">11</td></tr>
           <tr><td>Same venue name, different city</td><td>Capitol Theatre in Port Chester and in Passaic</td><td>Venue id is (venue, city, state or country), never the name alone. 7 names are shared by several cities</td><td class="num">79</td></tr>
           <tr><td>Repeated rows that are real shows</td><td>Several nights at one venue</td><td>Kept. One row per show; nothing is de-duplicated. Roll-ups are computed from the rows</td><td class="num">2,357</td></tr>
-          <tr><td>Unknown placeholder</td><td>1966-06-12, venue &ldquo;Unknown&rdquo;, no city</td><td>Researched; kept as a private show (<a href="#fn-private">&Dagger;</a>), county-level location, medium confidence</td><td class="num">1</td></tr>
+          <tr><td>Unknown placeholder</td><td>1966-06-12, venue listed as &ldquo;Unknown,&rdquo; no city</td><td>Researched; kept as a private show (<a href="#fn-private">&Dagger;</a>), county-level location, medium confidence</td><td class="num">1</td></tr>
           <tr><td>Row without a confirmed record</td><td>One placeholder row with no setlist and no corroboration</td><td>Dropped at my decision after checking several sources; logged. Source 2,358 rows, published 2,357</td><td class="num">1</td></tr>
           <tr><td>Keyboardist changes mid-run</td><td>Pigpen &amp; Tom Constanten; Pigpen &amp; Keith Godchaux</td><td>Era rule from dates only, with boundary dates and sources in a config file. Guests go in a separate column</td><td class="num">339 multi-member</td></tr>
         </tbody>
@@ -380,7 +391,7 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
           <li>Drafted cleaning rules and the build script.</li>
           <li>Ran the scripts and printed counts and diffs after every change.</li>
           <li>Proposed geocoding matches and alternate-name lookups.</li>
-          <li>Searched public pages for evidence on two incomplete shows and summarised what each source said.</li>
+          <li>Searched public pages for evidence on two incomplete shows and summarized what each source said.</li>
         </ul>
       </div>
       <div class="box">
@@ -389,7 +400,7 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
           <li>Use public sources only; gdshowsdb is master.</li>
           <li>One row per show: repeated rows are real shows.</li>
           <li>Keep the 1966-06-12 private show; drop the row with no confirmed record.</li>
-          <li>Which licences to use and what to publish.</li>
+          <li>Which licenses to use and what to publish.</li>
         </ul>
       </div>
       <div class="box">
@@ -409,7 +420,7 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
   <div class="wrap">
     <p class="eyebrow">Takeaway</p>
     <h2>About 850,000 miles between shows (an estimate)</h2>
-    <p class="lede">Adding up the distance between each show and the next gives a rough measure of how far the band travelled to play. This is a back-of-envelope estimate built on stated assumptions, not a record, and it covers distance only. <strong>It does not estimate emissions.</strong></p>
+    <p class="lede">Adding up the distance between each show and the next gives a rough measure of how far the band traveled to play. This is a back-of-envelope estimate built on stated assumptions, not a record, and it covers distance only. <strong>It does not estimate emissions.</strong></p>
     <div class="tiles">
       <div class="tile"><b>~850,000</b><span>central estimate, miles (2,356 legs)</span></div>
       <div class="tile"><b>800,000&ndash;1,030,000</b><span>plausible range under looser and stricter assumptions</span></div>
@@ -454,7 +465,7 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
     <h2>Transferable skills</h2>
     <p class="lede">The subject is a rock band; the problems are the ones that show up in any location-based activity data, including sustainability and travel data.</p>
     <div class="skills">
-      <h3>What this project practises, and where else it applies</h3>
+      <h3>What this project practices, and where else it applies</h3>
       <div class="tablewrap" style="border-color:#3a3a3a">
       <table>
         <thead><tr><th>Skill shown here</th><th>The same problem in sustainability and emissions data</th></tr></thead>
@@ -464,7 +475,7 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
           <tr><td>Repeats that are real versus duplicates (one row per show)</td><td>Recurring shipments or trips that look like duplicate records</td></tr>
           <tr><td>Geocoding with a confidence tier and a stated precision</td><td>Facility locations at city or region level versus exact</td></tr>
           <tr><td>Checking dates against a second source, reporting what could not be checked</td><td>Validating reported activity against an independent record</td></tr>
-          <tr><td>Distance from stated assumptions, ranged and labelled as an estimate</td><td>Activity-data estimates that precede any emissions factor, with uncertainty shown</td></tr>
+          <tr><td>Distance from stated assumptions, ranged and labeled as an estimate</td><td>Activity-data estimates that precede any emissions factor, with uncertainty shown</td></tr>
           <tr><td>Documenting AI-assisted steps: what it did, who decided, what was corrected</td><td>An audit trail for analyses that others must be able to review</td></tr>
         </tbody>
       </table>
@@ -481,7 +492,7 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
     <h2>Notes</h2>
     <ol class="fn">
       <li id="fn-guests"><strong>&dagger; Guest keyboardists.</strong> Regular members define the keyboardist label. Documented guests are listed separately and do not change it: Ned Lagin (32 shows, 1970&ndash;1974), Bruce Hornsby (15 sit-ins, 1988&ndash;1990 and 1992&ndash;1995) and Tom Constanten (3 sit-ins). The lists come from public performance histories and cover only guests that are documented there; other guests are not captured.</li>
-      <li id="fn-private"><strong>&Dagger; 1966-06-12.</strong> Kept as a private show timed around a local LSD conference, at a private residence in Marin County. Date, existence and county rest on secondary sources; the lineup is low confidence. Its coordinates are the Marin County centre.</li>
+      <li id="fn-private"><strong>&Dagger; 1966-06-12.</strong> Kept as a private show timed around a local LSD conference, at a private residence in Marin County. Date, existence and county rest on secondary sources; the lineup is low confidence. Its coordinates are the Marin County center.</li>
       <li><strong>Era labels.</strong> Built from dates only (Pigpen to 1972-06-17; Tom Constanten 1968-11-23 to 1970-01-31; Keith Godchaux from 1971-10-19; Brent Mydland 1979-04-22 to 1990-07-23; Vince Welnick from 1990-09-07; Bruce Hornsby 1990-09-15 to 1992-03-24 except 22 dates he did not play). Rules and sources: <a href="https://github.com/grateful-dead-touring-map/grateful-dead-touring-map/blob/main/data/build/config/keyboardist-eras.csv"><code>keyboardist-eras.csv</code></a>.</li>
       <li><strong>Miles.</strong> Sources [1]&ndash;[8] are linked in the miles section. They are blogs, interviews and recollections, not logistics records.</li>
     </ol>
@@ -494,10 +505,10 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
   <div class="wrap">
     <img src="assets/steal-your-face-white.png" alt="" width="80" height="81">
     <div>
-      <p><strong>Unofficial fan project.</strong> This page is not affiliated with, authorised by or endorsed by the Grateful Dead, Grateful Dead Productions or any related rights holder. &ldquo;Grateful Dead&rdquo;, the wordmark lettering and the Steal Your Face logo are the property of their respective owners and appear here only to identify the subject. If a rights holder objects, they will be removed.</p>
-      <p><strong>Data and credits.</strong> Show list: <a href="https://github.com/jefmsmit/gdshowsdb">gdshowsdb</a> (MIT licence). Coordinates and place names: <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Date cross-check: Internet Archive metadata. Map: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2-Clause); basemap tiles &copy; <a href="https://www.esri.com/">Esri</a> (Esri, HERE, Garmin, FAO, NOAA, USGS) and &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+      <p><strong>Unofficial fan project.</strong> This page is not affiliated with, authorized by or endorsed by the Grateful Dead, Grateful Dead Productions or any related rights holder. &ldquo;Grateful Dead,&rdquo; the wordmark lettering and the Steal Your Face logo are the property of their respective owners and appear here only to identify the subject. If a rights holder objects, they will be removed.</p>
+      <p><strong>Data and credits.</strong> Show list: <a href="https://github.com/jefmsmit/gdshowsdb">gdshowsdb</a> (MIT license). Coordinates and place names: <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Date cross-check: Internet Archive metadata. Map: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2-Clause); basemap tiles &copy; <a href="https://www.esri.com/">Esri</a> (Esri, HERE, Garmin, FAO, NOAA, USGS) and &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
       <p><strong>Author.</strong> Erika Rasmussen, data analyst &middot; <a href="https://www.linkedin.com/in/erikainnovates" target="_blank" rel="noopener">LinkedIn</a></p>
-      <p><strong>Licence.</strong> Page text, figures and the derived dataset: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. See the <a href="https://github.com/grateful-dead-touring-map/grateful-dead-touring-map">repository</a> for details.</p>
+      <p><strong>License.</strong> Page text, figures and the derived dataset: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. See the <a href="https://github.com/grateful-dead-touring-map/grateful-dead-touring-map">repository</a> for details.</p>
     </div>
   </div>
 </footer>
@@ -517,7 +528,7 @@ const D = {"y0":1965,"y1":1995,"K":["Pigpen","Pigpen & Tom Constanten","Pigpen &
   // V: [name, city, region, lat, lon, country, confidence]
   var S = D.S, V = D.V, K = D.K, G = D.G;
 
-  // Okabe-Ito colour-blind-safe palette; the only colour on the page.
+  // Okabe-Ito color-blind-safe palette; the only data color (the soft rainbow accents are decorative).
   var PAL = {
     "Pigpen": "#0072B2",
     "Pigpen & Tom Constanten": "#56B4E9",
@@ -630,7 +641,7 @@ const D = {"y0":1965,"y1":1995,"K":["Pigpen","Pigpen & Tom Constanten","Pigpen &
     venues.sort(function(a, b){ return b.n - a.n; });
   }
 
-  // ---------- drawing: venues sharing a city centre are fanned out in pixel space
+  // ---------- drawing: venues sharing a city center are fanned out in pixel space
   function layout(){
     var z = map.getZoom(), groups = {};
     venues.forEach(function(o){ var v = V[o.v], k = v[3] + "," + v[4]; (groups[k] = groups[k] || []).push(o); });
@@ -686,7 +697,7 @@ const D = {"y0":1965,"y1":1995,"K":["Pigpen","Pigpen & Tom Constanten","Pigpen &
     var gk = Object.keys(o.guests);
     if (gk.length) h += '<div class="small" style="margin-top:4px">Guest keyboardist' + (gk.length > 1 ? "s" : "") + ': ' + gk.map(function(g){ return esc(G[g]) + " (" + o.guests[g] + ")"; }).join(", ") + ' <sup><a href="#fn-guests">\u2020</a></sup></div>';
     if (o.priv) h += '<div class="small" style="margin-top:4px">Private show <sup><a href="#fn-private">\u2021</a></sup></div>';
-    return h + '<div class="small muted" style="margin-top:6px">Located at the city centre (' + esc(v[6]) + ' confidence); dot offset from it when several venues share a city.</div></div>';
+    return h + '<div class="small muted" style="margin-top:6px">Located at the city center (' + esc(v[6]) + ' confidence); dot offset from it when several venues share a city.</div></div>';
   }
 
   function render(){
