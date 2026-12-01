@@ -35,6 +35,8 @@ def main():
     spot = pd.read_csv(os.path.join(ROOT, "data", "build", "setlist-spot-check.csv"))
     bands = pd.read_csv(os.path.join(DATA, "build", "config", "band-eras.csv")).set_index("era_id")
     rec_types = pd.read_csv(os.path.join(DATA, "recordings.csv")).set_index("date").source_type
+    landmarks = pd.read_csv(os.path.join(DATA, "landmarks.csv"), keep_default_na=False)
+    notes = pd.read_csv(os.path.join(DATA, "notes.csv"), keep_default_na=False)
 
     # compact data for the page
     kb_labels = list(shows.groupby("keyboardist").date.min().sort_values().index)
@@ -72,8 +74,32 @@ def main():
     in_band = shows[(shows.date >= wos.start_date) & (shows.date <= wos.end_date)]
     if in_band.date.min() != wos.start_date or in_band.date.max() != wos.end_date:
         raise SystemExit("Wall of Sound era: first or last date is not a show date in shows-clean.csv")
+    sidx = {sid: i for i, sid in enumerate(shows.show_id)}
+    lm_cats = [["first_last", "First or last"], ["festival", "Festival or event"], ["venue_opening_closing", "Venue opening or closing"],
+               ["recognition", "Recognition"], ["sound_era", "Sound-system era"]]
+    cat_ids = [c[0] for c in lm_cats]
+    conf_ok = {"high", "medium", "low"}
+    LM = []
+    for r in landmarks.itertuples():
+        also = [x for x in r.also_show_ids.split(";") if x]
+        for sid in [r.show_id] + also:
+            if sid not in sidx:
+                raise SystemExit(f"landmarks.csv {r.landmark_id}: show_id {sid} is not in shows-clean.csv")
+        if r.category not in cat_ids or r.confidence not in conf_ok or not r.source_url.startswith("http"):
+            raise SystemExit(f"landmarks.csv {r.landmark_id}: bad category, confidence or source_url")
+        LM.append([r.label, cat_ids.index(r.category), [sidx[r.show_id]] + [sidx[x] for x in also], r.source_url, r.source_url_2, r.confidence])
+    note_cats = {"private", "festival", "venue_opening_closing", "broadcast", "benefit", "first_last", "recording_release", "lineup"}
+    NT = {}
+    for r in notes.itertuples():
+        if r.show_id not in sidx:
+            raise SystemExit(f"notes.csv {r.note_id}: show_id {r.show_id} is not in shows-clean.csv")
+        if r.category not in note_cats or r.confidence not in conf_ok or not r.source_url.startswith("http"):
+            raise SystemExit(f"notes.csv {r.note_id}: bad category, confidence or source_url")
+        if len(r.note_text) > 200 or len(r.short_quote.split()) > 25:
+            raise SystemExit(f"notes.csv {r.note_id}: note_text over 200 characters or short_quote over 25 words")
+        NT.setdefault(str(sidx[r.show_id]), []).append([r.note_text, r.source_title, r.source_url, r.source_type, r.short_quote, r.confidence])
     data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, P=labels, S=S, E=eras, Y=by_year,
-                W=[wos.label, wos.start_date, wos.end_date, len(in_band)])
+                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT)
 
     # numbers for the text
     conf = shows.geocode_confidence.value_counts()
@@ -124,6 +150,7 @@ def main():
         "rec_sbd_pct": f"{(rec_types.loc[list(sl['rec'])] == 'sbd').mean() * 100:.0f}",
         "spot_n": len(spot), "spot_ok": int((spot.match == "yes").sum()),
         "wos_n": len(in_band), "wos_venues": in_band.venue_id.nunique(), "wos_start": wos.start_date, "wos_end": wos.end_date,
+        "lm_n": len(landmarks), "lm_pins": int((landmarks.category != "sound_era").sum()), "notes_n": len(notes), "notes_shows": notes.show_id.nunique(),
         "tableau_url": TABLEAU_URL, "repo_url": REPO_URL,
     }
     html = open(os.path.join(HERE, "page-template.html"), encoding="utf-8").read()

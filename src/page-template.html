@@ -124,6 +124,21 @@ p{max-width:760px}
 .lg-bandnote{font-size:12px;color:var(--g5);margin:0;max-width:34em}
 .wos-tag{display:inline-block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:var(--g2);color:#000;border:1px solid #000;padding:0 4px;margin-left:6px;white-space:nowrap}
 .wos-note{margin-top:6px;padding:6px 8px;border:1px solid #000;background:var(--g1)}
+.lg-landmarks{max-width:380px}
+.lm-sw{display:inline-flex;flex:none}
+.lm-sw svg,.lm-keys svg{display:block;width:20px;height:20px}
+.lm-keys{list-style:none;margin:8px 0 6px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;font-size:12px;color:var(--g5)}
+.lm-keys li{display:flex;align-items:center;gap:6px}
+.lm-ico{background:none;border:0}
+.lm-ico svg{display:block;width:24px;height:24px;overflow:visible}
+.leaflet-marker-icon.lm-ico:focus-visible{outline:3px solid #000;outline-offset:1px;box-shadow:0 0 0 5px #fff}
+.leaflet-tooltip.lm-tip{white-space:normal;width:max-content;max-width:210px}
+.note-tag{display:inline-block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:#000;color:#fff;border:1px solid #000;padding:0 4px;margin-left:6px;white-space:nowrap}
+.note{margin:4px 0 8px;padding:6px 8px;border-left:4px solid #000;background:var(--g1)}
+.note p{margin:0 0 4px}
+.note p:last-child{margin-bottom:0}
+.note .src{font-size:12px;color:var(--g5)}
+.note .q{font-style:italic}
 .lg-sizes{display:flex;align-items:flex-end;gap:14px;font-size:12px;color:var(--g5)}
 .lg-sizes div{text-align:center}
 .lg-sizes i{display:block;margin:0 auto 2px;border:1px solid #000;border-radius:50%;background:#fff}
@@ -204,11 +219,11 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
   .lg-item small{font-size:10px}
   .lg-all{grid-column:1 / -1}
   .legend{gap:10px}
-  .lg-eras,.lg-band{width:100%;max-width:none}
+  .lg-eras,.lg-band,.lg-landmarks{width:100%;max-width:none}
 }
 @media print{.banner,.nav,.controls,#map,.more{break-inside:avoid}}
 
-/* red and blue page chrome: flat, solid, squares/bars/fills only; never inside the map canvas or legend */
+/* red and blue page chrome: flat, solid, squares/bars/fills only; never inside the map canvas or legend, except the landmark marker icons (ring, diamond), which use blue and red on purpose */
 .pipeline b{display:flex;align-items:center;gap:10px;margin-bottom:8px;color:#000}
 .pipeline .n{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:none;background:var(--red);color:#fff;font-size:20px;font-weight:700;letter-spacing:0;line-height:1}
 .pipeline div:last-child .n{background:var(--blue)}
@@ -374,7 +389,7 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
   <div class="wrap">
     <p class="eyebrow">After</p>
     <h2>Every show on one map</h2>
-    <p class="lede" style="margin-bottom:20px">One dot per venue. Size shows how many shows were played there; color shows the keyboardist era. Filter by year, search, or click an era in the legend; click a dot for its show count, dates and era split, then open a date for its setlist and a link to a recording. Pick a song to see where it was played. The table underneath lists one row per show.</p>
+    <p class="lede" style="margin-bottom:20px">One dot per venue. Size shows how many shows were played there; color shows the keyboardist era. Filter by year, search, or click an era in the legend; click a dot for its show count, dates and era split, then open a date for its setlist and a link to a recording. Pick a song to see where it was played. Small square, ring, diamond and star markers flag landmark dates (firsts and lasts, festivals, venue openings and closings), and dates with a short sourced note say so in the venue popup. The table underneath lists one row per show.</p>
 
     <form class="controls" id="controls" onsubmit="return false" aria-label="Map filters">
       <label>From year<select id="yFrom"></select></label>
@@ -403,6 +418,12 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
         <div class="lg-strip" id="lgStrip" aria-hidden="true"></div>
         <p class="lg-bandnote" id="wosNote">Whether the full system was used at every show in this window is not documented.</p>
       </div>
+      <div class="lg-landmarks">
+        <span class="lg-title" id="lgLmTitle">Landmarks <span class="muted">(click to show or hide)</span></span>
+        <div class="lg-items" id="lgLm" role="group" aria-labelledby="lgLmTitle"></div>
+        <ul class="lm-keys" id="lmKeys" aria-label="Marker shapes"></ul>
+        <p class="lg-bandnote" id="lmNote">Markers flag dates with a sourced label. Hover, focus (Tab) or tap one for its label; press Enter for the source. The Wall of Sound debut and last show are shown by the band-era strip, not a marker.</p>
+      </div>
       <div class="lg-size">
         <span class="lg-title" id="lgSizeTitle">Shows at the venue</span>
         <div class="lg-sizes" id="lgSizes" aria-hidden="true"></div>
@@ -411,6 +432,7 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
     <div id="map" role="region" aria-label="Interactive map of Grateful Dead shows"></div>
     <div class="statline" id="stats" aria-live="polite"></div>
     <p class="mapnote"><strong>Setlists and recordings.</strong> Setlists are from gdshowsdb and load the first time you open a date or use the song filter. Each date links to one recording on the Internet Archive (soundboard first, then matrix, then audience; most downloaded within each); the page only links, it does not host or play audio. Dates with no setlist or no recording say so. On a date with two shows the recording may cover only one. Found a wrong setlist or recording? <span class="contact" data-short="1" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Email: gratefuldeadmap at gmail dot com</span></p>
+    <p class="mapnote"><strong>Landmarks and notes.</strong> {{lm_n}} landmark labels ({{lm_pins}} with map markers; Festival Express gets one at each stop) and {{notes_n}} short notes on {{notes_shows}} shows are hand-sourced, each from a linked page: the band&rsquo;s own archive (dead.net), contemporary press, the Library of Congress, or a reference site. A note says which kind of source backs it, and a note resting on a single secondary source is marked &ldquo;reported.&rdquo; Notes are paraphrased, with at most one short quotation, and open in the venue popup under their date. The label and source files are <a href="{{repo_url}}/blob/main/data/landmarks.csv"><code>landmarks.csv</code></a> and <a href="{{repo_url}}/blob/main/data/notes.csv"><code>notes.csv</code></a>.</p>
     <p class="mapnote">Each dot is a venue, placed at its own point where open data could find it ({{vl_pct}}% of shows) and otherwise at the center of its city (GeoNames). The popup says which, and how confident the match is. Venues that share a point, such as several with only a city-level location, are fanned out around it so they do not overlap, so a dot&rsquo;s exact spot is not always the venue&rsquo;s address. The legend also has a <strong>Wall of Sound era</strong> toggle for the {{wos_n}} shows from {{wos_start}} (Cow Palace) through {{wos_end}} (Winterland), at {{wos_venues}} venues, per the dead.net show pages for <a href="https://www.dead.net/show/march-23-1974">March 23</a> and <a href="https://www.dead.net/show/october-20-1974">October 20</a> and <a href="https://en.wikipedia.org/wiki/Wall_of_Sound_(Grateful_Dead)">Wikipedia</a>; whether the full system was used at every show in that window is not documented. A dot is colored by the era with the most shows in the current selection; the popup shows the full split. Eras are the regular members for each date; documented guest keyboardists are footnoted (<a href="#fn-guests">&dagger;</a>) and do not change the color.</p>
 
     <p class="small muted" style="margin:24px 0 6px">Shows in the current selection (scroll inside the table; the header stays in view).</p>
@@ -619,6 +641,7 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
     <ol class="fn">
       <li id="fn-guests"><strong>&dagger; Guest keyboardists.</strong> Regular members define the keyboardist label. Documented guests are listed separately and do not change it: Ned Lagin ({{g_lagin}} shows, 1970&ndash;1974), Bruce Hornsby ({{g_hornsby}} sit-ins, 1988&ndash;1990 and 1992&ndash;1995) and Tom Constanten ({{g_tc}} sit-ins). The lists come from public performance histories and cover only guests that are documented there; other guests are not captured.</li>
       <li><strong>Era labels.</strong> Built from dates only (Pigpen to 1972-06-17; Tom Constanten 1968-11-23 to 1970-01-31; Keith Godchaux from 1971-10-19; Brent Mydland 1979-04-22 to 1990-07-23; Vince Welnick from 1990-09-07; Bruce Hornsby 1990-09-15 to 1992-03-24 except 22 dates he did not play). Rules and sources: <a href="{{repo_url}}/blob/main/data/build/config/keyboardist-eras.csv"><code>keyboardist-eras.csv</code></a>.</li>
+      <li><strong>Landmarks and notes.</strong> Each landmark label and each popup note cites its source page. Confidence is set by the weakest claim in the note: <em>high</em> needs the band&rsquo;s own archive or contemporary press (or, for the registry entry, the Library of Congress itself); <em>medium</em> needs two independent secondary sources; <em>low</em> is one secondary source and is shown as &ldquo;reported.&rdquo; Where sources disagree (for example the spot on Columbia&rsquo;s campus for 1968-05-03, or whether the Dead played Trips Festival on Jan 22, 1966), the note says so instead of picking one.</li>
       <li><strong>Miles.</strong> Sources [1]&ndash;[8] are linked in the miles section. They are blogs, interviews and recollections, not logistics records.</li>
     </ol>
   </div>
@@ -631,7 +654,7 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
     <img src="assets/steal-your-face-white.png" alt="" width="80" height="81">
     <div>
       <p><strong>Unofficial fan project.</strong> This page is not affiliated with, authorized by or endorsed by the Grateful Dead, Grateful Dead Productions or any related rights holder. &ldquo;Grateful Dead,&rdquo; the wordmark lettering and the Steal Your Face logo are the property of their respective owners and appear here only to identify the subject. If a rights holder objects, they will be removed.</p>
-      <p><strong>Data and credits.</strong> Show list: <a href="https://github.com/jefmsmit/gdshowsdb">gdshowsdb</a> (MIT license). Venue locations &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, available under the <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>, with coordinates from <a href="https://www.wikidata.org/">Wikidata</a> (CC0). City points and place names: <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Setlists: gdshowsdb. Recording links and date cross-check: <a href="https://archive.org/details/GratefulDead">Internet Archive</a> metadata (links only; no audio is hosted here). Map: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2-Clause); basemap &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (tiles from the OpenStreetMap standard tile server, shown in grayscale).</p>
+      <p><strong>Data and credits.</strong> Show list: <a href="https://github.com/jefmsmit/gdshowsdb">gdshowsdb</a> (MIT license). Venue locations &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, available under the <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>, with coordinates from <a href="https://www.wikidata.org/">Wikidata</a> (CC0). City points and place names: <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Setlists: gdshowsdb. Recording links and date cross-check: <a href="https://archive.org/details/GratefulDead">Internet Archive</a> metadata (links only; no audio is hosted here). Landmark labels and notes: facts and short paraphrases from the pages linked in each popup (dead.net, JerryBase, the Library of Congress, Wikipedia, news archives, Deadsources), linked and not copied. Map: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2-Clause); basemap &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (tiles from the OpenStreetMap standard tile server, shown in grayscale).</p>
       <p class="suggest"><span class="contact" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Suggestions or corrections? Email: gratefuldeadmap at gmail dot com</span></p>
       <p><strong>Author.</strong> Erika Rasmussen, data analyst &middot; <a href="https://www.linkedin.com/in/erikainnovates" target="_blank" rel="noopener">LinkedIn</a></p>
       <p><strong>License.</strong> Page text, figures and the derived dataset: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. See the <a href="{{repo_url}}">repository</a> for details.</p>
@@ -690,6 +713,7 @@ const D = __DATA__;
 
   var on = K.map(function(){ return true; });
   var wosOn = false, W = D.W;
+  var LC = D.LC, LM = D.LM, NT = D.NT, lmOn = true, lmCount = 0, lmLayer;
 
   var map = L.map("map", {preferCanvas:true, worldCopyJump:true, minZoom:2, zoomControl:true, attributionControl:false}).setView([39.5,-98], 4);
   L.control.attribution({prefix:false}).addTo(map);
@@ -699,6 +723,7 @@ const D = __DATA__;
   }).addTo(map);
   var layer = L.layerGroup().addTo(map);
   var routeLayer = L.layerGroup().addTo(map);
+  lmLayer = L.layerGroup().addTo(map);
 
   var songId = null, songName = "";
   var dayCount = {}; S.forEach(function(s){ dayCount[s[0]] = (dayCount[s[0]] || 0) + 1; });
@@ -821,6 +846,9 @@ const D = __DATA__;
     st += '<i style="left:' + pos(W[1]).toFixed(2) + '%;width:' + Math.max(pos(W[2]) - pos(W[1]), 0.5).toFixed(2) + '%"></i>';
     [D.y0, 1975, 1985, D.y1].forEach(function(y, k){ st += '<span style="left:' + pos(y + "-01-01").toFixed(2) + '%' + (k === 3 ? ";transform:translateX(-100%)" : "") + '">' + y + '</span>'; });
     $("lgStrip").innerHTML = st;
+    $("lgLm").innerHTML = '<button type="button" class="lg-item" id="lmBtn" aria-pressed="true" aria-describedby="lmNote"><span class="lm-sw">' + lmSvg("first_last") + lmSvg("festival") + '</span><span>Landmark markers<small><span class="n">0</span> in view</small></span></button>';
+    $("lmBtn").addEventListener("click", function(){ lmOn = !lmOn; drawLandmarks(); });
+    $("lmKeys").innerHTML = LC.filter(function(c){ return c[0] !== "sound_era"; }).map(function(c){ return '<li>' + lmSvg(c[0]) + '<span>' + esc(c[1]) + '</span></li>'; }).join("");
     var sizes = [1, 5, 20, 60], sh = "";
     sizes.forEach(function(n){ var r = radius(n); sh += '<div><i style="width:' + (2*r) + 'px;height:' + (2*r) + 'px"></i>' + n + '</div>'; });
     $("lgSizes").innerHTML = sh;
@@ -910,6 +938,75 @@ const D = __DATA__;
     });
   }
 
+
+  // ---------- landmarks (map markers) and notes (shown in popups)
+  var LM_SVG = {
+    first_last: '<rect x="6" y="6" width="12" height="12" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="6" y="6" width="12" height="12" fill="#000"/>',
+    festival: '<circle cx="12" cy="12" r="7" fill="#fff" stroke="#fff" stroke-width="6"/><circle cx="12" cy="12" r="7" fill="#fff" stroke="#1740d6" stroke-width="3"/>',
+    venue_opening_closing: '<polygon points="12,3 21,12 12,21 3,12" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><polygon points="12,3 21,12 12,21 3,12" fill="#d10f2f"/>',
+    recognition: '<polygon points="12,2.5 14.9,8.6 21.6,9.4 16.6,14 18,20.6 12,17.3 6,20.6 7.4,14 2.4,9.4 9.1,8.6" fill="#fff" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><polygon points="12,2.5 14.9,8.6 21.6,9.4 16.6,14 18,20.6 12,17.3 6,20.6 7.4,14 2.4,9.4 9.1,8.6" fill="#fff" stroke="#000" stroke-width="2" stroke-linejoin="round"/>'
+  };
+  function lmSvg(cat){ return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (LM_SVG[cat] || "") + "</svg>"; }
+  var SRC_TYPE = {band_archive:"band archive", contemporary_press:"contemporary press", institution:"institution", reference_database:"reference site", fan_research:"fan research"};
+  var SRC_NAME = {"dead.net":"dead.net", "en.wikipedia.org":"Wikipedia", "jerrybase.com":"JerryBase", "www.loc.gov":"Library of Congress", "www.nytimes.com":"The New York Times", "deadsources.blogspot.com":"Deadsources", "relix.com":"Relix", "www.jambase.com":"JamBase", "www.bbc.co.uk":"BBC", "www.nbcnews.com":"NBC News"};
+  function srcName(u){ var h = u.replace(/^https?:\/\//, "").split("/")[0], k = h.replace(/^www\./, ""); return SRC_NAME[h] || SRC_NAME[k] || k; }
+  function srcLink(u){ return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(srcName(u)) + "</a>"; }
+  function confText(c){ return c === "low" ? "Reported (one secondary source)" : c.charAt(0).toUpperCase() + c.slice(1) + " confidence"; }
+  function notesFor(i){ return S[i][4] ? [] : (NT[i] || []); }   // the private show already has its own paragraph in the venue popup
+  function noteTag(i){ return notesFor(i).length ? '<span class="note-tag">Note</span>' : ""; }
+  function noteHtml(i){
+    return notesFor(i).map(function(n){
+      return '<div class="note"><p>' + esc(n[0]) + '</p>' + (n[4] ? '<p class="q">&ldquo;' + esc(n[4]) + '&rdquo;</p>' : "") +
+        '<p class="src">Source: <a href="' + esc(n[2]) + '" target="_blank" rel="noopener">' + esc(n[1]) + '</a> (' + SRC_TYPE[n[3]] + '). ' + confText(n[5]) + '.</p></div>';
+    }).join("");
+  }
+  function lmPopup(lm, si){
+    var vi = S[si][1], v = V[vi], dates = lm[2].filter(function(i){ return S[i][1] === vi; });
+    var h = '<div class="pop"><h4>' + esc(lm[0]) + '</h4><div>' + dates.map(function(i){ return S[i][0]; }).join(", ") + ' &middot; ' + esc(v[0]) + ', ' + esc(place(vi)) + '</div>';
+    h += '<div class="small muted" style="margin-top:4px">' + esc(LC[lm[1]][1]) + '. ' + confText(lm[5]) + '. Source: ' + srcLink(lm[3]) + (lm[4] ? ', ' + srcLink(lm[4]) : "") + '.</div>';
+    dates.forEach(function(i){ var nh = noteHtml(i); if (nh) h += '<div style="margin-top:8px"><b>' + S[i][0] + '</b>' + nh + '</div>'; });
+    h += '<div class="small" style="margin-top:8px"><button type="button" class="linklike lm-open" data-v="' + vi + '">Open this venue&rsquo;s dates, setlists and recordings</button></div></div>';
+    return h;
+  }
+  function drawLandmarks(){
+    lmLayer.clearLayers(); lmPins = [];
+    var inSel = {}, byV = {}, slot = {};
+    sel.forEach(function(i){ inSel[i] = 1; });
+    venues.forEach(function(o){ byV[o.v] = o; });
+    lmCount = 0;
+    LM.forEach(function(lm){
+      var cat = LC[lm[1]][0], seen = {};
+      if (cat === "sound_era") return;
+      lm[2].forEach(function(si){
+        var vi = S[si][1], o = byV[vi];
+        if (!inSel[si] || !o || seen[vi]) return;
+        seen[vi] = 1; lmCount++;
+        if (!lmOn) return;
+        var k = slot[vi] = (slot[vi] || 0) + 1, dx = Math.round(o.r * .6) + 2 + (k - 1) * 26, dy = 24 + Math.round(o.r * .6) - 2;
+        var icon = L.divIcon({className:"lm-ico", html:lmSvg(cat), iconSize:[24,24], iconAnchor:[-dx, dy], tooltipAnchor:[dx + 12, 12 - dy]});
+        var m = L.marker(o.ll, {icon:icon, keyboard:true, riseOnHover:true, zIndexOffset:1000, title:""});
+        m.bindPopup(lmPopup(lm, si), popupOpts());
+        var tip = esc(lm[0]) + " &middot; " + S[si][0];
+        var showTip = function(){
+          var x = map.latLngToContainerPoint(m.getLatLng()).x + dx + 12, w = map.getSize().x;
+          var dir = x < 150 ? "right" : x > w - 150 ? "left" : "top", off = dir === "top" ? [0, -12] : dir === "right" ? [12, 0] : [-12, 0];
+          m.unbindTooltip(); m.bindTooltip(tip, {direction:dir, offset:off, className:"lm-tip"}); m.openTooltip();
+        };
+        m.on("mouseover", showTip); m.on("mouseout", function(){ m.closeTooltip(); });
+        m.on("popupopen", function(){ m.closeTooltip(); });
+        m.addTo(lmLayer);
+        var el = m.getElement();
+        el.setAttribute("aria-label", "Landmark: " + lm[0] + ", " + S[si][0] + ", " + V[vi][0] + ". Press Enter for details.");
+        el.addEventListener("focus", showTip);
+        el.addEventListener("blur", function(){ m.closeTooltip(); });
+        lmPins.push({m:m, o:o});
+      });
+    });
+    var b = $("lmBtn");
+    if (b) { b.setAttribute("aria-pressed", lmOn ? "true" : "false"); b.querySelector(".n").textContent = fmt(lmCount); }
+  }
+  var lmPins = [];
+
   function popupOpts(){
     var sz = map.getSize(), o = {maxWidth:Math.min(340, sz.x - 100), minWidth:Math.min(250, sz.x - 110), autoPanPaddingTopLeft:L.point(54, 10), autoPanPaddingBottomRight:L.point(10, 10)};
     // On phones the whole popup scrolls inside the map instead of nesting a second scroll area.
@@ -926,6 +1023,7 @@ const D = __DATA__;
       m.addTo(layer);
       o.m = m;
     });
+    drawLandmarks();
   }
 
   function reposition(){
@@ -934,6 +1032,7 @@ const D = __DATA__;
       o.m.setLatLng(o.ll);
       if (o.m.isPopupOpen()) o.m.getPopup().setLatLng(o.ll);
     });
+    lmPins.forEach(function(pn){ pn.m.setLatLng(pn.o.ll); });
   }
 
   function sourceNote(u){
@@ -961,10 +1060,11 @@ const D = __DATA__;
     if (nw) h += '<div class="small wos-note"><strong>Wall of Sound era.</strong> ' + (nw === o.n ? (o.n === 1 ? "This show" : "All " + o.n + " of the shows listed here") : nw + " of " + o.n + " shows here") + ' fell between ' + W[1] + ' and ' + W[2] + '. Whether the full system was used at every show in this window is not documented.</div>';
     if (np) h += '<div class="small wos-note"><strong>Wall of Sound prototype.</strong> A rudimentary form of the system was first used at this show (per Wikipedia). It is not counted in the era band.</div>';
     h += '<div class="small muted" style="margin-top:6px"><strong>' + esc(P[v[7]]) + '.</strong> ' + v[6].charAt(0).toUpperCase() + v[6].slice(1) + ' confidence.' + sourceNote(v[8]) + (o.shared ? ' Dot offset from the point it shares with other venues.' : '') + '</div>';
-    h += '<div class="small" style="margin-top:8px"><b>Dates</b> &ndash; open one for its setlist and a recording link</div><div class="pop-shows" role="group" aria-label="Show dates; open a date for its setlist and recording">';
+    var hasNotes = o.list.some(function(i){ return notesFor(i).length; });
+    h += '<div class="small" style="margin-top:8px"><b>Dates</b> &ndash; open one for its setlist and a recording link' + (hasNotes ? '; dates marked <span class="note-tag" style="margin-left:0">Note</span> also carry a short sourced note' : "") + '</div><div class="pop-shows" role="group" aria-label="Show dates; open a date for its setlist and recording">';
     o.list.forEach(function(i){
       var s = S[i];
-      h += '<details data-i="' + i + '"><summary><span class="d">' + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + '</span><span class="tags">' + availText(s[9]) + '</span>' + wosTag(s[9]) + '</summary><div class="sl"></div></details>';
+      h += '<details data-i="' + i + '"><summary><span class="d">' + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + '</span><span class="tags">' + availText(s[9]) + '</span>' + wosTag(s[9]) + noteTag(i) + '</summary>' + noteHtml(i) + '<div class="sl"></div></details>';
     });
     h += "</div>";
     return h + '</div>';
@@ -1037,7 +1137,21 @@ const D = __DATA__;
   var timer; q.addEventListener("input", function(){ clearTimeout(timer); timer = setTimeout(render, 200); });
   map.on("zoomend", function(){ if (venues.length) reposition(); });
   $("more").addEventListener("click", more);
-  $("reset").addEventListener("click", function(){ yFrom.value = D.y0; yTo.value = D.y1; on = K.map(function(){ return true; }); wosOn = false; q.value = ""; route.checked = false; songId = null; songName = ""; songIn.value = ""; closeList(); render(); });
+  // Leaflet only listens for Escape while the map container itself has focus, not a marker or a link inside a popup.
+  $("map").addEventListener("keydown", function(ev){
+    if (ev.key !== "Escape" || !map._popup) return;
+    var src = map._popup._source, el = src && src.getElement ? src.getElement() : null;
+    map.closePopup();
+    if (el) el.focus({preventScroll:true});
+  });
+  $("map").addEventListener("click", function(ev){
+    var b = ev.target.closest(".lm-open"); if (!b) return;
+    var vi = +b.getAttribute("data-v"), o = venues.filter(function(x){ return x.v === vi; })[0];
+    if (!o) return;
+    map.closePopup();
+    o.m.fire("click");
+  });
+  $("reset").addEventListener("click", function(){ yFrom.value = D.y0; yTo.value = D.y1; on = K.map(function(){ return true; }); wosOn = false; lmOn = true; q.value = ""; route.checked = false; songId = null; songName = ""; songIn.value = ""; closeList(); render(); });
 
   // ---------- song filter: an ARIA combobox with autocomplete over song names
   var songIn = $("song"), songList = $("songList"), opts = [], act = -1;
