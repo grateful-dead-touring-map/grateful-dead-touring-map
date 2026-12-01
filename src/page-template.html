@@ -351,6 +351,18 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
 .sc-cta svg{flex:none;width:24px;height:24px}
 @media (min-width:761px){.sc-cta{font-size:20px}}
 .sc-note{margin:8px 0 0;font-size:14px;line-height:1.4;color:var(--g5);max-width:none}
+.sc-poster img{display:block;width:100%;height:auto;border:1px solid #000}
+.sc-link{display:flex;align-items:flex-start;gap:12px;margin:0 0 14px}
+.sc-link .sc-linkmain{flex:1 1 0;min-width:0}
+.sc-thumb{flex:none;display:block;width:96px;aspect-ratio:3/4;border:1px solid #000;background:var(--g1);overflow:hidden}
+.sc-thumb img,.sc-thumb svg{display:block;width:100%;height:100%}
+.sc-thumb img{object-fit:contain}
+.sc-thumb:focus-visible{outline:3px solid #000;outline-offset:2px}
+.sc-cta+.sc-note{margin-bottom:0}
+.sc-cta.second{margin-top:14px}
+.sc-credit{margin:0 0 8px;font-size:14px;line-height:1.4;max-width:none}
+.sc-credit a{color:var(--blue)}
+.sc-link .sc-cta{font-size:18px}
 .sc-sec{margin-top:18px;padding-top:12px;border-top:1px solid #000}
 .sc-sec h3{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--g5)}
 .sc-sec p{font-size:15px;max-width:none}
@@ -365,6 +377,59 @@ th .thint{display:block;font-size:12px;font-weight:400;letter-spacing:0;text-tra
 .pop .pop-show a.pop-view{position:absolute;top:2px;right:0}
 main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!important;text-decoration:none!important}
 .pop a.pop-view:focus-visible{outline:3px solid #000;outline-offset:2px}
+/* text trim: secondary text sits behind native details/summary controls, closed by default */
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+details.fold>summary,details.fold-inline>summary{cursor:pointer;list-style:none}
+details.fold>summary::-webkit-details-marker,details.fold-inline>summary::-webkit-details-marker{display:none}
+details.fold>summary{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;border:1px solid #000;background:var(--g1);font-weight:700;font-size:15px}
+details.fold>summary h3{margin:0;font-size:inherit}
+details.fold>summary::before{content:"+";flex:none;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:var(--red);color:#fff;font-size:18px;line-height:1}
+details.fold[open]>summary::before{content:"\2212"}
+details.fold>summary:hover{background:var(--g2)}
+details.fold[open]>summary{border-bottom-color:var(--g3)}
+details.fold>.fold-body,details.fold>.tablewrap{border:1px solid #000;border-top:0}
+details.fold>.fold-body{padding:6px 20px 16px;font-size:14px}
+details.fold>.fold-body h3{margin:16px 0 4px;font-size:15px}
+details.fold>.fold-body p{margin:0 0 6px;max-width:none;color:var(--g5)}
+details.fold.about{margin:14px 0 0}
+details.box.fold{padding:0 20px;align-self:start}
+details.box.fold>summary{border:0;background:#fff;margin:0 -20px;padding-left:20px}
+details.box.fold[open]>summary{border-bottom:1px solid var(--g3)}
+details.box.fold>:last-child{margin-bottom:18px}
+details.box.fold>summary+*{margin-top:14px}
+details.fold.skills{padding:0;background:#000;color:#fff}
+details.fold.skills>summary{background:#000;color:#fff;border:0;border-bottom:1px solid #3a3a3a}
+details.fold.skills>summary:hover{background:#1a1a1a}
+details.fold.skills>summary:focus-visible{outline-color:#fff}
+details.fold.skills>.tablewrap{margin:0;border:0}
+details.fold.skills[open]>summary{border-bottom-color:#3a3a3a}
+details.fold>ol.fn{border:1px solid #000;border-top:0;margin:0;padding:14px 20px 14px 40px}
+details.fold-inline>summary{display:inline;color:var(--g5);text-decoration:underline;text-underline-offset:3px;font-size:12px}
+details.fold-inline>summary::before{content:"+ ";font-weight:700}
+details.fold-inline[open]>summary::before{content:"\2212 "}
+details.fold-inline[open]>summary{margin-bottom:4px;display:block}
+details.fold-inline>span,details.fold-inline>p{display:block}
+footer .foot-fold>summary{color:#fff;font-size:14px}
+footer .foot-fold p{font-size:13px}
+#top{padding:28px 0 22px}
+#top .lede{margin-bottom:14px;font-size:clamp(16px,2vw,19px)}
+#top .byline{margin-bottom:0;padding:10px 0}
+#top .byline img{width:48px;height:48px}
+#top h1{font-size:clamp(26px,3.6vw,38px);margin:0 0 8px}
+#top .eyebrow{margin-bottom:8px}
+#map-section{padding-top:28px}
+#map-section .eyebrow{margin-bottom:8px}
+#map-section .lede{font-size:16px;margin-bottom:12px!important}
+@media (max-width:760px){
+  #top{padding:24px 0 20px}
+  #before-after .tiles{grid-template-columns:1fr 1fr}
+  #before-after .tile{border-bottom:1px solid #000;padding:10px 12px}
+  #before-after .tile:nth-child(2n){border-right:0}
+  #before-after .tile:nth-child(2n+1){border-right:1px solid #000}
+  #before-after .tile:nth-last-child(-n+2){border-bottom:0}
+  #before-after .tile b{font-size:26px}
+  #map-section{padding-top:28px}
+}
 </style>
 </head>
 <body>
@@ -378,8 +443,8 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
   </div>
 </header>
 <nav class="nav" aria-label="Sections"><div class="wrap">
-  <a href="#before-after">Before &amp; after</a>
   <a href="#map-section">Map</a>
+  <a href="#before-after">Before &amp; after</a>
   <a href="#cleanup">Cleanup</a>
   <a href="#geocode">Geocoding &amp; checks</a>
   <a href="#ai">AI workflow</a>
@@ -394,46 +459,19 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
   <div class="wrap">
     <p class="eyebrow">Case study</p>
     <h1>From a hand-built map to a dataset you can check</h1>
-    <p class="lede">I rebuilt a Grateful Dead touring map from public sources: one row per show, a date and coordinates for every row, every cleaning decision written down, and an AI-assisted workflow that a reader can audit and rerun.</p>
+    <p class="lede">I rebuilt a Grateful Dead touring map from public sources, with every cleaning decision written down and an AI-assisted workflow you can audit.</p>
     <div class="byline">
       <img src="assets/erika-rasmussen.jpg" alt="Erika Rasmussen" width="72" height="72" loading="lazy" decoding="async">
       <p><span class="by">By</span> <strong>Erika Rasmussen</strong><br><span class="role">Data analyst</span> <span class="sep" aria-hidden="true">&middot;</span> <a href="https://www.linkedin.com/in/erikainnovates" target="_blank" rel="noopener">LinkedIn</a></p>
-    </div>
-    <div class="tiles" role="list">
-      <div class="tile" role="listitem"><b>{{rows}}</b><span>shows, {{y0}}&ndash;{{y1}}, one row each</span></div>
-      <div class="tile" role="listitem"><b>{{venues}}</b><span>venues in {{places}} cities and towns, all with coordinates ({{vl_pct}}% of shows at a venue-level point)</span></div>
-      <div class="tile" role="listitem"><b>{{clog_rows}}</b><span>logged edits, each with a reason</span></div>
-      <div class="tile" role="listitem"><b>~{{miles_est_short}}</b><span>estimated miles between consecutive shows (an estimate, see below)</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="before-after">
-  <div class="wrap">
-    <p class="eyebrow">The story</p>
-    <h2>Before and after</h2>
-    <div class="ba">
-      <div class="card">
-        <h3>Before: the Tableau map</h3>
-        <p>The first version is a Tableau Public map built from hand-collected venue and city names. It looks good, but the data behind it had no show dates and no coordinates, so its numbers could not be checked against anything or reproduced.</p>
-        <p class="small muted">Kept as the separate analytics piece.</p>
-        <a class="btn" href="{{tableau_url}}" rel="noopener" target="_blank">Open the Tableau Public map &rarr;</a>
-      </div>
-      <div class="card dark">
-        <h3>After: this page</h3>
-        <p>The data was rebuilt only from public sources. Every show has a date, a place, coordinates with a stated confidence, and a keyboardist label. The map below is plain HTML and JavaScript, with no build step and no server, and every number on this page comes from the files in the repository.</p>
-        <p class="small" style="color:#cfcfcf">The original spreadsheet is not used or published.</p>
-        <a class="btn" href="#map-section">Jump to the map &darr;</a>
-      </div>
     </div>
   </div>
 </section>
 
 <section id="map-section">
   <div class="wrap">
-    <p class="eyebrow">After</p>
+    <p class="eyebrow">Map</p>
     <h2>Every show on one map</h2>
-    <p class="lede" style="margin-bottom:20px">One dot per venue. Size shows how many shows were played there; color shows the keyboardist era. Filter by year, search, or click an era in the legend; click a dot for its show count, dates and era split, then open a date for its setlist and a link to a recording. Pick a song to see where it was played. Small square, ring, diamond and star markers flag landmark dates (firsts and lasts, festivals, venue openings and closings), and dates with a short sourced note say so in the venue popup. The table underneath lists one row per show.</p>
+    <p class="lede" style="margin-bottom:20px">One dot per venue: size shows how many shows were played there, color shows the keyboardist era. Click a dot, then a date, for its setlist and a recording link.</p>
 
     <form class="controls" id="controls" onsubmit="return false" aria-label="Map filters">
       <label>From year<select id="yFrom"></select></label>
@@ -448,7 +486,7 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
       </div>
       <label class="chk"><input type="checkbox" id="route"> Draw path between consecutive shows</label>
       <button type="button" id="reset">Reset</button>
-      <span id="songHint" class="songnote">Song box: type to search, use the arrow keys to choose, Enter to apply.</span>
+      <span id="songHint" class="sr-only">Song box: type to search, use the arrow keys to choose, Enter to apply.</span>
       <span id="detailHint" class="songnote">Click a date in a venue popup or the table for show details.</span>
     </form>
     <div class="songbar" id="songBar" role="status" aria-live="polite" hidden></div>
@@ -461,13 +499,13 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
         <span class="lg-title" id="lgBandTitle">Band era <span class="muted">(click to filter)</span></span>
         <div class="lg-items" id="lgBand" role="group" aria-labelledby="lgBandTitle"></div>
         <div class="lg-strip" id="lgStrip" aria-hidden="true"></div>
-        <p class="lg-bandnote" id="wosNote"></p>
+        <details class="fold-inline lg-bandnote" id="wosNote"><summary>Wall of Sound era: not confirmed at every show</summary><span id="wosNoteText"></span></details>
       </div>
       <div class="lg-landmarks">
         <span class="lg-title" id="lgLmTitle">Landmarks <span class="muted">(click to show or hide)</span></span>
         <div class="lg-items" id="lgLm" role="group" aria-labelledby="lgLmTitle"></div>
         <ul class="lm-keys" id="lmKeys" aria-label="Marker shapes"></ul>
-        <p class="lg-bandnote" id="lmNote">Markers flag dates with a sourced label. Hover, focus (Tab) or tap one for its label; press Enter for the source. The Wall of Sound debut and last show are shown by the band-era strip, not a marker.</p>
+        <details class="fold-inline lg-bandnote" id="lmNote"><summary>How the markers work</summary><span>Markers flag dates with a sourced label. Hover, focus (Tab) or tap one for its label; press Enter for the source. The Wall of Sound debut and last show are shown by the band-era strip, not a marker.</span></details>
       </div>
       <div class="lg-size">
         <span class="lg-title" id="lgSizeTitle">Shows at the venue</span>
@@ -476,10 +514,21 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
     </div>
     <div id="map" role="region" aria-label="Interactive map of Grateful Dead shows"></div>
     <div class="statline" id="stats" aria-live="polite"></div>
-    <p class="mapnote"><strong>Setlists and recordings.</strong> Setlists are from gdshowsdb and load the first time you open a date or use the song filter. Each date links to one recording on the Internet Archive (soundboard first, then matrix, then audience; most downloaded within each); the page only links, it does not host or play audio. Dates with no setlist or no recording say so. On a date with two shows the recording may cover only one. Found a wrong setlist or recording? <span class="contact" data-short="1" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Email: gratefuldeadmap at gmail dot com</span></p>
-    <p class="mapnote"><strong>Show cards.</strong> Choose View show details in a venue popup, or a date in the table, to get its card: the date, venue, setlist, any landmark label or note, and a link to the archive.org recording where there is one ({{img_linked}} shows). Every card has a drawn placeholder poster, labeled as such and released under CC0, because no openly licensed poster is on file; no real image is hosted here. The address bar then holds a link such as <code>#1977-05-08</code>, which opens the same card, and the card has a Copy link button.</p>
-    <p class="mapnote"><strong>Landmarks and notes.</strong> {{lm_n}} landmark labels ({{lm_pins}} with map markers; Festival Express gets one at each stop) and {{notes_n}} short notes on {{notes_shows}} shows are hand-sourced, each from a linked page: the band&rsquo;s own archive (dead.net), contemporary press, the Library of Congress, or a reference site. A note says which kind of source backs it, and a note resting on a single secondary source is marked &ldquo;reported.&rdquo; Notes are paraphrased, with at most one short quotation, and open in the venue popup under their date. The label and source files are <a href="{{repo_url}}/blob/main/data/landmarks.csv"><code>landmarks.csv</code></a> and <a href="{{repo_url}}/blob/main/data/notes.csv"><code>notes.csv</code></a>.</p>
-    <p class="mapnote">Each dot is a venue, placed at its own point where open data could find it ({{vl_pct}}% of shows) and otherwise at the center of its city (GeoNames). The popup says which, and how confident the match is. Venues that share a point, such as several with only a city-level location, are fanned out around it so they do not overlap, so a dot&rsquo;s exact spot is not always the venue&rsquo;s address. The legend also has a <strong>Wall of Sound era</strong> toggle for the {{wos_n}} shows from {{wos_start}} (Cow Palace) through {{wos_end}} (Winterland), at {{wos_venues}} venues, per the dead.net show pages for <a href="https://www.dead.net/show/march-23-1974">March 23</a> and <a href="https://www.dead.net/show/october-20-1974">October 20</a> and <a href="https://en.wikipedia.org/wiki/Wall_of_Sound_(Grateful_Dead)">Wikipedia</a>; the full Wall of Sound was not confirmed at every show, and Cow Palace is described as the debut &ldquo;Sound Test.&rdquo; A dot is colored by the era with the most shows in the current selection; the popup shows the full split. Eras are the regular members for each date; documented guest keyboardists are footnoted (<a href="#fn-guests">&dagger;</a>) and do not change the color.</p>
+    <details class="fold about" id="about-map">
+      <summary>About this map: how to use it, data and notes</summary>
+      <div class="fold-body">
+      <h3>Using the map</h3>
+      <p>One dot per venue. Size shows how many shows were played there; color shows the keyboardist era. Filter by year, search, or click an era in the legend; click a dot for its show count, dates and era split, then open a date for its setlist and a link to a recording. Pick a song to see where it was played. Small square, ring, diamond and star markers flag landmark dates (firsts and lasts, festivals, venue openings and closings), and dates with a short sourced note say so in the venue popup. The table underneath lists one row per show.</p>
+      <h3>Locations, eras and the Wall of Sound</h3>
+      <p>Each dot is a venue, placed at its own point where open data could find it ({{vl_pct}}% of shows) and otherwise at the center of its city (GeoNames). The popup says which, and how confident the match is. Venues that share a point, such as several with only a city-level location, are fanned out around it so they do not overlap, so a dot&rsquo;s exact spot is not always the venue&rsquo;s address. The legend also has a <strong>Wall of Sound era</strong> toggle for the {{wos_n}} shows from {{wos_start}} (Cow Palace) through {{wos_end}} (Winterland), at {{wos_venues}} venues, per the dead.net show pages for <a href="https://www.dead.net/show/march-23-1974">March 23</a> and <a href="https://www.dead.net/show/october-20-1974">October 20</a> and <a href="https://en.wikipedia.org/wiki/Wall_of_Sound_(Grateful_Dead)">Wikipedia</a>; the full Wall of Sound was not confirmed at every show, and Cow Palace is described as the debut &ldquo;Sound Test.&rdquo; A dot is colored by the era with the most shows in the current selection; the popup shows the full split. Eras are the regular members for each date; documented guest keyboardists are footnoted (<a href="#fn-guests">&dagger;</a>) and do not change the color.</p>
+      <h3>Setlists and recordings</h3>
+      <p>Setlists are from gdshowsdb and load the first time you open a date or use the song filter. Each date links to one recording on the Internet Archive (soundboard first, then matrix, then audience; most downloaded within each); the page only links, it does not host or play audio. Dates with no setlist or no recording say so. On a date with two shows the recording may cover only one. Found a wrong setlist or recording? <span class="contact" data-short="1" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Email: gratefuldeadmap at gmail dot com</span></p>
+      <h3>Show cards and posters</h3>
+      <p>Choose View show details in a venue popup, or a date in the table, to get its card: the date, venue, setlist, any landmark label or note, and a link to the archive.org recording where there is one ({{img_rec}} shows). {{img_poster}} cards link out to a poster page at its source, with a small thumbnail that your browser loads straight from that site ({{img_thumbs}} have one; the site can see that request, and nothing is copied or hosted here, so it is link only). {{img_hosted}} card shows a poster hosted here under a free license, credited on the card. Every other card has a drawn placeholder poster, labeled as such and released under CC0. The address bar then holds a link such as <code>#1977-05-08</code>, which opens the same card, and the card has a Copy link button.</p>
+      <h3>Landmarks and notes</h3>
+      <p>{{lm_n}} landmark labels ({{lm_pins}} with map markers; Festival Express gets one at each stop) and {{notes_n}} short notes on {{notes_shows}} shows are hand-sourced, each from a linked page: the band&rsquo;s own archive (dead.net), contemporary press, the Library of Congress, or a reference site. A note says which kind of source backs it, and a note resting on a single secondary source is marked &ldquo;reported.&rdquo; Notes are paraphrased, with at most one short quotation, and open in the venue popup under their date. The label and source files are <a href="{{repo_url}}/blob/main/data/landmarks.csv"><code>landmarks.csv</code></a> and <a href="{{repo_url}}/blob/main/data/notes.csv"><code>notes.csv</code></a>.</p>
+      </div>
+    </details>
 
     <p class="small muted" style="margin:24px 0 6px">Shows in the current selection (scroll inside the table; the header stays in view).</p>
     <div class="tablewrap scroll" id="tblwrap" tabindex="0" aria-label="Shows in the current selection">
@@ -489,6 +538,33 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
       </table>
     </div>
     <button class="more" id="more" type="button">Show more rows</button>
+  </div>
+</section>
+
+<section id="before-after">
+  <div class="wrap">
+    <p class="eyebrow">The story</p>
+    <h2>Before and after</h2>
+    <div class="tiles" role="list" style="margin:0 0 24px">
+      <div class="tile" role="listitem"><b>{{rows}}</b><span>shows, {{y0}}&ndash;{{y1}}</span></div>
+      <div class="tile" role="listitem"><b>{{venues}}</b><span>venues in {{places}} cities and towns</span></div>
+      <div class="tile" role="listitem"><b>{{clog_rows}}</b><span>logged edits, each with a reason</span></div>
+      <div class="tile" role="listitem"><b>~{{miles_est_short}}</b><span>estimated miles between shows</span></div>
+    </div>
+    <div class="ba">
+      <div class="card">
+        <h3>Before: the Tableau map</h3>
+        <p>The first version is a Tableau Public map built from hand-collected venue and city names. It looks good, but the data behind it had no show dates and no coordinates, so its numbers could not be checked against anything or reproduced.</p>
+        <p class="small muted">Kept as the separate analytics piece.</p>
+        <a class="btn" href="{{tableau_url}}" rel="noopener" target="_blank">Open the Tableau Public map &rarr;</a>
+      </div>
+      <div class="card dark">
+        <h3>After: this page</h3>
+        <p>The data was rebuilt only from public sources. Every show has a date, a place, coordinates with a stated confidence, and a keyboardist label. The map above is plain HTML and JavaScript, with no build step and no server, and every number on this page comes from the files in the repository.</p>
+        <p class="small" style="color:#cfcfcf">The original spreadsheet is not used or published.</p>
+        <a class="btn" href="#map-section">Back to the map &uarr;</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -505,6 +581,8 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
       <div><b><i class="n">5</i>Check</b>dates against archive.org; hand review of venue points</div>
       <div><b><i class="n">6</i>Publish</b>CSV, log, decision log, this page</div>
     </div>
+    <details class="fold">
+    <summary>Seven kinds of problem, and what was done about each</summary>
     <div class="tablewrap">
       <table class="rules">
         <thead><tr><th>Problem</th><th>Example</th><th>What I did</th><th class="num">Rows</th></tr></thead>
@@ -519,6 +597,7 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
         </tbody>
       </table>
     </div>
+    </details>
     <p class="small muted" style="margin-top:12px">Full list, with reasons: <a href="{{repo_url}}/blob/main/data/cleaning-log.csv"><code>data/cleaning-log.csv</code></a> and <a href="{{repo_url}}/blob/main/data/build/decision-log.md"><code>data/build/decision-log.md</code></a>.</p>
   </div>
 </section>
@@ -528,8 +607,7 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
     <p class="eyebrow">Enrichment and validation</p>
     <h2>Coordinates with a confidence tier, dates checked against a second source</h2>
     <div class="cols">
-      <div class="box">
-        <h3>Geocoding</h3>
+      <details class="box fold"><summary><h3>Geocoding</h3></summary>
         <p>Each venue was searched in <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (through Nominatim), Wikidata and Wikipedia, and the candidates were checked against each other and by hand. {{vl_venues}} of {{venues}} venues ({{vl_shows}} shows, {{vl_pct}}%) have a venue-level point. The other {{city_venues}} venues, mostly small 1965&ndash;1970 clubs, halls and parties with no open-data record, stay at the <a href="https://www.geonames.org/">GeoNames</a> point for their city, and the popup says so. Every show has coordinates; each carries its source, a tier and a precision.</p>
         <table>
           <tbody>
@@ -540,33 +618,30 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
         </table>
         <p class="small muted">Precision, by show: building {{p_building}}; site of a demolished or rebuilt building {{p_site}}; approximate (campus or grounds) {{p_approx}}; street address {{p_address}}; city-level {{p_city}}; county-level {{p_county}} (the private residence).</p>
         <p class="small muted" style="margin-bottom:0">Venue locations &copy; OpenStreetMap contributors, available under the <a href="https://www.openstreetmap.org/copyright">ODbL</a>.</p>
-      </div>
-      <div class="box">
-        <h3>Validation against a source</h3>
+      </details>
+      <details class="box fold"><summary><h3>Validation against a source</h3></summary>
         <p>The show list was cross-checked, by date, against the Internet Archive&rsquo;s Grateful Dead collection (metadata only; no audio is copied or hosted here, and the page links to a recording per date).</p>
         <ul>
           <li>{{ia_have}} of {{dates}} dates ({{ia_pct}}%) have at least one recording.</li>
           <li>{{ia_missing}} dates have none, mostly 1966&ndash;1968, so they cannot be checked this way.</li>
           <li>{{ia_only}} archive dates are not in gdshowsdb (placeholders, studio sessions, &ldquo;various&rdquo;); none were added. <a href="{{repo_url}}/blob/main/data/archive-org-dates-not-in-gdshowsdb.csv">List</a>.</li>
         </ul>
-      </div>
-      <div class="box">
-        <h3>Setlists and recordings</h3>
+      </details>
+      <details class="box fold"><summary><h3>Setlists and recordings</h3></summary>
         <p>Setlists come from the same open source as the show list (gdshowsdb), so no new license is involved. Song names were normalized with a mapping file, and each rule is in the log.</p>
         <ul>
           <li>{{sl_shows}} of {{rows}} shows ({{sl_pct}}%) have a setlist; {{sl_none}} do not, mostly 1965&ndash;1968. {{sl_entries}} entries, {{songs_n}} distinct songs.</li>
           <li>{{rec_dates}} of {{dates}} dates ({{rec_dates_pct}}%) link to one Internet Archive recording; {{rec_sbd_pct}}% of those are soundboard. {{rec_only}} of the shows with no setlist still have a recording and link to it (labeled &ldquo;Recording, no setlist&rdquo;).</li>
           <li>Spot check: {{spot_ok}} of {{spot_n}} shows sampled across the keyboardist eras had at least 80% of their songs in the recording&rsquo;s track list or description. The two misses were a partial recording and a date with two shows. <a href="{{repo_url}}/blob/main/data/build/setlist-spot-check.csv">Details</a>.</li>
         </ul>
-      </div>
-      <div class="box">
-        <h3>What is not verified</h3>
+      </details>
+      <details class="box fold"><summary><h3>What is not verified</h3></summary>
         <ul>
           <li>No random sample of the show list itself, so no error rate to quote; the setlists had the spot check above.</li>
           <li>Venue-level positions, and anything about who played beyond the era rule and the documented guest lists.</li>
           <li>Show existence rests on gdshowsdb; two rows needed extra research (see the log).</li>
         </ul>
-      </div>
+      </details>
     </div>
   </div>
 </section>
@@ -577,32 +652,29 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
     <h2>How AI was used, and where a person decided</h2>
     <p class="lede">An AI coding agent did the typing and the first pass. I set the rules, reviewed the output, and made the judgment calls. The point is not that AI did it, but that every step can be inspected.</p>
     <div class="cols">
-      <div class="box">
-        <h3>The AI did</h3>
+      <details class="box fold"><summary><h3>The AI did</h3></summary>
         <ul>
           <li>Drafted cleaning rules and the build script.</li>
           <li>Ran the scripts and printed counts and diffs after every change.</li>
           <li>Proposed geocoding matches, venue lookups and alternate-name lookups.</li>
           <li>Searched public pages for evidence on two incomplete shows and summarized what each source said.</li>
         </ul>
-      </div>
-      <div class="box">
-        <h3>A person decided</h3>
+      </details>
+      <details class="box fold"><summary><h3>A person decided</h3></summary>
         <ul>
           <li>Use public sources only; gdshowsdb is master.</li>
           <li>One row per show: repeated rows are real shows.</li>
           <li>Keep the 1966-06-12 private show; drop the row with no confirmed record.</li>
           <li>Which licenses to use and what to publish.</li>
         </ul>
-      </div>
-      <div class="box">
-        <h3>Corrected or rejected</h3>
+      </details>
+      <details class="box fold"><summary><h3>Corrected or rejected</h3></summary>
         <ul>
           <li>An alternate-name match put Bethel, NY on Baldwin, NY; a gazetteer hit put Maple, Ontario in Alberta. Both found in review and replaced with manual aliases.</li>
           <li>My own pasted summaries of the incomplete shows were treated as unverified and re-checked against the pages they cited.</li>
           <li>A &ldquo;UCSF&rdquo; detail from a single hedged note was not repeated in the data.</li>
         </ul>
-      </div>
+      </details>
     </div>
     <p class="small muted" style="margin-top:16px">Read the dated decisions, with the evidence behind each: <a href="{{repo_url}}/blob/main/data/build/decision-log.md"><code>data/build/decision-log.md</code></a>. Rebuild it yourself from the README.</p>
   </div>
@@ -627,8 +699,7 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
     <p class="small muted">The 1975 gap reflects the band&rsquo;s touring hiatus; 1965&ndash;1966 are low because early shows were mostly local. Per-leg values are in <a href="{{repo_url}}/blob/main/data/travel-legs.csv"><code>data/travel-legs.csv</code></a>.</p>
 
     <div class="cols" style="margin-top:20px">
-      <div class="box">
-        <h3>Driving to flying: what I found</h3>
+      <details class="box fold"><summary><h3>Driving to flying: what I found</h3></summary>
         <p>There is no single switch date. The evidence points to a gradual shift:</p>
         <ul>
           <li><strong>1966 to mid-1967.</strong> Early work was mostly in California by car, station wagon and truck. The first trips out of state were already flights: Vancouver in July 1966 <a href="http://lostlivedead.blogspot.com/2020/12/the-grateful-dead-in-oregon-1966-76.html">[1]</a>, and the first East Coast trip in June 1967, straight from the airport to a park show <a href="https://gratefuldeadstudies.org/wp-content/uploads/2021/01/GDSv2_Jarnow.pdf">[2]</a>.</li>
@@ -636,9 +707,8 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
           <li><strong>1969 to the 1970s.</strong> The band flew commercially while equipment went by truck <a href="http://lostlivedead.blogspot.com/2010/03/grateful-dead-tour-itinerary-march.html">[4]</a>; in the early 1970s they &ldquo;did not rely on tour buses&rdquo; and flew everywhere <a href="https://www.dead.net/here-comes-sunshine-des-moines-51373">[5]</a>, with short hops sequenced so the truck could keep up <a href="http://lostlivedead.blogspot.com/2024/12/grateful-dead-in-new-england-1970-72.html">[6]</a>.</li>
           <li><strong>1978 onward.</strong> Private aircraft, per the consultant who arranged it <a href="https://michaellofton.com/flying-rocks-book/grateful-dead-tours/">[7]</a>; by the early 1980s, charter jets, per the band&rsquo;s publicist <a href="https://www.dallasobserver.com/music/strokers-grateful-dead-bus-seems-to-be-a-hoax-but-that-doesnt-bother-the-owner-8446459/">[8]</a>. Source 7 is a personal blog; treat it as a single account.</li>
         </ul>
-      </div>
-      <div class="box">
-        <h3>Assumptions</h3>
+      </details>
+      <details class="box fold"><summary><h3>Assumptions</h3></summary>
         <ol class="tight">
           <li>Distance is great-circle between the points of consecutive shows, in date order: venue-level where the venue was located, the city point otherwise. Moves between venues at the same point count as 0.</li>
           <li>A leg is flown if it is at least <strong>500 mi</strong> (to May 1967), <strong>200 mi</strong> (June 1967 to 1968) or <strong>150 mi</strong> (1969 on); shorter legs are by road. These cut-offs are my assumption, informed by the sources, not data.</li>
@@ -647,7 +717,7 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
           <li>Central estimate does not count trips home between runs of shows. <strong>High</strong> adds a return to the Bay Area whenever shows are 10 or more days apart and uses factors of 1.35 and 1.10. <strong>Low</strong> is plain great-circle.</li>
           <li>About {{air_share}}% of the central miles fall on legs assumed flown, so the result is not very sensitive to the exact switch date.</li>
         </ol>
-      </div>
+      </details>
     </div>
     <p class="small muted" style="margin-top:14px">Estimate in selection: <strong id="selMiles">&ndash;</strong> miles for the shows in the map filter above (each leg is attributed to the show it arrives at).</p>
   </div>
@@ -658,8 +728,8 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
     <p class="eyebrow">Takeaways</p>
     <h2>Transferable skills</h2>
     <p class="lede">The subject is a rock band; the problems are the ones that show up in any location-based activity data, including sustainability and travel data.</p>
-    <div class="skills">
-      <h3>What this project practices, and where else it applies</h3>
+    <details class="fold skills">
+      <summary><h3>What this project practices, and where else it applies</h3></summary>
       <div class="tablewrap" style="border-color:#3a3a3a">
       <table>
         <thead><tr><th>Skill shown here</th><th>The same problem in sustainability and emissions data</th></tr></thead>
@@ -674,7 +744,7 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
         </tbody>
       </table>
       </div>
-    </div>
+    </details>
     <h3>Limitations</h3>
     <p>Venue-level points for {{vl_venues_pct}}% of venues and city-level points for the rest; era-based keyboardist labels with documented guests only; no random-sample error rate; a deliberately simple distance model. Rerun it, change a rule, and see what moves.</p>
   </div>
@@ -684,12 +754,15 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
   <div class="wrap">
     <p class="eyebrow">Footnotes</p>
     <h2>Notes</h2>
+    <details class="fold" id="notes-fold">
+    <summary>Show the footnotes (4)</summary>
     <ol class="fn">
       <li id="fn-guests"><strong>&dagger; Guest keyboardists.</strong> Regular members define the keyboardist label. Documented guests are listed separately and do not change it: Ned Lagin ({{g_lagin}} shows, 1970&ndash;1974), Bruce Hornsby ({{g_hornsby}} sit-ins, 1988&ndash;1990 and 1992&ndash;1995) and Tom Constanten ({{g_tc}} sit-ins). The lists come from public performance histories and cover only guests that are documented there; other guests are not captured.</li>
       <li><strong>Era labels.</strong> Built from dates only (Pigpen to 1972-06-17; Tom Constanten 1968-11-23 to 1970-01-31; Keith Godchaux from 1971-10-19; Brent Mydland 1979-04-22 to 1990-07-23; Vince Welnick from 1990-09-07; Bruce Hornsby 1990-09-15 to 1992-03-24 except 22 dates he did not play). Rules and sources: <a href="{{repo_url}}/blob/main/data/build/config/keyboardist-eras.csv"><code>keyboardist-eras.csv</code></a>.</li>
       <li><strong>Landmarks and notes.</strong> Each landmark label and each popup note cites its source page. Confidence is set by the weakest claim in the note: <em>high</em> needs the band&rsquo;s own archive or contemporary press (or, for the registry entry, the Library of Congress itself); <em>medium</em> needs two independent secondary sources; <em>low</em> is one secondary source and is shown as &ldquo;reported.&rdquo; Where sources disagree (for example the spot on Columbia&rsquo;s campus for 1968-05-03, or whether the Dead played Trips Festival on Jan 22, 1966), the note says so instead of picking one.</li>
       <li><strong>Miles.</strong> Sources [1]&ndash;[8] are linked in the miles section. They are blogs, interviews and recollections, not logistics records.</li>
     </ol>
+    </details>
   </div>
 </section>
 
@@ -699,8 +772,12 @@ main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!impo
   <div class="wrap">
     <img src="assets/steal-your-face-white.png" alt="" width="80" height="81">
     <div>
-      <p><strong>Unofficial fan project.</strong> This page is not affiliated with, authorized by or endorsed by the Grateful Dead, Grateful Dead Productions or any related rights holder. &ldquo;Grateful Dead,&rdquo; the wordmark lettering and the Steal Your Face logo are the property of their respective owners and appear here only to identify the subject. If a rights holder objects, they will be removed.</p>
-      <p><strong>Data and credits.</strong> Show list: <a href="https://github.com/jefmsmit/gdshowsdb">gdshowsdb</a> (MIT license). Venue locations &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, available under the <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>, with coordinates from <a href="https://www.wikidata.org/">Wikidata</a> (CC0). City points and place names: <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Setlists: gdshowsdb. Recording links and date cross-check: <a href="https://archive.org/details/GratefulDead">Internet Archive</a> metadata (links only; no audio is hosted here). Landmark labels and notes: facts and short paraphrases from the pages linked in each popup (dead.net, JerryBase, the Library of Congress, Wikipedia, news archives, Deadsources), linked and not copied. Map: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2-Clause); basemap &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (tiles from the OpenStreetMap standard tile server, shown in grayscale).</p>
+      <p><strong>Unofficial fan project.</strong> This page is not affiliated with, authorized by or endorsed by the Grateful Dead, Grateful Dead Productions or any related rights holder.</p>
+      <details class="fold-inline foot-fold">
+        <summary>Sources, credits and trademark notice</summary>
+        <p>&ldquo;Grateful Dead,&rdquo; the wordmark lettering and the Steal Your Face logo are the property of their respective owners and appear here only to identify the subject. If a rights holder objects, they will be removed.</p>
+        <p><strong>Data and credits.</strong> Show list: <a href="https://github.com/jefmsmit/gdshowsdb">gdshowsdb</a> (MIT license). Venue locations &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, available under the <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>, with coordinates from <a href="https://www.wikidata.org/">Wikidata</a> (CC0). City points and place names: <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Setlists: gdshowsdb. Recording links and date cross-check: <a href="https://archive.org/details/GratefulDead">Internet Archive</a> metadata (links only; no audio is hosted here). Poster pages: linked, not copied, from the <a href="https://www.deadlists.com/posters/posterwelcome.html">Deadlists poster archive</a>, <a href="https://www.gdao.org/">Grateful Dead Archive Online</a> (UC Santa Cruz), California Revealed on the Internet Archive and Duke University Archives on Flickr; each poster belongs to its owner. The one hosted poster (1967-01-29) is by Harvey W. Cohen, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:1967_Mantra-Rock_Dance_Avalon_poster.jpg">Wikimedia Commons</a>, resized. Landmark labels and notes: facts and short paraphrases from the pages linked in each popup (dead.net, JerryBase, the Library of Congress, Wikipedia, news archives, Deadsources), linked and not copied. Map: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2-Clause); basemap &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (tiles from the OpenStreetMap standard tile server, shown in grayscale).</p>
+      </details>
       <p class="suggest"><span class="contact" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Suggestions or corrections? Email: gratefuldeadmap at gmail dot com</span></p>
       <p><strong>Author.</strong> Erika Rasmussen, data analyst &middot; <a href="https://www.linkedin.com/in/erikainnovates" target="_blank" rel="noopener">LinkedIn</a></p>
       <p><strong>License.</strong> Page text, figures and the derived dataset: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Code: MIT. See the <a href="{{repo_url}}">repository</a> for details.</p>
@@ -768,7 +845,7 @@ const D = __DATA__;
   var on = K.map(function(){ return true; });
   var wosOn = false, W = D.W;
   var WOS_CAVEAT = "The full Wall of Sound was not confirmed at every show, and Cow Palace (" + W[1] + ") is described as the debut \u201cSound Test.\u201d";
-  $("wosNote").textContent = WOS_CAVEAT;
+  $("wosNoteText").textContent = WOS_CAVEAT;
   var LC = D.LC, LM = D.LM, NT = D.NT, lmOn = true, lmCount = 0, lmLayer;
 
   var map = L.map("map", {preferCanvas:true, worldCopyJump:true, minZoom:2, zoomControl:true, attributionControl:false}).setView([39.5,-98], 4);
@@ -1313,12 +1390,39 @@ const D = __DATA__;
   function cardUrl(i){ return location.href.split("#")[0] + "#" + showHash(i); }
   function setHash(h){ try { history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : "")); } catch (e) {} }
 
+  var PS = D.PS, PL = D.PL, HO = D.HO;
+  var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="square"/></svg>';
+  function posterLink(i){
+    var p = PL[i];
+    if (!p) return null;
+    var url = p[1], nm = PS[p[0]], t = p[2] === 1 ? url.replace(/\.html$/, ".jpg") : p[2];
+    return {url: url, name: nm, thumb: t || ""};
+  }
+  function posterLinkHtml(i){
+    var p = posterLink(i);
+    if (!p) return "";
+    var s = S[i], v = V[s[1]], alt = "Poster for " + s[0] + " at " + v[0] + ", from " + p.name;
+    var h = '<div class="sc-link">';
+    if (p.thumb) h += '<a class="sc-thumb" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="' + esc(alt) + '"><img src="' + esc(p.thumb) + '" alt="' + esc(alt) + '" width="96" height="128" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-i="' + i + '"></a>';
+    h += '<div class="sc-linkmain"><a class="sc-cta" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer"><span>See the poster at ' + esc(p.name) +
+      '<span class="vh"> (opens in a new tab)</span></span>' + ARROW + '</a>' +
+      '<p class="sc-note">Link only; the poster belongs to its owner.</p></div></div>';
+    return h;
+  }
+  function hostedHtml(i){
+    var o = HO[i];
+    if (!o) return "";
+    var s = S[i], v = V[s[1]];
+    return '<div class="sc-poster"><img src="' + esc(o[0]) + '" alt="' + esc("Poster for " + s[0] + " at " + v[0] + ", from " + o[1]) + '" width="' + o[6] + '" height="' + o[7] + '" decoding="async"></div>' +
+      '<hr class="sc-rule"><p class="sc-credit">Poster: ' + esc(o[3]) + ", " + '<a href="' + esc(o[4]) + '" target="_blank" rel="noopener noreferrer">' + esc(o[5]) + '</a>' +
+      ", via " + '<a href="' + esc(o[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(o[1]) + '</a> (resized). <span class="muted">Source and license links open in a new tab.</span></p>';
+  }
   function ctaHtml(i){
     var s = S[i], r = SL && SL.rec[s[0]];
-    if (!(s[9] & 64) || !r) return "";
+    if (!r) return "";
     var what = IMG[1], nm = IMG[0];
-    return '<a class="sc-cta" href="https://archive.org/details/' + encodeURIComponent(r[0]) + '" target="_blank" rel="noopener noreferrer"><span>Copyrighted: see the ' + what + ' at ' + esc(nm) +
-      '<span class="vh"> (opens in a new tab)</span></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="square"/></svg></a>' +
+    return '<a class="sc-cta' + (PL[i] ? " second" : "") + '" href="https://archive.org/details/' + encodeURIComponent(r[0]) + '" target="_blank" rel="noopener noreferrer"><span>Copyrighted: see the ' + what + ' at ' + esc(nm) +
+      '<span class="vh"> (opens in a new tab)</span></span>' + ARROW + '</a>' +
       '<p class="sc-note">The original ' + what + ' is copyrighted by its owner. It is shown only at the source, not hosted here.</p>';
   }
   function fillCard(i){
@@ -1338,8 +1442,12 @@ const D = __DATA__;
     $("scTitle").textContent = s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "");
     $("scSub").innerHTML = "<b>" + esc(v[0]) + "</b>, " + esc(place(s[1]));
     var h = '<div class="sc-actions"><button type="button" class="sc-btn" id="scCopy">Copy link</button><span class="small" id="scCopied" role="status" aria-live="polite"></span></div>';
-    h += '<div class="sc-poster">' + placeholderPoster({id: sidOf(s), date: s[0], venue: v[0], place: place(s[1])}) + "</div>";
-    h += '<hr class="sc-rule"><p class="sc-cap">Placeholder art, CC0</p><div id="scCta">' + ctaHtml(i) + "</div>";
+    if (HO[i]) h += hostedHtml(i);
+    else {
+      h += '<div class="sc-poster">' + placeholderPoster({id: sidOf(s), date: s[0], venue: v[0], place: place(s[1])}) + "</div>";
+      h += '<hr class="sc-rule"><p class="sc-cap">Placeholder art, CC0</p>' + posterLinkHtml(i);
+    }
+    h += '<div id="scCta">' + ctaHtml(i) + "</div>";
     h += '<div class="sc-sec"><p>' + era + (f & 16 ? " &middot; Wall of Sound era" : "") + (f & 32 ? " &middot; Wall of Sound prototype" : "") + "</p></div>";
     var lms = LM.filter(function(lm){ return lm[2].indexOf(i) >= 0 && LC[lm[1]][0] !== "sound_era"; });
     if (lms.length) h += '<div class="sc-sec"><h3>Landmark</h3>' + lms.map(function(lm){
@@ -1422,6 +1530,13 @@ const D = __DATA__;
     else if (ev.target.closest("#scCopy")) copyLink();
     else if (ev.target.closest(".retry")) fillCard(cardOpen);
   });
+  card.addEventListener("error", function(ev){
+    var im = ev.target;
+    if (!im || im.tagName !== "IMG" || !im.closest(".sc-thumb")) return;
+    var i = +im.getAttribute("data-i"), s = S[i], v = V[s[1]], box = im.parentNode;
+    box.innerHTML = placeholderPoster({id: sidOf(s), date: s[0], venue: v[0], place: place(s[1])});
+    var sv = box.querySelector("svg"); if (sv) { sv.setAttribute("aria-hidden", "true"); sv.removeAttribute("role"); sv.removeAttribute("aria-label"); }
+  }, true);
   card.addEventListener("keydown", function(ev){ if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); closeCard(); } });
   function fromHash(){
     var h = location.hash.replace(/^#/, ""), i = showIndex(h);
@@ -1430,10 +1545,24 @@ const D = __DATA__;
   }
   window.addEventListener("hashchange", fromHash);
 
+  function openFolds(id){
+    try { id = decodeURIComponent(id); } catch (e) {}
+    var el = id && document.getElementById(id);
+    for (var d = el && el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+    return el;
+  }
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (a) openFolds(a.getAttribute("href").slice(1));
+  });
+  window.addEventListener("hashchange", function(){ openFolds(location.hash.slice(1)); });
+
   buildLegend();
   buildChart();
   render();
   fromHash();
+  var hel = openFolds(location.hash.slice(1));
+  if (hel) hel.scrollIntoView();
   window.__gdmap = {map: map, render: render, layer: layer, routeLayer: routeLayer, venues: function(){ return venues; }, selection: function(){ return sel; }};
 })();
 </script>

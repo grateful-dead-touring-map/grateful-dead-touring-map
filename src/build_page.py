@@ -8,6 +8,7 @@ the page from docs/assets/setlists.json. Readers of the page need no build step.
 import json
 import math
 import os
+import re
 
 import pandas as pd
 
@@ -40,15 +41,29 @@ def main():
     images = pd.read_csv(os.path.join(DATA, "images.csv"), keep_default_na=False).set_index("show_id")
     if set(images.index) != set(shows.show_id) or not images.image_status.isin(["hosted", "linked", "none"]).all():
         raise SystemExit("images.csv does not match shows-clean.csv (run data/build/build_images.py) or has a bad image_status")
-    if (images.image_status == "hosted").any():
-        raise SystemExit("images.csv has hosted rows; the show card does not display hosted images yet")
-    linked = images[images.image_status == "linked"]
-    if not (linked.source_name.nunique() == 1 and linked.source_kind.nunique() == 1 and linked.source_name.iloc[0] == "Internet Archive"):
-        raise SystemExit("linked images must all come from Internet Archive recordings; the card builds its link from setlists.json")
-    for sid, r in linked.iterrows():
+    plinks = pd.read_csv(os.path.join(DATA, "poster-links.csv"), keep_default_na=False)
+    if plinks.show_id.duplicated().any() or not set(plinks.show_id) <= set(shows.show_id):
+        raise SystemExit("poster-links.csv has a duplicate show_id or a show_id that is not in shows-clean.csv")
+    if not plinks.source_url.str.startswith("https://").all() or not (plinks.thumb_url == "").eq(~plinks.thumb_url.str.startswith("https://")).all():
+        raise SystemExit("poster-links.csv: source_url and thumb_url must be https URLs (thumb_url may be empty)")
+    pl_ids = set(plinks.show_id)
+    kind_poster = set(images.index[(images.image_status == "linked") & (images.source_kind == "poster")])
+    if pl_ids != kind_poster:
+        raise SystemExit("images.csv poster rows do not match poster-links.csv (run data/build/build_images.py)")
+    rec_rows = images[(images.image_status == "linked") & (images.source_kind == "recording")]
+    if not (rec_rows.source_name.nunique() == 1 and rec_rows.source_name.iloc[0] == "Internet Archive"):
+        raise SystemExit("recording-linked images must all come from Internet Archive recordings; the card builds its link from setlists.json")
+    for sid, r in rec_rows.iterrows():
         if sl["rec"].get(sid.split("_")[0], [None])[0] != r.source_id:
             raise SystemExit(f"images.csv source_id for {sid} does not match the recording in setlists.json")
-    IMG = ["Archive.org", linked.source_kind.iloc[0]]
+    IMG = ["Archive.org", "recording"]
+    hosted = images[images.image_status == "hosted"]
+    for sid, r in hosted.iterrows():
+        path = os.path.join(ROOT, "docs", r.image_file)
+        if not os.path.exists(path):
+            raise SystemExit(f"hosted image missing for {sid}: {r.image_file}")
+        if not (r.license and r.license_url and r.creator and r.rights_statement and r.sha256 and r.source_url.startswith("https://")):
+            raise SystemExit(f"hosted image {sid} lacks creator, rights statement, license, source URL or SHA-256")
 
     # compact data for the page
     kb_labels = list(shows.groupby("keyboardist").date.min().sort_values().index)
@@ -111,8 +126,23 @@ def main():
         if len(r.note_text) > 200 or len(r.short_quote.split()) > 25:
             raise SystemExit(f"notes.csv {r.note_id}: note_text over 200 characters or short_quote over 25 words")
         NT.setdefault(str(sidx[r.show_id]), []).append([r.note_text, r.source_title, r.source_url, r.source_type, r.short_quote, r.confidence])
+    ps_names = list(dict.fromkeys(plinks.source_name))
+    PL = {}
+    for r in plinks.itertuples():
+        derived = r.source_url[:-5] + ".jpg" if r.source_url.endswith(".html") else None
+        PL[str(sidx[r.show_id])] = [ps_names.index(r.source_name), r.source_url, 0 if not r.thumb_url else 1 if r.thumb_url == derived else r.thumb_url]
+    def image_size(path):
+        if path.endswith(".svg"):
+            m = re.search(r'<svg[^>]*\swidth="(\d+)"[^>]*\sheight="(\d+)"', open(path, encoding="utf-8").read(2000))
+            return int(m.group(1)), int(m.group(2))
+        from PIL import Image
+        return Image.open(path).size
+    HO = {}
+    for sid, r in hosted.iterrows():
+        w, h = image_size(os.path.join(ROOT, "docs", r.image_file))
+        HO[str(sidx[sid])] = [r.image_file, r.source_name, r.source_url, r.creator, r.license_url, r.license, w, h]
     data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, P=labels, S=S, E=eras, Y=by_year,
-                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, IMG=IMG)
+                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, IMG=IMG, PS=ps_names, PL=PL, HO=HO)
 
     # numbers for the text
     conf = shows.geocode_confidence.value_counts()
@@ -164,7 +194,8 @@ def main():
         "spot_n": len(spot), "spot_ok": int((spot.match == "yes").sum()),
         "wos_n": len(in_band), "wos_venues": in_band.venue_id.nunique(), "wos_start": wos.start_date, "wos_end": wos.end_date,
         "lm_n": len(landmarks), "lm_pins": int((landmarks.category != "sound_era").sum()), "notes_n": len(notes), "notes_shows": notes.show_id.nunique(),
-        "img_linked": n((images.image_status == "linked").sum()),
+        "img_poster": n(len(plinks)), "img_thumbs": n((plinks.thumb_url != "").sum()), "img_hosted": n(len(hosted)),
+        "img_rec": n(sl_summ["shows_on_dates_with_recording"]),
         "tableau_url": TABLEAU_URL, "repo_url": REPO_URL,
     }
     html = open(os.path.join(HERE, "page-template.html"), encoding="utf-8").read()
