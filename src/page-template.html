@@ -321,6 +321,41 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
   .songbar{padding:10px 12px}
 }
 .pop .sl .muted{color:var(--g5)}
+/* show card: right drawer on wide screens, bottom sheet on narrow ones */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.showcard{position:fixed;z-index:1600;background:#fff;color:#000;overflow:auto;overscroll-behavior:contain;border:0 solid #000;transition:transform .25s ease}
+.showcard[hidden]{display:none}
+.showcard:focus{outline:none}
+@media (min-width:761px){.showcard{top:0;right:0;bottom:0;width:min(440px,100vw);border-left-width:2px;transform:translateX(100%)}.showcard.open{transform:none}}
+@media (max-width:760px){.showcard{left:0;right:0;bottom:0;max-height:84vh;border-top-width:2px;transform:translateY(100%)}.showcard.open{transform:none}}
+@media (prefers-reduced-motion:reduce){.showcard{transition:none}}
+@media print{.showcard{display:none!important}}
+.sc-head{position:sticky;top:0;z-index:2;background:#fff;border-bottom:2px solid #000;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.sc-head div{min-width:0}
+.sc-head h2{margin:0;font-size:24px;line-height:1.15}
+.sc-head p{margin:3px 0 0;font-size:15px;line-height:1.3;max-width:none}
+.sc-btn{flex:none;min-height:44px;padding:0 14px;font:inherit;font-size:15px;font-weight:700;color:#000;background:#fff;border:2px solid #000;border-radius:0;cursor:pointer}
+.sc-btn:hover{background:var(--g1)}
+.sc-close{margin-left:auto;min-width:44px}
+.sc-body{padding:14px 14px 28px}
+.sc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 14px}
+.sc-actions .small{font-size:14px;color:var(--g5)}
+.sc-poster{display:block;margin:0 auto;max-width:360px}
+.sc-poster svg{display:block;width:100%;height:auto}
+@media (max-width:760px){.sc-poster{max-width:280px}}
+.sc-rule{border:0;border-top:2px solid #000;margin:14px 0 10px}
+.sc-cap{margin:0 0 8px;font-size:16px;font-weight:700;max-width:none}
+.sc-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:12px 14px;background:var(--blue);color:#fff;font-size:18px;font-weight:700;line-height:1.25;text-decoration:none}
+.sc-cta:hover{background:#0f2fa8;color:#fff}
+.sc-cta:focus-visible{outline:3px solid #000;outline-offset:3px}
+.sc-cta svg{flex:none;width:24px;height:24px}
+@media (min-width:761px){.sc-cta{font-size:20px}}
+.sc-note{margin:8px 0 0;font-size:14px;line-height:1.4;color:var(--g5);max-width:none}
+.sc-sec{margin-top:18px;padding-top:12px;border-top:1px solid #000}
+.sc-sec h3{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--g5)}
+.sc-sec p{font-size:15px;max-width:none}
+.sc-open{margin:6px 0 0;font-size:13px}
+td.date a.cardlink{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -416,7 +451,7 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
         <span class="lg-title" id="lgBandTitle">Band era <span class="muted">(click to filter)</span></span>
         <div class="lg-items" id="lgBand" role="group" aria-labelledby="lgBandTitle"></div>
         <div class="lg-strip" id="lgStrip" aria-hidden="true"></div>
-        <p class="lg-bandnote" id="wosNote">Whether the full system was used at every show in this window is not documented.</p>
+        <p class="lg-bandnote" id="wosNote"></p>
       </div>
       <div class="lg-landmarks">
         <span class="lg-title" id="lgLmTitle">Landmarks <span class="muted">(click to show or hide)</span></span>
@@ -432,8 +467,9 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
     <div id="map" role="region" aria-label="Interactive map of Grateful Dead shows"></div>
     <div class="statline" id="stats" aria-live="polite"></div>
     <p class="mapnote"><strong>Setlists and recordings.</strong> Setlists are from gdshowsdb and load the first time you open a date or use the song filter. Each date links to one recording on the Internet Archive (soundboard first, then matrix, then audience; most downloaded within each); the page only links, it does not host or play audio. Dates with no setlist or no recording say so. On a date with two shows the recording may cover only one. Found a wrong setlist or recording? <span class="contact" data-short="1" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Email: gratefuldeadmap at gmail dot com</span></p>
+    <p class="mapnote"><strong>Show cards.</strong> Open a date in a venue popup or the table to get its card: the date, venue, setlist, any landmark label or note, and a link to the archive.org recording where there is one ({{img_linked}} shows). Every card has a drawn placeholder poster, labeled as such and released under CC0, because no openly licensed poster is on file; no real image is hosted here. The address bar then holds a link such as <code>#1977-05-08</code>, which opens the same card, and the card has a Copy link button.</p>
     <p class="mapnote"><strong>Landmarks and notes.</strong> {{lm_n}} landmark labels ({{lm_pins}} with map markers; Festival Express gets one at each stop) and {{notes_n}} short notes on {{notes_shows}} shows are hand-sourced, each from a linked page: the band&rsquo;s own archive (dead.net), contemporary press, the Library of Congress, or a reference site. A note says which kind of source backs it, and a note resting on a single secondary source is marked &ldquo;reported.&rdquo; Notes are paraphrased, with at most one short quotation, and open in the venue popup under their date. The label and source files are <a href="{{repo_url}}/blob/main/data/landmarks.csv"><code>landmarks.csv</code></a> and <a href="{{repo_url}}/blob/main/data/notes.csv"><code>notes.csv</code></a>.</p>
-    <p class="mapnote">Each dot is a venue, placed at its own point where open data could find it ({{vl_pct}}% of shows) and otherwise at the center of its city (GeoNames). The popup says which, and how confident the match is. Venues that share a point, such as several with only a city-level location, are fanned out around it so they do not overlap, so a dot&rsquo;s exact spot is not always the venue&rsquo;s address. The legend also has a <strong>Wall of Sound era</strong> toggle for the {{wos_n}} shows from {{wos_start}} (Cow Palace) through {{wos_end}} (Winterland), at {{wos_venues}} venues, per the dead.net show pages for <a href="https://www.dead.net/show/march-23-1974">March 23</a> and <a href="https://www.dead.net/show/october-20-1974">October 20</a> and <a href="https://en.wikipedia.org/wiki/Wall_of_Sound_(Grateful_Dead)">Wikipedia</a>; whether the full system was used at every show in that window is not documented. A dot is colored by the era with the most shows in the current selection; the popup shows the full split. Eras are the regular members for each date; documented guest keyboardists are footnoted (<a href="#fn-guests">&dagger;</a>) and do not change the color.</p>
+    <p class="mapnote">Each dot is a venue, placed at its own point where open data could find it ({{vl_pct}}% of shows) and otherwise at the center of its city (GeoNames). The popup says which, and how confident the match is. Venues that share a point, such as several with only a city-level location, are fanned out around it so they do not overlap, so a dot&rsquo;s exact spot is not always the venue&rsquo;s address. The legend also has a <strong>Wall of Sound era</strong> toggle for the {{wos_n}} shows from {{wos_start}} (Cow Palace) through {{wos_end}} (Winterland), at {{wos_venues}} venues, per the dead.net show pages for <a href="https://www.dead.net/show/march-23-1974">March 23</a> and <a href="https://www.dead.net/show/october-20-1974">October 20</a> and <a href="https://en.wikipedia.org/wiki/Wall_of_Sound_(Grateful_Dead)">Wikipedia</a>; the full Wall of Sound was not confirmed at every show, and Cow Palace is described as the debut &ldquo;Sound Test.&rdquo; A dot is colored by the era with the most shows in the current selection; the popup shows the full split. Eras are the regular members for each date; documented guest keyboardists are footnoted (<a href="#fn-guests">&dagger;</a>) and do not change the color.</p>
 
     <p class="small muted" style="margin:24px 0 6px">Shows in the current selection (scroll inside the table; the header stays in view).</p>
     <div class="tablewrap scroll" id="tblwrap" tabindex="0" aria-label="Shows in the current selection">
@@ -662,6 +698,14 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
   </div>
 </footer>
 
+<aside id="showCard" class="showcard" role="dialog" aria-modal="false" aria-labelledby="scTitle scSub" tabindex="-1" hidden>
+  <div class="sc-head">
+    <div><h2 id="scTitle"></h2><p id="scSub"></p></div>
+    <button type="button" class="sc-btn sc-close" id="scClose" aria-label="Close show card">Close</button>
+  </div>
+  <div class="sc-body" id="scBody"></div>
+</aside>
+
 <noscript><p style="padding:16px;border:1px solid #000;margin:16px">The map and table need JavaScript. The full data is in <code>data/shows-clean.csv</code> in the repository.</p></noscript>
 
 <script>
@@ -713,6 +757,8 @@ const D = __DATA__;
 
   var on = K.map(function(){ return true; });
   var wosOn = false, W = D.W;
+  var WOS_CAVEAT = "The full Wall of Sound was not confirmed at every show, and Cow Palace (" + W[1] + ") is described as the debut \u201cSound Test.\u201d";
+  $("wosNote").textContent = WOS_CAVEAT;
   var LC = D.LC, LM = D.LM, NT = D.NT, lmOn = true, lmCount = 0, lmLayer;
 
   var map = L.map("map", {preferCanvas:true, worldCopyJump:true, minZoom:2, zoomControl:true, attributionControl:false}).setView([39.5,-98], 4);
@@ -952,10 +998,10 @@ const D = __DATA__;
   function srcName(u){ var h = u.replace(/^https?:\/\//, "").split("/")[0], k = h.replace(/^www\./, ""); return SRC_NAME[h] || SRC_NAME[k] || k; }
   function srcLink(u){ return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(srcName(u)) + "</a>"; }
   function confText(c){ return c === "low" ? "Reported (one secondary source)" : c.charAt(0).toUpperCase() + c.slice(1) + " confidence"; }
-  function notesFor(i){ return S[i][4] ? [] : (NT[i] || []); }   // the private show already has its own paragraph in the venue popup
+  function notesFor(i, all){ return S[i][4] && !all ? [] : (NT[i] || []); }   // the private show already has its own paragraph in the venue popup
   function noteTag(i){ return notesFor(i).length ? '<span class="note-tag">Note</span>' : ""; }
-  function noteHtml(i){
-    return notesFor(i).map(function(n){
+  function noteHtml(i, all){
+    return notesFor(i, all).map(function(n){
       return '<div class="note"><p>' + esc(n[0]) + '</p>' + (n[4] ? '<p class="q">&ldquo;' + esc(n[4]) + '&rdquo;</p>' : "") +
         '<p class="src">Source: <a href="' + esc(n[2]) + '" target="_blank" rel="noopener">' + esc(n[1]) + '</a> (' + SRC_TYPE[n[3]] + '). ' + confText(n[5]) + '.</p></div>';
     }).join("");
@@ -964,7 +1010,7 @@ const D = __DATA__;
     var vi = S[si][1], v = V[vi], dates = lm[2].filter(function(i){ return S[i][1] === vi; });
     var h = '<div class="pop"><h4>' + esc(lm[0]) + '</h4><div>' + dates.map(function(i){ return S[i][0]; }).join(", ") + ' &middot; ' + esc(v[0]) + ', ' + esc(place(vi)) + '</div>';
     h += '<div class="small muted" style="margin-top:4px">' + esc(LC[lm[1]][1]) + '. ' + confText(lm[5]) + '. Source: ' + srcLink(lm[3]) + (lm[4] ? ', ' + srcLink(lm[4]) : "") + '.</div>';
-    dates.forEach(function(i){ var nh = noteHtml(i); if (nh) h += '<div style="margin-top:8px"><b>' + S[i][0] + '</b>' + nh + '</div>'; });
+    dates.forEach(function(i){ h += '<div style="margin-top:8px"><b>' + S[i][0] + '</b> &middot; ' + cardLink(i, "Open show card") + noteHtml(i) + '</div>'; });
     h += '<div class="small" style="margin-top:8px"><button type="button" class="linklike lm-open" data-v="' + vi + '">Open this venue&rsquo;s dates, setlists and recordings</button></div></div>';
     return h;
   }
@@ -1057,14 +1103,14 @@ const D = __DATA__;
     if (o.priv) h += '<div class="small" style="margin-top:4px"><strong>1966-06-12.</strong> Kept as a private show timed around a local LSD conference, at a private residence in Marin County. Date, existence and county rest on secondary sources; the lineup is low confidence. Its coordinates are the Marin County center.</div>';
     var nw = 0, np = 0;
     o.list.forEach(function(i){ if (S[i][9] & 16) nw++; if (S[i][9] & 32) np++; });
-    if (nw) h += '<div class="small wos-note"><strong>Wall of Sound era.</strong> ' + (nw === o.n ? (o.n === 1 ? "This show" : "All " + o.n + " of the shows listed here") : nw + " of " + o.n + " shows here") + ' fell between ' + W[1] + ' and ' + W[2] + '. Whether the full system was used at every show in this window is not documented.</div>';
+    if (nw) h += '<div class="small wos-note"><strong>Wall of Sound era.</strong> ' + (nw === o.n ? (o.n === 1 ? "This show" : "All " + o.n + " of the shows listed here") : nw + " of " + o.n + " shows here") + ' fell between ' + W[1] + ' and ' + W[2] + '. ' + WOS_CAVEAT + '</div>';
     if (np) h += '<div class="small wos-note"><strong>Wall of Sound prototype.</strong> A rudimentary form of the system was first used at this show (per Wikipedia). It is not counted in the era band.</div>';
     h += '<div class="small muted" style="margin-top:6px"><strong>' + esc(P[v[7]]) + '.</strong> ' + v[6].charAt(0).toUpperCase() + v[6].slice(1) + ' confidence.' + sourceNote(v[8]) + (o.shared ? ' Dot offset from the point it shares with other venues.' : '') + '</div>';
     var hasNotes = o.list.some(function(i){ return notesFor(i).length; });
     h += '<div class="small" style="margin-top:8px"><b>Dates</b> &ndash; open one for its setlist and a recording link' + (hasNotes ? '; dates marked <span class="note-tag" style="margin-left:0">Note</span> also carry a short sourced note' : "") + '</div><div class="pop-shows" role="group" aria-label="Show dates; open a date for its setlist and recording">';
     o.list.forEach(function(i){
       var s = S[i];
-      h += '<details data-i="' + i + '"><summary><span class="d">' + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + '</span><span class="tags">' + availText(s[9]) + '</span>' + wosTag(s[9]) + noteTag(i) + '</summary>' + noteHtml(i) + '<div class="sl"></div></details>';
+      h += '<details data-i="' + i + '"><summary><span class="d">' + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + '</span><span class="tags">' + availText(s[9]) + '</span>' + wosTag(s[9]) + noteTag(i) + '</summary>' + noteHtml(i) + '<p class="sc-open">' + cardLink(i, "Open show card") + '</p><div class="sl"></div></details>';
     });
     h += "</div>";
     return h + '</div>';
@@ -1104,7 +1150,7 @@ const D = __DATA__;
     var s = S[i], v = V[s[1]];
     var g = s[3] ? '<span class="guest">+ ' + esc(G[s[3]]) + ' (guest) <sup><a href="#fn-guests" aria-label="Guest keyboardist footnote">\u2020</a></sup></span>' : "";
     var mi = s[7] ? "&ndash;" : (s[5] ? fmt(s[5]) + ' <span class="muted">' + (s[6] ? "air" : "road") + "</span>" : "0");
-    return '<tr><td class="date">' + s[0] + wosTag(s[9]) + "</td><td>" + esc(v[0]) + "</td><td>" + esc(place(s[1])) + '</td><td><span class="chip" style="background:' + COL[s[2]] + '"></span>' + esc(K[s[2]]) + g + '</td><td>' + availText(s[9]) + '</td><td class="num">' + mi + "</td></tr>";
+    return '<tr><td class="date">' + cardLink(i, s[0], "Show card for " + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + ", " + v[0]) + wosTag(s[9]) + "</td><td>" + esc(v[0]) + "</td><td>" + esc(place(s[1])) + '</td><td><span class="chip" style="background:' + COL[s[2]] + '"></span>' + esc(K[s[2]]) + g + '</td><td>' + availText(s[9]) + '</td><td class="num">' + mi + "</td></tr>";
   }
 
   function more(){
@@ -1151,7 +1197,8 @@ const D = __DATA__;
     map.closePopup();
     o.m.fire("click");
   });
-  $("reset").addEventListener("click", function(){ yFrom.value = D.y0; yTo.value = D.y1; on = K.map(function(){ return true; }); wosOn = false; lmOn = true; q.value = ""; route.checked = false; songId = null; songName = ""; songIn.value = ""; closeList(); render(); });
+  function resetFilters(){ yFrom.value = D.y0; yTo.value = D.y1; on = K.map(function(){ return true; }); wosOn = false; lmOn = true; q.value = ""; route.checked = false; songId = null; songName = ""; songIn.value = ""; closeList(); }
+  $("reset").addEventListener("click", function(){ resetFilters(); render(); });
 
   // ---------- song filter: an ARIA combobox with autocomplete over song names
   var songIn = $("song"), songList = $("songList"), opts = [], act = -1;
@@ -1234,9 +1281,149 @@ const D = __DATA__;
   songList.addEventListener("mousedown", function(ev){ ev.preventDefault(); });
   songList.addEventListener("click", function(ev){ var li = ev.target.closest('[role="option"]'); if (li) { chooseSong(+li.getAttribute("data-k")); songIn.focus(); } });
 
+  // ---------- show card
+  {{poster_js}}
+
+  var card = $("showCard"), scBody = $("scBody"), cardOpen = -1, cardTrigger = null, cardTimer = 0, copyTimer = 0;
+  var IMG = D.IMG;
+  function reduced(){ return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches; }
+  function wide(){ return window.matchMedia("(min-width: 761px)").matches; }
+  function showHash(i){ var s = S[i]; return s[8] ? s[0] + "_" + s[8] : s[0]; }
+  function showIndex(h){
+    var m = /^(\d{4}-\d{2}-\d{2})(?:_(\d+))?$/.exec(h), first = -1;
+    if (!m) return -1;
+    var seq = m[2] ? +m[2] : 0;
+    for (var i = 0; i < S.length; i++) if (S[i][0] === m[1]) { if (first < 0) first = i; if (S[i][8] === seq) return i; }
+    return m[2] ? -1 : first;
+  }
+  function cardLink(i, text, label){
+    label = label || (text === S[i][0] ? "" : text + " for " + S[i][0]);
+    return '<a class="cardlink" href="#' + showHash(i) + '" data-i="' + i + '"' + (label ? ' aria-label="' + esc(label) + '"' : "") + ">" + esc(text) + "</a>";
+  }
+  function cardUrl(i){ return location.href.split("#")[0] + "#" + showHash(i); }
+  function setHash(h){ try { history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : "")); } catch (e) {} }
+
+  function ctaHtml(i){
+    var s = S[i], r = SL && SL.rec[s[0]];
+    if (!(s[9] & 64) || !r) return "";
+    var what = IMG[1], nm = IMG[0];
+    return '<a class="sc-cta" href="https://archive.org/details/' + encodeURIComponent(r[0]) + '" target="_blank" rel="noopener noreferrer"><span>Copyrighted: see the ' + what + ' at ' + esc(nm) +
+      '<span class="vh"> (opens in a new tab)</span></span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="square"/></svg></a>' +
+      '<p class="sc-note">The original ' + what + ' is copyrighted by its owner. It is shown only at the source, not hosted here.</p>';
+  }
+  function fillCard(i){
+    var box = $("scSl");
+    if (!box) return;
+    box.innerHTML = '<p class="muted" role="status">Loading setlist\u2026</p>';
+    loadSetlists().then(function(){
+      if (cardOpen !== i) return;
+      box.innerHTML = setlistHtml(S[i]);
+      var c = $("scCta"); if (c) c.innerHTML = ctaHtml(i);
+    }).catch(function(){
+      if (cardOpen === i) box.innerHTML = '<p role="alert">Could not load the setlists (assets/setlists.json). <button type="button" class="linklike retry">Try again</button></p>';
+    });
+  }
+  function renderCard(i){
+    var s = S[i], v = V[s[1]], f = s[9], era = '<span class="chip" style="background:' + COL[s[2]] + '"></span>' + esc(K[s[2]]) + (s[3] ? " + " + esc(G[s[3]]) + " (guest)" : "");
+    $("scTitle").textContent = s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "");
+    $("scSub").innerHTML = "<b>" + esc(v[0]) + "</b>, " + esc(place(s[1]));
+    var h = '<div class="sc-actions"><button type="button" class="sc-btn" id="scCopy">Copy link</button><span class="small" id="scCopied" role="status" aria-live="polite"></span></div>';
+    h += '<div class="sc-poster">' + placeholderPoster({id: sidOf(s), date: s[0], venue: v[0], place: place(s[1])}) + "</div>";
+    h += '<hr class="sc-rule"><p class="sc-cap">Placeholder art, CC0</p><div id="scCta">' + ctaHtml(i) + "</div>";
+    h += '<div class="sc-sec"><p>' + era + (f & 16 ? " &middot; Wall of Sound era" : "") + (f & 32 ? " &middot; Wall of Sound prototype" : "") + "</p></div>";
+    var lms = LM.filter(function(lm){ return lm[2].indexOf(i) >= 0 && LC[lm[1]][0] !== "sound_era"; });
+    if (lms.length) h += '<div class="sc-sec"><h3>Landmark</h3>' + lms.map(function(lm){
+      return "<p><b>" + esc(lm[0]) + '</b><br><span class="small muted">' + esc(LC[lm[1]][1]) + ". " + confText(lm[5]) + ". Source: " + srcLink(lm[3]) + (lm[4] ? ", " + srcLink(lm[4]) : "") + ".</span></p>";
+    }).join("") + "</div>";
+    if (S[i][4]) h += '<div class="sc-sec"><h3>Private show</h3><p>Kept as a private show timed around a local LSD conference, at a private residence in Marin County. Date, existence and county rest on secondary sources; the lineup is low confidence. Its coordinates are the Marin County center.</p></div>';
+    var nh = noteHtml(i, true);
+    if (nh) h += '<div class="sc-sec"><h3>Notes</h3>' + nh + "</div>";
+    h += '<div class="sc-sec"><h3>Setlist and recording</h3><div id="scSl"></div></div>';
+    scBody.innerHTML = h;
+    fillCard(i);
+  }
+  function centerOn(i, zoom, scroll){
+    var s = S[i], o = null;
+    venues.forEach(function(x){ if (x.v === s[1]) o = x; });
+    if (!o) return;
+    var mapEl = $("map");
+    if (scroll) mapEl.scrollIntoView({block:"center", behavior:reduced() ? "auto" : "smooth"});
+    map.setView(o.ll, zoom || map.getZoom(), {animate:false});
+    var mr = mapEl.getBoundingClientRect(), vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    if (wide()) {
+      var left = vw - Math.min(440, vw), right = Math.min(mr.right, left);
+      map.panBy([mr.width / 2 - (right - mr.left) / 2, 0], {animate:false});
+    } else {
+      var top = vh - card.offsetHeight, bottom = Math.min(mr.bottom, top);
+      if (bottom > mr.top + 40) map.panBy([0, mr.height / 2 - (bottom - mr.top) / 2], {animate:false});
+    }
+  }
+  function openCard(i, o){
+    o = o || {};
+    clearTimeout(cardTimer);
+    var ae = document.activeElement;
+    if (o.trigger) cardTrigger = o.trigger;
+    else if (cardOpen < 0 || !card.contains(ae)) cardTrigger = ae && ae !== document.body ? ae : cardTrigger;
+    if (sel.indexOf(i) < 0) { resetFilters(); render(); }
+    cardOpen = i;
+    renderCard(i);
+    card.hidden = false;
+    card.scrollTop = 0;
+    centerOn(i, o.zoom, o.scroll);
+    void card.offsetWidth;
+    card.classList.add("open");
+    card.focus({preventScroll:true});
+    setHash(showHash(i));
+  }
+  function closeCard(restore){
+    if (cardOpen < 0) return;
+    cardOpen = -1;
+    card.classList.remove("open");
+    var done = function(){ if (cardOpen < 0) card.hidden = true; };
+    if (reduced()) done(); else cardTimer = setTimeout(done, 300);
+    setHash("");
+    var t = cardTrigger; cardTrigger = null;
+    if (restore !== false && t && document.body.contains(t) && t.focus) t.focus({preventScroll:true});
+    else if (restore !== false) $("map").focus({preventScroll:true});
+  }
+  function copyLink(){
+    var url = cardUrl(cardOpen), st = $("scCopied");
+    var say = function(t){ st.textContent = t; clearTimeout(copyTimer); copyTimer = setTimeout(function(){ st.textContent = ""; }, 4000); };
+    var fallback = function(){
+      var ta = document.createElement("textarea"), ok = false;
+      ta.value = url; ta.setAttribute("readonly", ""); ta.style.cssText = "position:fixed;left:-999px;top:0";
+      document.body.appendChild(ta); ta.select();
+      try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+      say(ok ? "Link copied" : "Copy failed. The link is in the address bar.");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function(){ say("Link copied"); }, fallback);
+    else fallback();
+  }
+  document.addEventListener("click", function(ev){
+    var a = ev.target.closest && ev.target.closest("a.cardlink");
+    if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    ev.preventDefault();
+    var inTable = !!a.closest("#tbl");
+    openCard(+a.getAttribute("data-i"), {trigger:a, scroll:inTable, zoom:inTable ? Math.max(map.getZoom(), 9) : 0});
+  }, true);
+  card.addEventListener("click", function(ev){
+    if (ev.target.closest("#scClose")) closeCard();
+    else if (ev.target.closest("#scCopy")) copyLink();
+    else if (ev.target.closest(".retry")) fillCard(cardOpen);
+  });
+  card.addEventListener("keydown", function(ev){ if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); closeCard(); } });
+  function fromHash(){
+    var h = location.hash.replace(/^#/, ""), i = showIndex(h);
+    if (i >= 0) { if (i !== cardOpen) openCard(i, {scroll:true, zoom:10}); }
+    else if (!h && cardOpen >= 0) closeCard();
+  }
+  window.addEventListener("hashchange", fromHash);
+
   buildLegend();
   buildChart();
   render();
+  fromHash();
   window.__gdmap = {map: map, render: render, layer: layer, routeLayer: routeLayer, venues: function(){ return venues; }, selection: function(){ return sel; }};
 })();
 </script>

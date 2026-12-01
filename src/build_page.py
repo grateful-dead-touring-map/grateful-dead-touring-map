@@ -37,6 +37,18 @@ def main():
     rec_types = pd.read_csv(os.path.join(DATA, "recordings.csv")).set_index("date").source_type
     landmarks = pd.read_csv(os.path.join(DATA, "landmarks.csv"), keep_default_na=False)
     notes = pd.read_csv(os.path.join(DATA, "notes.csv"), keep_default_na=False)
+    images = pd.read_csv(os.path.join(DATA, "images.csv"), keep_default_na=False).set_index("show_id")
+    if set(images.index) != set(shows.show_id) or not images.image_status.isin(["hosted", "linked", "none"]).all():
+        raise SystemExit("images.csv does not match shows-clean.csv (run data/build/build_images.py) or has a bad image_status")
+    if (images.image_status == "hosted").any():
+        raise SystemExit("images.csv has hosted rows; the show card does not display hosted images yet")
+    linked = images[images.image_status == "linked"]
+    if not (linked.source_name.nunique() == 1 and linked.source_kind.nunique() == 1 and linked.source_name.iloc[0] == "Internet Archive"):
+        raise SystemExit("linked images must all come from Internet Archive recordings; the card builds its link from setlists.json")
+    for sid, r in linked.iterrows():
+        if sl["rec"].get(sid.split("_")[0], [None])[0] != r.source_id:
+            raise SystemExit(f"images.csv source_id for {sid} does not match the recording in setlists.json")
+    IMG = ["Archive.org", linked.source_kind.iloc[0]]
 
     # compact data for the page
     kb_labels = list(shows.groupby("keyboardist").date.min().sort_values().index)
@@ -58,6 +70,7 @@ def main():
         flags = (1 if r.show_id in sl["shows"] else 0) | (2 if r.date in sl["rec"] else 0)
         wos, proto = bands.loc["wall-of-sound"], bands.loc["wall-of-sound-prototype"]
         flags |= (16 if wos.start_date <= r.date <= wos.end_date else 0) | (32 if proto.start_date <= r.date <= proto.end_date else 0)
+        flags |= {"hosted": 128, "linked": 64, "none": 0}[images.loc[r.show_id, "image_status"]]
         if r.date in sl["rec"]:
             flags |= sl["rec"][r.date][1] << 2
         S.append([r.date, vidx[r.venue_id], kb_labels.index(r.keyboardist),
@@ -99,7 +112,7 @@ def main():
             raise SystemExit(f"notes.csv {r.note_id}: note_text over 200 characters or short_quote over 25 words")
         NT.setdefault(str(sidx[r.show_id]), []).append([r.note_text, r.source_title, r.source_url, r.source_type, r.short_quote, r.confidence])
     data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, P=labels, S=S, E=eras, Y=by_year,
-                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT)
+                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, IMG=IMG)
 
     # numbers for the text
     conf = shows.geocode_confidence.value_counts()
@@ -151,9 +164,11 @@ def main():
         "spot_n": len(spot), "spot_ok": int((spot.match == "yes").sum()),
         "wos_n": len(in_band), "wos_venues": in_band.venue_id.nunique(), "wos_start": wos.start_date, "wos_end": wos.end_date,
         "lm_n": len(landmarks), "lm_pins": int((landmarks.category != "sound_era").sum()), "notes_n": len(notes), "notes_shows": notes.show_id.nunique(),
+        "img_linked": n((images.image_status == "linked").sum()),
         "tableau_url": TABLEAU_URL, "repo_url": REPO_URL,
     }
     html = open(os.path.join(HERE, "page-template.html"), encoding="utf-8").read()
+    vals["poster_js"] = open(os.path.join(HERE, "placeholder-poster.js"), encoding="utf-8").read().split("if (typeof module")[0].rstrip()
     for k, v in vals.items():
         html = html.replace("{{" + k + "}}", str(v))
     left = [s for s in html.split("{{")[1:]]
