@@ -15,6 +15,7 @@ An unofficial fan project. A hand-built Tableau map of Grateful Dead shows had n
 | Venues | 595 (one id per venue, city and state or country; Charlotte Coliseum split in two, decision 28) |
 | Geocoded | 2,357 of 2,357 shows: high 1,250, medium 880, low 227. 505 of 595 venues (2,194 shows, 93%) have a venue-level point from OpenStreetMap, Wikidata or Wikipedia; the other 90 venues (163 shows) stay at the GeoNames city point. `location_label` and `location_precision` say which |
 | Logged edits | 74 (`data/cleaning-log.csv`): 35 on the show list, 17 on venue and city fixes from the venue geocoding (G01 to G04) and 22 on setlist song names |
+| Landmarks and notes | 26 landmark labels (24 drawn as map markers; the Wall of Sound debut and last show are shown by the band-era strip) and 30 short notes on 30 shows, each with a source link and a confidence tier (`data/landmarks.csv`, `data/notes.csv`) |
 | Dates with an archive.org item (date cross-check) | 1,939 of 2,297 |
 | Shows with a setlist | 2,076 of 2,357 (281 have none in the source); 39,774 entries, 421 distinct songs |
 | Dates linked to one archive.org recording | 1,938 of 2,297 (covers 1,965 shows); 1,737 soundboard, 13 matrix, 186 audience, 2 type not stated |
@@ -39,6 +40,8 @@ data/
   setlist-entries.csv    one row per song played, with set label and segue flag
   songs.csv              normalized song list with show counts
   recordings.csv         the one archive.org recording linked per date (identifier, URL, type)
+  landmarks.csv          26 landmark labels (festivals, firsts and lasts, venue openings and closings, one recognition), each with sources
+  notes.csv              30 short sourced notes shown in the venue popups (own words, 200 characters or fewer)
   setlist-summary.json   coverage numbers
   build/                 build_dataset.py, build_setlists.py, fetch_archive_org.py, spot_check_setlists.py,
                          config/*.csv (every rule, incl. song-name-map.csv), decision-log.md, setlist-spot-check.csv,
@@ -80,6 +83,7 @@ Reproducibility note: the published dataset was built from gdshowsdb commit `2cc
 7. Miles: great-circle distance between consecutive shows, with stated assumptions about road versus air (see the page).
 8. Setlists: from gdshowsdb (same source, MIT). Song names are normalized with `config/song-name-map.csv`; set labels are inferred (the source has no labels). The page loads them lazily from `docs/assets/setlists.json`.
 9. Recordings: one archive.org item per date from the Grateful Dead collection (soundboard first, then matrix, then audience; most downloaded, then rating). Links only; no audio is stored, embedded or hosted. Details in decisions 14 to 19 of `data/build/decision-log.md`.
+10. Landmarks and notes: `data/landmarks.csv` and `data/notes.csv` are hand-sourced from the band's own archive (dead.net), contemporary press, the Library of Congress and reference sites. `build_page.py` checks that every `show_id` exists, that notes are 200 characters or fewer and quotes 25 words or fewer, and that each row has a source URL. Confidence is set by the weakest claim: high needs the band archive, contemporary press or (for the registry entry) the Library of Congress itself; medium needs two independent secondary sources; low is one secondary source and is shown as "reported". Where sources disagree, the note says so. Decisions 39 and 40 of `data/build/decision-log.md`.
 
 ## AI-assisted workflow
 
@@ -98,6 +102,7 @@ An AI coding agent drafted rules and scripts, ran them, and reported counts and 
 - Recording links and date cross-check: [Internet Archive](https://archive.org/details/GratefulDead) Grateful Dead collection metadata. The page links to recordings on archive.org; it does not host or play audio. Item terms are set by the Archive and its uploaders.
 - Map library: [Leaflet](https://leafletjs.com/) 1.9.4, BSD-2-Clause (`docs/assets/vendor/leaflet/LICENSE`).
 - Basemap: [OpenStreetMap](https://www.openstreetmap.org/copyright) standard tiles, (c) OpenStreetMap contributors (ODbL data), loaded from the provider and shown in grayscale by a CSS filter; the attribution on the map is unfiltered. Heavy use should switch to a tile provider or self-hosted tiles (see the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/)).
+- Landmark labels and notes: facts and short paraphrases from the pages linked in each row of `data/landmarks.csv` and `data/notes.csv` (dead.net, JerryBase, the Library of Congress, The New York Times archive, Deadsources transcriptions of period press, Relix, JamBase, BBC, NBC News, Wikipedia). Linked, not copied; at most one quotation of 25 words or fewer per note.
 - Travel-mode research: sources linked from the page's miles section.
 
 ## Licenses
