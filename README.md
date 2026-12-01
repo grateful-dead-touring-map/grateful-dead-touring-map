@@ -16,7 +16,7 @@ An unofficial fan project. A hand-built Tableau map of Grateful Dead shows had n
 | Geocoded | 2,357 of 2,357 shows: high 1,250, medium 880, low 227. 505 of 595 venues (2,194 shows, 93%) have a venue-level point from OpenStreetMap, Wikidata or Wikipedia; the other 90 venues (163 shows) stay at the GeoNames city point. `location_label` and `location_precision` say which |
 | Logged edits | 74 (`data/cleaning-log.csv`): 35 on the show list, 17 on venue and city fixes from the venue geocoding (G01 to G04) and 22 on setlist song names |
 | Landmarks and notes | 26 landmark labels (24 drawn as map markers; the Wall of Sound debut and last show are shown by the band-era strip) and 30 short notes on 30 shows, each with a source link and a confidence tier (`data/landmarks.csv`, `data/notes.csv`) |
-| Show cards | A side drawer (bottom sheet on phones) opens from any show in a venue popup, a landmark popup or the table, and from a URL hash such as `#1977-05-08` (`#1970-02-13_1` for a second show on a date). Every card carries a placeholder poster (CC0, drawn from the `show_id`), a link to the one archive.org recording for the date where there is one (1,965 shows, `linked`; 392 shows `none`), the date's setlist, any landmark label and any sourced note. No real image is hosted: 0 shows are `hosted` (`data/images.csv`) |
+| Show cards | A side drawer (bottom sheet on phones) opens from any show in a venue popup, a landmark popup or the table, and from a URL hash such as `#1977-05-08` (`#1970-02-13_1` for a second show on a date). Each card has one of three poster treatments. 1 show (1967-01-29, the Mantra-Rock Dance) shows a hosted, resized poster image with a credit line (Harvey W. Cohen, CC BY-SA 3.0, via Wikimedia Commons). 793 shows link out to a poster page at its source ("See the poster at ...", new tab, "Link only; the poster belongs to its owner.") and show a small 96 px thumbnail that the visitor's browser loads straight from that source (776 shows; the other 17 get the button only: Flickr and GDAO are skipped, and 4 Deadlists pages have no loadable image). The remaining 1,563 shows keep the generated CC0 placeholder. A date with an archive.org recording also gets a link to it (1,965 shows), the date's setlist, any landmark label and any sourced note (`data/images.csv`: 1 `hosted`, 2,184 `linked`, 172 `none`) |
 | Dates with an archive.org item (date cross-check) | 1,939 of 2,297 |
 | Shows with a setlist | 2,076 of 2,357 (281 have none in the source); 39,774 entries, 421 distinct songs |
 | Dates linked to one archive.org recording | 1,938 of 2,297 (covers 1,965 shows); 1,737 soundboard, 13 matrix, 186 audience, 2 type not stated |
@@ -27,7 +27,7 @@ An unofficial fan project. A hand-built Tableau map of Grateful Dead shows had n
 ## Repository layout
 
 ```
-docs/                    GitHub Pages site: index.html, assets/ (logo, wordmark, Leaflet, setlists.json, placeholder/ poster notes, license and one sample)
+docs/                    GitHub Pages site: index.html, assets/ (logo, wordmark, Leaflet, setlists.json, placeholder/ poster notes, license and one sample, posters/ the one hosted poster)
 data/
   shows-clean.csv        main dataset, one row per show (33 columns, incl. location_label and location_precision)
   venues.csv             one row per venue id
@@ -44,10 +44,13 @@ data/
   landmarks.csv          26 landmark labels (festivals, firsts and lasts, venue openings and closings, one recognition), each with sources
   notes.csv              30 short sourced notes shown in the venue popups (own words, 200 characters or fewer)
   images.csv             one row per show with image_status (hosted, linked or none) and, for linked shows, the source page the card links to
+  poster-links.csv       793 shows with a poster page at its source (show_id, source_name, source_url, thumb_url); links only, no images copied
   setlist-summary.json   coverage numbers
   build/                 build_dataset.py, build_setlists.py, fetch_archive_org.py, spot_check_setlists.py,
                          config/*.csv (every rule, incl. song-name-map.csv), decision-log.md, setlist-spot-check.csv,
-                         geocoding/ (venue-level geocoding scripts, hand-review config, results; see its README)
+                         geocoding/ (venue-level geocoding scripts, hand-review config, results; see its README),
+                         build_poster_links.py, resolve_poster_thumbs.py, build_images.py (poster links and thumbnails),
+                         config/hosted-posters.csv, config/deadlists-page-titles.csv, poster-thumb-check.csv (check cache)
 src/
   estimate_miles.py      distance estimate
   build_page.py          fills src/page-template.html with the data -> docs/index.html
@@ -65,6 +68,8 @@ cat data/archive-org-gd-items-raw.csv.part-1 data/archive-org-gd-items-raw.csv.p
 python3 data/build/build_dataset.py --cache /tmp/gd-build-cache
 python3 data/build/build_setlists.py --cache /tmp/gd-build-cache   # setlists and recording links
 python3 src/estimate_miles.py && python3 data/build/build_images.py && python3 src/build_page.py
+# optional: poster links (needs the poster survey table, not stored here) and thumbnail URLs (network, about 1 request a second)
+python3 data/build/build_poster_links.py --source /path/to/poster-links.csv && python3 data/build/resolve_poster_thumbs.py
 # optional: refresh archive.org metadata and re-check setlists against it (network)
 python3 data/build/fetch_archive_org.py && python3 data/build/spot_check_setlists.py
 ```
@@ -87,7 +92,7 @@ Reproducibility note: the published dataset was built from gdshowsdb commit `2cc
 8. Setlists: from gdshowsdb (same source, MIT). Song names are normalized with `config/song-name-map.csv`; set labels are inferred (the source has no labels). The page loads them lazily from `docs/assets/setlists.json`.
 9. Recordings: one archive.org item per date from the Grateful Dead collection (soundboard first, then matrix, then audience; most downloaded, then rating). Links only; no audio is stored, embedded or hosted. Details in decisions 14 to 19 of `data/build/decision-log.md`.
 10. Landmarks and notes: `data/landmarks.csv` and `data/notes.csv` are hand-sourced from the band's own archive (dead.net), contemporary press, the Library of Congress and reference sites. `build_page.py` checks that every `show_id` exists, that notes are 200 characters or fewer and quotes 25 words or fewer, and that each row has a source URL. Confidence is set by the weakest claim: high needs the band archive, contemporary press or (for the registry entry) the Library of Congress itself; medium needs two independent secondary sources; low is one secondary source and is shown as "reported". Where sources disagree, the note says so. Decisions 39 and 40 of `data/build/decision-log.md`.
-11. Show cards: `data/build/build_images.py` writes `data/images.csv` (`image_status` is `linked` when the date has an archive.org recording, else `none`; `hosted` is reserved for a later pass and the page build refuses it for now). The card is drawn in the page from `show_id`, `date`, venue and place. Its placeholder poster comes from `src/placeholder-poster.js`: the `show_id` is hashed (FNV-1a, 32 bit) to seed a random generator, so a show always gets the same SVG. A visible "View show details" link beside each date in the popups, an underlined date in the table and a hint line under the filters lead to it. Deep links use the URL hash and `history.replaceState`, so opening and closing cards does not fill the browser history.
+11. Show cards: `data/build/build_poster_links.py` picks one poster page per show from a survey table (Duke on Flickr, then California Revealed on archive.org, then the Deadlists poster archive, then GDAO; unverified date-only matches, ticket images, ads, programs, postcards and surveys are left out), `data/build/resolve_poster_thumbs.py` reads each source's robots.txt, fetches at about one request a second with a descriptive user agent, finds the poster image URL for `thumb_url`, checks that it returns an image and drops source pages that return 404 (none did), and `data/build/build_images.py` writes `data/images.csv` (`hosted` for the one row in `data/build/config/hosted-posters.csv`, `linked` when the show has a poster page or, failing that, an archive.org recording, else `none`). The card is drawn in the page from `show_id`, `date`, venue and place. Its placeholder poster comes from `src/placeholder-poster.js`: the `show_id` is hashed (FNV-1a, 32 bit) to seed a random generator, so a show always gets the same SVG; it is also the fallback when a thumbnail fails to load. Thumbnails are not copied or hosted: the visitor's browser loads each one from the source (`loading=lazy`, `referrerpolicy=no-referrer`, a 96 px box with the placeholder's aspect ratio), so the source site sees that request. A visible "View show details" link beside each date in the popups, an underlined date in the table and a hint line under the filters lead to the card. Deep links use the URL hash and `history.replaceState`, so opening and closing cards does not fill the browser history.
 
 ## AI-assisted workflow
 
@@ -101,7 +106,8 @@ An AI coding agent drafted rules and scripts, ran them, and reported counts and 
 
 - Palette: black, white, red `#d10f2f` and blue `#1740d6`, flat fills, no gradients.
 - **Placeholder poster, reserved use.** The placeholder poster (CC0, see `docs/assets/placeholder/`) appears only on show cards, as the stand-in for a show's poster or image. It is never used as the favicon, the social preview image, a divider, a loading state, a landmark icon or decoration anywhere else, so that it is never mistaken for a real poster or for the project's identity.
-- The poster is original artwork, not traced from or modeled on any band art, and it avoids the Steal Your Face logo, split red and blue circles, bolts, skulls, roses and bears. Under it the card says "Placeholder art, CC0" and, where a source page exists, links to it with the words "Copyrighted: see the recording at Archive.org" and a note that the original is shown only at the source, not hosted here.
+- The poster is original artwork, not traced from or modeled on any band art, and it avoids the Steal Your Face logo, split red and blue circles, bolts, skulls, roses and bears. Under it the card says "Placeholder art, CC0". A show with a poster page also gets the poster link and thumbnail described above, and a show with a recording gets the words "Copyrighted: see the recording at Archive.org" and a note that the original is shown only at the source, not hosted here.
+- **Collapsed text.** Secondary text (the map notes, method tables, section boxes, footnotes, credits) sits behind native `details`/`summary` controls, closed by default; a link or hash that points inside one opens it (`openFolds` in `src/page-template.html`). Keep new long text in a `details.fold` rather than in the page flow (decision 46).
 - Show card behavior: it is a non-modal dialog. Opening it moves focus to the card, Escape or the Close button closes it and returns focus to the link that opened it, and the slide-in motion is off when the browser asks for reduced motion.
 
 ## Credits
@@ -112,9 +118,11 @@ An AI coding agent drafted rules and scripts, ran them, and reported counts and 
 - Setlists: [gdshowsdb](https://github.com/jefmsmit/gdshowsdb) (MIT), as above; no new license or API key is involved.
 - Recording links and date cross-check: [Internet Archive](https://archive.org/details/GratefulDead) Grateful Dead collection metadata. The page links to recordings on archive.org; it does not host or play audio. Item terms are set by the Archive and its uploaders.
 - Map library: [Leaflet](https://leafletjs.com/) 1.9.4, BSD-2-Clause (`docs/assets/vendor/leaflet/LICENSE`).
-- Basemap: [OpenStreetMap](https://www.openstreetmap.org/copyright) standard tiles, (c) OpenStreetMap contributors (ODbL data), loaded from the provider and shown in grayscale by a CSS filter; the attribution on the map is unfiltered. Heavy use should switch to a tile provider or self-hosted tiles (see the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/)).
+- Basemap: [OpenStreetMap](https://www.openstreetmap.org/copyright) standard tiles, (c) OpenStreetMap contributors (ODbL data), loaded from the provider and shown in grayscale by a CSS filter; the attribution on the map is unfiltered. Heavy use should switch to a tile provider or self-hosted tiles (see the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/)). A switch to self-hosted Protomaps vector tiles is built but pending: it follows once the tile files are hosted (decision 44). Until then the page keeps these OpenStreetMap raster tiles.
 - Landmark labels and notes: facts and short paraphrases from the pages linked in each row of `data/landmarks.csv` and `data/notes.csv` (dead.net, JerryBase, the Library of Congress, The New York Times archive, Deadsources transcriptions of period press, Relix, JamBase, BBC, NBC News, Wikipedia). Linked, not copied; at most one quotation of 25 words or fewer per note.
 - Placeholder poster: original artwork by this project, dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (`docs/assets/placeholder/LICENSE.txt`).
+- Poster pages and thumbnails (793 shows): [Deadlists poster archive](https://www.deadlists.com/posters/), [Internet Archive (California Revealed)](https://archive.org/), [Grateful Dead Archive Online, UC Santa Cruz](https://www.gdao.org/) and [Duke University Archives on Flickr](https://www.flickr.com/photos/dukeyearlook/). Linked only; each poster belongs to its owner and each source stays under its own terms. The thumbnail is loaded by the visitor's browser from the source and is never stored in this repository. Sources whose robots.txt disallows the pages (Flickr) or whose images sit under a disallowed path (GDAO) get the button only.
+- Hosted poster (1 show): the 1967 Mantra-Rock Dance poster for 1967-01-29, photo by Harvey W. Cohen, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1967_Mantra-Rock_Dance_Avalon_poster.jpg) (rights confirmed by a VRT ticket), resized to 800 px high. ShareAlike applies to that image file (`docs/assets/posters/1967-01-29_0.svg`, an SVG wrapper around the resized JPEG; see decision 45).
 - Travel-mode research: sources linked from the page's miles section.
 
 ## Licenses
