@@ -186,8 +186,8 @@ code{font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:v
   #map{height:430px}
   section{padding:40px 0}
   footer .wrap{grid-template-columns:1fr}
-  .controls label,.controls select,.controls input[type=search]{width:100%}
-  .controls label{flex:1 1 100%}
+  .controls label,.controls select,form.controls input[type=search],form.controls .combo,.controls .field{width:100%}
+  .controls label,.controls .field{flex:1 1 100%}
   .controls label:nth-child(-n+2){flex:1 1 40%}
   .controls label.chk{flex:1 1 100%}
   .tablewrap.scroll{max-height:440px}
@@ -257,10 +257,13 @@ footer :focus-visible{outline-color:#fff}
 @media (max-width:760px){.band{padding:40px 0 12px;margin-bottom:28px}}
 
 /* setlists, recordings and the song filter */
-.field{display:flex;flex-direction:column;gap:4px;position:relative;flex:1 1 220px;max-width:340px}
+.field{display:flex;flex-direction:column;gap:4px;position:relative}
 .field>label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--g5)}
 .combo{position:relative;display:flex}
 .combo input{width:100%;font:inherit;font-size:15px;padding:7px 8px;border:2px solid var(--blue);background:#fff;color:#000;border-radius:0;min-width:120px}
+.controls select,.controls input[type=search],.combo input{box-sizing:border-box;height:42px;line-height:1.3}
+.controls input[type=search],.controls .combo{width:240px}
+.controls .songnote{flex:1 1 100%;margin-top:-4px}
 #songList{position:absolute;top:100%;left:0;right:0;z-index:1500;margin:2px 0 0;padding:0;list-style:none;background:#fff;border:2px solid #000;max-height:280px;overflow:auto}
 #songList[hidden]{display:none}
 #songList li{display:flex;justify-content:space-between;gap:12px;padding:7px 10px;font-size:14px;cursor:pointer;border-bottom:1px solid var(--g2)}
@@ -375,10 +378,10 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
           <input type="text" id="song" role="combobox" aria-expanded="false" aria-controls="songList" aria-autocomplete="list" aria-describedby="songHint" autocomplete="off" spellcheck="false" placeholder="e.g. Dark Star">
           <ul id="songList" role="listbox" aria-labelledby="song-label" hidden></ul>
         </div>
-        <span id="songHint" class="songnote">Type to search; arrow keys to choose, Enter to apply.</span>
       </div>
       <label class="chk"><input type="checkbox" id="route"> Draw path between consecutive shows</label>
       <button type="button" id="reset">Reset</button>
+      <span id="songHint" class="songnote">Song box: type to search, use the arrow keys to choose, Enter to apply.</span>
     </form>
     <div class="songbar" id="songBar" role="status" aria-live="polite" hidden></div>
     <div class="legend" id="legend">
