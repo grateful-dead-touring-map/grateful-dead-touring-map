@@ -74,7 +74,7 @@ Reproducibility note: the published dataset was built from gdshowsdb commit `2cc
 1. Master list: gdshowsdb. One row per show; repeated rows are real shows and are kept.
 2. Cleaning: value-for-value fixes from `data/build/config/cleaning-fixes.csv`, each logged per row.
 3. Places: US state names, country names and venue ids added. Same-named venues in different cities get different ids.
-4. Keyboardist: regular members by date (`keyboardist-eras.csv`); documented guests in a separate column.
+4. Keyboardist: regular members by date (`keyboardist-eras.csv`); documented guests in a separate column. Band eras are a separate overlay, `data/build/config/band-eras.csv`: the Wall of Sound era (1974-03-23 Cow Palace to 1974-10-20 Winterland, 37 shows at 28 venues) is a legend toggle, a popup note and a table tag; the 1973-02-09 prototype is noted but not counted. Whether the full system was used at every show in the window is not documented.
 5. Geocoding: venue-level points from OpenStreetMap (Nominatim), Wikidata and Wikipedia, with source, source URL, match type, precision, label and confidence per venue; 181 venues set or corrected by hand against a cited page; the hand spot check is kept in `data/build/geocoding/spot-check.csv`. GeoNames city points remain the fallback for 90 venues and supply the city fields. Decisions 25 to 33 of `data/build/decision-log.md`.
 6. Validation: dates cross-checked against the Internet Archive's Grateful Dead collection (metadata only).
 7. Miles: great-circle distance between consecutive shows, with stated assumptions about road versus air (see the page).
