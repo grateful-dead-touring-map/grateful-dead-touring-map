@@ -355,7 +355,16 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
 .sc-sec h3{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--g5)}
 .sc-sec p{font-size:15px;max-width:none}
 .sc-open{margin:6px 0 0;font-size:13px}
-td.date a.cardlink{white-space:nowrap}
+td.date a.cardlink{white-space:nowrap;font-weight:700;text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:2px;text-underline-offset:3px}
+td.date a.cardlink:focus-visible{outline:3px solid #000;outline-offset:1px}
+th .thint{display:block;font-size:12px;font-weight:400;letter-spacing:0;text-transform:none;color:inherit}
+.pop-show{position:relative;border-bottom:1px solid var(--g2)}
+.pop-show details{border-bottom:0}
+.pop-show summary{padding-right:134px}
+.pop a.pop-view{display:inline-block;font-size:12px;font-weight:700;line-height:1.2;padding:6px 8px;background:var(--blue);color:#fff!important;text-decoration:none!important;white-space:nowrap}
+.pop .pop-show a.pop-view{position:absolute;top:2px;right:0}
+main .leaflet-container .pop a.pop-view:hover{background:#0f2fa8;color:#fff!important;text-decoration:none!important}
+.pop a.pop-view:focus-visible{outline:3px solid #000;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -440,6 +449,7 @@ td.date a.cardlink{white-space:nowrap}
       <label class="chk"><input type="checkbox" id="route"> Draw path between consecutive shows</label>
       <button type="button" id="reset">Reset</button>
       <span id="songHint" class="songnote">Song box: type to search, use the arrow keys to choose, Enter to apply.</span>
+      <span id="detailHint" class="songnote">Click a date in a venue popup or the table for show details.</span>
     </form>
     <div class="songbar" id="songBar" role="status" aria-live="polite" hidden></div>
     <div class="legend" id="legend">
@@ -467,14 +477,14 @@ td.date a.cardlink{white-space:nowrap}
     <div id="map" role="region" aria-label="Interactive map of Grateful Dead shows"></div>
     <div class="statline" id="stats" aria-live="polite"></div>
     <p class="mapnote"><strong>Setlists and recordings.</strong> Setlists are from gdshowsdb and load the first time you open a date or use the song filter. Each date links to one recording on the Internet Archive (soundboard first, then matrix, then audience; most downloaded within each); the page only links, it does not host or play audio. Dates with no setlist or no recording say so. On a date with two shows the recording may cover only one. Found a wrong setlist or recording? <span class="contact" data-short="1" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Email: gratefuldeadmap at gmail dot com</span></p>
-    <p class="mapnote"><strong>Show cards.</strong> Open a date in a venue popup or the table to get its card: the date, venue, setlist, any landmark label or note, and a link to the archive.org recording where there is one (1,965 shows). Every card has a drawn placeholder poster, labeled as such and released under CC0, because no openly licensed poster is on file; no real image is hosted here. The address bar then holds a link such as <code>#1977-05-08</code>, which opens the same card, and the card has a Copy link button.</p>
+    <p class="mapnote"><strong>Show cards.</strong> Choose View show details in a venue popup, or a date in the table, to get its card: the date, venue, setlist, any landmark label or note, and a link to the archive.org recording where there is one (1,965 shows). Every card has a drawn placeholder poster, labeled as such and released under CC0, because no openly licensed poster is on file; no real image is hosted here. The address bar then holds a link such as <code>#1977-05-08</code>, which opens the same card, and the card has a Copy link button.</p>
     <p class="mapnote"><strong>Landmarks and notes.</strong> 26 landmark labels (24 with map markers; Festival Express gets one at each stop) and 30 short notes on 30 shows are hand-sourced, each from a linked page: the band&rsquo;s own archive (dead.net), contemporary press, the Library of Congress, or a reference site. A note says which kind of source backs it, and a note resting on a single secondary source is marked &ldquo;reported.&rdquo; Notes are paraphrased, with at most one short quotation, and open in the venue popup under their date. The label and source files are <a href="https://github.com/grateful-dead-touring-map/grateful-dead-touring-map/blob/main/data/landmarks.csv"><code>landmarks.csv</code></a> and <a href="https://github.com/grateful-dead-touring-map/grateful-dead-touring-map/blob/main/data/notes.csv"><code>notes.csv</code></a>.</p>
     <p class="mapnote">Each dot is a venue, placed at its own point where open data could find it (93% of shows) and otherwise at the center of its city (GeoNames). The popup says which, and how confident the match is. Venues that share a point, such as several with only a city-level location, are fanned out around it so they do not overlap, so a dot&rsquo;s exact spot is not always the venue&rsquo;s address. The legend also has a <strong>Wall of Sound era</strong> toggle for the 37 shows from 1974-03-23 (Cow Palace) through 1974-10-20 (Winterland), at 28 venues, per the dead.net show pages for <a href="https://www.dead.net/show/march-23-1974">March 23</a> and <a href="https://www.dead.net/show/october-20-1974">October 20</a> and <a href="https://en.wikipedia.org/wiki/Wall_of_Sound_(Grateful_Dead)">Wikipedia</a>; the full Wall of Sound was not confirmed at every show, and Cow Palace is described as the debut &ldquo;Sound Test.&rdquo; A dot is colored by the era with the most shows in the current selection; the popup shows the full split. Eras are the regular members for each date; documented guest keyboardists are footnoted (<a href="#fn-guests">&dagger;</a>) and do not change the color.</p>
 
     <p class="small muted" style="margin:24px 0 6px">Shows in the current selection (scroll inside the table; the header stays in view).</p>
     <div class="tablewrap scroll" id="tblwrap" tabindex="0" aria-label="Shows in the current selection">
       <table id="tbl">
-        <thead><tr><th>Date</th><th>Venue</th><th>Place</th><th>Keyboardist</th><th>Setlist and recording</th><th class="num" title="Estimated distance from the previous show in the full dataset">Est. miles from previous</th></tr></thead>
+        <thead><tr><th>Date<span class="thint">Select a date for details</span></th><th>Venue</th><th>Place</th><th>Keyboardist</th><th>Setlist and recording</th><th class="num" title="Estimated distance from the previous show in the full dataset">Est. miles from previous</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
@@ -1010,7 +1020,7 @@ const D = {"y0":1965,"y1":1995,"K":["Pigpen","Pigpen & Tom Constanten","Pigpen &
     var vi = S[si][1], v = V[vi], dates = lm[2].filter(function(i){ return S[i][1] === vi; });
     var h = '<div class="pop"><h4>' + esc(lm[0]) + '</h4><div>' + dates.map(function(i){ return S[i][0]; }).join(", ") + ' &middot; ' + esc(v[0]) + ', ' + esc(place(vi)) + '</div>';
     h += '<div class="small muted" style="margin-top:4px">' + esc(LC[lm[1]][1]) + '. ' + confText(lm[5]) + '. Source: ' + srcLink(lm[3]) + (lm[4] ? ', ' + srcLink(lm[4]) : "") + '.</div>';
-    dates.forEach(function(i){ h += '<div style="margin-top:8px"><b>' + S[i][0] + '</b> &middot; ' + cardLink(i, "Open show card") + noteHtml(i) + '</div>'; });
+    dates.forEach(function(i){ h += '<div style="margin-top:8px"><b>' + S[i][0] + '</b> &middot; ' + cardLink(i, "View show details", "pop-view") + noteHtml(i) + '</div>'; });
     h += '<div class="small" style="margin-top:8px"><button type="button" class="linklike lm-open" data-v="' + vi + '">Open this venue&rsquo;s dates, setlists and recordings</button></div></div>';
     return h;
   }
@@ -1107,10 +1117,10 @@ const D = {"y0":1965,"y1":1995,"K":["Pigpen","Pigpen & Tom Constanten","Pigpen &
     if (np) h += '<div class="small wos-note"><strong>Wall of Sound prototype.</strong> A rudimentary form of the system was first used at this show (per Wikipedia). It is not counted in the era band.</div>';
     h += '<div class="small muted" style="margin-top:6px"><strong>' + esc(P[v[7]]) + '.</strong> ' + v[6].charAt(0).toUpperCase() + v[6].slice(1) + ' confidence.' + sourceNote(v[8]) + (o.shared ? ' Dot offset from the point it shares with other venues.' : '') + '</div>';
     var hasNotes = o.list.some(function(i){ return notesFor(i).length; });
-    h += '<div class="small" style="margin-top:8px"><b>Dates</b> &ndash; open one for its setlist and a recording link' + (hasNotes ? '; dates marked <span class="note-tag" style="margin-left:0">Note</span> also carry a short sourced note' : "") + '</div><div class="pop-shows" role="group" aria-label="Show dates; open a date for its setlist and recording">';
+    h += '<div class="small" style="margin-top:8px"><b>Dates</b> &ndash; open one for its setlist and a recording link, or choose View show details for the full card' + (hasNotes ? '; dates marked <span class="note-tag" style="margin-left:0">Note</span> also carry a short sourced note' : "") + '</div><div class="pop-shows" role="group" aria-label="Show dates; open a date for its setlist and recording, or choose View show details">';
     o.list.forEach(function(i){
       var s = S[i];
-      h += '<details data-i="' + i + '"><summary><span class="d">' + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + '</span><span class="tags">' + availText(s[9]) + '</span>' + wosTag(s[9]) + noteTag(i) + '</summary>' + noteHtml(i) + '<p class="sc-open">' + cardLink(i, "Open show card") + '</p><div class="sl"></div></details>';
+      h += '<div class="pop-show"><details data-i="' + i + '"><summary><span class="d">' + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + '</span><span class="tags">' + availText(s[9]) + '</span>' + wosTag(s[9]) + noteTag(i) + '</summary>' + noteHtml(i) + '<div class="sl"></div></details>' + cardLink(i, "View show details", "pop-view") + '</div>';
     });
     h += "</div>";
     return h + '</div>';
@@ -1150,7 +1160,7 @@ const D = {"y0":1965,"y1":1995,"K":["Pigpen","Pigpen & Tom Constanten","Pigpen &
     var s = S[i], v = V[s[1]];
     var g = s[3] ? '<span class="guest">+ ' + esc(G[s[3]]) + ' (guest) <sup><a href="#fn-guests" aria-label="Guest keyboardist footnote">\u2020</a></sup></span>' : "";
     var mi = s[7] ? "&ndash;" : (s[5] ? fmt(s[5]) + ' <span class="muted">' + (s[6] ? "air" : "road") + "</span>" : "0");
-    return '<tr><td class="date">' + cardLink(i, s[0], "Show card for " + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + ", " + v[0]) + wosTag(s[9]) + "</td><td>" + esc(v[0]) + "</td><td>" + esc(place(s[1])) + '</td><td><span class="chip" style="background:' + COL[s[2]] + '"></span>' + esc(K[s[2]]) + g + '</td><td>' + availText(s[9]) + '</td><td class="num">' + mi + "</td></tr>";
+    return '<tr><td class="date">' + cardLink(i, s[0]) + wosTag(s[9]) + "</td><td>" + esc(v[0]) + "</td><td>" + esc(place(s[1])) + '</td><td><span class="chip" style="background:' + COL[s[2]] + '"></span>' + esc(K[s[2]]) + g + '</td><td>' + availText(s[9]) + '</td><td class="num">' + mi + "</td></tr>";
   }
 
   function more(){
@@ -1408,9 +1418,9 @@ function placeholderPoster(show) {
     for (var i = 0; i < S.length; i++) if (S[i][0] === m[1]) { if (first < 0) first = i; if (S[i][8] === seq) return i; }
     return m[2] ? -1 : first;
   }
-  function cardLink(i, text, label){
-    label = label || (text === S[i][0] ? "" : text + " for " + S[i][0]);
-    return '<a class="cardlink" href="#' + showHash(i) + '" data-i="' + i + '"' + (label ? ' aria-label="' + esc(label) + '"' : "") + ">" + esc(text) + "</a>";
+  function cardLink(i, text, cls){
+    var s = S[i], label = (text === s[0] ? "Show details for " : "View show details for ") + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + ", " + V[s[1]][0];
+    return '<a class="cardlink' + (cls ? " " + cls : "") + '" href="#' + showHash(i) + '" data-i="' + i + '" aria-label="' + esc(label) + '">' + esc(text) + "</a>";
   }
   function cardUrl(i){ return location.href.split("#")[0] + "#" + showHash(i); }
   function setHash(h){ try { history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : "")); } catch (e) {} }
