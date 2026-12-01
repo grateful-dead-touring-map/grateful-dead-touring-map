@@ -33,6 +33,7 @@ def main():
     sl = json.load(open(os.path.join(ROOT, "docs", "assets", "setlists.json"), encoding="utf-8"))
     sl_summ = json.load(open(os.path.join(DATA, "setlist-summary.json")))
     spot = pd.read_csv(os.path.join(ROOT, "data", "build", "setlist-spot-check.csv"))
+    bands = pd.read_csv(os.path.join(DATA, "build", "config", "band-eras.csv")).set_index("era_id")
     rec_types = pd.read_csv(os.path.join(DATA, "recordings.csv")).set_index("date").source_type
 
     # compact data for the page
@@ -53,6 +54,8 @@ def main():
     for r in shows.itertuples():
         lg = legs.loc[r.show_id]
         flags = (1 if r.show_id in sl["shows"] else 0) | (2 if r.date in sl["rec"] else 0)
+        wos, proto = bands.loc["wall-of-sound"], bands.loc["wall-of-sound-prototype"]
+        flags |= (16 if wos.start_date <= r.date <= wos.end_date else 0) | (32 if proto.start_date <= r.date <= proto.end_date else 0)
         if r.date in sl["rec"]:
             flags |= sl["rec"][r.date][1] << 2
         S.append([r.date, vidx[r.venue_id], kb_labels.index(r.keyboardist),
@@ -65,7 +68,12 @@ def main():
         sub = shows[shows.keyboardist == lab]
         eras.append([i, sub.date.min()[:4], sub.date.max()[:4]])
     by_year = [[int(y), v["est"]] for y, v in sorted(summ["by_year"].items(), key=lambda kv: int(kv[0]))]
-    data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, P=labels, S=S, E=eras, Y=by_year)
+    wos = bands.loc["wall-of-sound"]
+    in_band = shows[(shows.date >= wos.start_date) & (shows.date <= wos.end_date)]
+    if in_band.date.min() != wos.start_date or in_band.date.max() != wos.end_date:
+        raise SystemExit("Wall of Sound era: first or last date is not a show date in shows-clean.csv")
+    data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, P=labels, S=S, E=eras, Y=by_year,
+                W=[wos.label, wos.start_date, wos.end_date, len(in_band)])
 
     # numbers for the text
     conf = shows.geocode_confidence.value_counts()
@@ -115,6 +123,7 @@ def main():
         "rec_shows": n(sl_summ["shows_on_dates_with_recording"]),
         "rec_sbd_pct": f"{(rec_types.loc[list(sl['rec'])] == 'sbd').mean() * 100:.0f}",
         "spot_n": len(spot), "spot_ok": int((spot.match == "yes").sum()),
+        "wos_n": len(in_band), "wos_venues": in_band.venue_id.nunique(), "wos_start": wos.start_date, "wos_end": wos.end_date,
         "tableau_url": TABLEAU_URL, "repo_url": REPO_URL,
     }
     html = open(os.path.join(HERE, "page-template.html"), encoding="utf-8").read()
