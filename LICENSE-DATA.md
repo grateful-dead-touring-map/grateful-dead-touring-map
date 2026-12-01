@@ -5,7 +5,7 @@
 Unless stated otherwise below, the following are licensed under the
 [Creative Commons Attribution 4.0 International license (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/legalcode):
 
-- the derived dataset and logs in `data/` (`cleaning-log.csv`, `travel-legs.csv`, `travel-summary.json`, `geocode-city-lookup.csv`, `gdshowsdb-incomplete-shows.csv`, `setlist-entries.csv`, `songs.csv`, `recordings.csv`, `setlist-summary.json`, `data/build/config/*.csv`, `data/build/decision-log.md`, `data/build/setlist-spot-check.csv`, `data/landmarks.csv`, `data/notes.csv`) and `docs/assets/setlists.json`;
+- the derived dataset and logs in `data/` (`cleaning-log.csv`, `travel-legs.csv`, `travel-summary.json`, `geocode-city-lookup.csv`, `gdshowsdb-incomplete-shows.csv`, `setlist-entries.csv`, `songs.csv`, `recordings.csv`, `setlist-summary.json`, `data/build/config/*.csv`, `data/build/decision-log.md`, `data/build/setlist-spot-check.csv`, `data/landmarks.csv`, `data/notes.csv`, `data/images.csv`) and `docs/assets/setlists.json`;
 - the text, tables and figures of the case-study page (`docs/index.html`) and `README.md`.
 
 You may share and adapt this material for any purpose, including commercially, as long as you give appropriate credit, link to the license and indicate if changes were made.
@@ -31,6 +31,7 @@ The code (`src/`, `data/build/*.py`, `data/build/geocoding/*.py`) is licensed se
 | Setlists (`data/setlist-entries.csv`, `docs/assets/setlists.json`) | gdshowsdb (song lists per show), normalized by `data/build/config/song-name-map.csv` | MIT license, same notice as the show list (below) |
 | Recording links and counts per date (`data/recordings.csv`, `archive_org_recordings`, `data/archive-org-*.csv`) | Internet Archive Grateful Dead collection metadata (identifier, date, title, download and rating counts) | Metadata and links only; no recordings or recording content are included, embedded or hosted. The recordings remain under the Archive's and uploaders' terms |
 | Landmark labels and notes (`data/landmarks.csv`, `data/notes.csv`) | Facts from [dead.net](https://www.dead.net/) (the band's own archive), [JerryBase](https://jerrybase.com/), the [Library of Congress](https://www.loc.gov/programs/national-recording-preservation-board/recording-registry/), The New York Times archive, [Deadsources](http://deadsources.blogspot.com/) transcriptions of period press, Relix, JamBase, BBC, NBC News and Wikipedia (CC BY-SA, facts only) | The rows state facts in the project's own words, with at most one short quotation (25 words or fewer) per note, and link to each source page. No page text, setlist database or image is copied; every source stays under its own terms. The two CSV files are CC BY 4.0 |
+| Placeholder show poster (`src/placeholder-poster.js` and its output, including `docs/assets/placeholder/placeholder-poster-1977-05-08_0.svg`) | Original artwork made for this project; not traced from or based on any band artwork | CC0 1.0 public domain dedication (`docs/assets/placeholder/LICENSE.txt`). Reserved use: show cards only (see the README style notes) |
 | Leaflet | Vladimir Agafonkin and contributors | BSD-2-Clause (`docs/assets/vendor/leaflet/LICENSE`) |
 | Basemap tiles (loaded from the provider, not stored here) | OpenStreetMap standard tile server; (c) OpenStreetMap contributors | Map data under the [ODbL](https://www.openstreetmap.org/copyright); tile server under the [OSMF tile usage policy](https://operations.osmfoundation.org/policies/tiles/); attribution shown on the map |
 
@@ -63,4 +64,4 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## Not covered
 
-The band name, the wordmark lettering (`docs/assets/IMG_1625.png`) and the Steal Your Face logo (`docs/assets/steal-your-face-*.png`) belong to their respective owners, are used only to identify the subject, and are not licensed under CC BY 4.0. This is an unofficial fan project, not affiliated with or endorsed by the Grateful Dead or its rights holders.
+The CC0 dedication of the placeholder poster does not extend to any band name, wordmark or logo. The band name, the wordmark lettering (`docs/assets/IMG_1625.png`) and the Steal Your Face logo (`docs/assets/steal-your-face-*.png`) belong to their respective owners, are used only to identify the subject, and are not licensed under CC BY 4.0. This is an unofficial fan project, not affiliated with or endorsed by the Grateful Dead or its rights holders.

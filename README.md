@@ -16,6 +16,7 @@ An unofficial fan project. A hand-built Tableau map of Grateful Dead shows had n
 | Geocoded | 2,357 of 2,357 shows: high 1,250, medium 880, low 227. 505 of 595 venues (2,194 shows, 93%) have a venue-level point from OpenStreetMap, Wikidata or Wikipedia; the other 90 venues (163 shows) stay at the GeoNames city point. `location_label` and `location_precision` say which |
 | Logged edits | 74 (`data/cleaning-log.csv`): 35 on the show list, 17 on venue and city fixes from the venue geocoding (G01 to G04) and 22 on setlist song names |
 | Landmarks and notes | 26 landmark labels (24 drawn as map markers; the Wall of Sound debut and last show are shown by the band-era strip) and 30 short notes on 30 shows, each with a source link and a confidence tier (`data/landmarks.csv`, `data/notes.csv`) |
+| Show cards | A side drawer (bottom sheet on phones) opens from any show in a venue popup, a landmark popup or the table, and from a URL hash such as `#1977-05-08` (`#1970-02-13_1` for a second show on a date). Every card carries a placeholder poster (CC0, drawn from the `show_id`), a link to the one archive.org recording for the date where there is one (1,965 shows, `linked`; 392 shows `none`), the date's setlist, any landmark label and any sourced note. No real image is hosted: 0 shows are `hosted` (`data/images.csv`) |
 | Dates with an archive.org item (date cross-check) | 1,939 of 2,297 |
 | Shows with a setlist | 2,076 of 2,357 (281 have none in the source); 39,774 entries, 421 distinct songs |
 | Dates linked to one archive.org recording | 1,938 of 2,297 (covers 1,965 shows); 1,737 soundboard, 13 matrix, 186 audience, 2 type not stated |
@@ -26,7 +27,7 @@ An unofficial fan project. A hand-built Tableau map of Grateful Dead shows had n
 ## Repository layout
 
 ```
-docs/                    GitHub Pages site: index.html, assets/ (logo, wordmark, Leaflet, setlists.json)
+docs/                    GitHub Pages site: index.html, assets/ (logo, wordmark, Leaflet, setlists.json, placeholder/ poster notes, license and one sample)
 data/
   shows-clean.csv        main dataset, one row per show (33 columns, incl. location_label and location_precision)
   venues.csv             one row per venue id
@@ -42,6 +43,7 @@ data/
   recordings.csv         the one archive.org recording linked per date (identifier, URL, type)
   landmarks.csv          26 landmark labels (festivals, firsts and lasts, venue openings and closings, one recognition), each with sources
   notes.csv              30 short sourced notes shown in the venue popups (own words, 200 characters or fewer)
+  images.csv             one row per show with image_status (hosted, linked or none) and, for linked shows, the source page the card links to
   setlist-summary.json   coverage numbers
   build/                 build_dataset.py, build_setlists.py, fetch_archive_org.py, spot_check_setlists.py,
                          config/*.csv (every rule, incl. song-name-map.csv), decision-log.md, setlist-spot-check.csv,
@@ -49,6 +51,7 @@ data/
 src/
   estimate_miles.py      distance estimate
   build_page.py          fills src/page-template.html with the data -> docs/index.html
+  placeholder-poster.js  generator for the CC0 placeholder poster (inlined into the page; also runs under Node)
   page-template.html
 ```
 
@@ -61,7 +64,7 @@ cat data/archive-org-gd-items-raw.csv.part-1 data/archive-org-gd-items-raw.csv.p
 # optional: rebuild the dataset (downloads gdshowsdb and GeoNames; see note below)
 python3 data/build/build_dataset.py --cache /tmp/gd-build-cache
 python3 data/build/build_setlists.py --cache /tmp/gd-build-cache   # setlists and recording links
-python3 src/estimate_miles.py && python3 src/build_page.py
+python3 src/estimate_miles.py && python3 data/build/build_images.py && python3 src/build_page.py
 # optional: refresh archive.org metadata and re-check setlists against it (network)
 python3 data/build/fetch_archive_org.py && python3 data/build/spot_check_setlists.py
 ```
@@ -77,13 +80,14 @@ Reproducibility note: the published dataset was built from gdshowsdb commit `2cc
 1. Master list: gdshowsdb. One row per show; repeated rows are real shows and are kept.
 2. Cleaning: value-for-value fixes from `data/build/config/cleaning-fixes.csv`, each logged per row.
 3. Places: US state names, country names and venue ids added. Same-named venues in different cities get different ids.
-4. Keyboardist: regular members by date (`keyboardist-eras.csv`); documented guests in a separate column. Band eras are a separate overlay, `data/build/config/band-eras.csv`: the Wall of Sound era (1974-03-23 Cow Palace to 1974-10-20 Winterland, 37 shows at 28 venues) is a legend toggle, a popup note and a table tag; the 1973-02-09 prototype is noted but not counted. Whether the full system was used at every show in the window is not documented.
+4. Keyboardist: regular members by date (`keyboardist-eras.csv`); documented guests in a separate column. Band eras are a separate overlay, `data/build/config/band-eras.csv`: the Wall of Sound era (1974-03-23 Cow Palace to 1974-10-20 Winterland, 37 shows at 28 venues) is a legend toggle, a popup note and a table tag; the 1973-02-09 prototype is noted but not counted. The full Wall of Sound was not confirmed at every show, and Cow Palace is described as the debut “Sound Test.”
 5. Geocoding: venue-level points from OpenStreetMap (Nominatim), Wikidata and Wikipedia, with source, source URL, match type, precision, label and confidence per venue; 181 venues set or corrected by hand against a cited page; the hand spot check is kept in `data/build/geocoding/spot-check.csv`. GeoNames city points remain the fallback for 90 venues and supply the city fields. Decisions 25 to 33 of `data/build/decision-log.md`.
 6. Validation: dates cross-checked against the Internet Archive's Grateful Dead collection (metadata only).
 7. Miles: great-circle distance between consecutive shows, with stated assumptions about road versus air (see the page).
 8. Setlists: from gdshowsdb (same source, MIT). Song names are normalized with `config/song-name-map.csv`; set labels are inferred (the source has no labels). The page loads them lazily from `docs/assets/setlists.json`.
 9. Recordings: one archive.org item per date from the Grateful Dead collection (soundboard first, then matrix, then audience; most downloaded, then rating). Links only; no audio is stored, embedded or hosted. Details in decisions 14 to 19 of `data/build/decision-log.md`.
 10. Landmarks and notes: `data/landmarks.csv` and `data/notes.csv` are hand-sourced from the band's own archive (dead.net), contemporary press, the Library of Congress and reference sites. `build_page.py` checks that every `show_id` exists, that notes are 200 characters or fewer and quotes 25 words or fewer, and that each row has a source URL. Confidence is set by the weakest claim: high needs the band archive, contemporary press or (for the registry entry) the Library of Congress itself; medium needs two independent secondary sources; low is one secondary source and is shown as "reported". Where sources disagree, the note says so. Decisions 39 and 40 of `data/build/decision-log.md`.
+11. Show cards: `data/build/build_images.py` writes `data/images.csv` (`image_status` is `linked` when the date has an archive.org recording, else `none`; `hosted` is reserved for a later pass and the page build refuses it for now). The card is drawn in the page from `show_id`, `date`, venue and place. Its placeholder poster comes from `src/placeholder-poster.js`: the `show_id` is hashed (FNV-1a, 32 bit) to seed a random generator, so a show always gets the same SVG. Deep links use the URL hash and `history.replaceState`, so opening and closing cards does not fill the browser history.
 
 ## AI-assisted workflow
 
@@ -92,6 +96,13 @@ An AI coding agent drafted rules and scripts, ran them, and reported counts and 
 ## Limitations
 
 90 of 595 venues (163 shows) are at city-level points, and 117 venue points are low confidence; era-based keyboardist labels plus documented guests only; no hand-checked random sample of the show list and so no error rate (setlists had a 32-show spot check); setlists are missing for 281 shows and recordings for 359 dates; a recording is matched by date, so on a date with two shows it may cover only one; the miles model is deliberately simple and is not a record of actual travel.
+
+## Style notes
+
+- Palette: black, white, red `#d10f2f` and blue `#1740d6`, flat fills, no gradients.
+- **Placeholder poster, reserved use.** The placeholder poster (CC0, see `docs/assets/placeholder/`) appears only on show cards, as the stand-in for a show's poster or image. It is never used as the favicon, the social preview image, a divider, a loading state, a landmark icon or decoration anywhere else, so that it is never mistaken for a real poster or for the project's identity.
+- The poster is original artwork, not traced from or modeled on any band art, and it avoids the Steal Your Face logo, split red and blue circles, bolts, skulls, roses and bears. Under it the card says "Placeholder art, CC0" and, where a source page exists, links to it with the words "Copyrighted: see the recording at Archive.org" and a note that the original is shown only at the source, not hosted here.
+- Show card behavior: it is a non-modal dialog. Opening it moves focus to the card, Escape or the Close button closes it and returns focus to the link that opened it, and the slide-in motion is off when the browser asks for reduced motion.
 
 ## Credits
 
@@ -103,6 +114,7 @@ An AI coding agent drafted rules and scripts, ran them, and reported counts and 
 - Map library: [Leaflet](https://leafletjs.com/) 1.9.4, BSD-2-Clause (`docs/assets/vendor/leaflet/LICENSE`).
 - Basemap: [OpenStreetMap](https://www.openstreetmap.org/copyright) standard tiles, (c) OpenStreetMap contributors (ODbL data), loaded from the provider and shown in grayscale by a CSS filter; the attribution on the map is unfiltered. Heavy use should switch to a tile provider or self-hosted tiles (see the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/)).
 - Landmark labels and notes: facts and short paraphrases from the pages linked in each row of `data/landmarks.csv` and `data/notes.csv` (dead.net, JerryBase, the Library of Congress, The New York Times archive, Deadsources transcriptions of period press, Relix, JamBase, BBC, NBC News, Wikipedia). Linked, not copied; at most one quotation of 25 words or fewer per note.
+- Placeholder poster: original artwork by this project, dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) (`docs/assets/placeholder/LICENSE.txt`).
 - Travel-mode research: sources linked from the page's miles section.
 
 ## Licenses
