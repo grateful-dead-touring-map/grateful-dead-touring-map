@@ -1,0 +1,14 @@
+CC0 1.0 Universal (Public Domain Dedication)
+
+The placeholder show poster (the generator in src/placeholder-poster.js, the artwork it draws, and the
+sample file in this folder) is original work made for this project. It was not traced from, or based on,
+any band artwork, logo or poster.
+
+To the extent possible under law, the author has dedicated all copyright and related and neighboring
+rights to this work to the public domain worldwide. You can copy, modify, distribute and perform the work,
+even for commercial purposes, all without asking permission.
+
+Full legal text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+The Grateful Dead name, wordmark and Steal Your Face logo are not part of this work and are not covered
+by this dedication.
