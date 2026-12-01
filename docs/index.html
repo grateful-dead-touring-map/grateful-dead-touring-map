@@ -747,6 +747,14 @@ footer a{color:#fff}
     .cols>details.box.fold[open]::details-content p,.cols>details.box.fold[open]::details-content ul{max-width:880px}
   }
 }
+
+/* case study title: spans the full width of the intro band so it stays on one line on desktop; the byline sits beside the lede */
+@media (min-width:761px){
+  #top h1{grid-column:1 / -1;grid-row:2}
+  #top .eyebrow{grid-row:1}
+  #top .lede{grid-row:3}
+  #top .byline{grid-column:2;grid-row:3}
+}
 </style>
 </head>
 <body>
