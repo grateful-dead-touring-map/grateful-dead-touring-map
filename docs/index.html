@@ -716,6 +716,37 @@ footer a{color:#fff}
 .sc-thumb{border:2px solid var(--brown);background:#fff}
 .sc-poster svg,.sc-poster img{outline:2px solid var(--brown)}
 .sc-note{color:var(--g5)}
+
+/* fold-box rows: equal boxes in one row; an opened box leaves the row untouched and its text opens as a full-width panel under the row */
+.cols{align-items:stretch}
+.cols>details.box.fold>summary{align-items:flex-start;min-height:68px;padding-top:14px;padding-bottom:14px}
+.cols>details.box.fold>summary h3{line-height:26px;margin:0}
+@media (min-width:1000px){
+  .cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:0 20px}
+  .cols.c4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cols.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols>details.box.fold[open]{grid-column:auto}
+}
+@media (max-width:999px){
+  .cols,.cols.c4,.cols.c3,.cols.c2{grid-template-columns:minmax(0,1fr);gap:14px}
+  .cols>details.box.fold[open]{grid-column:auto}
+}
+@media (min-width:1000px){
+  @supports selector(details::details-content){
+    .cols>details.box.fold{display:contents}
+    .cols>details.box.fold>summary{grid-row:1;margin:0;padding:14px 16px;background:var(--card);border:2px solid var(--brown);border-top:8px solid var(--blue);box-shadow:4px 4px 0 var(--brown);min-width:0}
+    .cols>details.box.fold:nth-child(2)>summary{border-top-color:var(--gold)}
+    .cols>details.box.fold:nth-child(3)>summary{border-top-color:var(--red)}
+    .cols>details.box.fold[open]>summary{background:var(--cream2);border-bottom:2px solid var(--brown)}
+    .cols>details.box.fold::details-content{display:none}
+    .cols>details.box.fold[open]::details-content{display:block;grid-column:1 / -1;margin:22px 0 4px;padding:2px 24px 20px;background:var(--card);border:2px solid var(--brown);border-top:8px solid var(--blue);box-shadow:4px 4px 0 var(--brown)}
+    .cols>details.box.fold:nth-child(2)[open]::details-content{border-top-color:var(--gold)}
+    .cols>details.box.fold:nth-child(3)[open]::details-content{border-top-color:var(--red)}
+    .cols>details.box.fold>summary+*{margin-top:16px}
+    .cols>details.box.fold>:last-child{margin-bottom:0}
+    .cols>details.box.fold[open]::details-content p,.cols>details.box.fold[open]::details-content ul{max-width:880px}
+  }
+}
 </style>
 </head>
 <body>
@@ -894,7 +925,7 @@ footer a{color:#fff}
   <div class="wrap">
     <p class="eyebrow">Enrichment and validation</p>
     <h2>Coordinates with a confidence tier, dates checked against a second source</h2>
-    <div class="cols">
+    <div class="cols c4">
       <details class="box fold"><summary><h3>Geocoding</h3></summary>
         <p>Each venue was searched in <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (through Nominatim), Wikidata and Wikipedia, and the candidates were checked against each other and by hand. 505 of 595 venues (2,194 shows, 93%) have a venue-level point. The other 90 venues, mostly small 1965&ndash;1970 clubs, halls and parties with no open-data record, stay at the <a href="https://www.geonames.org/">GeoNames</a> point for their city, and the popup says so. Every show has coordinates; each carries its source, a tier and a precision.</p>
         <table>
@@ -939,7 +970,7 @@ footer a{color:#fff}
     <p class="eyebrow">Workflow</p>
     <h2>How AI was used, and where a person decided</h2>
     <p class="lede">An AI coding agent did the typing and the first pass. I set the rules, reviewed the output, and made the judgment calls. The point is not that AI did it, but that every step can be inspected.</p>
-    <div class="cols">
+    <div class="cols c3">
       <details class="box fold"><summary><h3>The AI did</h3></summary>
         <ul>
           <li>Drafted cleaning rules and the build script.</li>
@@ -986,7 +1017,7 @@ footer a{color:#fff}
     <div class="ticks" id="ticks" aria-hidden="true"></div>
     <p class="small muted">The 1975 gap reflects the band&rsquo;s touring hiatus; 1965&ndash;1966 are low because early shows were mostly local. Per-leg values are in <a href="https://github.com/grateful-dead-touring-map/grateful-dead-touring-map/blob/main/data/travel-legs.csv"><code>data/travel-legs.csv</code></a>.</p>
 
-    <div class="cols" style="margin-top:20px">
+    <div class="cols c2" style="margin-top:20px">
       <details class="box fold"><summary><h3>Driving to flying: what I found</h3></summary>
         <p>There is no single switch date. The evidence points to a gradual shift:</p>
         <ul>
