@@ -221,6 +221,8 @@ Venue points replace the city-level `lat` and `lon` in `data/shows-clean.csv` (2
     - **Privacy and bandwidth** (decision 45) now also covers the new sites (21 other sites plus the Library of Congress); thumbnails come from 7 of them.
     - **Test:** headless Chrome at 1440 and 390 px: card with a round 2 thumbnail and button, a link-only card, a card with no poster (screenshots `poster-round2-*`).
 
+50. **GDAO item 395554 released (2026-12-07, Erika directed).** The item held in decision 49 now gets the poster button, the same treatment as the other GDAO entries: link only, no thumbnail (GDAO's robots.txt disallows `/files/`), nothing hosted. It is applied to both shows it is listed for, 1966-07-08_0 and 1966-07-09_0 (Santa Venetia Armory, San Rafael), so the page has 973 poster pages (971 + 2), 802 with a thumbnail, 1,383 shows with only the placeholder. **Discrepancy, as held:** GDAO's title is "The Sopwith "Camel", The Quicksilver Messenger Service - Laumac Presents A Rock n' Roll Happening - July 8-9 [1966] - Santa Venetia Armory"; the poster bills Sopwith Camel and Quicksilver, not the Dead. GDAO's description says "1st printing. The Grateful Dead ended up playing instead of Sopwith Camel", and its related-shows list names both nights, which is why the dataset's two shows are linked. The venue and dates match the dataset; the poster does not name the Dead. `HOLD` in `build_poster_links_round2.py` is now empty.
+
 ## Open items
 
 - No unresolved incomplete shows remain: 1966-06-12 is resolved (decision 12) and 1969-02-03 was dropped (decision 13).

@@ -12,11 +12,11 @@ Rows that are NOT used:
     advertisement, a postcard or a shop selling a reproduction)
   - source URLs that are not https, and pages that data/build/resolve_poster_thumbs.py found dead
     (HTTP 404 or 410, listed in data/build/poster-links-dropped.csv); the show then gets its next best page
-  - the shows in HOLD (see below)
+  - the shows in HOLD (empty now; see below)
 
-HOLD: the GDAO item 395554 is titled for the Sopwith Camel and Quicksilver, not the Dead (a note in
-GDAO's description says the Dead played instead). It is kept link-only and unconfirmed for Erika to
-decide, so its two shows get no poster button.
+HOLD: shows whose confirmed row is kept off the page until the owner decides. It held the GDAO item
+395554 (1966-07-08_0 and 1966-07-09_0): the item is titled for the Sopwith Camel and Quicksilver, not the
+Dead (GDAO's description says the Dead played instead). Erika released it on 2026-12-07, so HOLD is empty.
 
 When a show has several usable pages the best tier wins, then a page the researcher fetched over one
 seen only in a search result, then the order of the table:
@@ -34,7 +34,7 @@ import urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.abspath(os.path.join(HERE, ".."))
 
-HOLD = {"1966-07-08_0": "gdao.org/items/show/395554", "1966-07-09_0": "gdao.org/items/show/395554"}
+HOLD = {}  # show_id -> part of the source_url to keep off the page
 
 # host -> (name shown on the card, tier)
 HOSTS = {
@@ -102,7 +102,7 @@ def main():
         elif not r["verification"].startswith("confirmed"):
             why = "not confirmed (date and venue)"
         elif r["show_id"] in HOLD and HOLD[r["show_id"]] in r["source_url"]:
-            why = "held for Erika (item not about the Dead)"
+            why = "held (see HOLD)"
         elif r["item_type"] == "ad" or r["item_type"].startswith("postcard"):
             why = "ad or postcard"
         elif "print-on-demand" in r["source_name"]:
