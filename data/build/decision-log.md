@@ -208,6 +208,8 @@ Venue points replace the city-level `lat` and `lon` in `data/shows-clean.csv` (2
     - **Test:** headless Chrome at 1366 and 390 px: no console errors, no horizontal overflow collapsed, with each control opened alone, and with all opened (one box in the geocoding section overflowed by 3 px on a phone and was fixed); Enter and Space toggle the drawer; the footnote link, the hash on load and the deep link work.
     - **Open:** Erika may want the "Before and after" cards or the skills table gone from the page entirely; they are only collapsed or kept as they were.
 
+47. **Wall of Sound caveat reworded (2026-12-07, Erika approved the wording).** Copy only. The old caveat ("the full Wall of Sound was not confirmed at every show, and Cow Palace is described as the debut "Sound Test."", decisions 42 and 43) is replaced everywhere by exactly: "The band toured with the Wall of Sound in this window. Its size and layout changed from show to show, and a smaller setup is documented at Seattle (1974-05-21)." It changed in the map section's text, in `WOS_CAVEAT` (the legend note under the band-era strip and the venue-popup era note) and in the README. The shows listed, the era window (1974-03-23 to 1974-10-20), the counts, `docs/wall-of-sound-verification.md` and the outside-source cross-check are untouched. The legend's summary label still reads "Wall of Sound era: not confirmed at every show" (pending Erika's decision). Earlier entries above keep the old wording as history.
+
 ## Open items
 
 - No unresolved incomplete shows remain: 1966-06-12 is resolved (decision 12) and 1969-02-03 was dropped (decision 13).
