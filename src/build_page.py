@@ -147,7 +147,7 @@ def main():
     HO = {}
     for sid, r in hosted.iterrows():
         w, h = image_size(os.path.join(ROOT, "docs", r.image_file))
-        HO[str(sidx[sid])] = [r.image_file, r.source_name, r.source_url, r.creator, r.license_url, r.license, w, h, r.source_kind]
+        HO[str(sidx[sid])] = [r.image_file, r.source_name, r.source_url, r.creator, r.license_url, r.license, w, h, r.source_kind, r.card_note if isinstance(r.card_note, str) else ""]
     data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, P=labels, S=S, E=eras, Y=by_year,
                 W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, IMG=IMG, PS=ps_names, PL=PL, HO=HO)
 

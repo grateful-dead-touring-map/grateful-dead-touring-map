@@ -24,7 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.abspath(os.path.join(HERE, ".."))
 
 COLUMNS = ["show_id", "image_status", "source_name", "source_kind", "source_id", "source_url",
-           "image_file", "creator", "rights_statement", "license", "license_url", "retrieved_date", "sha256"]
+           "image_file", "creator", "rights_statement", "license", "license_url", "retrieved_date", "sha256", "card_note"]
 
 
 def main():
