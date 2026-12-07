@@ -148,8 +148,29 @@ def main():
     for sid, r in hosted.iterrows():
         w, h = image_size(os.path.join(ROOT, "docs", r.image_file))
         HO[str(sidx[sid])] = [r.image_file, r.source_name, r.source_url, r.creator, r.license_url, r.license, w, h, r.source_kind, r.card_note if isinstance(r.card_note, str) else ""]
+    vp_path = os.path.join(DATA, "venue-photos.csv")
+    VP, vp_skipped = {}, []
+    if os.path.exists(vp_path):
+        for r in pd.read_csv(vp_path, keep_default_na=False).itertuples():
+            if r.show_id not in sidx:
+                raise SystemExit(f"venue-photos.csv: {r.show_id} is not in shows-clean.csv")
+            if r.kind not in ("hosted", "link") or not r.label or not r.source_page.startswith("http"):
+                raise SystemExit(f"venue-photos.csv {r.show_id}: bad kind, label or source_page")
+            if images.loc[r.show_id, "image_status"] == "hosted" or r.show_id in pl_ids:
+                vp_skipped.append(r.show_id)
+                continue
+            w = hh = 0
+            if r.kind == "hosted":
+                fp = os.path.join(ROOT, "docs", r.image_file)
+                if not os.path.exists(fp):
+                    raise SystemExit(f"venue photo missing for {r.show_id}: {r.image_file}")
+                w, hh = image_size(fp)
+            VP[str(sidx[r.show_id])] = [r.image_file if r.kind == "hosted" else "", r.label, r.flag_line, r.source_page, r.holder, r.license, r.license_url, w, hh, r.venue_id]
+        if vp_skipped:
+            print("venue photos left out because the show now has a poster page or hosted image:", vp_skipped)
+    vp_hosted = [v for v in VP.values() if v[0]]
     data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, P=labels, S=S, E=eras, Y=by_year,
-                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, IMG=IMG, PS=ps_names, PL=PL, HO=HO)
+                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, IMG=IMG, PS=ps_names, PL=PL, HO=HO, VP=VP)
 
     # numbers for the text
     conf = shows.geocode_confidence.value_counts()
@@ -203,6 +224,8 @@ def main():
         "lm_n": len(landmarks), "lm_pins": int((landmarks.category != "sound_era").sum()), "notes_n": len(notes), "notes_shows": notes.show_id.nunique(),
         "img_poster": n(len(plinks)), "img_thumbs": n((plinks.thumb_url != "").sum()), "img_hosted": n(len(hosted)),
         "img_rec": n(sl_summ["shows_on_dates_with_recording"]),
+        "vp_n": n(len(VP)), "vp_hosted": n(len(vp_hosted)), "vp_link": n(len(VP) - len(vp_hosted)), "vp_images": n(len({v[0] for v in vp_hosted})),
+        "vp_venues": n(len({v[9] for v in VP.values()})),
         "tableau_url": TABLEAU_URL, "repo_url": REPO_URL,
     }
     html = open(os.path.join(HERE, "page-template.html"), encoding="utf-8").read()

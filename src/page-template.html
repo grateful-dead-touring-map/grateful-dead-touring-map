@@ -362,6 +362,17 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
 .sc-cta.second{margin-top:14px}
 .sc-credit{margin:0 0 8px;font-size:14px;line-height:1.4;max-width:none}
 .sc-credit a{color:var(--blue)}
+.sc-venue{margin:0 0 10px;padding:6px 8px;font-size:13px;line-height:1.4;color:var(--g5);background:var(--g1);border:1px solid var(--g3);max-width:none}
+.sc-venue .vtag{display:inline-block;margin-right:6px;padding:0 4px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--g5);background:#fff;border:1px solid var(--g5);white-space:nowrap}
+.sc-venue a{color:var(--blue)}
+.sc-venue .vflag{display:block;margin-top:3px}
+.sc-venue .vlinks{display:block;margin-top:3px}
+.sc-pa .sc-venue{grid-column:2;grid-row:2;margin:0}
+.sc-pa.hosted .sc-venue{margin:0 0 10px}
+.vp-tag{display:inline-block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;background:#fff;color:var(--g5);border:1px solid var(--g5);padding:0 4px;margin-left:6px;white-space:nowrap}
+.vp-pop{margin:6px 0 4px;padding:6px 8px;font-size:12px;line-height:1.4;color:var(--g5);background:var(--g1);border:1px solid var(--g3)}
+.vp-pop .vtag{display:inline-block;margin-right:6px;padding:0 4px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#fff;border:1px solid var(--g5)}
+.vp-pop span.vflag{display:block;margin-top:3px}
 .sc-link .sc-cta{font-size:18px}
 .sc-sec{margin-top:18px;padding-top:12px;border-top:1px solid #000}
 .sc-sec h3{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--g5)}
@@ -851,7 +862,7 @@ footer a{color:#fff}
       <h3>Setlists and recordings</h3>
       <p>Setlists are from gdshowsdb and load the first time you open a date or use the song filter. Each date links to one recording on the Internet Archive (soundboard first, then matrix, then audience; most downloaded within each); the page only links, it does not host or play audio. Dates with no setlist or no recording say so. On a date with two shows the recording may cover only one. Found a wrong setlist or recording? <span class="contact" data-short="1" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Email: gratefuldeadmap at gmail dot com</span></p>
       <h3>Show cards and posters</h3>
-      <p>Choose View show details in a venue popup, or a date in the table, to get its card: the date, venue, setlist, any landmark label or note, and a link to the archive.org recording where there is one ({{img_rec}} shows). {{img_poster}} cards link out to a poster page at its source, with a small thumbnail that your browser loads straight from that site ({{img_thumbs}} have one; the site can see that request, and nothing is copied or hosted here, so it is link only). {{img_hosted}} cards show an image hosted here and labeled by type (a poster, a ticket image, a concert photo or a newspaper clipping), under a Creative Commons license, the public-domain statement of the UC Santa Cruz library or, for the one clipping, a public-domain mark declared by its uploader. Each is credited on the card with a button to the original. Every other card has a drawn placeholder poster, labeled as such and released under CC0. The address bar then holds a link such as <code>#1977-05-08</code>, which opens the same card, and the card has a Copy link button.</p>
+      <p>Choose View show details in a venue popup, or a date in the table, to get its card: the date, venue, setlist, any landmark label or note, and a link to the archive.org recording where there is one ({{img_rec}} shows). {{img_poster}} cards link out to a poster page at its source, with a small thumbnail that your browser loads straight from that site ({{img_thumbs}} have one; the site can see that request, and nothing is copied or hosted here, so it is link only). {{img_hosted}} cards show an image hosted here and labeled by type (a poster, a ticket image, a concert photo or a newspaper clipping), under a Creative Commons license, the public-domain statement of the UC Santa Cruz library or, for the one clipping, a public-domain mark declared by its uploader. Each is credited on the card with a button to the original. {{vp_n}} cards that have no poster page or image of their own show a labeled venue photo instead, counted separately from the images above: {{vp_hosted}} show a photo of the venue hosted here ({{vp_images}} photos, each credited, with a link to the original and a note when the photo was taken long after the show or shows a rebuilt or changed building) and {{vp_link}} show only a link to a venue photo at its source, with no image copied; together they cover {{vp_venues}} venues. A venue photo is never a poster, and its caption says so. Every other card has a drawn placeholder poster, labeled as such and released under CC0. The address bar then holds a link such as <code>#1977-05-08</code>, which opens the same card, and the card has a Copy link button.</p>
       <h3>Landmarks and notes</h3>
       <p>{{lm_n}} landmark labels ({{lm_pins}} with map markers; Festival Express gets one at each stop) and {{notes_n}} short notes on {{notes_shows}} shows are hand-sourced, each from a linked page: the band&rsquo;s own archive (dead.net), contemporary press, the Library of Congress, or a reference site; the three Wall of Sound notes (Portland, Atlanta, Dijon) rest on a crew member&rsquo;s interview or film or an attendee&rsquo;s recollection. A note says which kind of source backs it, and a note resting on a single secondary source is marked &ldquo;reported.&rdquo; Notes are paraphrased, with at most one short quotation, and open in the venue popup under their date. The label and source files are <a href="{{repo_url}}/blob/main/data/landmarks.csv"><code>landmarks.csv</code></a> and <a href="{{repo_url}}/blob/main/data/notes.csv"><code>notes.csv</code></a>.</p>
       </div>
@@ -1103,7 +1114,7 @@ footer a{color:#fff}
       <details class="fold-inline foot-fold">
         <summary>Sources, credits and trademark notice</summary>
         <p>&ldquo;Grateful Dead,&rdquo; the wordmark lettering and the Steal Your Face logo are the property of their respective owners and appear here only to identify the subject. If a rights holder objects, they will be removed.</p>
-        <p><strong>Data and credits.</strong> Show list: <a href="https://github.com/jefmsmit/gdshowsdb">gdshowsdb</a> (MIT license). Venue locations &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, available under the <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>, with coordinates from <a href="https://www.wikidata.org/">Wikidata</a> (CC0). City points and place names: <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Setlists: gdshowsdb. Recording links and date cross-check: <a href="https://archive.org/details/GratefulDead">Internet Archive</a> metadata (links only; no audio is hosted here). Poster pages: linked, not copied, from the <a href="https://www.deadlists.com/posters/posterwelcome.html">Deadlists poster archive</a>, <a href="https://www.gdao.org/">Grateful Dead Archive Online</a> (UC Santa Cruz), California Revealed on the Internet Archive, Duke University Archives on Flickr, the Library of Congress and, for some shows, dealer, gallery and auction pages (named on each card); each poster belongs to its owner. The {{img_hosted}} hosted images are credited on their cards: seven from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> (the 1967-01-29 poster by Harvey W. Cohen, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; five ticket photographs under CC BY-SA or CC BY; a 1987-08-11 concert photo at Red Rocks by mark l. knowles, CC BY-SA 3.0), eight shows from five posters in the <a href="https://www.gdao.org/">Grateful Dead Archive Online</a>, which the UC Santa Cruz Library states it believes are in the public domain, and one clipping from the Oregon State Daily Barometer of 1968-11-19 on the <a href="https://archive.org/">Internet Archive</a>, whose uploader declared it public domain (the paper itself made no such statement); all resized. Landmark labels and notes: facts and short paraphrases from the pages linked in each popup (dead.net, JerryBase, the Library of Congress, Wikipedia, news archives, Deadsources), linked and not copied. Map: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2-Clause); basemap &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (tiles from the OpenStreetMap standard tile server, shown in grayscale).</p>
+        <p><strong>Data and credits.</strong> Show list: <a href="https://github.com/jefmsmit/gdshowsdb">gdshowsdb</a> (MIT license). Venue locations &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, available under the <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>, with coordinates from <a href="https://www.wikidata.org/">Wikidata</a> (CC0). City points and place names: <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Setlists: gdshowsdb. Recording links and date cross-check: <a href="https://archive.org/details/GratefulDead">Internet Archive</a> metadata (links only; no audio is hosted here). Poster pages: linked, not copied, from the <a href="https://www.deadlists.com/posters/posterwelcome.html">Deadlists poster archive</a>, <a href="https://www.gdao.org/">Grateful Dead Archive Online</a> (UC Santa Cruz), California Revealed on the Internet Archive, Duke University Archives on Flickr, the Library of Congress and, for some shows, dealer, gallery and auction pages (named on each card); each poster belongs to its owner. The {{img_hosted}} hosted images are credited on their cards: seven from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> (the 1967-01-29 poster by Harvey W. Cohen, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; five ticket photographs under CC BY-SA or CC BY; a 1987-08-11 concert photo at Red Rocks by mark l. knowles, CC BY-SA 3.0), eight shows from five posters in the <a href="https://www.gdao.org/">Grateful Dead Archive Online</a>, which the UC Santa Cruz Library states it believes are in the public domain, and one clipping from the Oregon State Daily Barometer of 1968-11-19 on the <a href="https://archive.org/">Internet Archive</a>, whose uploader declared it public domain (the paper itself made no such statement); all resized. Venue photos: {{vp_images}} photographs of venues, mostly from Wikimedia Commons under their own licenses (public domain, CC0, CC BY and CC BY-SA, each named on the card with the author), resized; the links to venue photos at library and museum sites are not copies. Landmark labels and notes: facts and short paraphrases from the pages linked in each popup (dead.net, JerryBase, the Library of Congress, Wikipedia, news archives, Deadsources), linked and not copied. Map: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2-Clause); basemap &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (tiles from the OpenStreetMap standard tile server, shown in grayscale).</p>
       </details>
       <p class="suggest"><span class="contact" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Suggestions or corrections? Email: gratefuldeadmap at gmail dot com</span></p>
       <p><strong>Author.</strong> Erika Rasmussen, data analyst &middot; <a href="https://www.linkedin.com/in/erikainnovates" target="_blank" rel="noopener">LinkedIn</a></p>
@@ -1525,7 +1536,7 @@ const D = __DATA__;
     h += '<div class="small" style="margin-top:8px"><b>Dates</b> &ndash; open one for its setlist and a recording link, or choose View show details for the full card' + (hasNotes ? '; dates marked <span class="note-tag" style="margin-left:0">Note</span> also carry a short sourced note' : "") + '</div><div class="pop-shows" role="group" aria-label="Show dates; open a date for its setlist and recording, or choose View show details">';
     o.list.forEach(function(i){
       var s = S[i];
-      h += '<div class="pop-show"><details data-i="' + i + '"><summary><span class="d">' + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + '</span><span class="tags">' + availText(s[9]) + '</span>' + wosTag(s[9]) + noteTag(i) + '</summary>' + noteHtml(i) + '<div class="sl"></div></details>' + cardLink(i, "View show details", "pop-view") + '</div>';
+      h += '<div class="pop-show"><details data-i="' + i + '"><summary><span class="d">' + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + '</span><span class="tags">' + availText(s[9]) + '</span>' + wosTag(s[9]) + noteTag(i) + vpTag(i) + '</summary>' + noteHtml(i) + vpPopHtml(i) + '<div class="sl"></div></details>' + cardLink(i, "View show details", "pop-view") + '</div>';
     });
     h += "</div>";
     return h + '</div>';
@@ -1718,7 +1729,7 @@ const D = __DATA__;
   function cardUrl(i){ return location.href.split("#")[0] + "#" + showHash(i); }
   function setHash(h){ try { history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : "")); } catch (e) {} }
 
-  var PS = D.PS, PL = D.PL, HO = D.HO;
+  var PS = D.PS, PL = D.PL, HO = D.HO, VP = D.VP || {};
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="square"/></svg>';
   function posterLink(i){
     var p = PL[i];
@@ -1749,6 +1760,24 @@ const D = __DATA__;
       '<div class="sc-link"><div class="sc-linkmain"><a class="sc-cta" href="' + esc(o[2]) + '" target="_blank" rel="noopener noreferrer"><span>See the original at ' + esc(o[1]) +
       '<span class="vh"> (opens in a new tab)</span></span>' + ARROW + '</a></div></div>';
   }
+  function vpLabelHtml(o, inCard){
+    var h = '<span class="vtag">venue</span>';
+    if (o[0]) h += esc(o[1]);
+    else h += '<a href="' + esc(o[3]) + '" target="_blank" rel="noopener noreferrer">' + esc(o[1]) + '<span class="vh"> (opens in a new tab)</span></a>';
+    if (o[2]) h += '<span class="vflag">' + esc(o[2]) + '.</span>';
+    if (o[0]) h += '<span class="vlinks">' + (inCard ? "Source: " : "") + '<a href="' + esc(o[3]) + '" target="_blank" rel="noopener noreferrer">Original photo<span class="vh"> (opens in a new tab)</span></a>' +
+      (o[6] ? ' &middot; <a href="' + esc(o[6]) + '" target="_blank" rel="noopener noreferrer">License: ' + esc(o[5]) + '</a>' : " &middot; License: " + esc(o[5])) + " (resized)</span>";
+    return h;
+  }
+  function vpCardHtml(i){
+    var o = VP[i], s = S[i], v = V[s[1]];
+    if (!o) return "";
+    var strip = '<p class="sc-venue">' + vpLabelHtml(o, true) + "</p>";
+    if (!o[0]) return strip;
+    return '<div class="sc-poster"><img src="' + esc(o[0]) + '" alt="' + esc("Venue photo of " + v[0] + " (not a poster), for the show of " + s[0]) + '" width="' + o[7] + '" height="' + o[8] + '" decoding="async" loading="lazy"></div><hr class="sc-rule">' + strip;
+  }
+  function vpTag(i){ return VP[i] ? '<span class="vp-tag">Venue photo</span>' : ""; }
+  function vpPopHtml(i){ return VP[i] ? '<div class="vp-pop">' + vpLabelHtml(VP[i], false) + "</div>" : ""; }
   function ctaHtml(i){
     var s = S[i], r = SL && SL.rec[s[0]];
     if (!r) return "";
@@ -1774,11 +1803,13 @@ const D = __DATA__;
     $("scTitle").textContent = s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "");
     $("scSub").innerHTML = "<b>" + esc(v[0]) + "</b>, " + esc(place(s[1]));
     var h = '<div class="sc-actions"><button type="button" class="sc-btn" id="scCopy">Copy link</button><span class="small" id="scCopied" role="status" aria-live="polite"></span></div>';
-    h += '<div class="sc-pa' + (HO[i] ? " hosted" : "") + '">';
+    var vp = !HO[i] && VP[i];
+    h += '<div class="sc-pa' + (HO[i] || (vp && vp[0]) ? " hosted" : "") + '">';
     if (HO[i]) h += hostedHtml(i);
+    else if (vp && vp[0]) h += vpCardHtml(i);
     else {
       h += '<div class="sc-poster">' + placeholderPoster({id: sidOf(s), date: s[0], venue: v[0], place: place(s[1])}) + "</div>";
-      h += '<hr class="sc-rule"><p class="sc-cap">Placeholder art, CC0</p>' + posterLinkHtml(i);
+      h += '<hr class="sc-rule"><p class="sc-cap">Placeholder art, CC0</p>' + posterLinkHtml(i) + (vp ? vpCardHtml(i) : "");
     }
     h += '<div id="scCta">' + ctaHtml(i) + "</div></div>";
     h += '<div class="sc-sec sc-era"><p>' + era + (f & 16 ? " &middot; Wall of Sound era" + (f & 256 ? " (unverified)" : "") : "") + (f & 32 ? " &middot; Wall of Sound prototype" : "") + "</p></div>";
