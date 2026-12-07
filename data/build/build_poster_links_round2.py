@@ -3,7 +3,8 @@
 
 Input (--source) is the round 2 research table: one row per show per source page, columns
 show_id, source_name, source_url, rights_statement, hostable, item_type, match_basis, verification,
-rights_category. Shows that already have a row in data/poster-links.csv keep it (round 1 wins).
+rights_category. Shows that already have a row in data/poster-links.csv keep it (round 1 wins); shows listed in
+config/hosted-posters.csv are removed from poster-links.csv (a hosted show has no external poster page).
 
 Rows that are NOT used:
   - anything whose verification does not start with "confirmed" (date and venue both matched);
@@ -89,8 +90,10 @@ def main():
     a = ap.parse_args()
     rows = list(csv.DictReader(open(a.source, encoding="utf-8")))
     path = os.path.join(DATA, "poster-links.csv")
-    existing = list(csv.DictReader(open(path, encoding="utf-8")))
-    have = {r["show_id"] for r in existing}
+    with open(os.path.join(HERE, "config", "hosted-posters.csv"), encoding="utf-8") as f:
+        hosted = {r["show_id"] for r in csv.DictReader(f)}
+    existing = [r for r in csv.DictReader(open(path, encoding="utf-8")) if r["show_id"] not in hosted]
+    have = {r["show_id"] for r in existing} | hosted
     dead_path = os.path.join(HERE, "poster-links-dropped.csv")
     dead = {r["source_url"] for r in csv.DictReader(open(dead_path, encoding="utf-8"))} if os.path.exists(dead_path) else set()
     best, dropped = {}, {}
