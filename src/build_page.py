@@ -123,7 +123,7 @@ def main():
         if r.category not in cat_ids or r.confidence not in conf_ok or not r.source_url.startswith("http"):
             raise SystemExit(f"landmarks.csv {r.landmark_id}: bad category, confidence or source_url")
         LM.append([r.label, cat_ids.index(r.category), [sidx[r.show_id]] + [sidx[x] for x in also], r.source_url, r.source_url_2, r.confidence])
-    note_cats = {"private", "festival", "venue_opening_closing", "broadcast", "benefit", "first_last", "recording_release", "lineup"}
+    note_cats = {"private", "festival", "venue_opening_closing", "broadcast", "benefit", "first_last", "recording_release", "lineup", "sound_system"}
     NT = {}
     for r in notes.itertuples():
         if r.show_id not in sidx:
