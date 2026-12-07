@@ -8,7 +8,7 @@ For each entry in SPEC this script
   - writes docs/assets/posters/<name>.svg, an SVG that wraps the unchanged JPEG as a base64 data URI
     (the publishing tool can write text files only; build_page.py reads either an SVG or a raster file),
   - and rewrites data/build/config/hosted-posters.csv with the rights statement, license, retrieval date and SHA-256.
-The row already in the CSV (1967-01-29_0, decision 45) is kept as it is.
+Rows already in the CSV for other shows (1967-01-29_0 from decision 45, the held items from decision 52) are kept as they are.
 
 One request every 1.5 seconds, descriptive user agent. Run from the repository root:
     python3 data/build/host_round1_posters.py
@@ -35,7 +35,7 @@ UA = "gd-touring-map-poster-check/1.0 (+https://github.com/grateful-dead-touring
 DELAY = 1.5
 FIT = 800
 COLS = ["show_id", "image_file", "source_name", "source_kind", "source_id", "source_url", "creator", "rights_statement",
-        "license", "license_url", "retrieved_date", "sha256"]
+        "license", "license_url", "retrieved_date", "sha256", "card_note"]
 
 COMMONS = [  # (show_ids, file name on Commons, source_kind)
     (["1980-08-31_0"], "Full Unused Capital Centre Grateful Dead Ticket 1980 08 31.jpg", "ticket"),
@@ -89,9 +89,9 @@ def fit(raw):
     return buf.getvalue(), im.size
 
 
-def commons_rows(today):
+def commons_rows(today, entries=None):
     rows = []
-    for sids, title, kind in COMMONS:
+    for sids, title, kind in (COMMONS if entries is None else entries):
         q = urllib.parse.urlencode({"action": "query", "titles": "File:" + title, "prop": "imageinfo|categories", "iiprop": "url|size|sha1|extmetadata",
                                     "iiurlheight": FIT, "cllimit": 50, "format": "json", "formatversion": 2})
         page = json.loads(fetch("https://commons.wikimedia.org/w/api.php?" + q))["query"]["pages"][0]
@@ -114,7 +114,7 @@ def commons_rows(today):
                      f"Stored as an SVG that wraps the unchanged {w} x {h} px JPEG (JPEG SHA-256 {hashlib.sha256(jpeg).hexdigest()}), because the publishing tool could write text files only.")
         for sid in sids:
             rows.append(dict(show_id=sid, image_file=f"assets/posters/{name}.svg", source_name="Wikimedia Commons", source_kind=kind, source_id="File:" + title,
-                             source_url=file_url, creator=artist, rights_statement=statement, license=short, license_url=lurl + "/", retrieved_date=today, sha256=sha))
+                             source_url=file_url, creator=artist, rights_statement=statement, license=short, license_url=lurl.replace("http://", "https://").rstrip("/") + "/", retrieved_date=today, sha256=sha))
     return rows
 
 
@@ -149,7 +149,8 @@ def gdao_rows(today):
 def main():
     today = date.today().isoformat()
     path = os.path.join(DATA, "build", "config", "hosted-posters.csv")
-    keep = [r for r in csv.DictReader(open(path, encoding="utf-8")) if r["show_id"] == "1967-01-29_0"]
+    own = {sid for sids, _, _ in COMMONS for sid in sids} | {sid for sids, _ in GDAO for sid in sids}
+    keep = [r for r in csv.DictReader(open(path, encoding="utf-8")) if r["show_id"] not in own]
     rows = keep + commons_rows(today) + gdao_rows(today)
     rows.sort(key=lambda r: r["show_id"])
     with open(path, "w", encoding="utf-8", newline="") as f:
