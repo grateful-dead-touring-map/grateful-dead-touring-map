@@ -1144,7 +1144,7 @@ const D = __DATA__;
   var fmt = function(n){return Math.round(n).toLocaleString("en-US")};
   var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
 
-  // S: [date, venueIdx, eraIdx, guestIdx, privateFlag, estMiles, airFlag, startFlag, showSeq, flags]  (flags: bit 1 setlist, bit 2 recording, bits 3-4 recording type 0-3, bit 16 Wall of Sound era, bit 32 Wall of Sound prototype)
+  // S: [date, venueIdx, eraIdx, guestIdx, privateFlag, estMiles, airFlag, startFlag, showSeq, flags]  (flags: bit 1 setlist, bit 2 recording, bits 3-4 recording type 0-3, bit 16 Wall of Sound era, bit 32 Wall of Sound prototype, bit 256 era show not independently verified)
   // V: [name, city, region, lat, lon, country, confidence, labelIdx, sourceUrl]
   var S = D.S, V = D.V, K = D.K, G = D.G, P = D.P;
 
@@ -1502,7 +1502,7 @@ const D = __DATA__;
     if (!name) return "";
     return ' Source: <a href="' + esc(u) + '" target="_blank" rel="noopener">' + name + "</a>" + (name === "OpenStreetMap" ? " (&copy; OpenStreetMap contributors)." : ".");
   }
-  function wosTag(f){ return f & 16 ? '<span class="wos-tag">Wall of Sound era</span>' : f & 32 ? '<span class="wos-tag">Wall of Sound prototype</span>' : ""; }
+  function wosTag(f){ return f & 16 ? '<span class="wos-tag">Wall of Sound era' + (f & 256 ? " (unverified)" : "") + '</span>' : f & 32 ? '<span class="wos-tag">Wall of Sound prototype</span>' : ""; }
   function popup(o){
     var v = V[o.v], tot = 0;
     S.forEach(function(s){ if (s[1] === o.v) tot++; });
@@ -1777,7 +1777,7 @@ const D = __DATA__;
       h += '<hr class="sc-rule"><p class="sc-cap">Placeholder art, CC0</p>' + posterLinkHtml(i);
     }
     h += '<div id="scCta">' + ctaHtml(i) + "</div></div>";
-    h += '<div class="sc-sec sc-era"><p>' + era + (f & 16 ? " &middot; Wall of Sound era" : "") + (f & 32 ? " &middot; Wall of Sound prototype" : "") + "</p></div>";
+    h += '<div class="sc-sec sc-era"><p>' + era + (f & 16 ? " &middot; Wall of Sound era" + (f & 256 ? " (unverified)" : "") : "") + (f & 32 ? " &middot; Wall of Sound prototype" : "") + "</p></div>";
     var lms = LM.filter(function(lm){ return lm[2].indexOf(i) >= 0 && LC[lm[1]][0] !== "sound_era"; });
     if (lms.length) h += '<div class="sc-sec"><h3>Landmark</h3>' + lms.map(function(lm){
       return "<p><b>" + esc(lm[0]) + '</b><br><span class="small muted">' + esc(LC[lm[1]][1]) + ". " + confText(lm[5]) + ". Source: " + srcLink(lm[3]) + (lm[4] ? ", " + srcLink(lm[4]) : "") + ".</span></p>";
