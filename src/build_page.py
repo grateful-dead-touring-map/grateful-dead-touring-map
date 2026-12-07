@@ -79,6 +79,11 @@ def main():
         src = r.geocode_source_url if r.geocode_source_url != "https://www.geonames.org/" else ""
         V.append([r.venue, r.city, reg, round(r.lat, 4), round(r.lon, 4), r.country_name, r.geocode_confidence,
                   labels.index(r.location_label), src])
+    wos_unverified = set(pd.read_csv(os.path.join(DATA, "build", "config", "wos-unverified.csv"))["show_id"])
+    wb = bands.loc["wall-of-sound"]
+    bad = [i for i in wos_unverified if i not in set(shows.show_id) or not wb.start_date <= shows.set_index("show_id").loc[i, "date"] <= wb.end_date]
+    if bad:
+        raise SystemExit(f"wos-unverified.csv: not a show inside the Wall of Sound era window: {bad}")
     S = []
     for r in shows.itertuples():
         lg = legs.loc[r.show_id]
@@ -86,6 +91,8 @@ def main():
         wos, proto = bands.loc["wall-of-sound"], bands.loc["wall-of-sound-prototype"]
         flags |= (16 if wos.start_date <= r.date <= wos.end_date else 0) | (32 if proto.start_date <= r.date <= proto.end_date else 0)
         flags |= {"hosted": 128, "linked": 64, "none": 0}[images.loc[r.show_id, "image_status"]]
+        if r.show_id in wos_unverified:
+            flags |= 256
         if r.date in sl["rec"]:
             flags |= sl["rec"][r.date][1] << 2
         S.append([r.date, vidx[r.venue_id], kb_labels.index(r.keyboardist),
