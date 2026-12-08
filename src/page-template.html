@@ -534,6 +534,9 @@ details.fold>summary:focus-visible{outline-offset:-3px}
 .sc-pa .sc-link .sc-cta{font-size:15px;min-height:40px;padding:9px 12px}
 .sc-pa #scCta{grid-column:1 / -1}
 .sc-pa .sc-cta.second{margin-top:6px}
+.sc-pa.thumb-only .sc-link{grid-column:1 / -1;grid-row:1;flex-direction:row;margin:0}
+.sc-pa.thumb-only .sc-thumb{width:96px}
+.sc-pa.thumb-only #scCta{grid-row:2}
 .sc-pa .sc-cta{font-size:15px;min-height:40px;padding:9px 12px}
 .sc-pa.hosted{display:block}
 .sc-pa.hosted .sc-poster{max-width:360px;margin:0 auto 10px}
@@ -1435,7 +1438,7 @@ const D = __DATA__;
   function lmPopup(lm, si){
     var vi = S[si][1], v = V[vi], dates = lm[2].filter(function(i){ return S[i][1] === vi; });
     var h = '<div class="pop"><h4>' + esc(lm[0]) + '</h4><div>' + dates.map(function(i){ return S[i][0]; }).join(", ") + ' &middot; ' + esc(v[0]) + ', ' + esc(place(vi)) + '</div>';
-    h += '<div class="small muted" style="margin-top:4px">' + esc(LC[lm[1]][1]) + '. ' + confText(lm[5]) + '. Source: ' + srcLink(lm[3]) + (lm[4] ? ', ' + srcLink(lm[4]) : "") + '.</div>';
+    h += '<div class="small muted" style="margin-top:4px">' + esc(lm[6]) + '. ' + confText(lm[5]) + '. Source: ' + srcLink(lm[3]) + (lm[4] ? ', ' + srcLink(lm[4]) : "") + '.</div>';
     dates.forEach(function(i){ h += '<div style="margin-top:8px"><b>' + S[i][0] + '</b> &middot; ' + cardLink(i, "View show details", "pop-view") + noteHtml(i) + '</div>'; });
     h += '<div class="small" style="margin-top:8px"><button type="button" class="linklike lm-open" data-v="' + vi + '">Open this venue&rsquo;s dates, setlists and recordings</button></div></div>';
     return h;
@@ -1737,12 +1740,12 @@ const D = __DATA__;
     var url = p[1], nm = PS[p[0]], t = p[2] === 1 ? url.replace(/\.html$/, ".jpg") : p[2];
     return {url: url, name: nm, thumb: t || "", kind: p[3] || "poster"};
   }
-  function posterLinkHtml(i){
+  function posterLinkHtml(i, noThumb){
     var p = posterLink(i);
     if (!p) return "";
     var s = S[i], v = V[s[1]], alt = (HOLAB[p.kind] || HOLAB.poster)[0] + " for " + s[0] + " at " + v[0] + ", from " + p.name;
     var h = '<div class="sc-link">';
-    if (p.thumb) h += '<a class="sc-thumb" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="' + esc(alt) + '"><img src="' + esc(p.thumb) + '" alt="' + esc(alt) + '" width="96" height="128" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-i="' + i + '"></a>';
+    if (p.thumb && !noThumb) h += '<a class="sc-thumb" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-label="' + esc(alt) + '"><img src="' + esc(p.thumb) + '" alt="' + esc(alt) + '" width="96" height="128" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-i="' + i + '"></a>';
     h += '<div class="sc-linkmain"><a class="sc-cta" href="' + esc(p.url) + '" target="_blank" rel="noopener noreferrer"><span>See the ' + p.kind + ' at ' + esc(p.name) +
       '<span class="vh"> (opens in a new tab)</span></span>' + ARROW + '</a>' +
       '<p class="sc-note">Link only; the ' + p.kind + ' belongs to its owner.</p></div></div>';
@@ -1801,24 +1804,29 @@ const D = __DATA__;
       if (cardOpen === i) box.innerHTML = '<p role="alert">Could not load the setlists (assets/setlists.json). <button type="button" class="linklike retry">Try again</button></p>';
     });
   }
+  var thumbFailed = {};
+  function posterAreaHtml(i){
+    var s = S[i], v = V[s[1]], vp = !HO[i] && VP[i], pl = posterLink(i), thumbOnly = !HO[i] && !(vp && vp[0]) && pl && pl.thumb && !thumbFailed[i];
+    var h = '<div class="sc-pa' + (HO[i] || (vp && vp[0]) ? " hosted" : "") + (thumbOnly ? " thumb-only" : "") + '">';
+    if (HO[i]) h += hostedHtml(i);
+    else if (vp && vp[0]) h += vpCardHtml(i);
+    else if (thumbOnly) h += posterLinkHtml(i) + (vp ? vpCardHtml(i) : "");
+    else {
+      h += '<div class="sc-poster">' + placeholderPoster({id: sidOf(s), date: s[0], venue: v[0], place: place(s[1])}) + "</div>";
+      h += '<hr class="sc-rule"><p class="sc-cap">Placeholder art, CC0</p>' + posterLinkHtml(i, true) + (vp ? vpCardHtml(i) : "");
+    }
+    return h + '<div id="scCta">' + ctaHtml(i) + "</div></div>";
+  }
   function renderCard(i){
     var s = S[i], v = V[s[1]], f = s[9], era = '<span class="chip" style="background:' + COL[s[2]] + '"></span>' + esc(K[s[2]]) + (s[3] ? " + " + esc(G[s[3]]) + " (guest)" : "");
     $("scTitle").textContent = s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "");
     $("scSub").innerHTML = "<b>" + esc(v[0]) + "</b>, " + esc(place(s[1]));
     var h = '<div class="sc-actions"><button type="button" class="sc-btn" id="scCopy">Copy link</button><span class="small" id="scCopied" role="status" aria-live="polite"></span></div>';
-    var vp = !HO[i] && VP[i];
-    h += '<div class="sc-pa' + (HO[i] || (vp && vp[0]) ? " hosted" : "") + '">';
-    if (HO[i]) h += hostedHtml(i);
-    else if (vp && vp[0]) h += vpCardHtml(i);
-    else {
-      h += '<div class="sc-poster">' + placeholderPoster({id: sidOf(s), date: s[0], venue: v[0], place: place(s[1])}) + "</div>";
-      h += '<hr class="sc-rule"><p class="sc-cap">Placeholder art, CC0</p>' + posterLinkHtml(i) + (vp ? vpCardHtml(i) : "");
-    }
-    h += '<div id="scCta">' + ctaHtml(i) + "</div></div>";
+    h += posterAreaHtml(i);
     h += '<div class="sc-sec sc-era"><p>' + era + (f & 16 ? " &middot; Wall of Sound era" + (f & 256 ? " (unverified)" : "") : "") + (f & 32 ? " &middot; Wall of Sound prototype" : "") + "</p></div>";
     var lms = LM.filter(function(lm){ return lm[2].indexOf(i) >= 0 && LC[lm[1]][0] !== "sound_era"; });
     if (lms.length) h += '<div class="sc-sec"><h3>Landmark</h3>' + lms.map(function(lm){
-      return "<p><b>" + esc(lm[0]) + '</b><br><span class="small muted">' + esc(LC[lm[1]][1]) + ". " + confText(lm[5]) + ". Source: " + srcLink(lm[3]) + (lm[4] ? ", " + srcLink(lm[4]) : "") + ".</span></p>";
+      return "<p><b>" + esc(lm[0]) + '</b><br><span class="small muted">' + esc(lm[6]) + ". " + confText(lm[5]) + ". Source: " + srcLink(lm[3]) + (lm[4] ? ", " + srcLink(lm[4]) : "") + ".</span></p>";
     }).join("") + "</div>";
     if (S[i][4]) h += '<div class="sc-sec"><h3>Private show</h3><p>Kept as a private show timed around a local LSD conference, at a private residence in Marin County. Date, existence and county rest on secondary sources; the lineup is low confidence. Its coordinates are the Marin County center.</p></div>';
     var nh = noteHtml(i, true);
@@ -1900,9 +1908,10 @@ const D = __DATA__;
   card.addEventListener("error", function(ev){
     var im = ev.target;
     if (!im || im.tagName !== "IMG" || !im.closest(".sc-thumb")) return;
-    var i = +im.getAttribute("data-i"), s = S[i], v = V[s[1]], box = im.parentNode;
-    box.innerHTML = placeholderPoster({id: sidOf(s), date: s[0], venue: v[0], place: place(s[1])});
-    var sv = box.querySelector("svg"); if (sv) { sv.setAttribute("aria-hidden", "true"); sv.removeAttribute("role"); sv.removeAttribute("aria-label"); }
+    var i = +im.getAttribute("data-i"), pa = im.closest(".sc-pa");
+    if (!pa || cardOpen !== i) return;
+    thumbFailed[i] = true;
+    pa.outerHTML = posterAreaHtml(i);
   }, true);
   card.addEventListener("keydown", function(ev){ if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); closeCard(); } });
   function fromHash(){
