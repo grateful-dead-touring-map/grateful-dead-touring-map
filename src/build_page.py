@@ -134,7 +134,9 @@ def main():
                 raise SystemExit(f"landmarks.csv {r.landmark_id}: show_id {sid} is not in shows-clean.csv")
         if r.category not in cat_ids or r.confidence not in conf_ok or not r.source_url.startswith("http"):
             raise SystemExit(f"landmarks.csv {r.landmark_id}: bad category, confidence or source_url")
-        LM.append([r.label, cat_ids.index(r.category), [sidx[r.show_id]] + [sidx[x] for x in also], r.source_url, r.source_url_2, r.confidence])
+        if not r.kind_label.strip():
+            raise SystemExit(f"landmarks.csv {r.landmark_id}: kind_label is empty (the card and popup say what the landmark is for that show)")
+        LM.append([r.label, cat_ids.index(r.category), [sidx[r.show_id]] + [sidx[x] for x in also], r.source_url, r.source_url_2, r.confidence, r.kind_label])
     note_cats = {"private", "festival", "venue_opening_closing", "broadcast", "benefit", "first_last", "recording_release", "lineup", "sound_system"}
     NT = {}
     for r in notes.itertuples():
