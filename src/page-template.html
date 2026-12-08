@@ -176,6 +176,10 @@ body{position:relative}
 .ck.honor.stuck{z-index:1100}
 .ck.honor img{height:218px;object-position:50% 30%}
 .ck-rib{display:block;background:var(--red);color:#fff;font-size:11px;font-weight:800;line-height:1;letter-spacing:.1em;text-transform:uppercase;padding:5px 4px}
+.ck-conf{position:absolute;left:0;right:0;top:22px;bottom:29px;overflow:hidden;pointer-events:none}
+.ck-conf i{position:absolute;top:0;left:var(--x);width:5px;height:8px;background:var(--c);opacity:.85;transform:translateY(var(--y)) rotate(var(--r));animation:ck-fall var(--d) linear var(--l) infinite}
+.ck-conf i:nth-child(3n){width:6px;height:6px;border-radius:50%}
+@keyframes ck-fall{from{transform:translateY(-12px) rotate(var(--r))}to{transform:translateY(240px) rotate(calc(var(--r) + 300deg))}}
 .ck-nm{display:block;font-weight:700;font-size:14px;line-height:1.2;padding:5px 4px 6px}
 .ck.honor .ck-tip{top:40px;left:auto;right:calc(100% + 10px);width:250px}
 .crew-honor{display:none}
@@ -221,8 +225,8 @@ dialog.crewdlg::backdrop{background:rgba(0,0,0,.55)}
   .crewdlg.honor .cd-bd{flex-direction:column}
   .crewdlg.honor .cd-bd>img{width:210px;flex-basis:auto}
 }
-@media (prefers-reduced-motion:reduce){.ck{transition:none}}
-@media print{#crewLayer,.crew-gap,.crew-honor,.crew-skip,dialog.crewdlg{display:none!important}}
+@media (prefers-reduced-motion:reduce){.ck{transition:none}.ck-conf i{animation:none}}
+@media print{.ck-conf,#crewLayer,.crew-gap,.crew-honor,.crew-skip,dialog.crewdlg{display:none!important}}
 .lg-sizes{display:flex;align-items:flex-end;gap:14px;font-size:12px;color:var(--g5)}
 .lg-sizes div{text-align:center}
 .lg-sizes i{display:block;margin:0 auto 2px;border:1px solid #000;border-radius:50%;background:#fff}
@@ -2049,6 +2053,11 @@ const D = __DATA__;
     var layer = $("crewLayer"), dlg = $("crewCard"), slot = $("crewSlot"), nav = document.querySelector(".nav"), de = document.documentElement;
     if (!layer || !dlg || !CR.O.length) return;
     var btns = {}, honorId = null, gaps = [], narrowNow = null, queued = false, armed = null, ptype = "", dlgFrom = null, toShow = -1;
+    function confetti(){
+      var cols = ["#d10f2f", "#f3b61f", "#1740d6", "#fff", "#2a9d5c"], h = '<span class="ck-conf" aria-hidden="true">';
+      for (var k = 0; k < 16; k++) h += '<i style="--x:' + (4 + (k * 37) % 92) + '%;--c:' + cols[k % 5] + ";--r:" + ((k * 53) % 180) + "deg;--y:" + ((k * 61) % 200) + "px;--d:" + (5 + (k % 4)) + "s;--l:-" + ((k * 0.7) % 6).toFixed(1) + 's"></i>';
+      return h + "</span>";
+    }
     CR.O.forEach(function(id){
       var p = CR.P[id], hon = p[15] === 1, b = document.createElement("button");
       if (hon) honorId = id;
@@ -2060,6 +2069,7 @@ const D = __DATA__;
       b.style.setProperty("--tilt", (hon ? 2 : p[14]) + "deg");
       b.innerHTML = (hon ? '<span class="ck-rib" aria-hidden="true">A place of honor</span>' : "") +
         '<img src="' + esc(p[8]) + '" alt="" width="' + p[9] + '" height="' + p[10] + '" decoding="async"' + (hon ? "" : ' loading="lazy"') + ">" +
+        (hon ? confetti() : "") +
         (hon ? '<span class="ck-nm" aria-hidden="true">' + esc(p[0]) + "</span>" : "") +
         '<span class="ck-tip" aria-hidden="true"><b>' + esc(p[0]) + "</b><small>" + esc(p[2]) + "</small>" + crewPend(p) + '<span class="ck-hint">Tap again to open the card</span></span>';
       layer.appendChild(b);
