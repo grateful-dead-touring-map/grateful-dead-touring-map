@@ -66,4 +66,6 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 ## Not covered
 
+The 848 hosted tickets, ads and programs from fan archives (`data/build/config/hosted-substitutes.csv`) carry no license from their sources; they belong to their owners, are shown as labeled, credited and linked previews, and are not covered by this license either.
+
 The posters themselves are not covered by this license: linked posters and thumbnails stay with their owners, and each hosted file keeps its own terms (CC BY-SA files stay ShareAlike; the GDAO posters rest on the library's public-domain statement; the Barometer clipping rests on its uploader's public-domain mark). The CC0 dedication of the placeholder poster does not extend to any band name, wordmark or logo. The band name, the wordmark lettering (`docs/assets/IMG_1625.png`) and the Steal Your Face logo (`docs/assets/steal-your-face-*.png`) belong to their respective owners, are used only to identify the subject, and are not licensed under CC BY 4.0. This is an unofficial fan project, not affiliated with or endorsed by the Grateful Dead or its rights holders.
