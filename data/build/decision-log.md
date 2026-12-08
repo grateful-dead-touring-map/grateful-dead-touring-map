@@ -331,6 +331,10 @@ Venue points replace the city-level `lat` and `lon` in `data/shows-clean.csv` (2
     - **Running coverage:** 1,690 of 2,357 shows (71.7%), or 74.0% of the 2,284 shows that can show a window plate: 891 on venue plates and 799 on city plates.
     - **Skipped for now:** Rosemont (a suburb with no landmark of its own; the Horizon is not drawn) and Jersey City (the 1972 to 1976 shows fall while the World Trade Center was being built, so the skyline cannot be painted safely without a dated reference).
 
+70. **Van view: Avalon permit note on the six 1969 Avalon shows (2026-12-08).**
+    - **What changed:** the popup note for each of the six 1969 Avalon shows (Jan 24 to 26 and Apr 4 to 6) now ends with "The Avalon lost its dance permit in October 1968." Show dates and the Avalon plate are unchanged. Sources in the source column: the San Francisco Theatres blog (permit revoked October 29, 1968) and a Nov 22, 1968 Chronicle column (revocation under appeal), with a Rolling Stone clipping dated Nov 30, 1968 as further context.
+    - **Counts:** 2,356 notes ok and 1 needs_content, as before.
+
 
 ## Open items
 
