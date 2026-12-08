@@ -315,6 +315,13 @@ Venue points replace the city-level `lat` and `lon` in `data/shows-clean.csv` (2
     - **Running coverage:** 1,458 of 2,357 shows (61.9%), or 63.8% of the 2,284 shows that can show a window plate: 670 on venue plates and 788 on city plates.
 
 
+67. **Van view: venue plates from the reference research (2026-12-08, mock only on branch `cursor/van-view-option-c-6f56`, not released).**
+    - **Painted (13 venues, 15 plates):** Avalon Ballroom (V0021, the 1268 Sutter AVALON blade, not the Regency); Fillmore West (V0132) in three shopfront years, each limited to its dates (1968-69 Waters dealership, 1970 rug-sale windows, 1971 CARPETS and RUG CLEANING); Cal Expo Amphitheatre (V0525, WELCOME DEADHEADS gate); Meadowlands (V0508, BRENDAN BYRNE ARENA); Providence Civic Center (V0348) and Autzen (V0428), both from aerial photos only; Fox Theatre St. Louis (V0201); Capitol Theatre Port Chester (V0206, marquee board blank because the photographed bill is not a Dead bill); Capitol Theatre Passaic (V0380, night, TONIGHT GRATEFUL DEAD SOLD OUT); Irvine Meadows (V0506, no Budweiser logo or Oingo Boingo bill); Fox Theatre Atlanta (V0394, no Delta panel, blank board); Alpine Valley (V0464): a June 1988 plate with the dated sign for the four June 19 to 23 shows, and an undated GRATEFUL DEAD sign for the other 16.
+    - **Not painted:** Kiel Auditorium stays on the St. Louis city plate (no era signage found); Long Beach Arena has no plate (only the later whale-mural photo and 1960s postcards, and no Long Beach city plate exists); Capital Centre, Hartford Civic Center, Sam Boyd Silver Bowl, Deer Creek, Centrum and Frost stay as city scenes, as instructed. The San Francisco city plates still serve every San Francisco date outside Avalon and Fillmore West.
+    - **Style and credits:** raw generations were graded down to about 0.20 mean saturation to match the existing venue plates. Credits and rights notes are copied from `internal/venue-reference-research.csv` into `van-plates.csv`. Lettering is generated and was read at full size; Port Chester (literal placeholder text) and Fox Atlanta (garbled marquee text) were regenerated with blank boards.
+    - **Running coverage:** 1,535 of 2,357 shows (65.1%), or 67.2% of the 2,284 shows that can show a window plate.
+
+
 ## Open items
 
 - No unresolved incomplete shows remain: 1966-06-12 is resolved (decision 12) and 1969-02-03 was dropped (decision 13).
