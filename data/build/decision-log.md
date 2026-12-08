@@ -292,6 +292,12 @@ Venue points replace the city-level `lat` and `lon` in `data/shows-clean.csv` (2
     - **Running coverage:** 987 of 2,357 shows (41.9%): 670 on venue plates and 317 on city plates.
 
 
+63. **Van view: phase 2 batch 4, city plates (2026-12-08, mock only on branch `cursor/van-view-option-c-6f56`, not released).**
+    - **Eight city plates:** Los Angeles (43 shows), Sacramento (33), Chicago (33), Boston (29), Seattle (28), St. Louis (21), Portland, Oregon (19) and Hartford (21), 227 shows in all. Each is a landmark street scene with cars no newer than the earliest date it covers, and each row in `config/van-plates.csv` names its photograph, credit and what is not verified. Venues in these cities that have no plate of their own (Cal Expo, the Hartford Civic Center, the Fox Theatre in St. Louis, Kiel Auditorium and others) show the city scene, which the labels say.
+    - **London dropped:** a London plate was painted and then removed. Shows outside the United States and Canada, apart from Festival Express, are postcard stops in the engine ("the van waits"), so a window scene is never shown for them. It would have been dead weight.
+    - **Running coverage:** 1,214 of 2,357 shows (51.5%), or 53.2% of the 2,284 shows that drive the van window scenes: 670 on venue plates and 544 on city plates.
+
+
 ## Open items
 
 - No unresolved incomplete shows remain: 1966-06-12 is resolved (decision 12) and 1969-02-03 was dropped (decision 13).
