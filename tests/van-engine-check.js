@@ -40,13 +40,13 @@ const peLeg = R.stops.find((s) => s.date === "1970-07-08");
 out.portChesterToEdwardsville = peLeg ? { miles: Math.round(pe[peLeg.i].miles), flag: pe[peLeg.i].flag } : null;
 console.log(JSON.stringify(out, null, 1));
 const checks = [
-  ["2,357 shows", out.shows === 2357],
-  ["2,284 bus shows", out.busShows === 2284],
+  ["2,358 shows (the design's 2,357 plus the KQED TV spot, 1967-04-26)", out.shows === 2358],
+  ["2,285 bus shows (2,284 plus KQED)", out.busShows === 2285],
   ["73 postcard and train stops", out.postcardStops === 73],
   ["219 bus tours", out.tours === 219],
-  ["48 bus key stops", out.keyBus === 48],
+  ["49 bus key stops (48 plus the noted KQED stop)", out.keyBus === 49],
   ["10 chapter cards", out.cards === 10],
-  ["about 564 s without the opening beat", Math.abs(out.totalWithoutOpening - 564) < 1],
+  ["about 565 s without the opening beat (564 plus the KQED key stop)", Math.abs(out.totalWithoutOpening - 565) < 1],
   ["opening beat is 2.0 s", out.seconds.open === 2],
   ["odometer about 792,700 estimated miles", Math.abs(out.odometerMiles - 792700) < 300],
   ["92 Hornsby bus shows, 102 in all", out.hornbyBus === 92 && out.hornbyStops === 102],
