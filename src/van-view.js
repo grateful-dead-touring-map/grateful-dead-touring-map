@@ -291,7 +291,7 @@
     d.className = "van-dialog";
     d.setAttribute("aria-labelledby", "vOfficeTitle");
     d.innerHTML = '<div class="vd-head"><h2 id="vOfficeTitle">Meet the ticket office</h2><button type="button" class="vd-x" id="vOfficeX">Close</button></div>' +
-      '<div class="vd-body"><p>Grateful Dead Ticket Sales was the band&rsquo;s mail-order ticket office from 1983. Three of the people who worked there:</p>' +
+      '<div class="vd-body"><p>Grateful Dead Ticket Sales was the band&rsquo;s mail-order ticket office in San Rafael, California, from 1983 until it closed in March 1996. Its successor, GDTSTOO, carried on. Three of the people who worked there:</p>' +
       (D.CR.TO || []).map(function (c) { return crewCard(c); }).join("") +
       '<p class="vd-cred">The scene and the welcome envelope are original illustrations in the style of the decorated envelopes fans mailed in. They copy no real envelope or archive item. The 5-5-65 postmark is an easter egg, not a historical claim. Calico is drawn as a caricature; the people marked &ldquo;name pending&rdquo; are not yet confirmed.</p></div>';
     document.body.appendChild(d);

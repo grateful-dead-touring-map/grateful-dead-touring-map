@@ -44,7 +44,7 @@ data/
   landmarks.csv          26 landmark labels (festivals, firsts and lasts, venue openings and closings, one recognition), each with sources
   notes.csv              34 short sourced notes shown in the venue popups (own words, 200 characters or fewer)
   crew.csv               8 crew caricature entries (3 confirmed names: Rex Jackson, Steve Parish, Calico; 5 pending) with image file, credit and status
-  crew-notes.csv         9 sourced crew popup notes (placement is a show id or `ticket-office`); kept apart from notes.csv so they add no playback time
+  crew-notes.csv         11 sourced crew popup notes (placement is a show id or `ticket-office`); kept apart from notes.csv so they add no playback time
   images.csv             one row per show with image_status (hosted, linked or none) and, for linked shows, the source page the card links to
   venue-photos.csv       235 shows with a venue photo (195 hosted, 40 link-only): label, flag line, source, author, license, rights statement and any concern; a separate layer from images.csv
   poster-links.csv       964 shows with a poster page at its source (show_id, source_name, source_url, thumb_url); links only, no images copied
