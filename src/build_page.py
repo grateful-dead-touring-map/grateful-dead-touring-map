@@ -50,6 +50,15 @@ def main():
     kind_poster = set(images.index[(images.image_status == "linked") & (images.source_kind == "poster")])
     if pl_ids != kind_poster:
         raise SystemExit("images.csv poster rows do not match poster-links.csv (run data/build/build_images.py)")
+    sub_path = os.path.join(DATA, "substitute-links.csv")
+    sublinks = pd.read_csv(sub_path, keep_default_na=False) if os.path.exists(sub_path) else pd.DataFrame(columns=["show_id", "item_kind", "source_name", "source_url"])
+    if sublinks.show_id.duplicated().any() or not set(sublinks.show_id) <= set(shows.show_id) or set(sublinks.show_id) & pl_ids:
+        raise SystemExit("substitute-links.csv has a duplicate show_id, an unknown show_id or a show that is also in poster-links.csv")
+    if not sublinks.source_url.str.startswith("https://").all() or not sublinks.item_kind.isin(["ticket", "ad", "program"]).all():
+        raise SystemExit("substitute-links.csv: https source_url and item_kind ticket, ad or program required")
+    kind_sub = set(images.index[(images.image_status == "linked") & images.source_kind.isin(["ticket", "ad", "program"])])
+    if set(sublinks.show_id) != kind_sub:
+        raise SystemExit("images.csv ticket, ad and program link rows do not match substitute-links.csv (run data/build/build_images.py)")
     rec_rows = images[(images.image_status == "linked") & (images.source_kind == "recording")]
     if not (rec_rows.source_name.nunique() == 1 and rec_rows.source_name.iloc[0] == "Internet Archive"):
         raise SystemExit("recording-linked images must all come from Internet Archive recordings; the card builds its link from setlists.json")
@@ -62,8 +71,11 @@ def main():
         path = os.path.join(ROOT, "docs", r.image_file)
         if not os.path.exists(path):
             raise SystemExit(f"hosted image missing for {sid}: {r.image_file}")
-        if not (r.license and r.license_url and r.creator and r.rights_statement and r.sha256 and r.source_url.startswith("https://")):
-            raise SystemExit(f"hosted image {sid} lacks creator, rights statement, license, source URL or SHA-256")
+        if not (r.rights_statement and r.sha256 and r.source_url.startswith("https://")):
+            raise SystemExit(f"hosted image {sid} lacks a rights statement, source URL or SHA-256")
+        if r.source_kind in ("poster", "photo", "clipping") or r.license:
+            if not (r.license and r.license_url and r.creator):
+                raise SystemExit(f"hosted image {sid} lacks creator, license or license URL")
 
     # compact data for the page
     kb_labels = list(shows.groupby("keyboardist").date.min().sort_values().index)
@@ -133,8 +145,10 @@ def main():
         if len(r.note_text) > 200 or len(r.short_quote.split()) > 25:
             raise SystemExit(f"notes.csv {r.note_id}: note_text over 200 characters or short_quote over 25 words")
         NT.setdefault(str(sidx[r.show_id]), []).append([r.note_text, r.source_title, r.source_url, r.source_type, r.short_quote, r.confidence])
-    ps_names = list(dict.fromkeys(plinks.source_name))
+    ps_names = list(dict.fromkeys(list(plinks.source_name) + list(sublinks.source_name)))
     PL = {}
+    for r in sublinks.itertuples():
+        PL[str(sidx[r.show_id])] = [ps_names.index(r.source_name), r.source_url, 0, r.item_kind]
     for r in plinks.itertuples():
         derived = r.source_url[:-5] + ".jpg" if r.source_url.endswith(".html") else None
         PL[str(sidx[r.show_id])] = [ps_names.index(r.source_name), r.source_url, 0 if not r.thumb_url else 1 if r.thumb_url == derived else r.thumb_url]
@@ -156,7 +170,7 @@ def main():
                 raise SystemExit(f"venue-photos.csv: {r.show_id} is not in shows-clean.csv")
             if r.kind not in ("hosted", "link") or not r.label or not r.source_page.startswith("http"):
                 raise SystemExit(f"venue-photos.csv {r.show_id}: bad kind, label or source_page")
-            if images.loc[r.show_id, "image_status"] == "hosted" or r.show_id in pl_ids:
+            if images.loc[r.show_id, "image_status"] == "hosted" or r.show_id in pl_ids or r.show_id in set(sublinks.show_id):
                 vp_skipped.append(r.show_id)
                 continue
             w = hh = 0
@@ -222,7 +236,7 @@ def main():
         "spot_n": len(spot), "spot_ok": int((spot.match == "yes").sum()),
         "wos_n": len(in_band), "wos_venues": in_band.venue_id.nunique(), "wos_start": wos.start_date, "wos_end": wos.end_date,
         "lm_n": len(landmarks), "lm_pins": int((landmarks.category != "sound_era").sum()), "notes_n": len(notes), "notes_shows": notes.show_id.nunique(),
-        "img_poster": n(len(plinks)), "img_thumbs": n((plinks.thumb_url != "").sum()), "img_hosted": n(len(hosted)),
+        "img_poster": n(len(plinks)), "img_thumbs": n((plinks.thumb_url != "").sum()), "img_hosted": n(len(hosted)), "img_sublinks": n(len(sublinks)), "img_unlicensed": n((hosted.license == "").sum()), "img_licensed": n((hosted.license != "").sum()),
         "img_rec": n(sl_summ["shows_on_dates_with_recording"]),
         "vp_n": n(len(VP)), "vp_hosted": n(len(vp_hosted)), "vp_link": n(len(VP) - len(vp_hosted)), "vp_images": n(len({v[0] for v in vp_hosted})),
         "vp_venues": n(len({v[9] for v in VP.values()})),
