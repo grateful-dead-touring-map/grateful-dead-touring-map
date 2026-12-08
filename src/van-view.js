@@ -88,8 +88,8 @@
       '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 7) + '" fill="url(#vgc)" stroke="#2a2a2a" stroke-width="2"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="url(#vgf)" stroke="#2a2014" stroke-width="2"/>' + ticks +
       '<g id="vNeedle"><path d="M' + cx + ',' + cy + ' L' + (cx - r * 0.62 * Math.cos(Math.PI / 6)).toFixed(1) + ',' + (cy + r * 0.62 * 0.5).toFixed(1) + '" stroke="#b8402c" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="' + cx + '" cy="' + cy + '" r="4.5" fill="#2a2014"/></svg>';
   }
-  // ---------- odometer: two dash-built options for comparison (same data). Local units: 232 x 84, art x 458..690, y 350..434.
-  var ODO_DIGITS = "0123456789".split("").concat(["0"]), odoStyle = "a", odoLast = { m: -1, s: -1, f: -1 };
+  // ---------- odometer: gauge pod recessed into the dash panel between the wheel and the notebook. Local units 232 x 84 (scaled into art x 484..688, y 354..428).
+  var ODO_DIGITS = "0123456789".split("").concat(["0"]), odoLast = { m: -1, s: -1, f: -1 };
   function drumsSvg(id, n, x, y, w, h, gap, bg, ink, size, weight) {
     var out = "", k, j;
     for (k = 0; k < n; k++) {
@@ -97,73 +97,49 @@
       out += '<clipPath id="' + cid + '"><rect x="' + cx + '" y="' + y + '" width="' + w + '" height="' + h + '"/></clipPath>' +
         '<rect x="' + cx + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="' + bg + '"/><g clip-path="url(#' + cid + ')"><g id="' + id + (n - 1 - k) + '">';
       for (j = 0; j < ODO_DIGITS.length; j++) out += '<text x="' + (cx + w / 2) + '" y="' + (y + h * j + h * 0.5 + size * 0.36).toFixed(2) + '" text-anchor="middle" font-size="' + size + '" font-weight="' + (weight || 700) + '" fill="' + ink + '">' + ODO_DIGITS[j] + "</text>";
-      out += '</g></g><rect x="' + cx + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="url(#' + id.slice(0, 5) + 'cyl)"/>';
+      out += '</g></g><rect x="' + cx + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="url(#vOd_cyl)"/>';
     }
     return out;
   }
-  function odoPaint(id) {
-    return '<filter id="' + id + 'tx" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .32  0 0 0 0 .18  0 0 0 .5 -.12"/><feComposite in2="SourceGraphic" operator="in"/></filter>' +
-      '<filter id="' + id + 'fe" x="-.1" y="-.2" width="1.2" height="1.4"><feGaussianBlur stdDeviation="2.6"/></filter>' +
-      '<mask id="' + id + 'mk"><rect x="5" y="4" width="222" height="76" rx="12" fill="#fff" filter="url(#' + id + 'fe)"/></mask>' +
-      '<linearGradient id="' + id + 'dp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2e2b6"/><stop offset=".55" stop-color="#eed6a6"/><stop offset="1" stop-color="#dcbf90"/></linearGradient>' +
-      '<linearGradient id="' + id + 'cyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".62"/><stop offset=".22" stop-color="#000" stop-opacity=".08"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset=".78" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></linearGradient>' +
-      '<linearGradient id="' + id + 'ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfc"/><stop offset=".35" stop-color="#a7afb2"/><stop offset=".55" stop-color="#e9edee"/><stop offset="1" stop-color="#6c7477"/></linearGradient>';
-  }
-  function odoPatch(id) {
-    return '<g mask="url(#' + id + 'mk)"><rect width="232" height="84" fill="url(#' + id + 'dp)"/>' +
-      '<ellipse cx="70" cy="70" rx="80" ry="16" fill="#c99f6e" opacity=".22"/><ellipse cx="190" cy="22" rx="60" ry="12" fill="#fff6dc" opacity=".35"/>' +
-      '<rect width="232" height="84" fill="#fff" filter="url(#' + id + 'tx)"/></g>';
-  }
-  function odoSvgA() {
-    var i = "vOdA_", s = '<svg class="odo-svg odo-a" viewBox="0 0 232 84" aria-hidden="true" focusable="false"><defs>' + odoPaint(i) +
-      '<radialGradient id="vOdA_face" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#2a2d31"/><stop offset="1" stop-color="#0e1012"/></radialGradient>' +
-      '<filter id="vOdA_sh" x="-.1" y="-.2" width="1.2" height="1.5"><feGaussianBlur stdDeviation="2.2"/></filter></defs>' + odoPatch(i) +
-      '<rect x="10" y="10" width="212" height="70" rx="25" fill="#4a3018" opacity=".55" filter="url(#vOdA_sh)"/>' +
-      '<path d="M14,30 Q16,8 40,8 H192 Q216,8 218,30" fill="none" stroke="#fff4d6" stroke-width="2" opacity=".7"/>' +
-      '<rect x="12" y="10" width="208" height="66" rx="23" fill="url(#vOdA_ch)" stroke="#3a3a3a" stroke-width=".8"/>' +
-      '<rect x="16.5" y="14.5" width="199" height="57" rx="19" fill="url(#vOdA_face)" stroke="#050505" stroke-width="1"/>' +
+  function odoSvg() {
+    var s = '<svg class="odo-svg" viewBox="0 0 232 84" aria-hidden="true" focusable="false"><defs>' +
+      '<filter id="vOd_tx" filterUnits="userSpaceOnUse" x="-20" y="-6" width="260" height="104"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .32  0 0 0 0 .18  0 0 0 .5 -.12"/><feComposite in2="SourceGraphic" operator="in"/></filter>' +
+      '<filter id="vOd_fe" filterUnits="userSpaceOnUse" x="-30" y="-12" width="290" height="112"><feGaussianBlur stdDeviation="2.4"/></filter>' +
+      '<filter id="vOd_bl" x="-.1" y="-.3" width="1.2" height="1.6"><feGaussianBlur stdDeviation="1.2"/></filter>' +
+      '<mask id="vOd_mk" maskUnits="userSpaceOnUse" x="-30" y="-12" width="290" height="112"><rect x="-12" y="1" width="244" height="91" rx="14" fill="#fff" filter="url(#vOd_fe)"/></mask>' +
+      '<linearGradient id="vOd_dp" gradientUnits="userSpaceOnUse" x1="0" y1="-6" x2="0" y2="98"><stop offset="0" stop-color="#ecd8ae"/><stop offset=".68" stop-color="#e5cb9e"/><stop offset=".88" stop-color="#c8a882"/><stop offset="1" stop-color="#ab8b6c"/></linearGradient>' +
+      '<linearGradient id="vOd_wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e4128"/><stop offset=".45" stop-color="#a5825a"/><stop offset="1" stop-color="#f7e8c4"/></linearGradient>' +
+      '<linearGradient id="vOd_ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa3a8"/><stop offset=".3" stop-color="#e3e8ea"/><stop offset=".62" stop-color="#bcc5ca"/><stop offset="1" stop-color="#f1f4f5"/></linearGradient>' +
+      '<radialGradient id="vOd_face" cx=".45" cy=".7" r=".85"><stop offset="0" stop-color="#25282c"/><stop offset="1" stop-color="#0c0e10"/></radialGradient>' +
+      '<linearGradient id="vOd_in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset=".3" stop-color="#000" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="vOd_cyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".62"/><stop offset=".22" stop-color="#000" stop-opacity=".08"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset=".78" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></linearGradient>' +
+      '</defs>' +
+      // dash paint over the panel, feathered into the art
+      '<g class="odo-patch" mask="url(#vOd_mk)"><rect x="-20" y="-6" width="260" height="104" fill="url(#vOd_dp)"/><ellipse cx="70" cy="80" rx="100" ry="10" fill="#c99f6e" opacity=".12"/><ellipse cx="150" cy="10" rx="80" ry="9" fill="#fff6dc" opacity=".3"/><rect x="-20" y="-6" width="260" height="104" fill="#fff" filter="url(#vOd_tx)"/></g>' +
+      // the cut in the dash: shaded upper wall, lit lower lip, inked edge like the art
+      '<path d="M24,80 H208" stroke="#fff6dc" stroke-width="2.4" stroke-linecap="round" opacity=".75" filter="url(#vOd_bl)"/>' +
+      '<rect x="8" y="6" width="216" height="72" rx="28" fill="url(#vOd_wall)" stroke="#3b2a1c" stroke-width="1.3"/>' +
+      '<rect x="11.5" y="10" width="209" height="64.5" rx="24.5" fill="url(#vOd_ch)" stroke="#2c2a26" stroke-width=".8"/>' +
+      '<rect x="15.5" y="14" width="201" height="57" rx="20.5" fill="url(#vOd_face)" stroke="#050505" stroke-width="1"/>' +
       '<g font-family="DejaVu Sans,Verdana,Arial,sans-serif" fill="#e9e2cc">' +
-      '<text x="27" y="23.8" font-size="6.2" font-weight="700" letter-spacing=".8">MILES SO FAR</text>' +
-      '<text x="27" y="51.4" font-size="5.1" fill="#c4bca6" letter-spacing=".3">ESTIMATED, WHOLE TOUR</text>' +
-      '<text x="27" y="64.6" font-size="6.2" font-weight="700" letter-spacing=".8">SHOW</text>' +
-      '<text x="89" y="64.6" font-size="6.2" font-weight="700" letter-spacing=".4">OF ' + fmt(stops.length) + "</text></g>" +
-      '<rect x="25" y="25.5" width="99" height="20" rx="1.5" fill="#050505"/>' +
-      '<g font-family="DejaVu Sans Mono,Menlo,Consolas,monospace">' + drumsSvg("vOdA_m", 6, 26.5, 26.5, 14.5, 18, 1.6, "#181a1c", "#f2eedf", 13.5) +
-      '<rect x="52" y="56.5" width="34" height="10" rx="1" fill="#050505"/>' + drumsSvg("vOdA_s", 4, 53, 57.2, 7.4, 8.6, .7, "#181a1c", "#f2eedf", 6.8) + "</g>";
-    var cx = 178, cy = 52, r = 20.5, k, tk = "";
+      '<text x="27" y="24.6" font-size="6.2" font-weight="700" letter-spacing=".8">MILES SO FAR</text>' +
+      '<text x="27" y="52.2" font-size="5.1" fill="#c4bca6" letter-spacing=".3">ESTIMATED, WHOLE TOUR</text>' +
+      '<text x="27" y="65.2" font-size="6.2" font-weight="700" letter-spacing=".8">SHOW</text>' +
+      '<text x="89" y="65.2" font-size="6.2" font-weight="700" letter-spacing=".4">OF ' + fmt(stops.length) + "</text></g>" +
+      '<rect x="25" y="26.3" width="99" height="20" rx="1.5" fill="#050505"/>' +
+      '<g font-family="DejaVu Sans Mono,Menlo,Consolas,monospace">' + drumsSvg("vOd_m", 6, 26.5, 27.3, 14.5, 18, 1.6, "#181a1c", "#f2eedf", 13.5) +
+      '<rect x="52" y="57.1" width="34" height="10" rx="1" fill="#050505"/>' + drumsSvg("vOd_s", 4, 53, 57.8, 7.4, 8.6, .7, "#181a1c", "#f2eedf", 6.8) + "</g>";
+    var cx = 178, cy = 53, r = 20.5, k, tk = "";
     for (k = 0; k <= 10; k++) {
       var a = Math.PI - k * Math.PI / 10, big = k % 5 === 0, r1 = r - (big ? 6 : 4);
       tk += '<line x1="' + (cx + r * Math.cos(a)).toFixed(2) + '" y1="' + (cy - r * Math.sin(a)).toFixed(2) + '" x2="' + (cx + r1 * Math.cos(a)).toFixed(2) + '" y2="' + (cy - r1 * Math.sin(a)).toFixed(2) + '" stroke="#e9e2cc" stroke-width="' + (big ? 1.3 : .7) + '"/>';
     }
-    s += '<circle cx="' + cx + '" cy="' + (cy - 7) + '" r="24.5" fill="#1b1e21" stroke="url(#vOdA_ch)" stroke-width="2"/>' + tk +
-      '<g font-family="DejaVu Sans,Verdana,Arial,sans-serif" fill="#e9e2cc" font-size="4.4" font-weight="700"><text x="' + (cx - r + 1) + '" y="' + (cy + 6) + '" text-anchor="middle">1</text><text x="' + (cx + r - 1) + '" y="' + (cy + 6) + '" text-anchor="end">' + fmt(stops.length) + '</text><text x="' + cx + '" y="' + (cy - 9) + '" text-anchor="middle" letter-spacing=".8">TOUR</text></g>' +
-      '<g id="vOdA_nd" transform="rotate(0 ' + cx + " " + cy + ')"><path d="M' + (cx - 3) + "," + cy + " L" + (cx - r + 3) + "," + cy + '" stroke="#e0552c" stroke-width="1.6" stroke-linecap="round"/></g><circle cx="' + cx + '" cy="' + cy + '" r="2.6" fill="#c8ccce" stroke="#222" stroke-width=".6"/>' +
-      '<path d="M22,18 Q60,12 120,16" stroke="#fff" stroke-width="3" opacity=".07" fill="none"/></svg>';
-    return s;
-  }
-  function odoSvgB() {
-    var i = "vOdB_", ink = "#5a3a22", s = '<svg class="odo-svg odo-b" viewBox="0 0 232 84" aria-hidden="true" focusable="false"><defs>' + odoPaint(i) +
-      '<linearGradient id="vOdB_gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf4de"/><stop offset="1" stop-color="#eadbb4"/></linearGradient>' +
-      '<filter id="vOdB_rf" x="-.05" y="-.3" width="1.1" height="1.6"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".7"/></filter></defs>' + odoPatch(i) +
-      '<g font-family="DejaVu Sans,Verdana,Arial,sans-serif" fill="' + ink + '" font-weight="700" filter="url(#vOdB_rf)" opacity=".88">' +
-      '<text x="14" y="15.5" font-size="6.4" letter-spacing="1.2">MILES SO FAR</text>' +
-      '<text x="124" y="26" font-size="5.2" letter-spacing=".6">ESTIMATED,</text><text x="124" y="33" font-size="5.2" letter-spacing=".6">WHOLE TOUR</text>' +
-      '<text x="14" y="77.5" font-size="6.4" letter-spacing="1.1">SHOW</text><text x="83" y="77.5" font-size="6.4" letter-spacing=".7">OF ' + fmt(stops.length) + '</text>' +
-      '<text x="218" y="77.5" font-size="5.2" letter-spacing="1" text-anchor="end">TOUR</text></g>' +
-      '<rect x="12" y="18" width="106" height="18.5" rx="2" fill="#3a271a"/><rect x="12" y="18" width="106" height="18.5" rx="2" fill="none" stroke="url(#vOdB_ch)" stroke-width="1.2"/>' +
-      '<g font-family="DejaVu Sans Mono,Menlo,Consolas,monospace">' + drumsSvg("vOdB_m", 6, 14.5, 20, 15.6, 14.5, 1.1, "#f3ecd9", "#1e1712", 11.5) +
-      '<rect x="45.5" y="67.6" width="34" height="11.6" rx="1.4" fill="#3a271a"/>' + drumsSvg("vOdB_s", 4, 46.6, 68.6, 7.4, 9.6, .6, "#f3ecd9", "#1e1712", 7.4) + "</g>" +
-      '<rect x="10" y="42" width="212" height="20" rx="4" fill="url(#vOdB_gl)"/>';
-    var k, x0 = 18, x1 = 214;
-    for (k = 0; k <= 23; k++) {
-      var x = x0 + (x1 - x0) * (k * 100) / stops.length, big = k % 5 === 0;
-      s += '<line x1="' + x.toFixed(2) + '" y1="' + (big ? 51.5 : 54) + '" x2="' + x.toFixed(2) + '" y2="58.5" stroke="#3b2a1d" stroke-width="' + (big ? .9 : .5) + '"/>';
-      if (big) s += '<text x="' + x.toFixed(2) + '" y="49.6" text-anchor="middle" font-family="DejaVu Sans,Verdana,Arial,sans-serif" font-size="4.6" font-weight="700" fill="#3b2a1d">' + (k * 100 === 0 ? "1" : fmt(k * 100)) + "</text>";
-    }
-    s += '<line x1="' + x1 + '" y1="51.5" x2="' + x1 + '" y2="58.5" stroke="#3b2a1d" stroke-width=".9"/>' +
-      '<g id="vOdB_pt" transform="translate(0 0)"><line x1="' + x0 + '" y1="43.5" x2="' + x0 + '" y2="60.5" stroke="#c2361f" stroke-width="1.5"/></g>' +
-      '<path d="M14,44 L90,44 L80,60 L14,60Z" fill="#fff" opacity=".16"/>' +
-      '<rect x="10" y="42" width="212" height="20" rx="4" fill="none" stroke="url(#vOdB_ch)" stroke-width="2.2"/><rect x="11.6" y="43.6" width="208.8" height="16.8" rx="3" fill="none" stroke="#2a2018" stroke-width=".6" opacity=".6"/></svg>';
+    s += '<circle cx="' + cx + '" cy="' + (cy - 7) + '" r="24" fill="#1b1e21" stroke="url(#vOd_ch)" stroke-width="1.8"/>' + tk +
+      '<g font-family="DejaVu Sans,Verdana,Arial,sans-serif" fill="#e9e2cc" font-size="4.4" font-weight="700"><text x="' + (cx - r + 4) + '" y="' + (cy + 5) + '" text-anchor="middle">1</text><text x="' + (cx + r - 2.5) + '" y="' + (cy + 5) + '" text-anchor="end">' + fmt(stops.length) + '</text><text x="' + cx + '" y="' + (cy - 9) + '" text-anchor="middle" letter-spacing=".8">TOUR</text></g>' +
+      '<g id="vOd_nd" transform="rotate(0 ' + cx + " " + cy + ')"><path d="M' + (cx - 3) + "," + cy + " L" + (cx - r + 3) + "," + cy + '" stroke="#e0552c" stroke-width="1.6" stroke-linecap="round"/></g><circle cx="' + cx + '" cy="' + cy + '" r="2.6" fill="#c8ccce" stroke="#222" stroke-width=".6"/>' +
+      // the dash overhang shades the top of the face; faint glass glare
+      '<rect x="15.5" y="14" width="201" height="57" rx="20.5" fill="url(#vOd_in)"/>' +
+      '<path d="M40,68 L70,17 H96 L66,68Z" fill="#fff" opacity=".045"/></svg>';
     return s;
   }
   function rollDrums(id, n, v, fracOn, h) {
@@ -179,23 +155,15 @@
   }
   function setOdo(total, showNo, rolling) {
     var m = Math.min(Math.max(total, 0), 999999.99), pr = showNo / stops.length, fr = rolling ? Math.round(m * 20) / 20 : Math.floor(m);
-    if (fr !== odoLast.m) { odoLast.m = fr; rollDrums("vOdA_m", 6, fr, rolling, 18); rollDrums("vOdB_m", 6, fr, rolling, 14.5); }
+    if (fr !== odoLast.m) { odoLast.m = fr; rollDrums("vOd_m", 6, fr, rolling, 18); }
     if (showNo !== odoLast.s) {
       odoLast.s = showNo;
-      rollDrums("vOdA_s", 4, showNo, false, 8.6); rollDrums("vOdB_s", 4, showNo, false, 9.6);
-      var nd = document.getElementById("vOdA_nd"), pt = document.getElementById("vOdB_pt");
-      if (nd) nd.setAttribute("transform", "rotate(" + (pr * 180).toFixed(2) + " 178 52)");
-      if (pt) pt.setAttribute("transform", "translate(" + (pr * 196).toFixed(2) + " 0)");
+      rollDrums("vOd_s", 4, showNo, false, 8.6);
+      var nd = document.getElementById("vOd_nd");
+      if (nd) nd.setAttribute("transform", "rotate(" + (pr * 180).toFixed(2) + " 178 53)");
     }
     var label = fmtOdo(total) + " estimated miles so far, whole tour. Show " + fmt(showNo) + " of " + fmt(stops.length) + ".";
     if (label !== odoLast.l) { odoLast.l = label; els.vOdo.setAttribute("aria-label", label); }
-  }
-  function setOdoStyle(v) {
-    odoStyle = v === "b" ? "b" : "a";
-    if (!built) return;
-    els.vOdo.setAttribute("data-style", odoStyle);
-    els.vOdoA.setAttribute("aria-pressed", odoStyle === "a" ? "true" : "false");
-    els.vOdoB.setAttribute("aria-pressed", odoStyle === "b" ? "true" : "false");
   }
   // ---------- DOM
   function build() {
@@ -217,7 +185,7 @@
         '<div class="van-onglass">' +
           '<button type="button" class="van-stub" id="vSign" hidden><svg class="stub-bg" viewBox="0 0 236 122" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4,6 H232 V50 a8,8 0 0 0 0,22 V116 H4 V72 a8,8 0 0 0 0,-22Z" fill="#f4ecd8" stroke="#6a4a2e" stroke-width="2"/><line x1="168" y1="8" x2="168" y2="114" stroke="#6a4a2e" stroke-width="1.5" stroke-dasharray="4 4"/><rect x="-8" y="-2" width="54" height="16" fill="rgba(230,215,150,.75)" transform="rotate(-8 20 6)"/><rect x="196" y="0" width="54" height="16" fill="rgba(230,215,150,.75)" transform="rotate(10 220 8)"/><text x="200" y="64" text-anchor="middle" font-weight="700" font-size="10" fill="#7d2a22" transform="rotate(90 200 64)">ADMIT ONE</text></svg><span class="stub-txt" id="vStubTxt"></span></button>' +
           '<span class="stub-hint" id="vStubHint" hidden>Click the stub to open that show card</span>' +
-          '<div class="van-odo" id="vOdo" role="img" data-style="' + odoStyle + '" aria-label="Odometer">' + odoSvgA() + odoSvgB() + '</div>' +
+          '<div class="van-odo" id="vOdo" role="img" aria-label="Odometer">' + odoSvg() + '</div>' +
           '<div class="van-nb" id="vNb" hidden><div class="vnb-art" id="vNbArt"></div><p class="sr-only" id="vNbTxt"></p></div>' +
         '</div>' +
       '</div>' +
@@ -233,12 +201,12 @@
         '<div class="van-ticket" id="vTicket"><div class="tk-main" id="vTkMain"></div><button type="button" class="tk-open" id="vOpenCard">Open card</button></div>' +
         '<div class="van-lanes" id="vLanes"></div>' +
         '<input type="range" class="van-scrub" id="vScrub" min="0" max="1" step="0.01" value="0" aria-label="Position in the tour">' +
-        '<div class="van-foot"><button type="button" class="vbtn" id="vHorn" aria-pressed="false">Hornsby shows only: <span id="vHornS">Off</span></button><span id="vTotalTxt"></span><span>Miles are estimates. The band flew most legs; the van keeps the log.</span><span class="van-odosw" role="group" aria-label="Odometer style, for comparison">Odometer: <button type="button" class="vbtn" id="vOdoA" aria-pressed="true">Gauge pod</button><button type="button" class="vbtn" id="vOdoB" aria-pressed="false">Dash trip meter</button></span></div>' +
+        '<div class="van-foot"><button type="button" class="vbtn" id="vHorn" aria-pressed="false">Hornsby shows only: <span id="vHornS">Off</span></button><span id="vTotalTxt"></span><span>Miles are estimates. The band flew most legs; the van keeps the log.</span></div>' +
       '</div>' +
       '<details class="van-log" id="vLog"><summary>Journey log: every stop as plain text</summary><ol id="vLogList"></ol></details>' +
       '<p class="van-credit">Van view art: the cab, scenery and opening-scene illustrations are AI-generated for this project. They are not photographs. The venue and city window scenes are AI-generated paintings made from period photographs (references below); the regional scenes do not show real places. Notebook handwriting: <a href="https://github.com/googlefonts/caveat">Caveat</a> (SIL Open Font License), bundled with the page.</p>' +
         plateRefsHtml();
-    ["vShield", "vScene", "vLayerA", "vLayerB", "vSign", "vStubTxt", "vStubHint", "vNb", "vNbArt", "vNbTxt", "vOdo", "vOdoA", "vOdoB", "vCab", "vPost", "vTrain", "vPop", "vPopK", "vPopT", "vOpen", "vBegin", "vSkip", "vPlay", "vPrev", "vNext", "vNeedle", "vTicket", "vTkMain", "vOpenCard", "vLanes", "vScrub", "vHorn", "vHornS", "vTotalTxt", "vLog", "vLogList"].forEach(function (id) { els[id] = $(id); });
+    ["vShield", "vScene", "vLayerA", "vLayerB", "vSign", "vStubTxt", "vStubHint", "vNb", "vNbArt", "vNbTxt", "vOdo", "vCab", "vPost", "vTrain", "vPop", "vPopK", "vPopT", "vOpen", "vBegin", "vSkip", "vPlay", "vPrev", "vNext", "vNeedle", "vTicket", "vTkMain", "vOpenCard", "vLanes", "vScrub", "vHorn", "vHornS", "vTotalTxt", "vLog", "vLogList"].forEach(function (id) { els[id] = $(id); });
     els.vPlay.addEventListener("click", function () { playing ? pause() : play(); });
     els.vPrev.addEventListener("click", function () { pause(); step(-1); });
     els.vNext.addEventListener("click", function () { pause(); step(1); });
@@ -248,9 +216,6 @@
     els.vOpenCard.addEventListener("click", function () { var i = +els.vOpenCard.getAttribute("data-i"); if (i >= 0) { pause(); openCard(i, { trigger: els.vOpenCard }); } });
     els.vScrub.addEventListener("input", function () { pause(); seek(+els.vScrub.value); });
     els.vHorn.addEventListener("click", function () { setHorn(!hornOnly); });
-    els.vOdoA.addEventListener("click", function () { setOdoStyle("a"); });
-    els.vOdoB.addEventListener("click", function () { setOdoStyle("b"); });
-    setOdoStyle(odoStyle);
     els.vLog.addEventListener("toggle", function () { if (els.vLog.open && !els.vLogList.firstChild) fillLog(); });
     host.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && playing) { pause(); } });
   }
@@ -620,7 +585,7 @@
   }
   function pause() {
     playing = false; cancelAnimationFrame(raf);
-    if (built && odoLast.m % 1) { odoLast.m = Math.floor(odoLast.m); rollDrums("vOdA_m", 6, odoLast.m, false, 18); rollDrums("vOdB_m", 6, odoLast.m, false, 14.5); }
+    if (built && odoLast.m % 1) { odoLast.m = Math.floor(odoLast.m); rollDrums("vOd_m", 6, odoLast.m, false, 18); }
     if (els.vPlay) { els.vPlay.textContent = "Play"; els.vPlay.setAttribute("aria-label", "Play"); els.vPlay.setAttribute("aria-pressed", "false"); }
   }
   function tick(ts) {
@@ -724,8 +689,7 @@
   // ---------- start: saved choice, then ?drive= or ?chapter=
   var saved = null;
   try { saved = localStorage.getItem(STORE); } catch (e) {}
-  var qs = location.search, mq = /[?&](drive|chapter)=([^&]+)/.exec(qs), mo = /[?&]odo=([ab])\b/.exec(qs);
-  if (mo) odoStyle = mo[1];
+  var qs = location.search, mq = /[?&](drive|chapter)=([^&]+)/.exec(qs);
   var startOn = saved !== "off";
   if (mq) startOn = true;
   if (startOn) {
@@ -736,5 +700,5 @@
       else { var ch = byId[key]; if (ch) { var f = tl.list.filter(function (i) { return stops[i].chapters.indexOf(ch.id) >= 0; })[0]; if (f != null) seek(tl.depart[f]); } }
     }
   } else { enabled = false; toggle.setAttribute("aria-pressed", "false"); toggle.querySelector(".van-toggle-state").textContent = "Off"; }
-  window.__vanView = { engine: R, setOn: setOn, play: play, pause: pause, seek: seek, state: function () { return { t: t, total: tl.total, enabled: enabled, playing: playing, horn: hornOnly }; }, setHorn: setHorn, jumpDate: jumpDate, setOdoStyle: setOdoStyle };
+  window.__vanView = { engine: R, setOn: setOn, play: play, pause: pause, seek: seek, state: function () { return { t: t, total: tl.total, enabled: enabled, playing: playing, horn: hornOnly }; }, setHorn: setHorn, jumpDate: jumpDate };
 })();
