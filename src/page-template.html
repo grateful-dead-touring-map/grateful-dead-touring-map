@@ -1160,6 +1160,7 @@ footer a{color:#fff}
 <script>
 const D = __DATA__;
 /*__VAN_ENGINE__*/
+/*__VAN_NOTEBOOK__*/
 (function(){
   "use strict";
   var $ = function(id){return document.getElementById(id)};
@@ -1432,7 +1433,7 @@ const D = __DATA__;
   };
   function lmSvg(cat){ return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (LM_SVG[cat] || "") + "</svg>"; }
   var SRC_TYPE = {band_archive:"band archive", contemporary_press:"contemporary press", institution:"institution", reference_database:"reference site", fan_research:"fan research", attendee_account:"attendee recollection", crew_film:"crew member's film"};
-  var SRC_NAME = {"dead.net":"dead.net", "en.wikipedia.org":"Wikipedia", "jerrybase.com":"JerryBase", "www.loc.gov":"Library of Congress", "www.nytimes.com":"The New York Times", "deadsources.blogspot.com":"Deadsources", "relix.com":"Relix", "www.jambase.com":"JamBase", "www.bbc.co.uk":"BBC", "www.nbcnews.com":"NBC News"};
+  var SRC_NAME = {"dead.net":"dead.net", "en.wikipedia.org":"Wikipedia", "jerrybase.com":"JerryBase", "www.loc.gov":"Library of Congress", "www.nytimes.com":"The New York Times", "deadsources.blogspot.com":"Deadsources", "relix.com":"Relix", "www.jambase.com":"JamBase", "www.bbc.co.uk":"BBC", "www.nbcnews.com":"NBC News", "www.seattletimes.com":"The Seattle Times", "pubs.usgs.gov":"USGS", "www.setlist.fm":"setlist.fm", "www.dead.net":"dead.net"};
   function srcName(u){ var h = u.replace(/^https?:\/\//, "").split("/")[0], k = h.replace(/^www\./, ""); return SRC_NAME[h] || SRC_NAME[k] || k; }
   function srcLink(u){ return '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(srcName(u)) + "</a>"; }
   function confText(c){ return c === "low" ? "Reported (one secondary source)" : c.charAt(0).toUpperCase() + c.slice(1) + " confidence"; }
@@ -1841,6 +1842,8 @@ const D = __DATA__;
     if (S[i][4]) h += '<div class="sc-sec"><h3>Private show</h3><p>Kept as a private show timed around a local LSD conference, at a private residence in Marin County. Date, existence and county rest on secondary sources; the lineup is low confidence. Its coordinates are the Marin County center.</p></div>';
     var nh = noteHtml(i, true);
     if (nh) h += '<div class="sc-sec"><h3>Notes</h3>' + nh + "</div>";
+    var vn = D.VAN && D.VAN.notes ? D.VAN.notes[i] : "", vu = D.VAN && D.VAN.note_src ? D.VAN.note_src[i] : null;
+    if (vn) h += '<div class="sc-sec sc-vnb"><h3>Van notebook</h3><p>' + esc(vn) + '</p><p class="small muted">' + (vu && vu.length ? "Sources: " + vu.map(srcLink).join(", ") + "." : "Written from this project&rsquo;s show data (date order, venue, travel estimate and lineup).") + "</p></div>";
     h += '<div class="sc-sec sc-setlist"><h3>Setlist and recording</h3><div id="scSl"></div></div>';
     scBody.innerHTML = h;
     fillCard(i);

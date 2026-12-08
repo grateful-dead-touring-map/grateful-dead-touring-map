@@ -1,4 +1,6 @@
 /* Van view: header band above the map. Everything here is scoped to .van or .van-* */
+@font-face{font-family:"Van Caveat";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/caveat-500.woff2) format("woff2")}
+@font-face{font-family:"Van Caveat";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/caveat-700.woff2) format("woff2")}
 .van-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border:1px solid #000;border-bottom:0;padding:8px 14px;background:var(--g1)}
 .van-bar-note{font-size:13px;color:var(--g5)}
 .van-toggle{font:inherit;font-size:14px;font-weight:700;padding:8px 16px;min-height:44px;border:2px solid #000;background:#fff;color:#000;cursor:pointer;border-radius:0;display:inline-flex;gap:6px;align-items:center}
@@ -15,6 +17,7 @@
 .van-layer.out{opacity:0}
 .vp{position:absolute;inset:0;background-size:100% 100%;background-repeat:no-repeat}
 .vp:after{content:"";position:absolute;inset:0;pointer-events:none}
+.vp.vp-real{filter:none}
 .vp.era0{filter:sepia(.18) saturate(1.05)}
 .vp.era1{filter:none}
 .vp.era2{filter:saturate(.92) contrast(1.04) hue-rotate(-3deg)}
@@ -52,9 +55,13 @@
 .drum i{font-style:normal;font-weight:700;font-family:"DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace;font-size:calc(var(--p) * 15);line-height:calc(var(--p) * 20);color:#f4f1e8;text-align:center}
 .drum .dg{width:calc(var(--p) * 12);background:linear-gradient(#222,#000 50%,#222);border-radius:2px}
 .drum .dc{width:calc(var(--p) * 6)}
-.van-callout{position:absolute;left:calc(var(--p) * 708);top:calc(var(--p) * 356);max-width:calc(var(--p) * 262);pointer-events:none}
-.van-callout .say{display:none;background:rgba(20,25,27,.9);color:#fff;border:1px solid var(--gold);padding:calc(var(--p) * 6) calc(var(--p) * 10);font-size:calc(var(--p) * 13);line-height:1.3;border-radius:3px}
-.van-callout .say.on{display:block}
+.van-nb{position:absolute;left:calc(var(--p) * 690);top:calc(var(--p) * 300);width:calc(var(--p) * 276);height:calc(var(--p) * 176);transform:rotate(-2.2deg);filter:drop-shadow(calc(var(--p) * 2) calc(var(--p) * 4) calc(var(--p) * 4.5) rgba(40,26,8,.5))}
+.van-onglass>.van-nb{pointer-events:none}
+.van-nb[hidden]{display:none}
+.vnb-art,.vnb-svg{display:block;width:100%;height:100%;overflow:visible}
+.van-nb.ink-in .dw{stroke-dasharray:1;stroke-dashoffset:1;animation:vnbdraw .4s ease-out forwards}
+@keyframes vnbdraw{to{stroke-dashoffset:0}}
+@media (min-width:761px){.van-shield.ovl .van-post{padding-right:calc(var(--p) * 320)}}
 
 .van-credit{margin:0;padding:6px 14px 8px;font-size:12px;line-height:1.4;color:#aeb9bc;border-top:1px solid #3a464a;background:#14191b}
 .van-credit a{color:#f2b705}
@@ -134,12 +141,11 @@
 .van-bus.flip svg{transform:scaleX(-1)}
 @media (max-width:760px){
   .van-onglass{position:static;display:flex;flex-wrap:wrap;gap:10px 8px;padding:12px 10px 10px;align-items:flex-start;justify-content:center;background:#2a3236;pointer-events:auto;--p:.66px}
-  .van-stub,.van-odo,.van-callout,.stub-hint{position:static}
+  .van-stub,.van-odo,.van-nb,.stub-hint{position:static}
+  .van-nb{flex:0 0 auto;order:3;width:min(100%,300px);height:auto;aspect-ratio:276/176;transform:rotate(-1.2deg);filter:drop-shadow(2px 3px 3px rgba(0,0,0,.45))}
   .van-stub{flex:0 0 auto}
   .van-odo{flex:0 0 auto}
   .stub-hint{flex:1 0 100%;order:5;background:none;padding:0;text-align:center;font-size:12px;color:#cfd7d9}
-  .van-callout{flex:1 0 100%;order:6;max-width:none}
-  .van-callout .say{font-size:13px;padding:6px 10px}
   .pc{grid-template-columns:1fr;max-height:none}
   .pc-art{display:none}
   .garage{display:none}
@@ -153,9 +159,11 @@
   .van-layer,.van-open{transition:none}
   .pc.flip{animation:none}
   .tw-land{animation:none}
+  .van-nb.ink-in .dw{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
 }
 .van.reduced .van-layer,.van.reduced .van-open{transition:none}
 .van.reduced .pc.flip,.van.reduced .tw-land{animation:none}
+.van.reduced .van-nb.ink-in .dw{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
 
 @media (max-width:1100px){
   .garage{left:auto;right:10px;bottom:4px;width:auto;max-width:92%;padding:2px 10px;background:rgba(217,210,189,.95)}

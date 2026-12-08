@@ -5,7 +5,9 @@
 (function (root) {
   "use strict";
 
-  var PACE = { arrive: 0.6, drive: 0.139, gapScale: 0.5, key: 1.0, card: 2.0, off: 0.4, open: 2.0 };
+  // stay: the shortest dwell. Back-to-back nights at one venue (and postcards in one hall) would otherwise share one
+  // instant, so Prev, Next and jumps could not land on nights 2 and later of a run.
+  var PACE = { arrive: 0.6, drive: 0.139, gapScale: 0.5, key: 1.0, card: 2.0, off: 0.4, open: 2.0, stay: 0.005 };
   var FE_FROM = "1970-06-27", FE_TO = "1970-07-04";
   var E72_FROM = "1972-04-07", E72_TO = "1972-05-26";
   var EGYPT_FROM = "1978-09-14", EGYPT_TO = "1978-09-16";
@@ -183,12 +185,16 @@
         var dl = lastVan >= 0 ? legMiles(stops, lastVan, i, lastVan === i - 1) : { miles: 0 };
         var newVenue = lastVan < 0 || stops[lastVan].vi !== st.vi;
         if (lastVan >= 0) {
-          d = newVenue && dl.miles >= 0.5 ? PACE.drive * Math.min(0.35 + 0.30 * Math.sqrt(dl.miles / 100), 2.4) : 0;
+          d = newVenue && dl.miles >= 0.5 ? PACE.drive * Math.min(0.35 + 0.30 * Math.sqrt(dl.miles / 100), 2.4) : PACE.stay;
           push("drive", d, i, { from: lastVan, miles: dl.miles });
         }
         if (newTour) { tours++; tourStart[i] = 1; push("arrive", PACE.arrive, i); }
         arrive[i] = t;
         if (st.key) push("key", PACE.key, i);
+        else if (li + 1 < list.length) {
+          var nx = list[li + 1], ns = stops[nx];
+          if (ns.frame !== "van" || cardAt[nx] || dayNum(ns.date) - dayNum(st.date) >= 10) push("stay", PACE.stay, i);
+        }
         lastVan = i;
       } else {
         var dwell;
@@ -198,7 +204,7 @@
         else if (st.key) dwell = PACE.key;
         else {
           var p = li > 0 ? stops[list[li - 1]] : null;
-          dwell = p && p.frame === st.frame && p.vi === st.vi ? 0 : PACE.off;
+          dwell = p && p.frame === st.frame && p.vi === st.vi ? PACE.stay : PACE.off;
         }
         push(st.frame === "train" ? "train" : "postcard", dwell, i);
         arrive[i] = t - dwell;
@@ -225,6 +231,17 @@
     return lo;
   }
 
-  root.VanEngine = { build: build, eventIndexAt: eventIndexAt, hav: hav, CHAPTERS: CHAPTERS, LANES: LANES, PACE: PACE, CARD_TEXT: CARD_TEXT, dayNum: dayNum, regionOf: regionOf, seasonOf: seasonOf };
+  // what the view shows at time t: the event, its progress, and the stop on screen (-1 before the first stop)
+  function stateAt(tl, tm) {
+    var ev = tl.ev, e = ev[eventIndexAt(ev, tm)], p = e.d > 0 ? Math.max(0, Math.min(1, (tm - e.t) / e.d)) : 1;
+    var s = { e: e, p: p, k: e.k, stop: e.i, shown: e.i };
+    var prev = function (i) { var k = tl.list.indexOf(i); return k > 0 ? tl.list[k - 1] : -1; };
+    if (e.k === "open") s.shown = -1;
+    else if (e.k === "card" || e.k === "gap") s.shown = prev(e.i);
+    else if (e.k === "drive") s.shown = p < 0.5 && e.from != null ? e.from : e.i;
+    return s;
+  }
+
+  root.VanEngine = { build: build, eventIndexAt: eventIndexAt, stateAt: stateAt, hav: hav, CHAPTERS: CHAPTERS, LANES: LANES, PACE: PACE, CARD_TEXT: CARD_TEXT, dayNum: dayNum, regionOf: regionOf, seasonOf: seasonOf };
   if (typeof module !== "undefined" && module.exports) module.exports = root.VanEngine;
 })(typeof window !== "undefined" ? window : globalThis);

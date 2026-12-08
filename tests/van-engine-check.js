@@ -38,6 +38,17 @@ R.chapters.forEach((c) => {
 const pe = R.main.legInfo;
 const peLeg = R.stops.find((s) => s.date === "1970-07-08");
 out.portChesterToEdwardsville = peLeg ? { miles: Math.round(pe[peLeg.i].miles), flag: pe[peLeg.i].flag } : null;
+// every stop must be its own moment: Prev, Next and jumps seek tl.arrive[i] and must land on stop i
+function unreachable(tl) {
+  return tl.list.filter((i, k) => {
+    const s = E.stateAt(tl, tl.arrive[i]);
+    return s.shown !== i || s.e.k === "card" || s.e.k === "gap" || (k > 0 && tl.arrive[i] <= tl.arrive[tl.list[k - 1]]);
+  }).map((i) => R.stops[i].date);
+}
+out.unreachableMain = unreachable(R.main);
+out.unreachableHorn = unreachable(R.horn);
+const msg = R.stops.find((s) => s.date === "1990-09-20");
+out.msg0920 = E.stateAt(R.main, R.main.arrive[msg.i]).shown === msg.i;
 console.log(JSON.stringify(out, null, 1));
 const checks = [
   ["2,357 shows", out.shows === 2357],
@@ -46,7 +57,10 @@ const checks = [
   ["219 bus tours", out.tours === 219],
   ["49 bus key stops", out.keyBus === 49],
   ["10 chapter cards", out.cards === 10],
-  ["about 564 s without the opening beat", Math.abs(out.totalWithoutOpening - 564) < 1],
+  ["every stop reachable at its arrive time (main)", out.unreachableMain.length === 0],
+  ["every stop reachable at its arrive time (Hornsby only)", out.unreachableHorn.length === 0],
+  ["MSG 1990-09-20 lands on itself", out.msg0920],
+  ["about 570 s without the opening beat (564 s plus 5 ms stays)", Math.abs(out.totalWithoutOpening - 570) < 1],
   ["opening beat is 2.0 s", out.seconds.open === 2],
   ["odometer about 792,700 estimated miles", Math.abs(out.odometerMiles - 792700) < 300],
   ["92 Hornsby bus shows, 102 in all", out.hornbyBus === 92 && out.hornbyStops === 102],

@@ -189,6 +189,24 @@ def main():
     van_cfg.pop("_note", None)
     van_cfg["wall_unverified"] = sorted(shows.set_index("show_id").loc[i, "date"] for i in wos_unverified)
     van_cfg["hornsby_absences"] = sorted(pd.read_csv(os.path.join(DATA, "build", "config", "keyboardist-hornsby-absences.csv")).date)
+    plates = {}
+    for vid, img in van_cfg.pop("venue_plates", {}).items():
+        if vid not in vidx or not os.path.exists(os.path.join(ROOT, "docs", img)):
+            raise SystemExit(f"van-view.json venue_plates: unknown venue {vid} or missing file {img}")
+        plates[str(vidx[vid])] = img
+    van_cfg["venue_plates"] = plates
+    vn = pd.read_csv(os.path.join(DATA, "build", "config", "van-stop-notes.csv"), keep_default_na=False)
+    if sorted(vn.show_id) != sorted(sidx) or vn.show_id.duplicated().any():
+        raise SystemExit("van-stop-notes.csv: needs exactly one row per show in shows-clean.csv")
+    if (vn.note.str.strip() == "").any() or (vn.note.str.len() > 200).any() or not set(vn.status) <= {"ok", "needs_content"}:
+        raise SystemExit("van-stop-notes.csv: empty note, note over 200 characters, or status other than ok / needs_content")
+    notes_by_i, note_src = [""] * len(S), {}
+    for r in vn.itertuples():
+        notes_by_i[sidx[r.show_id]] = r.note
+        urls = [u.rstrip(".,") for u in re.findall(r"https?://[^\s;]+", r.source)] if r.status == "ok" else []
+        if urls:
+            note_src[str(sidx[r.show_id])] = urls
+    van_cfg["notes"], van_cfg["note_src"] = notes_by_i, note_src
     data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, P=labels, S=S, E=eras, Y=by_year,
                 W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, IMG=IMG, PS=ps_names, PL=PL, HO=HO, VP=VP, VAN=van_cfg)
 
@@ -257,7 +275,7 @@ def main():
         raise SystemExit("unfilled placeholders: " + ", ".join(s.split("}}")[0] for s in left))
     blob = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     html = html.replace("__DATA__", blob)
-    for tag, name in (("/*__VAN_ENGINE__*/", "van-engine.js"), ("/*__VAN_VIEW__*/", "van-view.js")):
+    for tag, name in (("/*__VAN_ENGINE__*/", "van-engine.js"), ("/*__VAN_NOTEBOOK__*/", "van-notebook.js"), ("/*__VAN_VIEW__*/", "van-view.js")):
         js = open(os.path.join(HERE, name), encoding="utf-8").read().replace("</", "<\\/")
         if tag not in html or "{{" in js:
             raise SystemExit(f"{name}: placeholder missing in the template, or the file contains a double brace")
