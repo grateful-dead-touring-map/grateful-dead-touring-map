@@ -1,7 +1,7 @@
 member,start_date,end_date,role_note,source
 Pigpen,1965-01-01,1972-06-17,"Ron McKernan; organ/vocals. Last show 1972-06-17 (Hollywood). Played mostly percussion/vocals while Constanten and Keith were in the band.",gratefuldb.com lineup page and dead.net show archive
 Tom Constanten,1968-11-23,1970-01-31,"First show as full-time member 1968-11-23 Athens OH; last 1970-01-31 New Orleans. Earlier and later sit-ins are listed as guests.",en.wikipedia.org/wiki/Tom_Constanten; dead.net/tc; gratefulweb.com
-Keith Godchaux,1971-10-19,1979-02-17,"First show 1971-10-19 Minneapolis; last show with the band 1979-02-17 Oakland. Overlaps Pigpen until 1972-06-17.",gdshowsdb dates; public lineup pages
+Keith Godchaux,1971-10-19,1979-02-17,"First show 1971-10-19 Minneapolis; last show with the band 1979-02-17 Oakland. Overlaps Pigpen until 1972-06-17, except 1971-10-19 to 1971-11-20 when Pigpen was away (see show-overrides.csv O03).",gdshowsdb dates; public lineup pages
 Brent Mydland,1979-04-22,1990-07-23,"Debut 1979-04-22 San Jose (first gdshowsdb date after Keith's last show); last show 1990-07-23 Tinley Park (gdshowsdb final show before Sept 1990).",gdshowsdb dates; public lineup pages
 Vince Welnick,1990-09-07,1995-12-31,"First gdshowsdb date after Brent's last show is 1990-09-07 Richfield OH; stays through the last show 1995-07-09.",gdshowsdb dates; dead.net/features/gd-radio-hour/grateful-dead-hour-no-1181
 Bruce Hornsby,1990-09-15,1992-03-24,"Regular member 1990-09-15 (Madison Square Garden) through 1992-03-24 (Auburn Hills) except dates in hornsby-absences.csv. Earlier and later sit-ins are listed as guests.",gratefuldeadoftheday.com Jeff Lester Hornsby performance history; dead.net show pages
