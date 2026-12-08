@@ -298,6 +298,12 @@ Venue points replace the city-level `lat` and `lon` in `data/shows-clean.csv` (2
     - **Running coverage:** 1,214 of 2,357 shows (51.5%), or 53.2% of the 2,284 shows that drive the van window scenes: 670 on venue plates and 544 on city plates.
 
 
+64. **Van view: phase 2 batch 5, city plates (2026-12-08, mock only on branch `cursor/van-view-option-c-6f56`, not released).**
+    - **Eight city plates:** Eugene (23 shows), Providence (20), San Diego (17), Philadelphia (14), Toronto (14), Atlanta (12), Palo Alto (18) and Buffalo (12), 130 shows in all. Each is a landmark scene with cars no newer than the earliest date it covers. The Philadelphia and Toronto references showed modern towers, which were left out of the plates, and Toronto has no CN Tower (built 1976).
+    - **Redo:** the first Atlanta image painted the Capitol dome twice across the windshield pillar, so it was regenerated with the building placed in one window.
+    - **Running coverage:** 1,344 of 2,357 shows (57.0%), or 58.8% of the 2,284 shows that can show a window plate: 670 on venue plates and 674 on city plates.
+
+
 ## Open items
 
 - No unresolved incomplete shows remain: 1966-06-12 is resolved (decision 12) and 1969-02-03 was dropped (decision 13).
