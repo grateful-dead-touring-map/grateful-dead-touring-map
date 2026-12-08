@@ -24,6 +24,46 @@ def n(x):
     return f"{int(round(x)):,}"
 
 
+CONFIRMED_CREW = {"rex-jackson", "steve-parish", "calico"}
+
+
+def build_crew(shows, sidx, image_size):
+    """Crew caricature popups (data/crew.csv, data/crew-notes.csv). Only the three names Erika confirmed may
+    have status "confirmed"; every other name is "pending" and the page says so. Placements are show ids or
+    "ticket-office" (the popup opened from the opening scene). They are kept apart from notes.csv on purpose:
+    a note makes a stop a key stop in the Van view, and crew popups cost no playback time."""
+    people = pd.read_csv(os.path.join(DATA, "crew.csv"), keep_default_na=False)
+    cnotes = pd.read_csv(os.path.join(DATA, "crew-notes.csv"), keep_default_na=False)
+    if people.person_id.duplicated().any() or not people.status.isin(["confirmed", "pending"]).all():
+        raise SystemExit("crew.csv: duplicate person_id, or a status that is not confirmed or pending")
+    confirmed = set(people.person_id[people.status == "confirmed"])
+    if confirmed != CONFIRMED_CREW:
+        raise SystemExit(f"crew.csv: only Rex Jackson, Steve Parish and Calico are confirmed names; got {sorted(confirmed)}")
+    P = {}
+    for r in people.itertuples():
+        path = os.path.join(ROOT, "docs", r.image_file)
+        if not os.path.exists(path) or not r.image_alt or not r.credit:
+            raise SystemExit(f"crew.csv {r.person_id}: image missing, or no alt text or credit")
+        w, h = image_size(path)
+        P[r.person_id] = [r.name, 1 if r.status == "confirmed" else 0, r.role, r.image_file, w, h, r.image_alt, r.credit]
+    N, TO = {}, []
+    for r in cnotes.itertuples():
+        titles = [x.strip() for x in r.source_titles.split("|")]
+        urls = [x.strip() for x in r.source_urls.split("|")]
+        if r.person_id not in P or len(titles) != len(urls) or not all(u.startswith("https://") or u.startswith("http://") for u in urls):
+            raise SystemExit(f"crew-notes.csv: bad person_id or sources for {r.placement}/{r.person_id}")
+        if r.confidence not in {"high", "medium", "low"} or len(r.note_text) > 520 or "  " in r.note_text:
+            raise SystemExit(f"crew-notes.csv {r.placement}/{r.person_id}: bad confidence, text over 520 characters or a double space")
+        item = [r.person_id, r.note_text, [[t, u] for t, u in zip(titles, urls)], r.confidence]
+        if r.placement == "ticket-office":
+            TO.append(item)
+        elif r.placement in sidx:
+            N.setdefault(str(sidx[r.placement]), []).append(item)
+        else:
+            raise SystemExit(f"crew-notes.csv: placement {r.placement} is not a show id in shows-clean.csv or ticket-office")
+    return {"P": P, "N": N, "TO": TO}
+
+
 def main():
     shows = pd.read_csv(os.path.join(DATA, "shows-clean.csv"), dtype={"show_seq": int}).sort_values(["date", "show_seq"]).reset_index(drop=True)
     venues = pd.read_csv(os.path.join(DATA, "venues.csv"))
@@ -183,12 +223,13 @@ def main():
         if vp_skipped:
             print("venue photos left out because the show now has a poster page or hosted image:", vp_skipped)
     vp_hosted = [v for v in VP.values() if v[0]]
+    CR = build_crew(shows, sidx, image_size)
     van_cfg = json.load(open(os.path.join(DATA, "build", "config", "van-view.json"), encoding="utf-8"))
     van_cfg.pop("_note", None)
     van_cfg["wall_unverified"] = sorted(shows.set_index("show_id").loc[i, "date"] for i in wos_unverified)
     van_cfg["hornsby_absences"] = sorted(pd.read_csv(os.path.join(DATA, "build", "config", "keyboardist-hornsby-absences.csv")).date)
     data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, P=labels, S=S, E=eras, Y=by_year,
-                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, IMG=IMG, PS=ps_names, PL=PL, HO=HO, VP=VP, VAN=van_cfg)
+                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, IMG=IMG, PS=ps_names, PL=PL, HO=HO, VP=VP, VAN=van_cfg, CR=CR)
 
     # numbers for the text
     conf = shows.geocode_confidence.value_counts()

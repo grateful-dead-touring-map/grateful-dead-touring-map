@@ -70,6 +70,21 @@
 .van button.go,.van .vbtn{font:inherit;font-size:15px;font-weight:700;padding:9px 18px;border:2px solid #fff;background:var(--gold);color:#111;cursor:pointer;border-radius:0}
 .van button.go:hover,.van .vbtn:hover{background:#fff}
 .van .skip{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
+.van .office{font:inherit;font-size:14px;font-weight:700;padding:8px 14px;border:2px solid #fff;background:rgba(15,20,22,.72);color:#fff;cursor:pointer;border-radius:0;min-height:44px}
+.van .office:hover{background:#fff;color:#111}
+.van-officebar{border-top:1px solid #3a464a;background:#14191b;padding:8px 14px 0}
+.van-thumb{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;font-size:14px;font-weight:700;color:#e8ecec;background:none;border:0;padding:0;cursor:pointer;min-height:44px}
+.van-thumb img{flex:0 0 auto;width:96px;height:auto;border:2px solid #cfd7d9;display:block}
+.van-thumb span{text-decoration:underline}
+.van-thumb:hover span{color:#f2b705}
+.van-dialog{padding:0;border:3px solid #000;background:#fffaf0;color:#111;width:min(680px,94vw);max-height:88vh;overflow:auto;box-shadow:8px 8px 0 rgba(0,0,0,.55)}
+.van-dialog::backdrop{background:rgba(0,0,0,.6)}
+.van-dialog .vd-head{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:#d10f2f;color:#fff;padding:10px 14px;z-index:1}
+.van-dialog h2{margin:0;font-size:20px;line-height:1.2;color:#fff}
+.van-dialog .vd-x{font:inherit;font-weight:700;font-size:14px;padding:8px 14px;min-height:44px;border:2px solid #000;background:#fff;color:#000;cursor:pointer;border-radius:0}
+.van-dialog .vd-body{padding:12px 14px 14px}
+.van-dialog .vd-body>p{margin:0 0 10px;max-width:none}
+.van-dialog .vd-cred{font-size:12px;color:#43321f}
 .van-dash{background:linear-gradient(#2a3236,#1e2527);border-top:6px solid #0e1213;padding:12px 14px 12px;display:grid;gap:10px}
 .van-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
 .van-ctl{display:flex;gap:6px;align-items:center}

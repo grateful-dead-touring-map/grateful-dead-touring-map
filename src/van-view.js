@@ -241,7 +241,7 @@
         '<div class="trainwin" id="vTrain" hidden></div>' +
         '<div class="van-pop" id="vPop" hidden><div class="card"><b id="vPopK"></b><p id="vPopT"></p></div></div>' +
         '<div class="van-open" id="vOpen"><img src="assets/van/opening-scene-welcome-a.svg" alt="" width="992" height="550" decoding="async">' +
-          '<div class="ob"><h3>Get on the bus</h3><div class="bt"><button type="button" class="go" id="vBegin">Begin</button><button type="button" class="skip" id="vSkip">Skip the opening</button></div></div></div>' +
+          '<div class="ob"><h3>Get on the bus</h3><div class="bt"><button type="button" class="go" id="vBegin">Begin</button><button type="button" class="skip" id="vSkip">Skip the opening</button><button type="button" class="office" id="vOffice">Meet the ticket office</button></div></div></div>' +
       '</div>' +
       '<div class="van-dash">' +
         '<div class="van-row">' +
@@ -262,15 +262,18 @@
         '<input type="range" class="van-scrub" id="vScrub" min="0" max="1" step="0.01" value="0" aria-label="Position in the tour">' +
         '<div class="van-foot"><button type="button" class="vbtn" id="vHorn" aria-pressed="false">Hornsby shows only: <span id="vHornS">Off</span></button><span id="vTotalTxt"></span><span>Miles are estimates. The band flew most legs; the van keeps the log.</span></div>' +
       '</div>' +
+      '<div class="van-officebar"><button type="button" class="van-thumb" id="vOfficeThumb"><img src="assets/van/opening-scene-welcome-a.svg" alt="" width="96" height="53" loading="lazy" decoding="async"><span>The ticket office: meet the people who answered the mail</span></button></div>' +
       '<details class="van-log" id="vLog"><summary>Journey log: every stop as plain text</summary><ol id="vLogList"></ol></details>' +
       (GUIDE ? '<p class="van-credit">Guide: ' + esc(GUIDE.credit) + ' Source: <a href="' + GUIDE.href + '">' + esc(GUIDE.hrefLabel) + '</a>.</p>' : '');
-    ["vShield", "vScene", "vLayerA", "vLayerB", "vFrameBox", "vSign", "vGuide", "vSay", "vPost", "vTrain", "vPop", "vPopK", "vPopT", "vOpen", "vBegin", "vSkip", "vPlay", "vPrev", "vNext", "vNeedle", "vTrip", "vTotal", "vTripL", "vTicket", "vTkMain", "vOpenCard", "vLanes", "vScrub", "vHorn", "vHornS", "vTotalTxt", "vLog", "vLogList"].forEach(function (id) { els[id] = $(id); });
+    ["vShield", "vScene", "vLayerA", "vLayerB", "vFrameBox", "vSign", "vGuide", "vSay", "vPost", "vTrain", "vPop", "vPopK", "vPopT", "vOpen", "vBegin", "vSkip", "vPlay", "vPrev", "vNext", "vNeedle", "vTrip", "vTotal", "vTripL", "vTicket", "vTkMain", "vOpenCard", "vLanes", "vScrub", "vHorn", "vHornS", "vTotalTxt", "vLog", "vLogList", "vOffice", "vOfficeThumb"].forEach(function (id) { els[id] = $(id); });
     els.vFrameBox.innerHTML = frameSvg().replace('class="van-frame"', 'class="van-frame fr-d"') + frameSvgPhone();
     els.vPlay.addEventListener("click", function () { playing ? pause() : play(); });
     els.vPrev.addEventListener("click", function () { pause(); step(-1); });
     els.vNext.addEventListener("click", function () { pause(); step(1); });
     els.vBegin.addEventListener("click", function () { if (isRed()) { seek(R.pace.open); } else play(); });
     els.vSkip.addEventListener("click", function () { seek(R.pace.open); });
+    els.vOffice.addEventListener("click", function () { openOffice(els.vOffice); });
+    els.vOfficeThumb.addEventListener("click", function () { openOffice(els.vOfficeThumb); });
     els.vSign.addEventListener("click", function () { var i = +els.vSign.getAttribute("data-i"); if (i >= 0) { pause(); openCard(i, { trigger: els.vSign }); } });
     els.vOpenCard.addEventListener("click", function () { var i = +els.vOpenCard.getAttribute("data-i"); if (i >= 0) { pause(); openCard(i, { trigger: els.vOpenCard }); } });
     els.vScrub.addEventListener("input", function () { pause(); seek(+els.vScrub.value); });
@@ -280,6 +283,29 @@
   }
   function firstArrive() { return tl.arrive[tl.list[0]] || 0; }
 
+  // ---------- ticket office popup (opened from the opening scene and the journey-log bar; playback keeps running)
+  var officeDlg = null, officeTrigger = null;
+  function buildOffice() {
+    if (officeDlg) return officeDlg;
+    var d = document.createElement("dialog");
+    d.className = "van-dialog";
+    d.setAttribute("aria-labelledby", "vOfficeTitle");
+    d.innerHTML = '<div class="vd-head"><h2 id="vOfficeTitle">Meet the ticket office</h2><button type="button" class="vd-x" id="vOfficeX">Close</button></div>' +
+      '<div class="vd-body"><p>Grateful Dead Ticket Sales was the band&rsquo;s mail-order ticket office from 1983. Three of the people who worked there:</p>' +
+      (D.CR.TO || []).map(function (c) { return crewCard(c); }).join("") +
+      '<p class="vd-cred">The scene and the welcome envelope are original illustrations in the style of the decorated envelopes fans mailed in. They copy no real envelope or archive item. The 5-5-65 postmark is an easter egg, not a historical claim. Calico is drawn as a caricature; the people marked &ldquo;name pending&rdquo; are not yet confirmed.</p></div>';
+    document.body.appendChild(d);
+    d.querySelector("#vOfficeX").addEventListener("click", function () { d.close(); });
+    d.addEventListener("click", function (ev) { if (ev.target === d) d.close(); });
+    d.addEventListener("close", function () { var tr = officeTrigger; officeTrigger = null; if (tr && document.body.contains(tr) && tr.focus) tr.focus({ preventScroll: true }); });
+    officeDlg = d;
+    return d;
+  }
+  function openOffice(trigger) {
+    var d = buildOffice();
+    officeTrigger = trigger || null;
+    if (!d.open) d.showModal();
+  }
   // ---------- lanes
   function fillLanes() {
     var total = tl.total, rows = {}, html = "";

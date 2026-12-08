@@ -139,6 +139,19 @@ p{max-width:760px}
 .note p:last-child{margin-bottom:0}
 .note .src{font-size:12px;color:var(--g5)}
 .note .q{font-style:italic}
+.crew{display:flex;gap:12px;align-items:flex-start;margin:6px 0 12px;padding:8px;border:2px solid #000;background:var(--card,#fff)}
+.crew .cimg{flex:0 0 108px;width:108px}
+.crew .cimg img{display:block;width:100%;height:auto;border:1px solid #000}
+.crew .cbody{min-width:0;flex:1}
+.crew h4{margin:0;font-size:17px;line-height:1.25}
+.crew .crole{font-size:13px;color:var(--g5);margin:2px 0 6px}
+.crew p{margin:0 0 6px;max-width:none;font-size:15px}
+.crew p:last-child{margin-bottom:0}
+.crew .csrc,.crew .ccred{font-size:12px;color:var(--g5)}
+.crew-pend{display:inline-block;margin-left:8px;padding:1px 6px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;vertical-align:middle;background:#fff1b8;border:1px solid #6b5200;color:#4a3900}
+.crew-sm .cimg{flex-basis:72px;width:72px}
+.crew-sm h4{font-size:15px}
+@media (max-width:480px){.crew .cimg{flex-basis:84px;width:84px}.crew-sm .cimg{flex-basis:64px;width:64px}}
 .lg-sizes{display:flex;align-items:flex-end;gap:14px;font-size:12px;color:var(--g5)}
 .lg-sizes div{text-align:center}
 .lg-sizes i{display:block;margin:0 auto 2px;border:1px solid #000;border-radius:50%;background:#fff}
@@ -1435,6 +1448,16 @@ const D = __DATA__;
   function confText(c){ return c === "low" ? "Reported (one secondary source)" : c.charAt(0).toUpperCase() + c.slice(1) + " confidence"; }
   function notesFor(i, all){ return S[i][4] && !all ? [] : (NT[i] || []); }   // the private show already has its own paragraph in the venue popup
   function noteTag(i){ return notesFor(i).length ? '<span class="note-tag">Note</span>' : ""; }
+  var CR = D.CR || {P: {}, N: {}, TO: []};
+  var CREW_CONF = {high: "High confidence", medium: "Medium confidence", low: "Low confidence"};
+  function crewTag(i){ return CR.N[i] ? '<span class="note-tag">Crew</span>' : ""; }
+  function crewCard(c, sm){
+    var p = CR.P[c[0]];
+    return '<div class="crew' + (sm ? " crew-sm" : "") + '"><div class="cimg"><img src="' + esc(p[3]) + '" alt="' + esc(p[6]) + '" width="' + p[4] + '" height="' + p[5] + '" loading="lazy" decoding="async"></div><div class="cbody"><h4>' + esc(p[0]) +
+      (p[1] ? "" : '<span class="crew-pend">Name pending</span>') + '</h4><div class="crole">' + esc(p[2]) + "</div><p>" + esc(c[1]) + '</p><p class="csrc">Source: ' +
+      c[2].map(function(s){ return '<a href="' + esc(s[1]) + '" target="_blank" rel="noopener">' + esc(s[0]) + "</a>"; }).join("; ") + ". " + CREW_CONF[c[3]] + '.</p><p class="ccred">' + esc(p[7]) + "." + (p[1] ? "" : " The name is not yet confirmed.") + "</p></div></div>";
+  }
+  function crewHtml(i, sm){ return (CR.N[i] || []).map(function(c){ return crewCard(c, sm); }).join(""); }
   function noteHtml(i, all){
     return notesFor(i, all).map(function(n){
       return '<div class="note"><p>' + esc(n[0]) + '</p>' + (n[4] ? '<p class="q">&ldquo;' + esc(n[4]) + '&rdquo;</p>' : "") +
@@ -1543,10 +1566,11 @@ const D = __DATA__;
     if (np) h += '<div class="small wos-note"><strong>Wall of Sound prototype.</strong> A rudimentary form of the system was first used at this show (per Wikipedia). It is not counted in the era band.</div>';
     h += '<div class="small muted" style="margin-top:6px"><strong>' + esc(P[v[7]]) + '.</strong> ' + v[6].charAt(0).toUpperCase() + v[6].slice(1) + ' confidence.' + sourceNote(v[8]) + (o.shared ? ' Dot offset from the point it shares with other venues.' : '') + '</div>';
     var hasNotes = o.list.some(function(i){ return notesFor(i).length; });
-    h += '<div class="small" style="margin-top:8px"><b>Dates</b> &ndash; open one for its setlist and a recording link, or choose View show details for the full card' + (hasNotes ? '; dates marked <span class="note-tag" style="margin-left:0">Note</span> also carry a short sourced note' : "") + '</div><div class="pop-shows" role="group" aria-label="Show dates; open a date for its setlist and recording, or choose View show details">';
+    var hasCrew = o.list.some(function(i){ return CR.N[i]; });
+    h += '<div class="small" style="margin-top:8px"><b>Dates</b> &ndash; open one for its setlist and a recording link, or choose View show details for the full card' + (hasNotes ? '; dates marked <span class="note-tag" style="margin-left:0">Note</span> also carry a short sourced note' : "") + (hasCrew ? '; dates marked <span class="note-tag" style="margin-left:0">Crew</span> show a crew member' : "") + '</div><div class="pop-shows" role="group" aria-label="Show dates; open a date for its setlist and recording, or choose View show details">';
     o.list.forEach(function(i){
       var s = S[i];
-      h += '<div class="pop-show"><details data-i="' + i + '"><summary><span class="d">' + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + '</span><span class="tags">' + availText(s[9]) + '</span>' + wosTag(s[9]) + noteTag(i) + vpTag(i) + '</summary>' + noteHtml(i) + vpPopHtml(i) + '<div class="sl"></div></details>' + cardLink(i, "View show details", "pop-view") + '</div>';
+      h += '<div class="pop-show"><details data-i="' + i + '"><summary><span class="d">' + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + '</span><span class="tags">' + availText(s[9]) + '</span>' + wosTag(s[9]) + noteTag(i) + crewTag(i) + vpTag(i) + '</summary>' + noteHtml(i) + crewHtml(i, true) + vpPopHtml(i) + '<div class="sl"></div></details>' + cardLink(i, "View show details", "pop-view") + '</div>';
     });
     h += "</div>";
     return h + '</div>';
@@ -1833,6 +1857,8 @@ const D = __DATA__;
     if (S[i][4]) h += '<div class="sc-sec"><h3>Private show</h3><p>Kept as a private show timed around a local LSD conference, at a private residence in Marin County. Date, existence and county rest on secondary sources; the lineup is low confidence. Its coordinates are the Marin County center.</p></div>';
     var nh = noteHtml(i, true);
     if (nh) h += '<div class="sc-sec"><h3>Notes</h3>' + nh + "</div>";
+    var ch = crewHtml(i);
+    if (ch) h += '<div class="sc-sec"><h3>Crew</h3>' + ch + "</div>";
     h += '<div class="sc-sec sc-setlist"><h3>Setlist and recording</h3><div id="scSl"></div></div>';
     scBody.innerHTML = h;
     fillCard(i);
