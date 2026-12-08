@@ -475,7 +475,7 @@ html{scroll-padding-top:52px}
 .controls{gap:10px 14px;padding:12px 14px;align-items:end}
 .controls .songnote{margin:0;font-size:12px}
 @media (min-width:1000px){
-  .stage{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"ctl ctl" "song song" "map leg" "stat stat"}
+  .stage{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"ctl ctl" "song song" "vtog vtog" "van van" "map leg" "stat stat"}
   .controls{grid-area:ctl;flex-wrap:wrap;align-items:end}
   .controls label,.controls .field{flex:0 1 auto}
   .controls input[type=search],.controls .combo{width:190px}
@@ -483,6 +483,8 @@ html{scroll-padding-top:52px}
   .controls .chk{font-size:13px;line-height:1.25;white-space:nowrap}
   .controls .songnote{display:none}
   .songbar{grid-area:song}
+  .van-bar{grid-area:vtog}
+  .van{grid-area:van}
   #map{grid-area:map}
   .statline{grid-area:stat}
   .legend{grid-area:leg;flex-direction:column;flex-wrap:nowrap;gap:18px;max-height:var(--mh);overflow-y:auto;border-bottom:1px solid #000;border-left:0;border-top:0;margin-top:0}
@@ -766,6 +768,7 @@ footer a{color:#fff}
   #top .lede{grid-row:3}
   #top .byline{grid-column:2;grid-row:3}
 }
+/*__VAN_CSS__*/
 </style>
 </head>
 <body>
@@ -849,6 +852,9 @@ footer a{color:#fff}
         <div class="lg-sizes" id="lgSizes" aria-hidden="true"></div>
       </div>
     </div>
+    <div class="van-bar" id="vanBar"><button type="button" id="vanToggle" class="van-toggle" aria-pressed="true" aria-controls="van">Van view: <span class="van-toggle-state">On</span></button><span class="van-bar-note">Ride the tour from the windshield of a 1965 van. The map below is unchanged either way.</span></div>
+    <div class="van" id="van" role="region" aria-label="Van view: the tour as seen from a van windshield" hidden></div>
+    <div class="van-status sr-only" id="vanStatus" role="status" aria-live="polite"></div>
     <div id="map" role="region" aria-label="Interactive map of Grateful Dead shows"></div>
     <div class="statline" id="stats" aria-live="polite"></div>
     </div>
@@ -1149,6 +1155,7 @@ footer a{color:#fff}
 <script src="assets/vendor/leaflet/leaflet.js"></script>
 <script>
 const D = __DATA__;
+/*__VAN_ENGINE__*/
 (function(){
   "use strict";
   var $ = function(id){return document.getElementById(id)};
@@ -1197,6 +1204,7 @@ const D = __DATA__;
   var routeLayer = L.layerGroup().addTo(map);
   lmLayer = L.layerGroup().addTo(map);
 
+  var vanAfterDraw = null;
   var songId = null, songName = "";
   var dayCount = {}; S.forEach(function(s){ dayCount[s[0]] = (dayCount[s[0]] || 0) + 1; });
   var sidOf = function(s){ return s[0] + "_" + s[8]; };
@@ -1496,6 +1504,7 @@ const D = __DATA__;
       o.m = m;
     });
     drawLandmarks();
+    if (vanAfterDraw) vanAfterDraw();
   }
 
   function reposition(){
@@ -1930,6 +1939,7 @@ const D = __DATA__;
   fromHash();
   var hel = openFolds(location.hash.slice(1));
   if (hel) hel.scrollIntoView();
+/*__VAN_VIEW__*/
   window.__gdmap = {map: map, render: render, layer: layer, routeLayer: routeLayer, venues: function(){ return venues; }, selection: function(){ return sel; }};
 })();
 </script>

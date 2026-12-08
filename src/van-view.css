@@ -1,0 +1,145 @@
+/* Van view: header band above the map. Everything here is scoped to .van or .van-* */
+.van-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border:1px solid #000;border-bottom:0;padding:8px 14px;background:var(--g1)}
+.van-bar-note{font-size:13px;color:var(--g5)}
+.van-toggle{font:inherit;font-size:14px;font-weight:700;padding:8px 16px;min-height:44px;border:2px solid #000;background:#fff;color:#000;cursor:pointer;border-radius:0;display:inline-flex;gap:6px;align-items:center}
+.van-toggle[aria-pressed="true"]{background:#000;color:#fff}
+.van-toggle:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.van-toggle:focus-visible,.van button:focus-visible,.van input:focus-visible,.van summary:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.van{border:1px solid #000;border-bottom:0;background:#14191b;color:#f4f1e8;--vb:#3a7f86;--vc:#efe6cf;--gold:#f2b705}
+.van[hidden]{display:none}
+.van-notlive{display:none}
+.van-shield{position:relative;height:clamp(190px,24vw,290px);overflow:hidden;background:#222;isolation:isolate}
+.van-scene{position:absolute;inset:0}
+.van-scene>svg,.van-layer>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.van-layer{position:absolute;inset:0;transition:opacity .45s ease;opacity:1}
+.van-layer.out{opacity:0}
+.van-frame.fr-p{display:none}
+.van-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.van-sign{position:absolute;z-index:6;top:10px;right:44px;max-width:min(46%,330px);background:#0f5a3c;color:#fff;border:3px solid #fff;outline:2px solid #0f5a3c;padding:4px 10px 5px;font:inherit;font-size:13px;line-height:1.25;text-align:left;cursor:pointer;border-radius:4px;box-shadow:0 2px 0 rgba(0,0,0,.4)}
+.van-sign:hover{background:#13784f}
+.van-sign .sg-k{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.9}
+.van-sign .sg-v{display:block;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.van-sign.station{background:#3a2d1e;border-color:#efe6cf;outline-color:#3a2d1e}
+.van-sign.postmark{background:#f4ecd8;color:#5a1b16;border:2px dashed #7d2a22;outline:0;border-radius:50%/60%;padding:6px 16px;text-align:center}
+.van-sign[hidden]{display:none}
+.van-guide{position:absolute;z-index:6;left:46px;bottom:8px;display:flex;align-items:center;gap:10px;max-width:min(60%,430px)}
+.van-guide .glow{flex:0 0 46px;width:46px;height:46px;border-radius:50%;border:2px dashed rgba(242,183,5,.55);display:grid;place-items:center;color:var(--gold);font-size:11px;opacity:0}
+.van-guide.lit .glow{opacity:1}
+.van-guide.lit .glow{border:3px solid var(--gold);box-shadow:0 0 0 4px rgba(242,183,5,.35),0 0 18px 6px rgba(242,183,5,.55);background:rgba(242,183,5,.12)}
+.van-guide .say{background:rgba(20,25,27,.88);color:#fff;border:1px solid var(--gold);padding:5px 10px;font-size:13px;line-height:1.3;border-radius:3px;opacity:0;transition:opacity .2s}
+.van-guide.lit .say{opacity:1}
+.van-guide img{width:46px;height:46px;object-fit:contain}
+.van-pop{position:absolute;z-index:8;inset:0;display:grid;place-items:center;background:rgba(10,13,14,.72);padding:16px;text-align:center}
+.van-pop[hidden]{display:none}
+.van-pop .card{max-width:620px;background:#f4ecd8;color:#241a10;border:3px solid #241a10;padding:16px 22px;box-shadow:6px 6px 0 rgba(0,0,0,.5)}
+.van-pop .card b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7d2a22;margin-bottom:4px}
+.van-pop .card p{margin:0;font-size:clamp(15px,2vw,19px);line-height:1.4}
+.van-post{position:absolute;z-index:5;inset:0;display:grid;place-items:center;background:#2a2a2a;padding:10px}
+.van-post[hidden]{display:none}
+.pc{display:grid;grid-template-columns:1.1fr 1fr;width:min(100%,560px);height:100%;max-height:270px;background:#f6efdc;border:2px solid #e2d7b6;box-shadow:0 8px 24px rgba(0,0,0,.5);transform-origin:center;color:#2c2118}
+.pc.flip{animation:pcflip .45s ease}
+@keyframes pcflip{from{transform:rotateY(90deg)}to{transform:rotateY(0)}}
+.pc-art{border-right:2px dashed #cdbf98;position:relative;overflow:hidden}
+.pc-art svg{position:absolute;inset:0;width:100%;height:100%}
+.pc-back{position:relative;padding:12px 16px;display:flex;flex-direction:column;gap:6px;justify-content:flex-start;min-width:0}
+.pc-cap{margin-top:18px!important;padding-right:6px}
+.pc-cap{margin:0;font-family:"Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE",cursive;font-size:clamp(14px,1.6vw,18px);line-height:1.35;color:#1d3a6b}
+.pc-lines{border-top:1px solid #b9ab86;margin-top:auto;margin-right:100px}
+.pc-lines i{display:block;border-bottom:1px solid #b9ab86;height:20px}
+.pc-stamp{position:absolute;top:10px;right:10px;width:54px;height:66px}
+.pc-mark{position:absolute;bottom:12px;right:16px;width:84px;height:84px;border:2px solid #7d2a22;border-radius:50%;color:#7d2a22;display:grid;place-items:center;text-align:center;font-size:11px;font-weight:700;line-height:1.2;transform:rotate(-12deg);opacity:.85;background:rgba(255,255,255,.2)}
+.pc-where{padding-right:70px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#6a5c3d}
+.garage{position:absolute;left:14px;bottom:12px;width:min(22%,230px);background:#d9d2bd;border:2px solid #241a10;padding:4px 6px 6px;z-index:2;color:#241a10;font-size:11px;line-height:1.25}
+.garage svg{width:100%;height:auto;display:block}
+.trainwin{position:absolute;inset:0;z-index:5}
+.trainwin svg{position:absolute;inset:0;width:100%;height:100%}
+.tw-land{animation:twslide 16s linear infinite}
+@keyframes twslide{from{transform:translateX(0)}to{transform:translateX(-300px)}}
+.van-open{position:absolute;z-index:9;inset:0;background:linear-gradient(90deg,#e7c9bd,#efe6cf 18%,#efe6cf 82%,#cfe0dc);display:grid;place-items:center;transition:opacity .4s}
+.van-open[hidden]{display:none}
+.van-open img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 40%}
+.van-open .ob{position:absolute;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(0deg,rgba(15,20,22,.88),rgba(15,20,22,.0));flex-wrap:wrap}
+.van-open h3{margin:0;font-size:clamp(18px,3vw,26px);color:#fff;text-shadow:0 1px 3px #000}
+.van-open .bt{display:flex;gap:10px;align-items:center}
+.van button.go,.van .vbtn{font:inherit;font-size:15px;font-weight:700;padding:9px 18px;border:2px solid #fff;background:var(--gold);color:#111;cursor:pointer;border-radius:0}
+.van button.go:hover,.van .vbtn:hover{background:#fff}
+.van .skip{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
+.van-dash{background:linear-gradient(#2a3236,#1e2527);border-top:6px solid #0e1213;padding:12px 14px 12px;display:grid;gap:10px}
+.van-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.van-ctl{display:flex;gap:6px;align-items:center}
+.van .vbtn{padding:7px 14px;background:#f4f1e8;font-size:14px;min-width:44px;min-height:44px}
+.van .vbtn[aria-pressed="true"]{background:var(--gold)}
+.van .vbtn:disabled{opacity:.45;cursor:not-allowed}
+.van-x1{font-size:13px;font-weight:700;border:1px solid #6d7a7e;padding:3px 8px;color:#cfd7d9}
+.van-odos{display:flex;gap:14px;flex-wrap:wrap;margin-left:auto}
+.odo{display:flex;flex-direction:column;gap:2px;min-width:132px}
+.odo .ol{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#b9c4c7}
+.odo .ov{font:700 22px/1.1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums;background:#050707;color:#f4f1e8;border:2px solid #6d7a7e;padding:4px 10px;letter-spacing:.06em}
+.odo .on{font-size:11px;color:#b9c4c7}
+.gauge{width:58px;height:40px}
+.van-ticket{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#f4ecd8;color:#241a10;border:2px solid #241a10;padding:8px 12px;position:relative}
+.van-ticket:before,.van-ticket:after{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#1e2527;border:2px solid #241a10}
+.van-ticket:before{left:-8px}.van-ticket:after{right:-8px}
+.tk-main{flex:1 1 320px;min-width:0}
+.tk-main b{font-size:16px}
+.tk-sub{font-size:13px;color:#4a3b2a}
+.tk-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.tk-chip{font-size:12px;font-weight:700;padding:1px 8px;border:1px solid #241a10;background:#fff;color:#111}
+.tk-open{font:inherit;font-weight:700;font-size:14px;border:2px solid #241a10;background:#241a10;color:#fff;padding:8px 14px;cursor:pointer;min-height:44px}
+.tk-open:hover{background:#fff;color:#241a10}
+.van-lanes{position:relative;display:grid;gap:3px;padding-left:0}
+.lane{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:stretch}
+.lane-n{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#b9c4c7;padding-top:3px}
+.lane-t{position:relative;background:#0c1012;border:1px solid #3a464a}
+.lane-t button{position:absolute;height:15px;border:0;margin:0;padding:0 4px;color:#111;font:inherit;font-size:11px;font-weight:700;line-height:15px;text-align:left;overflow:hidden;white-space:nowrap;cursor:pointer;text-overflow:clip;border-right:1px solid rgba(0,0,0,.4)}
+.lane-t button:hover{filter:brightness(1.2);outline:1px solid #fff;z-index:2}
+.lane-t button.dark{color:#fff}
+.lane-t i.tick{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+.playhead{position:absolute;top:0;bottom:0;width:2px;background:var(--gold);box-shadow:0 0 0 1px rgba(0,0,0,.6);pointer-events:none;z-index:3;left:86px}
+.van-scrub{width:100%;accent-color:#f2b705;height:20px;margin:0}
+.van-foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:#cfd7d9}
+.van-foot .vbtn{min-height:36px;padding:4px 12px;font-size:13px}
+.van-log{border-top:1px solid #3a464a;background:#14191b;color:#e8ecec;padding:6px 14px 10px}
+.van-log summary{cursor:pointer;font-weight:700;font-size:14px;padding:6px 0}
+.van-log ol{max-height:260px;overflow:auto;margin:6px 0 0;padding-left:24px;font-size:13px;line-height:1.5}
+.van-log li a{color:#f2b705}
+.van-log li .lg-m{color:#aeb9bc}
+.van-bus{filter:drop-shadow(0 1px 1px rgba(0,0,0,.6));transition:opacity .2s}
+.van-bus.dim{opacity:.55}
+.van-bus.dim:after{content:"\1F527";position:absolute;right:-6px;top:-8px;font-size:13px}
+.van-bus svg{width:100%;height:100%;display:block}
+.van-bus.flip svg{transform:scaleX(-1)}
+@media (max-width:760px){
+  .van-frame.fr-d{display:none}
+  .van-frame.fr-p{display:block}
+  .van-shield{height:clamp(170px,50vw,230px)}
+  .van-scene svg{width:200%;left:0;transition:transform .4s}
+  .van-shield.roadside .van-scene svg{transform:translateX(-50%)}
+  .van-sign{top:6px;right:10px;font-size:12px;max-width:62%}
+  .van-guide{left:10px;bottom:6px;max-width:80%}
+  .van-guide .glow{flex-basis:32px;width:32px;height:32px}
+  .van-guide .say{font-size:12px}
+  .van-odos{margin-left:0;width:100%}
+  .odo{flex:1 1 130px}
+  .odo .ov{font-size:18px}
+  .pc{grid-template-columns:1fr;max-height:none}
+  .pc-art{display:none}
+  .garage{display:none}
+  .lane{grid-template-columns:54px 1fr}
+  .lane-n{font-size:10px}
+  .playhead{left:62px}
+  .lane-t button{font-size:0;padding:0}
+  .van-ticket{padding:8px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .van-layer,.van-open,.van-guide .say{transition:none}
+  .pc.flip{animation:none}
+  .tw-land{animation:none}
+}
+.van.reduced .van-layer,.van.reduced .van-open{transition:none}
+.van.reduced .pc.flip,.van.reduced .tw-land{animation:none}
+
+@media (max-width:1100px){
+  .garage{left:50%;transform:translateX(-50%);bottom:4px;width:auto;max-width:92%;padding:2px 10px;background:rgba(217,210,189,.95)}
+  .garage svg{display:none}
+}
