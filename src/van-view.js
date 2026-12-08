@@ -12,7 +12,7 @@
     id: "bear-a", name: "The marching bear",
     credit: "The marching bear (often called the dancing bear), named for Owsley 'Bear' Stanley; art by Bob Thomas, 1973. This drawing is a fresh echo of that icon. The marching bear is a Grateful Dead Productions trademark, not owned by this project.",
     href: "https://www.dead.net/bonus-bear-drops-whats-bears", hrefLabel: "dead.net",
-    alt: "", w: 125, h: 170,
+    alt: "", w: 148, h: 170,
     poses: { right: "assets/van/guide-bear-a.svg" }
   };
   function guidePose(name) { return GUIDE && (GUIDE.poses[name] || GUIDE.poses.right); }
