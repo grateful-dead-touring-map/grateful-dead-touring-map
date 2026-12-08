@@ -137,7 +137,7 @@ def main():
         if not r.kind_label.strip():
             raise SystemExit(f"landmarks.csv {r.landmark_id}: kind_label is empty (the card and popup say what the landmark is for that show)")
         LM.append([r.label, cat_ids.index(r.category), [sidx[r.show_id]] + [sidx[x] for x in also], r.source_url, r.source_url_2, r.confidence, r.kind_label])
-    note_cats = {"private", "festival", "venue_opening_closing", "broadcast", "benefit", "first_last", "recording_release", "lineup", "sound_system"}
+    note_cats = {"anomaly", "private", "festival", "venue_opening_closing", "broadcast", "benefit", "first_last", "recording_release", "lineup", "sound_system"}
     NT = {}
     for r in notes.itertuples():
         if r.show_id not in sidx:
