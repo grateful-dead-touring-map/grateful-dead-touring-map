@@ -183,8 +183,12 @@ def main():
         if vp_skipped:
             print("venue photos left out because the show now has a poster page or hosted image:", vp_skipped)
     vp_hosted = [v for v in VP.values() if v[0]]
+    van_cfg = json.load(open(os.path.join(DATA, "build", "config", "van-view.json"), encoding="utf-8"))
+    van_cfg.pop("_note", None)
+    van_cfg["wall_unverified"] = sorted(shows.set_index("show_id").loc[i, "date"] for i in wos_unverified)
+    van_cfg["hornsby_absences"] = sorted(pd.read_csv(os.path.join(DATA, "build", "config", "keyboardist-hornsby-absences.csv")).date)
     data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, P=labels, S=S, E=eras, Y=by_year,
-                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, IMG=IMG, PS=ps_names, PL=PL, HO=HO, VP=VP)
+                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, IMG=IMG, PS=ps_names, PL=PL, HO=HO, VP=VP, VAN=van_cfg)
 
     # numbers for the text
     conf = shows.geocode_confidence.value_counts()
@@ -251,6 +255,12 @@ def main():
         raise SystemExit("unfilled placeholders: " + ", ".join(s.split("}}")[0] for s in left))
     blob = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     html = html.replace("__DATA__", blob)
+    for tag, name in (("/*__VAN_ENGINE__*/", "van-engine.js"), ("/*__VAN_VIEW__*/", "van-view.js")):
+        js = open(os.path.join(HERE, name), encoding="utf-8").read().replace("</", "<\\/")
+        if tag not in html or "{{" in js:
+            raise SystemExit(f"{name}: placeholder missing in the template, or the file contains a double brace")
+        html = html.replace(tag, js)
+    html = html.replace("/*__VAN_CSS__*/", open(os.path.join(HERE, "van-view.css"), encoding="utf-8").read())
     out = os.path.join(ROOT, "docs", "index.html")
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)
