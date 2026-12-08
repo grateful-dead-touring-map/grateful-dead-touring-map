@@ -189,12 +189,24 @@ def main():
     van_cfg.pop("_note", None)
     van_cfg["wall_unverified"] = sorted(shows.set_index("show_id").loc[i, "date"] for i in wos_unverified)
     van_cfg["hornsby_absences"] = sorted(pd.read_csv(os.path.join(DATA, "build", "config", "keyboardist-hornsby-absences.csv")).date)
+    vp_cfg = pd.read_csv(os.path.join(DATA, "build", "config", "van-plates.csv"), keep_default_na=False, dtype=str)
+    city_of = {r.venue_id: f"{r.city}, {r.state_abbr if isinstance(r.state_abbr, str) and r.state_abbr else r.country_name}" for r in venues.itertuples()}
+    by_venue, by_city = {}, {}
+    for r in vp_cfg.itertuples():
+        if r.kind not in ("venue", "city") or not os.path.exists(os.path.join(ROOT, "docs", r.file)):
+            raise SystemExit(f"van-plates.csv: bad kind or missing file {r.file}")
+        if r.kind == "venue" and r.key not in vidx:
+            raise SystemExit(f"van-plates.csv: unknown venue {r.key}")
+        if r.kind == "city" and r.key not in set(city_of.values()):
+            raise SystemExit(f"van-plates.csv: unknown city {r.key}")
+        (by_venue if r.kind == "venue" else by_city).setdefault(r.key, []).append([r.date_from, r.date_to, r.file])
     plates = {}
-    for vid, img in van_cfg.pop("venue_plates", {}).items():
-        if vid not in vidx or not os.path.exists(os.path.join(ROOT, "docs", img)):
-            raise SystemExit(f"van-view.json venue_plates: unknown venue {vid} or missing file {img}")
-        plates[str(vidx[vid])] = img
+    for vid, vi in vidx.items():
+        rows = by_venue.get(vid) or by_city.get(city_of.get(vid))
+        if rows:
+            plates[str(vi)] = sorted(rows)
     van_cfg["venue_plates"] = plates
+    van_cfg["plate_refs"] = [[r.label, [u.rstrip(".,") for u in re.findall(r"https?://[^\s;]+", r.references)]] for r in vp_cfg.itertuples()]
     vn = pd.read_csv(os.path.join(DATA, "build", "config", "van-stop-notes.csv"), keep_default_na=False)
     if sorted(vn.show_id) != sorted(sidx) or vn.show_id.duplicated().any():
         raise SystemExit("van-stop-notes.csv: needs exactly one row per show in shows-clean.csv")

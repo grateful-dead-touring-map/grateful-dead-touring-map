@@ -1,5 +1,5 @@
 {
- "_note": "Van view config. wall_key: Wall of Sound stops treated as key stops (the 29 verified-confirmed shows from the design, plus Portland 5/19, Atlanta 6/20, Dijon 9/18 and Hartford 7/31). wall_partial (Cow Palace 3/23, Seattle 5/21) and wall_unverified drive the ticket wording. Roanoke 7/27 (setup size not documented) is in the era band but neither key nor partial. Aligned with docs/wall-of-sound-verification.md as of Dec 8, 2026. Hornsby absences are read from keyboardist-hornsby-absences.csv. venue_plates: venue_id to a real-place window plate (painted to the cab-frame.svg windows); every other venue keeps the regional plates.",
+ "_note": "Van view config. wall_key: Wall of Sound stops treated as key stops (the 29 verified-confirmed shows from the design, plus Portland 5/19, Atlanta 6/20, Dijon 9/18 and Hartford 7/31). wall_partial (Cow Palace 3/23, Seattle 5/21) and wall_unverified drive the ticket wording. Roanoke 7/27 (setup size not documented) is in the era band but neither key nor partial. Aligned with docs/wall-of-sound-verification.md as of Dec 8, 2026. Hornsby absences are read from keyboardist-hornsby-absences.csv. Real-place and city window plates are listed in van-plates.csv; every other venue keeps the regional plates.",
  "wall_key": [
   "1974-05-12",
   "1974-05-14",
@@ -56,10 +56,5 @@
    "1970-07-04",
    "Last stop of the train tour."
   ]
- ],
- "venue_plates": {
-  "V0055": "assets/van/venue-winterland.jpg",
-  "V0430": "assets/van/venue-redrocks.jpg",
-  "V0438": "assets/van/venue-msg.jpg"
- }
+ ]
 }

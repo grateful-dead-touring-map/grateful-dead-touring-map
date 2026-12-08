@@ -48,7 +48,8 @@ data/
   poster-links.csv       964 shows with a poster page at its source (show_id, source_name, source_url, thumb_url); links only, no images copied
   substitute-links.csv   42 shows with a ticket, ad or program page at its source that could not be hosted (show_id, item_kind, source_name, source_url); labeled link only
   setlist-summary.json   coverage numbers
-  build/config/van-view.json   Van view config: Wall of Sound key stops and wording classes, Festival Express per-stop lines, venue_plates (real-place window plates)
+  build/config/van-view.json   Van view config: Wall of Sound key stops and wording classes, Festival Express per-stop lines
+  build/config/van-plates.csv  Van view real-place window plates: venue or city, date range, references and what is unverified (decision 59)
   build/config/van-stop-notes.csv   one Van notebook note per show (show_id, note, source, status ok or needs_content; 200 characters or fewer)
   build/                 build_dataset.py, build_setlists.py, fetch_archive_org.py, spot_check_setlists.py,
                          config/*.csv (every rule, incl. song-name-map.csv), decision-log.md, setlist-spot-check.csv,
