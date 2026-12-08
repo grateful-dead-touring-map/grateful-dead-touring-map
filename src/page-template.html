@@ -1432,7 +1432,7 @@ const D = __DATA__;
   function noteHtml(i, all){
     return notesFor(i, all).map(function(n){
       return '<div class="note"><p>' + esc(n[0]) + '</p>' + (n[4] ? '<p class="q">&ldquo;' + esc(n[4]) + '&rdquo;</p>' : "") +
-        '<p class="src">Source: <a href="' + esc(n[2]) + '" target="_blank" rel="noopener">' + esc(n[1]) + '</a> (' + SRC_TYPE[n[3]] + '). ' + confText(n[5]) + '.</p></div>';
+        '<p class="src">Source: <a href="' + esc(n[2]) + '" target="_blank" rel="noopener">' + esc(n[1]) + '</a> (' + SRC_TYPE[n[3]] + '). ' + (n[6] || confText(n[5])) + '.</p></div>';
     }).join("");
   }
   function lmPopup(lm, si){

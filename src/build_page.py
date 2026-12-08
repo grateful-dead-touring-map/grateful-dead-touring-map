@@ -38,6 +38,8 @@ def main():
     rec_types = pd.read_csv(os.path.join(DATA, "recordings.csv")).set_index("date").source_type
     landmarks = pd.read_csv(os.path.join(DATA, "landmarks.csv"), keep_default_na=False)
     notes = pd.read_csv(os.path.join(DATA, "notes.csv"), keep_default_na=False)
+    label_path = os.path.join(DATA, "build", "config", "note-confidence-labels.csv")
+    note_labels = dict(pd.read_csv(label_path, keep_default_na=False).values) if os.path.exists(label_path) else {}
     images = pd.read_csv(os.path.join(DATA, "images.csv"), keep_default_na=False).set_index("show_id")
     if set(images.index) != set(shows.show_id) or not images.image_status.isin(["hosted", "linked", "none"]).all():
         raise SystemExit("images.csv does not match shows-clean.csv (run data/build/build_images.py) or has a bad image_status")
@@ -138,6 +140,8 @@ def main():
             raise SystemExit(f"landmarks.csv {r.landmark_id}: kind_label is empty (the card and popup say what the landmark is for that show)")
         LM.append([r.label, cat_ids.index(r.category), [sidx[r.show_id]] + [sidx[x] for x in also], r.source_url, r.source_url_2, r.confidence, r.kind_label])
     note_cats = {"anomaly", "private", "festival", "venue_opening_closing", "broadcast", "benefit", "first_last", "recording_release", "lineup", "sound_system"}
+    if not set(note_labels) <= set(notes.note_id):
+        raise SystemExit("note-confidence-labels.csv names a note_id that is not in notes.csv")
     NT = {}
     for r in notes.itertuples():
         if r.show_id not in sidx:
@@ -146,7 +150,7 @@ def main():
             raise SystemExit(f"notes.csv {r.note_id}: bad category, confidence or source_url")
         if len(r.note_text) > 200 or len(r.short_quote.split()) > 25:
             raise SystemExit(f"notes.csv {r.note_id}: note_text over 200 characters or short_quote over 25 words")
-        NT.setdefault(str(sidx[r.show_id]), []).append([r.note_text, r.source_title, r.source_url, r.source_type, r.short_quote, r.confidence])
+        NT.setdefault(str(sidx[r.show_id]), []).append([r.note_text, r.source_title, r.source_url, r.source_type, r.short_quote, r.confidence] + ([note_labels[r.note_id]] if r.note_id in note_labels else []))
     ps_names = list(dict.fromkeys(list(plinks.source_name) + list(sublinks.source_name)))
     PL = {}
     for r in sublinks.itertuples():
