@@ -304,6 +304,11 @@ Venue points replace the city-level `lat` and `lon` in `data/shows-clean.csv` (2
     - **Running coverage:** 1,344 of 2,357 shows (57.0%), or 58.8% of the 2,284 shows that can show a window plate: 670 on venue plates and 674 on city plates.
 
 
+65. **Van view: city plates repainted in the venue-plate style (2026-12-08, mock only on branch `cursor/van-view-option-c-6f56`, not released).**
+    - **What changed:** the 16 city plates from batches 4 and 5 (Los Angeles, Sacramento, Chicago, Boston, Seattle, St. Louis, Portland, Hartford, Eugene, Providence, San Diego, Philadelphia, Toronto, Atlanta, Palo Alto, Buffalo) read as photographs next to the venue plates. Each was repainted with ink outlines and watercolor washes, using the earlier image as the composition and a venue plate as the style, so landmarks, era and cars are unchanged. Their size on the page dropped from 1.69 MB to 1.36 MB. The San Francisco, Landover and New York city plates were already painted and are untouched.
+    - **Rule going forward:** every new city plate is painted in this style from the start.
+
+
 ## Open items
 
 - No unresolved incomplete shows remain: 1966-06-12 is resolved (decision 12) and 1969-02-03 was dropped (decision 13).
