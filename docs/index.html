@@ -798,9 +798,6 @@ footer a{color:#fff}
 .vp.tod3{filter:brightness(.78) saturate(.9)}
 .van-cab{position:absolute;left:0;top:calc(var(--p) * -10);width:100%;aspect-ratio:1376/768;z-index:3;pointer-events:none;background:url(assets/van/cab-frame.svg) 0 0/100% 100% no-repeat}
 .van-gauge{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
-.van-guide{position:absolute;z-index:5;left:calc(var(--p) * 735);top:calc(var(--p) * 228);height:calc(var(--p) * 170);pointer-events:none}
-.van-guide .gimg{display:block;height:100%;width:auto;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4));transition:filter .25s}
-.van-guide.lit .gimg{filter:drop-shadow(0 0 6px rgba(242,183,5,.9)) drop-shadow(0 3px 3px rgba(0,0,0,.4))}
 .van-onglass{position:absolute;inset:0;z-index:6;pointer-events:none}
 .van-onglass>*{pointer-events:auto}
 .van-shield.ovl .van-stub,.van-shield.ovl .stub-hint{visibility:hidden}
@@ -828,9 +825,9 @@ footer a{color:#fff}
 .drum i{font-style:normal;font-weight:700;font-family:"DejaVu Sans Mono",ui-monospace,Menlo,Consolas,monospace;font-size:calc(var(--p) * 15);line-height:calc(var(--p) * 20);color:#f4f1e8;text-align:center}
 .drum .dg{width:calc(var(--p) * 12);background:linear-gradient(#222,#000 50%,#222);border-radius:2px}
 .drum .dc{width:calc(var(--p) * 6)}
-.van-guide-say{position:absolute;left:calc(var(--p) * 500);top:calc(var(--p) * 292);max-width:calc(var(--p) * 260);pointer-events:none}
-.van-guide-say .say{display:none;background:rgba(20,25,27,.9);color:#fff;border:1px solid var(--gold);padding:calc(var(--p) * 6) calc(var(--p) * 10);font-size:calc(var(--p) * 13);line-height:1.3;border-radius:3px}
-.van-guide-say .say.on{display:block}
+.van-callout{position:absolute;left:calc(var(--p) * 708);top:calc(var(--p) * 356);max-width:calc(var(--p) * 262);pointer-events:none}
+.van-callout .say{display:none;background:rgba(20,25,27,.9);color:#fff;border:1px solid var(--gold);padding:calc(var(--p) * 6) calc(var(--p) * 10);font-size:calc(var(--p) * 13);line-height:1.3;border-radius:3px}
+.van-callout .say.on{display:block}
 
 .van-credit{margin:0;padding:6px 14px 8px;font-size:12px;line-height:1.4;color:#aeb9bc;border-top:1px solid #3a464a;background:#14191b}
 .van-credit a{color:#f2b705}
@@ -910,12 +907,12 @@ footer a{color:#fff}
 .van-bus.flip svg{transform:scaleX(-1)}
 @media (max-width:760px){
   .van-onglass{position:static;display:flex;flex-wrap:wrap;gap:10px 8px;padding:12px 10px 10px;align-items:flex-start;justify-content:center;background:#2a3236;pointer-events:auto;--p:.66px}
-  .van-stub,.van-odo,.van-guide-say,.stub-hint{position:static}
+  .van-stub,.van-odo,.van-callout,.stub-hint{position:static}
   .van-stub{flex:0 0 auto}
   .van-odo{flex:0 0 auto}
   .stub-hint{flex:1 0 100%;order:5;background:none;padding:0;text-align:center;font-size:12px;color:#cfd7d9}
-  .van-guide-say{flex:1 0 100%;order:6;max-width:none}
-  .van-guide-say .say{font-size:13px;padding:6px 10px}
+  .van-callout{flex:1 0 100%;order:6;max-width:none}
+  .van-callout .say{font-size:13px;padding:6px 10px}
   .pc{grid-template-columns:1fr;max-height:none}
   .pc-art{display:none}
   .garage{display:none}
@@ -926,7 +923,7 @@ footer a{color:#fff}
   .van-ticket{padding:8px 10px}
 }
 @media (prefers-reduced-motion:reduce){
-  .van-layer,.van-open,.van-guide .say{transition:none}
+  .van-layer,.van-open{transition:none}
   .pc.flip{animation:none}
   .tw-land{animation:none}
 }
@@ -1290,7 +1287,7 @@ footer a{color:#fff}
         <summary>Sources, credits and trademark notice</summary>
         <p>&ldquo;Grateful Dead,&rdquo; the wordmark lettering and the Steal Your Face logo are the property of their respective owners and appear here only to identify the subject. If a rights holder objects, they will be removed.</p>
         <p><strong>Data and credits.</strong> Show list: <a href="https://github.com/jefmsmit/gdshowsdb">gdshowsdb</a> (MIT license). Venue locations &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, available under the <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>, with coordinates from <a href="https://www.wikidata.org/">Wikidata</a> (CC0). City points and place names: <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Setlists: gdshowsdb. Recording links and date cross-check: <a href="https://archive.org/details/GratefulDead">Internet Archive</a> metadata (links only; no audio is hosted here). Poster pages: linked, not copied, from the <a href="https://www.deadlists.com/posters/posterwelcome.html">Deadlists poster archive</a>, <a href="https://www.gdao.org/">Grateful Dead Archive Online</a> (UC Santa Cruz), California Revealed on the Internet Archive, Duke University Archives on Flickr, the Library of Congress and, for some shows, dealer, gallery and auction pages (named on each card); each poster belongs to its owner. The 864 hosted images are credited on their cards. 16 have a license or public-domain statement: seven from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> (the 1967-01-29 poster by Harvey W. Cohen, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; five ticket photographs under CC BY-SA or CC BY; a 1987-08-11 concert photo at Red Rocks by mark l. knowles, CC BY-SA 3.0), eight shows from five posters in the <a href="https://www.gdao.org/">Grateful Dead Archive Online</a>, which the UC Santa Cruz Library states it believes are in the public domain, and one clipping from the Oregon State Daily Barometer of 1968-11-19 on the <a href="https://archive.org/">Internet Archive</a>, whose uploader declared it public domain (the paper itself made no such statement). The other 848 are tickets, ads and programs resized from <a href="https://gdsets.com/">GDSets.com</a>, <a href="https://www.deadstubs.com/">DeadStubs</a>, <a href="https://deadiverse.com/">Deadiverse</a>, the Deadlists poster archive and a few other fan sites and blogs (named on each card); none states a license, each belongs to its owner and links to its source. Where an image could not be fetched, the card links to the source page instead (42 cards). Venue photos: 117 photographs of venues, mostly from Wikimedia Commons under their own licenses (public domain, CC0, CC BY and CC BY-SA, each named on the card with the author), resized; the links to venue photos at library and museum sites are not copies. Landmark labels and notes: facts and short paraphrases from the pages linked in each popup (dead.net, JerryBase, the Library of Congress, Wikipedia, news archives, Deadsources), linked and not copied. Map: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2-Clause); basemap &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (tiles from the OpenStreetMap standard tile server, shown in grayscale).</p>
-        <p><strong>Van view guide.</strong> The guide bear is the marching bear icon (often called the dancing bear), named for Owsley &ldquo;Bear&rdquo; Stanley; art by Bob Thomas, 1973, via <a href="https://www.dead.net/bonus-bear-drops-whats-bears">dead.net</a>. The drawing on this page is a fresh echo of that icon, not the original art. The marching bear is a Grateful Dead Productions trademark and is not owned by this project; it appears here only to identify the subject, with credit and a link to the source.</p>
+        <p><strong>Van view art.</strong> The cab, scenery and opening-scene illustrations in the Van view are AI-generated for this project. They are not photographs and do not show real places.</p>
       </details>
       <p class="suggest"><span class="contact" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Suggestions or corrections? Email: gratefuldeadmap at gmail dot com</span></p>
       <p><strong>Author.</strong> Erika Rasmussen, data analyst &middot; <a href="https://www.linkedin.com/in/erikainnovates" target="_blank" rel="noopener">LinkedIn</a></p>
@@ -2465,16 +2462,6 @@ function placeholderPoster(show) {
   var R = VanEngine.build(D), stops = R.stops, CH = R.chapters, byId = {};
   CH.forEach(function (c) { byId[c.id] = c; });
   var STORE = "gd-van-view";
-  // Swappable guide slot: {id, name, credit, href, alt, w, h, poses:{idle,left,right,wave}}; null is the guide-free state.
-  // Only the point-right pose is drawn so far; every other pose falls back to it (left is the same drawing mirrored).
-  var GUIDE = {
-    id: "bear-a", name: "The marching bear",
-    credit: "The marching bear (often called the dancing bear), named for Owsley 'Bear' Stanley; art by Bob Thomas, 1973. This drawing is a fresh echo of that icon. The marching bear is a Grateful Dead Productions trademark, not owned by this project.",
-    href: "https://www.dead.net/bonus-bear-drops-whats-bears", hrefLabel: "dead.net",
-    alt: "", w: 148, h: 170,
-    poses: { right: "assets/van/guide-bear-a.svg" }
-  };
-  function guidePose(name) { return GUIDE && (GUIDE.poses[name] || GUIDE.poses.right); }
   var CH_COL = { pigpen: "#0072B2", tc: "#56B4E9", keith: "#D55E00", brent: "#009E73", vince: "#E69F00", hornsby: "#F0E442", donna: "#CC79A7", mickey: "#9aa3a6", wall: "#5b7cff", e72: "#e5546b", egypt: "#c98a4b" };
   var CH_DARK = { pigpen: 1, wall: 1 };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -2571,7 +2558,6 @@ function placeholderPoster(show) {
           '<div class="van-scene" id="vScene"><div class="van-layer" id="vLayerA"><\/div><div class="van-layer out" id="vLayerB"><\/div><\/div>' +
           '<div class="van-cab" id="vCab" aria-hidden="true"><\/div>' +
           gaugeSvg() +
-          '<div class="van-guide' + (GUIDE ? ' has-bear' : '') + '" id="vGuide">' + (GUIDE ? '<img class="gimg" id="vGimg" src="' + guidePose("right") + '" alt="' + esc(GUIDE.alt) + '" width="' + GUIDE.w + '" height="' + GUIDE.h + '" decoding="async">' : '') + '<\/div>' +
           '<div class="van-post" id="vPost" hidden><\/div>' +
           '<div class="trainwin" id="vTrain" hidden><\/div>' +
           '<div class="van-pop" id="vPop" hidden><div class="card"><b id="vPopK"><\/b><p id="vPopT"><\/p><\/div><\/div>' +
@@ -2587,7 +2573,7 @@ function placeholderPoster(show) {
             '<div class="od-r"><span class="od-l">Show<\/span><b class="od-n" id="vShowN">0 of ' + fmt(stops.length) + '<\/b><\/div>' +
             '<div class="od-bar" aria-hidden="true"><i id="vShowBar"><\/i><\/div>' +
           '<\/div>' +
-          '<div class="van-guide-say"><span class="say" id="vSay" aria-live="off"><\/span><\/div>' +
+          '<div class="van-callout"><span class="say" id="vSay" aria-live="off"><\/span><\/div>' +
         '<\/div>' +
       '<\/div>' +
       '<div class="van-dash">' +
@@ -2605,8 +2591,8 @@ function placeholderPoster(show) {
         '<div class="van-foot"><button type="button" class="vbtn" id="vHorn" aria-pressed="false">Hornsby shows only: <span id="vHornS">Off<\/span><\/button><span id="vTotalTxt"><\/span><span>Miles are estimates. The band flew most legs; the van keeps the log.<\/span><\/div>' +
       '<\/div>' +
       '<details class="van-log" id="vLog"><summary>Journey log: every stop as plain text<\/summary><ol id="vLogList"><\/ol><\/details>' +
-      (GUIDE ? '<p class="van-credit">Guide: ' + esc(GUIDE.credit) + ' Source: <a href="' + GUIDE.href + '">' + esc(GUIDE.hrefLabel) + '<\/a>.<\/p>' : '');
-    ["vShield", "vScene", "vLayerA", "vLayerB", "vSign", "vStubTxt", "vStubHint", "vGuide", "vSay", "vOdo", "vShowN", "vShowBar", "vCab", "vPost", "vTrain", "vPop", "vPopK", "vPopT", "vOpen", "vBegin", "vSkip", "vPlay", "vPrev", "vNext", "vNeedle", "vTotal", "vTicket", "vTkMain", "vOpenCard", "vLanes", "vScrub", "vHorn", "vHornS", "vTotalTxt", "vLog", "vLogList"].forEach(function (id) { els[id] = $(id); });
+      '<p class="van-credit">Van view art: the cab, scenery and opening-scene illustrations are AI-generated for this project. They are not photographs and do not show real places.<\/p>';
+    ["vShield", "vScene", "vLayerA", "vLayerB", "vSign", "vStubTxt", "vStubHint", "vSay", "vOdo", "vShowN", "vShowBar", "vCab", "vPost", "vTrain", "vPop", "vPopK", "vPopT", "vOpen", "vBegin", "vSkip", "vPlay", "vPrev", "vNext", "vNeedle", "vTotal", "vTicket", "vTkMain", "vOpenCard", "vLanes", "vScrub", "vHorn", "vHornS", "vTotalTxt", "vLog", "vLogList"].forEach(function (id) { els[id] = $(id); });
     els.vPlay.addEventListener("click", function () { playing ? pause() : play(); });
     els.vPrev.addEventListener("click", function () { pause(); step(-1); });
     els.vNext.addEventListener("click", function () { pause(); step(1); });
@@ -2863,14 +2849,12 @@ function placeholderPoster(show) {
     if (!els.vTrain.firstChild) els.vTrain.innerHTML = trainSvg(st);
   }
 
-  // ---------- guide
-  function guideFor(st, kind) {
-    var g = els.vGuide, say = els.vSay;
+  // ---------- landmark callout
+  function calloutFor(st, kind) {
+    var say = els.vSay;
     var text = st.landmark ? "Landmark: " + st.landmark : st.noted ? "Noted show: see card." : "";
-    var on = !!text && kind !== "card" && kind !== "open";
-    g.classList.toggle("lit", on); say.classList.toggle("on", on);
+    say.classList.toggle("on", !!text && kind !== "card" && kind !== "open");
     say.textContent = text;
-    g.setAttribute("aria-hidden", text ? "false" : "true");
   }
 
   // ---------- render
@@ -2925,14 +2909,14 @@ function placeholderPoster(show) {
     if (tot !== lastTotTxt) { lastTotTxt = tot; els.vTotal.innerHTML = drumHtml(tot); els.vTotal.setAttribute("aria-label", tot + " estimated miles"); }
     els.vShowN.textContent = fmt(showNo) + " of " + fmt(stops.length);
     els.vShowBar.style.width = (showNo / stops.length * 100).toFixed(2) + "%";
-    // ticket, sign, guide, map: only when the shown stop or kind changes (or throttled)
+    // ticket, sign, callout, map: only when the shown stop or kind changes (or throttled)
     if (force || shown !== lastShown.stop || kind !== lastShown.kind) {
       if (force || now - lastDomT > 70 || kind === "key" || kind === "postcard" || kind === "train" || kind === "card" || kind === "gap" || kind === "open" || !playing) {
         lastDomT = now;
         var ti = e.k === "drive" ? shown : shown;
         setTicket(showOpen ? -1 : (shown >= 0 ? shown : (e.k === "card" ? e.i : -1)));
         setSign(shown >= 0 ? prevOf(shown) : -1, st);
-        if (st) guideFor(st, kind); else guideFor({ landmark: "", noted: false }, kind);
+        if (st) calloutFor(st, kind); else calloutFor({ landmark: "", noted: false }, kind);
         statusStop(shown);
         lastShown.stop = shown; lastShown.kind = kind;
         updateMap(sh, st);

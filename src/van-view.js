@@ -6,16 +6,6 @@
   var R = VanEngine.build(D), stops = R.stops, CH = R.chapters, byId = {};
   CH.forEach(function (c) { byId[c.id] = c; });
   var STORE = "gd-van-view";
-  // Swappable guide slot: {id, name, credit, href, alt, w, h, poses:{idle,left,right,wave}}; null is the guide-free state.
-  // Only the point-right pose is drawn so far; every other pose falls back to it (left is the same drawing mirrored).
-  var GUIDE = {
-    id: "bear-a", name: "The marching bear",
-    credit: "The marching bear (often called the dancing bear), named for Owsley 'Bear' Stanley; art by Bob Thomas, 1973. This drawing is a fresh echo of that icon. The marching bear is a Grateful Dead Productions trademark, not owned by this project.",
-    href: "https://www.dead.net/bonus-bear-drops-whats-bears", hrefLabel: "dead.net",
-    alt: "", w: 148, h: 170,
-    poses: { right: "assets/van/guide-bear-a.svg" }
-  };
-  function guidePose(name) { return GUIDE && (GUIDE.poses[name] || GUIDE.poses.right); }
   var CH_COL = { pigpen: "#0072B2", tc: "#56B4E9", keith: "#D55E00", brent: "#009E73", vince: "#E69F00", hornsby: "#F0E442", donna: "#CC79A7", mickey: "#9aa3a6", wall: "#5b7cff", e72: "#e5546b", egypt: "#c98a4b" };
   var CH_DARK = { pigpen: 1, wall: 1 };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -112,7 +102,6 @@
           '<div class="van-scene" id="vScene"><div class="van-layer" id="vLayerA"></div><div class="van-layer out" id="vLayerB"></div></div>' +
           '<div class="van-cab" id="vCab" aria-hidden="true"></div>' +
           gaugeSvg() +
-          '<div class="van-guide' + (GUIDE ? ' has-bear' : '') + '" id="vGuide">' + (GUIDE ? '<img class="gimg" id="vGimg" src="' + guidePose("right") + '" alt="' + esc(GUIDE.alt) + '" width="' + GUIDE.w + '" height="' + GUIDE.h + '" decoding="async">' : '') + '</div>' +
           '<div class="van-post" id="vPost" hidden></div>' +
           '<div class="trainwin" id="vTrain" hidden></div>' +
           '<div class="van-pop" id="vPop" hidden><div class="card"><b id="vPopK"></b><p id="vPopT"></p></div></div>' +
@@ -128,7 +117,7 @@
             '<div class="od-r"><span class="od-l">Show</span><b class="od-n" id="vShowN">0 of ' + fmt(stops.length) + '</b></div>' +
             '<div class="od-bar" aria-hidden="true"><i id="vShowBar"></i></div>' +
           '</div>' +
-          '<div class="van-guide-say"><span class="say" id="vSay" aria-live="off"></span></div>' +
+          '<div class="van-callout"><span class="say" id="vSay" aria-live="off"></span></div>' +
         '</div>' +
       '</div>' +
       '<div class="van-dash">' +
@@ -146,8 +135,8 @@
         '<div class="van-foot"><button type="button" class="vbtn" id="vHorn" aria-pressed="false">Hornsby shows only: <span id="vHornS">Off</span></button><span id="vTotalTxt"></span><span>Miles are estimates. The band flew most legs; the van keeps the log.</span></div>' +
       '</div>' +
       '<details class="van-log" id="vLog"><summary>Journey log: every stop as plain text</summary><ol id="vLogList"></ol></details>' +
-      (GUIDE ? '<p class="van-credit">Guide: ' + esc(GUIDE.credit) + ' Source: <a href="' + GUIDE.href + '">' + esc(GUIDE.hrefLabel) + '</a>.</p>' : '');
-    ["vShield", "vScene", "vLayerA", "vLayerB", "vSign", "vStubTxt", "vStubHint", "vGuide", "vSay", "vOdo", "vShowN", "vShowBar", "vCab", "vPost", "vTrain", "vPop", "vPopK", "vPopT", "vOpen", "vBegin", "vSkip", "vPlay", "vPrev", "vNext", "vNeedle", "vTotal", "vTicket", "vTkMain", "vOpenCard", "vLanes", "vScrub", "vHorn", "vHornS", "vTotalTxt", "vLog", "vLogList"].forEach(function (id) { els[id] = $(id); });
+      '<p class="van-credit">Van view art: the cab, scenery and opening-scene illustrations are AI-generated for this project. They are not photographs and do not show real places.</p>';
+    ["vShield", "vScene", "vLayerA", "vLayerB", "vSign", "vStubTxt", "vStubHint", "vSay", "vOdo", "vShowN", "vShowBar", "vCab", "vPost", "vTrain", "vPop", "vPopK", "vPopT", "vOpen", "vBegin", "vSkip", "vPlay", "vPrev", "vNext", "vNeedle", "vTotal", "vTicket", "vTkMain", "vOpenCard", "vLanes", "vScrub", "vHorn", "vHornS", "vTotalTxt", "vLog", "vLogList"].forEach(function (id) { els[id] = $(id); });
     els.vPlay.addEventListener("click", function () { playing ? pause() : play(); });
     els.vPrev.addEventListener("click", function () { pause(); step(-1); });
     els.vNext.addEventListener("click", function () { pause(); step(1); });
@@ -404,14 +393,12 @@
     if (!els.vTrain.firstChild) els.vTrain.innerHTML = trainSvg(st);
   }
 
-  // ---------- guide
-  function guideFor(st, kind) {
-    var g = els.vGuide, say = els.vSay;
+  // ---------- landmark callout
+  function calloutFor(st, kind) {
+    var say = els.vSay;
     var text = st.landmark ? "Landmark: " + st.landmark : st.noted ? "Noted show: see card." : "";
-    var on = !!text && kind !== "card" && kind !== "open";
-    g.classList.toggle("lit", on); say.classList.toggle("on", on);
+    say.classList.toggle("on", !!text && kind !== "card" && kind !== "open");
     say.textContent = text;
-    g.setAttribute("aria-hidden", text ? "false" : "true");
   }
 
   // ---------- render
@@ -466,14 +453,14 @@
     if (tot !== lastTotTxt) { lastTotTxt = tot; els.vTotal.innerHTML = drumHtml(tot); els.vTotal.setAttribute("aria-label", tot + " estimated miles"); }
     els.vShowN.textContent = fmt(showNo) + " of " + fmt(stops.length);
     els.vShowBar.style.width = (showNo / stops.length * 100).toFixed(2) + "%";
-    // ticket, sign, guide, map: only when the shown stop or kind changes (or throttled)
+    // ticket, sign, callout, map: only when the shown stop or kind changes (or throttled)
     if (force || shown !== lastShown.stop || kind !== lastShown.kind) {
       if (force || now - lastDomT > 70 || kind === "key" || kind === "postcard" || kind === "train" || kind === "card" || kind === "gap" || kind === "open" || !playing) {
         lastDomT = now;
         var ti = e.k === "drive" ? shown : shown;
         setTicket(showOpen ? -1 : (shown >= 0 ? shown : (e.k === "card" ? e.i : -1)));
         setSign(shown >= 0 ? prevOf(shown) : -1, st);
-        if (st) guideFor(st, kind); else guideFor({ landmark: "", noted: false }, kind);
+        if (st) calloutFor(st, kind); else calloutFor({ landmark: "", noted: false }, kind);
         statusStop(shown);
         lastShown.stop = shown; lastShown.kind = kind;
         updateMap(sh, st);
