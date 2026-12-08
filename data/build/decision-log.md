@@ -326,6 +326,11 @@ Venue points replace the city-level `lat` and `lon` in `data/shows-clean.csv` (2
     - **Running coverage:** 1,616 of 2,357 shows (68.6%), or 70.7% of the 2,284 shows that can show a window plate: 891 on venue plates and 725 on city plates.
     - **Next:** Rosemont, Baltimore, Salt Lake City, Springfield MA, Jersey City, Hollywood, Ventura, San Rafael.
 
+69. **Van view: phase 2 batch 8, city plates (2026-12-08, mock only on branch `cursor/van-view-option-c-6f56`, not released).**
+    - **Eight city plates in the punched-up style (74 shows):** Baltimore (8 shows, Washington Monument), Salt Lake City (8, Temple Square and the Wasatch range), Springfield MA (10, Municipal Group Campanile), Hollywood (10, Capitol Records tower), Ventura (11, Mission San Buenaventura), San Rafael (12, Marin County Civic Center; the spire and blue roof date from 1962), Austin (8, Texas State Capitol), New Orleans (7, St. Louis Cathedral). Cars follow the earliest show each plate covers.
+    - **Running coverage:** 1,690 of 2,357 shows (71.7%), or 74.0% of the 2,284 shows that can show a window plate: 891 on venue plates and 799 on city plates.
+    - **Skipped for now:** Rosemont (a suburb with no landmark of its own; the Horizon is not drawn) and Jersey City (the 1972 to 1976 shows fall while the World Trade Center was being built, so the skyline cannot be painted safely without a dated reference).
+
 
 ## Open items
 
