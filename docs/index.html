@@ -172,16 +172,13 @@ body{position:relative}
 .ck.armed .ck-hint{display:block}
 .ck.tipoff .ck-tip{display:none!important}
 .crew-narrow .ck:not(:hover):not(:focus-visible):not(.armed){transform:none}
-.ck.honor{width:170px;border-width:4px;background:#fff8dc;box-shadow:5px 5px 0 var(--gold);z-index:1250}
-.ck.honor.stuck{z-index:1100}
-.ck.honor img{height:218px;object-position:50% 30%}
-.ck-rib{display:block;background:var(--red);color:#fff;font-size:11px;font-weight:800;line-height:1;letter-spacing:.1em;text-transform:uppercase;padding:5px 4px}
-.ck-conf{position:absolute;left:0;right:0;top:22px;bottom:29px;overflow:hidden;pointer-events:none}
+.crew-billflow .ck.honor:not(:hover):not(:focus-visible):not(.armed){transform:none}
+.ck.honor{width:100px;border-width:4px;background:#fff8dc;box-shadow:5px 5px 0 var(--gold);z-index:1100}
+.ck.honor img{height:124px;object-position:50% 30%}
+.ck-conf{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;pointer-events:none}
 .ck-conf i{position:absolute;top:0;left:var(--x);width:5px;height:8px;background:var(--c);opacity:.85;transform:translateY(var(--y)) rotate(var(--r));animation:ck-fall var(--d) linear var(--l) infinite}
 .ck-conf i:nth-child(3n){width:6px;height:6px;border-radius:50%}
-@keyframes ck-fall{from{transform:translateY(-12px) rotate(var(--r))}to{transform:translateY(240px) rotate(calc(var(--r) + 300deg))}}
-.ck-nm{display:block;font-weight:700;font-size:14px;line-height:1.2;padding:5px 4px 6px}
-.ck.honor .ck-tip{top:40px;left:auto;right:calc(100% + 10px);width:250px}
+@keyframes ck-fall{from{transform:translateY(-12px) rotate(var(--r))}to{transform:translateY(200px) rotate(calc(var(--r) + 300deg))}}
 .crew-honor{display:none}
 .crew-gap{display:none}
 .crew-narrow .crew-gap{display:block;height:58px;margin:-6px 0;position:relative;z-index:2;pointer-events:none}
@@ -189,19 +186,19 @@ body{position:relative}
 .crew-narrow .ck img{height:70px}
 .crew-narrow .ck .ck-tip{top:auto;bottom:calc(100% + 8px);left:0;right:auto;width:240px;max-width:calc(100vw - 40px)}
 .crew-narrow .ck.ck-end .ck-tip{left:auto;right:0}
-.crew-narrow .ck.honor{width:170px;z-index:1100}
-.crew-narrow .ck.honor img{height:218px}
-.crew-narrow .ck.honor .ck-tip{top:auto;bottom:calc(100% + 8px);right:0;left:auto}
-.crew-narrow .crew-honor{display:flex;grid-column:1 / -1;grid-row:4;justify-content:space-between;align-items:flex-start;gap:18px;margin:18px 0 0}
+.crew-billflow .ck.honor{width:120px}
+.crew-billflow .ck.honor img{height:150px}
+.crew-billflow .ck.honor .ck-tip{top:auto;bottom:calc(100% + 8px);right:0;left:auto;width:240px;max-width:calc(100vw - 40px)}
+.crew-billflow .crew-honor{display:flex;grid-column:1 / -1;grid-row:4;justify-content:space-between;align-items:flex-start;gap:18px;margin:18px 0 0}
 .crew-honor p{margin:0;max-width:440px;font-size:15px}
-.crew-slot{flex:0 0 170px;width:170px;height:275px}
+.crew-slot{flex:0 0 128px;width:128px;height:158px}
 @media (max-width:760px){
-  .crew-narrow .crew-honor{display:block;float:right;width:130px;margin:4px 0 10px 12px}
+  .crew-billflow .crew-honor{display:block;float:right;width:118px;margin:4px 0 10px 12px}
   .crew-honor p{display:none}
-  .crew-slot{width:130px;height:220px}
-  .crew-narrow .ck.honor{width:130px}
-  .crew-narrow .ck.honor img{height:165px}
-  .crew-narrow .ck.honor .ck-tip{top:100%;bottom:auto;margin-top:8px}
+  .crew-slot{width:118px;height:140px}
+  .crew-billflow .ck.honor{width:110px}
+  .crew-billflow .ck.honor img{height:136px}
+  .crew-billflow .ck.honor .ck-tip{top:100%;bottom:auto;margin-top:8px}
 }
 dialog.crewdlg{padding:0;border:3px solid #000;background:var(--card,#fff);color:var(--brown,#000);max-width:640px;width:calc(100% - 40px);max-height:88vh;box-shadow:8px 8px 0 var(--gold)}
 dialog.crewdlg::backdrop{background:rgba(0,0,0,.55)}
@@ -880,7 +877,7 @@ footer a{color:#fff}
   <a href="#notes">Notes</a>
 </div></nav>
 <a class="skip crew-skip" href="#crewEnd">Skip the crew</a>
-<div id="crewLayer" role="group" aria-label="The crew, and Bill Graham in a place of honor: caricatures that open a card"></div>
+<div id="crewLayer" role="group" aria-label="The crew and Bill Graham: caricatures that open a card"></div>
 <span id="crewEnd" tabindex="-1"></span>
 <dialog id="crewCard" class="crewdlg" aria-labelledby="cdName"></dialog>
 
@@ -889,7 +886,7 @@ footer a{color:#fff}
 <section id="top">
   <div class="wrap">
     <p class="eyebrow">Case study</p>
-    <div class="crew-honor"><p><b>Meet the crew.</b> Small caricatures of the crew are tucked along the page. Hover or tap one for a name and title, then open its card. Bill Graham, the promoter, has the place of honor.</p><div class="crew-slot" id="crewSlot"></div></div>
+    <div class="crew-honor"><p><b>Meet the crew.</b> Small caricatures of the crew are tucked along the page. Hover or tap one for a name and title, then open its card.</p><div class="crew-slot" id="crewSlot"></div></div>
     <h1>From a hand-built map to a dataset you can check</h1>
     <p class="lede">I rebuilt a Grateful Dead touring map from public sources, with every cleaning decision written down and an AI-assisted workflow you can audit.</p>
     <div class="byline">
@@ -2177,12 +2174,10 @@ function placeholderPoster(show) {
       b.className = "ck" + (hon ? " honor" : "");
       b.setAttribute("data-id", id);
       b.setAttribute("data-side", hon ? "R" : p[12]);
-      b.setAttribute("aria-label", p[0] + ", " + p[2] + (p[1] ? "" : " (name pending)") + (hon ? ". In a place of honor" : "") + ". Opens a card.");
+      b.setAttribute("aria-label", p[0] + ", " + p[2] + (p[1] ? "" : " (name pending)") + ". Opens a card.");
       b.style.setProperty("--tilt", (hon ? 2 : p[14]) + "deg");
-      b.innerHTML = (hon ? '<span class="ck-rib" aria-hidden="true">A place of honor</span>' : "") +
-        '<img src="' + esc(p[8]) + '" alt="" width="' + p[9] + '" height="' + p[10] + '" decoding="async"' + (hon ? "" : ' loading="lazy"') + ">" +
+      b.innerHTML = '<img src="' + esc(p[8]) + '" alt="" width="' + p[9] + '" height="' + p[10] + '" decoding="async"' + (hon ? "" : ' loading="lazy"') + ">" +
         (hon ? confetti() : "") +
-        (hon ? '<span class="ck-nm" aria-hidden="true">' + esc(p[0]) + "</span>" : "") +
         '<span class="ck-tip" aria-hidden="true"><b>' + esc(p[0]) + "</b><small>" + esc(p[2]) + "</small>" + crewPend(p) + '<span class="ck-hint">Tap again to open the card</span></span>';
       layer.appendChild(b);
       btns[id] = b;
@@ -2204,14 +2199,15 @@ function placeholderPoster(show) {
       queued = false;
       var narrow = de.clientWidth < 1320;
       if (narrow !== narrowNow) { narrowNow = narrow; de.classList.toggle("crew-narrow", narrow); setGaps(narrow); }
+      var flow = narrow || de.clientWidth < 1360;
+      de.classList.toggle("crew-billflow", flow);
       var base = document.body.getBoundingClientRect(), wr = document.querySelector("#top .wrap").getBoundingClientRect();
       var put = function(b, x, y){ b.style.left = Math.round(x - base.left) + "px"; b.style.top = Math.round(y - base.top) + "px"; };
       if (!narrow) {
         CR.O.forEach(function(id){
           var p = CR.P[id], b = btns[id];
           if (p[15]) {
-            var bw = document.querySelector(".banner .wrap").getBoundingClientRect();
-            put(b, bw.right - b.offsetWidth, document.querySelector(".banner").getBoundingClientRect().top + 12);
+            if (!flow) put(b, wr.right + 6, $("top").getBoundingClientRect().top + 14);
             return;
           }
           var r = $(p[11]).getBoundingClientRect();
@@ -2228,21 +2224,18 @@ function placeholderPoster(show) {
             put(b, n > 1 ? x0 + k * (w - bw) / (n - 1) : end ? x0 + w - bw : x0, r.top + (r.height - b.offsetHeight) / 2);
           });
         });
-        if (honorId && slot) {
-          var hb = btns[honorId];
-          slot.style.height = hb.offsetHeight + "px";
-          var sr = slot.getBoundingClientRect();
-          put(hb, sr.left, sr.top);
-        }
       }
-      stick();
+      if (flow && honorId && slot) {
+        var hb = btns[honorId];
+        slot.style.height = hb.offsetHeight + "px";
+        var sr = slot.getBoundingClientRect();
+        put(hb, sr.left, sr.top);
+      }
       de.classList.add("crew-ready");
     }
     function queue(){ if (!queued) { queued = true; requestAnimationFrame(layout); } }
-    function stick(){ if (honorId) btns[honorId].classList.toggle("stuck", nav.getBoundingClientRect().top <= 0.5); }
     window.addEventListener("resize", queue);
     window.addEventListener("load", queue);
-    window.addEventListener("scroll", stick, {passive: true});
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
     if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
     layout();
