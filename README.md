@@ -48,6 +48,7 @@ data/
   poster-links.csv       964 shows with a poster page at its source (show_id, source_name, source_url, thumb_url); links only, no images copied
   substitute-links.csv   42 shows with a ticket, ad or program page at its source that could not be hosted (show_id, item_kind, source_name, source_url); labeled link only
   setlist-summary.json   coverage numbers
+  build/config/van-view.json   Van view config: Wall of Sound key stops and wording classes, Festival Express per-stop lines
   build/                 build_dataset.py, build_setlists.py, fetch_archive_org.py, spot_check_setlists.py,
                          config/*.csv (every rule, incl. song-name-map.csv), decision-log.md, setlist-spot-check.csv,
                          geocoding/ (venue-level geocoding scripts, hand-review config, results; see its README),
@@ -59,6 +60,10 @@ src/
   build_page.py          fills src/page-template.html with the data -> docs/index.html
   placeholder-poster.js  generator for the CC0 placeholder poster (inlined into the page; also runs under Node)
   page-template.html
+  van-engine.js          Van view timeline logic (stops, pacing, odometer, lanes); inlined into the page, also runs under Node
+  van-view.js, van-view.css   Van view band above the map (windshield scenes, postcards, train window, dash); inlined into the page
+tests/
+  van-engine-check.js    node tests/van-engine-check.js: checks the Van view numbers (2,284 bus shows, 73 postcard stops, 219 tours, about 564 s, about 792,700 estimated miles)
 ```
 
 ## Quickstart
