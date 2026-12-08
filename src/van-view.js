@@ -6,7 +6,16 @@
   var R = VanEngine.build(D), stops = R.stops, CH = R.chapters, byId = {};
   CH.forEach(function (c) { byId[c.id] = c; });
   var STORE = "gd-van-view";
-  var GUIDE = null;   // swappable slot: {id, name, credit, alt, poses:{idle,left,right,wave}}; null is the guide-free state
+  // Swappable guide slot: {id, name, credit, href, alt, w, h, poses:{idle,left,right,wave}}; null is the guide-free state.
+  // Only the point-right pose is drawn so far; every other pose falls back to it (left is the same drawing mirrored).
+  var GUIDE = {
+    id: "bear-a", name: "The marching bear",
+    credit: "The marching bear (often called the dancing bear), named for Owsley 'Bear' Stanley; art by Bob Thomas, 1973. This drawing is a fresh echo of that icon. The marching bear is a Grateful Dead Productions trademark, not owned by this project.",
+    href: "https://www.dead.net/bonus-bear-drops-whats-bears", hrefLabel: "dead.net",
+    alt: "", w: 153, h: 207,
+    poses: { right: "assets/van/guide-bear-a.svg" }
+  };
+  function guidePose(name) { return GUIDE && (GUIDE.poses[name] || GUIDE.poses.right); }
   var CH_COL = { pigpen: "#0072B2", tc: "#56B4E9", keith: "#D55E00", brent: "#009E73", vince: "#E69F00", hornsby: "#F0E442", donna: "#CC79A7", mickey: "#9aa3a6", wall: "#5b7cff", e72: "#e5546b", egypt: "#c98a4b" };
   var CH_DARK = { pigpen: 1, wall: 1 };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -227,7 +236,7 @@
         '<div class="van-scene" id="vScene"><div class="van-layer" id="vLayerA"></div><div class="van-layer out" id="vLayerB"></div></div>' +
         '<div id="vFrameBox"></div>' +
         '<button type="button" class="van-sign" id="vSign" hidden></button>' +
-        '<div class="van-guide" id="vGuide"><span class="glow" aria-hidden="true"></span><span class="say" id="vSay"></span></div>' +
+        '<div class="van-guide' + (GUIDE ? ' has-bear' : '') + '" id="vGuide"><span class="gb"><span class="glow" aria-hidden="true"></span>' + (GUIDE ? '<img class="gimg" id="vGimg" src="' + guidePose("right") + '" alt="' + esc(GUIDE.alt) + '" width="' + GUIDE.w + '" height="' + GUIDE.h + '" decoding="async">' : '') + '</span><span class="say" id="vSay"></span></div>' +
         '<div class="van-post" id="vPost" hidden></div>' +
         '<div class="trainwin" id="vTrain" hidden></div>' +
         '<div class="van-pop" id="vPop" hidden><div class="card"><b id="vPopK"></b><p id="vPopT"></p></div></div>' +
@@ -253,7 +262,8 @@
         '<input type="range" class="van-scrub" id="vScrub" min="0" max="1" step="0.01" value="0" aria-label="Position in the tour">' +
         '<div class="van-foot"><button type="button" class="vbtn" id="vHorn" aria-pressed="false">Hornsby shows only: <span id="vHornS">Off</span></button><span id="vTotalTxt"></span><span>Miles are estimates. The band flew most legs; the van keeps the log.</span></div>' +
       '</div>' +
-      '<details class="van-log" id="vLog"><summary>Journey log: every stop as plain text</summary><ol id="vLogList"></ol></details>';
+      '<details class="van-log" id="vLog"><summary>Journey log: every stop as plain text</summary><ol id="vLogList"></ol></details>' +
+      (GUIDE ? '<p class="van-credit">Guide: ' + esc(GUIDE.credit) + ' Source: <a href="' + GUIDE.href + '">' + esc(GUIDE.hrefLabel) + '</a>.</p>' : '');
     ["vShield", "vScene", "vLayerA", "vLayerB", "vFrameBox", "vSign", "vGuide", "vSay", "vPost", "vTrain", "vPop", "vPopK", "vPopT", "vOpen", "vBegin", "vSkip", "vPlay", "vPrev", "vNext", "vNeedle", "vTrip", "vTotal", "vTripL", "vTicket", "vTkMain", "vOpenCard", "vLanes", "vScrub", "vHorn", "vHornS", "vTotalTxt", "vLog", "vLogList"].forEach(function (id) { els[id] = $(id); });
     els.vFrameBox.innerHTML = frameSvg().replace('class="van-frame"', 'class="van-frame fr-d"') + frameSvgPhone();
     els.vPlay.addEventListener("click", function () { playing ? pause() : play(); });
