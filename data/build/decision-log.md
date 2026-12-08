@@ -321,6 +321,11 @@ Venue points replace the city-level `lat` and `lon` in `data/shows-clean.csv` (2
     - **Style and credits:** raw generations were graded down to about 0.20 mean saturation to match the existing venue plates. Credits and rights notes are copied from `internal/venue-reference-research.csv` into `van-plates.csv`. Lettering is generated and was read at full size; Port Chester (literal placeholder text) and Fox Atlanta (garbled marquee text) were regenerated with blank boards.
     - **Running coverage:** 1,535 of 2,357 shows (65.1%), or 67.2% of the 2,284 shows that can show a window plate.
 
+68. **Van view: phase 2 batch 7, city plates (2026-12-08, mock only on branch `cursor/van-view-option-c-6f56`, not released).**
+    - **Eight city plates in the punched-up style (81 shows):** Albany (13 shows, State Capitol), Long Beach (13, Queen Mary), Vancouver (10, Lions Gate Bridge), Houston (10, Astrodome), Cleveland (9, Terminal Tower), Syracuse (9, Hall of Languages), Miami (9, Freedom Tower), Denver (8 outside McNichols, State Capitol and the Rockies). Cars follow the earliest show each plate covers; Cleveland uses the June 1973 Documerica aerial.
+    - **Running coverage:** 1,616 of 2,357 shows (68.6%), or 70.7% of the 2,284 shows that can show a window plate: 891 on venue plates and 725 on city plates.
+    - **Next:** Rosemont, Baltimore, Salt Lake City, Springfield MA, Jersey City, Hollywood, Ventura, San Rafael.
+
 
 ## Open items
 
