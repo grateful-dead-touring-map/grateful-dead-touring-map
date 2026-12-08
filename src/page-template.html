@@ -475,7 +475,7 @@ html{scroll-padding-top:52px}
 .controls{gap:10px 14px;padding:12px 14px;align-items:end}
 .controls .songnote{margin:0;font-size:12px}
 @media (min-width:1000px){
-  .stage{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"ctl ctl" "song song" "vtog vtog" "van van" "map leg" "stat stat"}
+  .stage{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"ctl ctl" "song song" "map leg" "stat stat"}
   .controls{grid-area:ctl;flex-wrap:wrap;align-items:end}
   .controls label,.controls .field{flex:0 1 auto}
   .controls input[type=search],.controls .combo{width:190px}
@@ -483,8 +483,6 @@ html{scroll-padding-top:52px}
   .controls .chk{font-size:13px;line-height:1.25;white-space:nowrap}
   .controls .songnote{display:none}
   .songbar{grid-area:song}
-  .van-bar{grid-area:vtog}
-  .van{grid-area:van}
   #map{grid-area:map}
   .statline{grid-area:stat}
   .legend{grid-area:leg;flex-direction:column;flex-wrap:nowrap;gap:18px;max-height:var(--mh);overflow-y:auto;border-bottom:1px solid #000;border-left:0;border-top:0;margin-top:0}
@@ -768,7 +766,6 @@ footer a{color:#fff}
   #top .lede{grid-row:3}
   #top .byline{grid-column:2;grid-row:3}
 }
-/*__VAN_CSS__*/
 </style>
 </head>
 <body>
@@ -852,9 +849,6 @@ footer a{color:#fff}
         <div class="lg-sizes" id="lgSizes" aria-hidden="true"></div>
       </div>
     </div>
-    <div class="van-bar" id="vanBar"><button type="button" id="vanToggle" class="van-toggle" aria-pressed="true" aria-controls="van">Van view: <span class="van-toggle-state">On</span></button><span class="van-bar-note">Ride the tour from the windshield of a 1965 van. The map below is unchanged either way.</span></div>
-    <div class="van" id="van" role="region" aria-label="Van view: the tour as seen from a van windshield" hidden></div>
-    <div class="van-status sr-only" id="vanStatus" role="status" aria-live="polite"></div>
     <div id="map" role="region" aria-label="Interactive map of Grateful Dead shows"></div>
     <div class="statline" id="stats" aria-live="polite"></div>
     </div>
@@ -1121,7 +1115,6 @@ footer a{color:#fff}
         <summary>Sources, credits and trademark notice</summary>
         <p>&ldquo;Grateful Dead,&rdquo; the wordmark lettering and the Steal Your Face logo are the property of their respective owners and appear here only to identify the subject. If a rights holder objects, they will be removed.</p>
         <p><strong>Data and credits.</strong> Show list: <a href="https://github.com/jefmsmit/gdshowsdb">gdshowsdb</a> (MIT license). Venue locations &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, available under the <a href="https://opendatacommons.org/licenses/odbl/">ODbL</a>, with coordinates from <a href="https://www.wikidata.org/">Wikidata</a> (CC0). City points and place names: <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Setlists: gdshowsdb. Recording links and date cross-check: <a href="https://archive.org/details/GratefulDead">Internet Archive</a> metadata (links only; no audio is hosted here). Poster pages: linked, not copied, from the <a href="https://www.deadlists.com/posters/posterwelcome.html">Deadlists poster archive</a>, <a href="https://www.gdao.org/">Grateful Dead Archive Online</a> (UC Santa Cruz), California Revealed on the Internet Archive, Duke University Archives on Flickr, the Library of Congress and, for some shows, dealer, gallery and auction pages (named on each card); each poster belongs to its owner. The {{img_hosted}} hosted images are credited on their cards. {{img_licensed}} have a license or public-domain statement: seven from <a href="https://commons.wikimedia.org/">Wikimedia Commons</a> (the 1967-01-29 poster by Harvey W. Cohen, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; five ticket photographs under CC BY-SA or CC BY; a 1987-08-11 concert photo at Red Rocks by mark l. knowles, CC BY-SA 3.0), eight shows from five posters in the <a href="https://www.gdao.org/">Grateful Dead Archive Online</a>, which the UC Santa Cruz Library states it believes are in the public domain, and one clipping from the Oregon State Daily Barometer of 1968-11-19 on the <a href="https://archive.org/">Internet Archive</a>, whose uploader declared it public domain (the paper itself made no such statement). The other {{img_unlicensed}} are tickets, ads and programs resized from <a href="https://gdsets.com/">GDSets.com</a>, <a href="https://www.deadstubs.com/">DeadStubs</a>, <a href="https://deadiverse.com/">Deadiverse</a>, the Deadlists poster archive and a few other fan sites and blogs (named on each card); none states a license, each belongs to its owner and links to its source. Where an image could not be fetched, the card links to the source page instead ({{img_sublinks}} cards). Venue photos: {{vp_images}} photographs of venues, mostly from Wikimedia Commons under their own licenses (public domain, CC0, CC BY and CC BY-SA, each named on the card with the author), resized; the links to venue photos at library and museum sites are not copies. Landmark labels and notes: facts and short paraphrases from the pages linked in each popup (dead.net, JerryBase, the Library of Congress, Wikipedia, news archives, Deadsources), linked and not copied. Map: <a href="https://leafletjs.com/">Leaflet</a> (BSD-2-Clause); basemap &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors (tiles from the OpenStreetMap standard tile server, shown in grayscale).</p>
-        <p><strong>Van view guide.</strong> The guide bear is the marching bear icon (often called the dancing bear), named for Owsley &ldquo;Bear&rdquo; Stanley; art by Bob Thomas, 1973, via <a href="https://www.dead.net/bonus-bear-drops-whats-bears">dead.net</a>. The drawing on this page is a fresh echo of that icon, not the original art. The marching bear is a Grateful Dead Productions trademark and is not owned by this project; it appears here only to identify the subject, with credit and a link to the source.</p>
       </details>
       <p class="suggest"><span class="contact" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Suggestions or corrections? Email: gratefuldeadmap at gmail dot com</span></p>
       <p><strong>Author.</strong> Erika Rasmussen, data analyst &middot; <a href="https://www.linkedin.com/in/erikainnovates" target="_blank" rel="noopener">LinkedIn</a></p>
@@ -1156,7 +1149,6 @@ footer a{color:#fff}
 <script src="assets/vendor/leaflet/leaflet.js"></script>
 <script>
 const D = __DATA__;
-/*__VAN_ENGINE__*/
 (function(){
   "use strict";
   var $ = function(id){return document.getElementById(id)};
@@ -1205,7 +1197,6 @@ const D = __DATA__;
   var routeLayer = L.layerGroup().addTo(map);
   lmLayer = L.layerGroup().addTo(map);
 
-  var vanAfterDraw = null;
   var songId = null, songName = "";
   var dayCount = {}; S.forEach(function(s){ dayCount[s[0]] = (dayCount[s[0]] || 0) + 1; });
   var sidOf = function(s){ return s[0] + "_" + s[8]; };
@@ -1505,7 +1496,6 @@ const D = __DATA__;
       o.m = m;
     });
     drawLandmarks();
-    if (vanAfterDraw) vanAfterDraw();
   }
 
   function reposition(){
@@ -1940,7 +1930,6 @@ const D = __DATA__;
   fromHash();
   var hel = openFolds(location.hash.slice(1));
   if (hel) hel.scrollIntoView();
-/*__VAN_VIEW__*/
   window.__gdmap = {map: map, render: render, layer: layer, routeLayer: routeLayer, venues: function(){ return venues; }, selection: function(){ return sel; }};
 })();
 </script>
