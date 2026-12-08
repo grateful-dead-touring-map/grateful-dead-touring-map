@@ -309,6 +309,12 @@ Venue points replace the city-level `lat` and `lon` in `data/shows-clean.csv` (2
     - **Rule going forward:** every new city plate is painted in this style from the start.
 
 
+66. **Van view: city plates punched up, and batch 6 (2026-12-08, mock only on branch `cursor/van-view-option-c-6f56`, not released).**
+    - **Punch-up:** the 16 repainted city plates were redone with bolder ink lines, richer color and more sky and foliage contrast, using the Spectrum and Shoreline plates as the style target. The raw repaint came out too saturated (about 2.5 times the venue plates), so color was graded back to sit just above the venue average and the midtones lifted, to avoid a cartoon look. Landmarks, era cars and labels are unchanged.
+    - **Batch 6, same style (114 shows):** Las Vegas (20), Pittsburgh (17), Worcester (15), Rochester (15), Detroit (12), New Haven (12), Charlotte (12) and Cincinnati (11). Detroit was redone because the first image drew the Fisher Building twice across the windshield pillar. The Cincinnati facade is painted from general knowledge of the building (the reference photo is rail-side) and is flagged in the CSV.
+    - **Running coverage:** 1,458 of 2,357 shows (61.9%), or 63.8% of the 2,284 shows that can show a window plate: 670 on venue plates and 788 on city plates.
+
+
 ## Open items
 
 - No unresolved incomplete shows remain: 1966-06-12 is resolved (decision 12) and 1969-02-03 was dropped (decision 13).
