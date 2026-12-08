@@ -334,6 +334,7 @@ Venue points replace the city-level `lat` and `lon` in `data/shows-clean.csv` (2
 70. **Van view: Avalon permit note on the six 1969 Avalon shows (2026-12-08).**
     - **What changed:** the popup note for each of the six 1969 Avalon shows (Jan 24 to 26 and Apr 4 to 6) now ends with "The Avalon lost its dance permit in October 1968." Show dates and the Avalon plate are unchanged. Sources in the source column: the San Francisco Theatres blog (permit revoked October 29, 1968) and a Nov 22, 1968 Chronicle column (revocation under appeal), with a Rolling Stone clipping dated Nov 30, 1968 as further context.
     - **Counts:** 2,356 notes ok and 1 needs_content, as before.
+    - **Footer wording:** the "Van view art" line under Sources, credits and trademark notice no longer says the scenery does not show real places; it now says the venue and city window scenes are AI-generated paintings made from period photographs, credited under the Van view, and that only the regional scenes do not show real places.
 
 
 ## Open items
