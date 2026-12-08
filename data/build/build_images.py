@@ -5,7 +5,7 @@ image_status is one of
   hosted  a real image is hosted in this repository (rows in data/build/config/hosted-posters.csv;
           the image file, creator, verbatim rights statement, license, retrieval date and SHA-256 are recorded)
   linked  no hosted image, but a source page exists that the show card links to: a poster page from
-          data/poster-links.csv (source_kind "poster") or, where there is none, the Internet Archive
+          data/poster-links.csv (source_kind "poster"), data/substitute-links.csv (source_kind ticket, ad or program) or, where there is none, the Internet Archive
           recording for the date (source_kind "recording", from data/recordings.csv)
   none    no image and no source page, so the card shows the placeholder caption only
 
@@ -30,9 +30,18 @@ COLUMNS = ["show_id", "image_status", "source_name", "source_kind", "source_id",
 def main():
     shows = pd.read_csv(os.path.join(DATA, "shows-clean.csv"), usecols=["show_id", "date", "show_seq"]).sort_values(["date", "show_seq"])
     rec = pd.read_csv(os.path.join(DATA, "recordings.csv")).set_index("date")
-    hosted = pd.read_csv(os.path.join(DATA, "build", "config", "hosted-posters.csv"), keep_default_na=False).set_index("show_id")
+    hosted = pd.read_csv(os.path.join(DATA, "build", "config", "hosted-posters.csv"), keep_default_na=False)
+    sub_path = os.path.join(DATA, "build", "config", "hosted-substitutes.csv")
+    if os.path.exists(sub_path):
+        hosted = pd.concat([hosted, pd.read_csv(sub_path, keep_default_na=False)], ignore_index=True)
+    hosted = hosted.set_index("show_id")
+    if hosted.index.duplicated().any():
+        raise SystemExit(f"shows hosted twice: {sorted(hosted.index[hosted.index.duplicated()])}")
+    sub_links = pd.read_csv(os.path.join(DATA, "substitute-links.csv"), keep_default_na=False).set_index("show_id") if os.path.exists(os.path.join(DATA, "substitute-links.csv")) else None
     plinks = pd.read_csv(os.path.join(DATA, "poster-links.csv"), keep_default_na=False).set_index("show_id")
-    both = set(hosted.index) & set(plinks.index)
+    both = (set(hosted.index) | (set(sub_links.index) if sub_links is not None else set())) & set(plinks.index)
+    if sub_links is not None and set(sub_links.index) & set(hosted.index):
+        raise SystemExit(f"shows both hosted and in substitute-links.csv: {sorted(set(sub_links.index) & set(hosted.index))}")
     if both:
         raise SystemExit(f"shows both hosted and in poster-links.csv: {sorted(both)}")
     rows = []
@@ -42,6 +51,9 @@ def main():
         if r.show_id in hosted.index:
             row.update(hosted.loc[r.show_id].to_dict())
             row["image_status"] = "hosted"
+        elif sub_links is not None and r.show_id in sub_links.index:
+            x = sub_links.loc[r.show_id]
+            row.update(image_status="linked", source_name=x.source_name, source_kind=x.item_kind, source_url=x.source_url)
         elif r.show_id in plinks.index:
             x = plinks.loc[r.show_id]
             row.update(image_status="linked", source_name=x.source_name, source_kind="poster", source_url=x.source_url)
