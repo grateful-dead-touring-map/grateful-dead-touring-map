@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Grateful Dead touring map">
 <meta property="og:title" content="Grateful Dead touring map: a data-cleanup case study">
-<meta property="og:description" content="An unofficial fan project: a hand-built touring map rebuilt from public data, with 2,357 shows, an interactive map and a documented AI-assisted workflow.">
+<meta property="og:description" content="An unofficial fan project: a hand-built touring map rebuilt from public data, with {{rows}} shows, an interactive map and a documented AI-assisted workflow.">
 <meta property="og:url" content="https://grateful-dead-touring-map.github.io/grateful-dead-touring-map/">
 <meta property="og:image" content="https://grateful-dead-touring-map.github.io/grateful-dead-touring-map/assets/social-preview.png">
 <meta property="og:image:type" content="image/png">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="Black card with the Grateful Dead wordmark lettering and the title: touring map, a data-cleanup case study">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Grateful Dead touring map: a data-cleanup case study">
-<meta name="twitter:description" content="An unofficial fan project: a hand-built touring map rebuilt from public data, with 2,357 shows, an interactive map and a documented AI-assisted workflow.">
+<meta name="twitter:description" content="An unofficial fan project: a hand-built touring map rebuilt from public data, with {{rows}} shows, an interactive map and a documented AI-assisted workflow.">
 <meta name="twitter:image" content="https://grateful-dead-touring-map.github.io/grateful-dead-touring-map/assets/social-preview.png">
 <meta name="twitter:image:alt" content="Black card with the Grateful Dead wordmark lettering and the title: touring map, a data-cleanup case study">
 <link rel="icon" type="image/png" href="assets/steal-your-face-black.png">
@@ -933,7 +933,7 @@ footer a{color:#fff}
           <tr><td>Same venue name, different city</td><td>Capitol Theatre in Port Chester and in Passaic</td><td>Venue id is (venue, city, state or country), never the name alone. {{shared_names}} names are shared by several cities</td><td class="num">{{shared_rows}}</td></tr>
           <tr><td>Repeated rows that are real shows</td><td>Several nights at one venue</td><td>Kept. One row per show; nothing is de-duplicated. Roll-ups are computed from the rows</td><td class="num">{{rows}}</td></tr>
           <tr><td>Unknown placeholder</td><td>1966-06-12, venue listed as &ldquo;Unknown,&rdquo; no city</td><td>Researched; kept as a private show (see its venue popup), county-level location, medium confidence</td><td class="num">1</td></tr>
-          <tr><td>Row without a confirmed record</td><td>One placeholder row with no setlist and no corroboration</td><td>Dropped at my decision after checking several sources; logged. Source {{src_rows}} rows, published {{rows}}</td><td class="num">1</td></tr>
+          <tr><td>Row without a confirmed record</td><td>One placeholder row with no setlist and no corroboration</td><td>Dropped at my decision after checking several sources; logged. Source {{src_rows}} rows; with this one dropped and one low-confidence TV spot added (KQED Studios, 1967-04-26), published {{rows}}</td><td class="num">1</td></tr>
           <tr><td>Keyboardist changes mid-run</td><td>Pigpen &amp; Tom Constanten; Pigpen &amp; Keith Godchaux</td><td>Era rule from dates only, with boundary dates and sources in a config file. Guests go in a separate column</td><td class="num">{{kb_multi}} multi-member</td></tr>
         </tbody>
       </table>
