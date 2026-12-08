@@ -44,7 +44,7 @@ const checks = [
   ["2,284 bus shows", out.busShows === 2284],
   ["73 postcard and train stops", out.postcardStops === 73],
   ["219 bus tours", out.tours === 219],
-  ["48 bus key stops", out.keyBus === 48],
+  ["49 bus key stops", out.keyBus === 49],
   ["10 chapter cards", out.cards === 10],
   ["about 564 s without the opening beat", Math.abs(out.totalWithoutOpening - 564) < 1],
   ["opening beat is 2.0 s", out.seconds.open === 2],

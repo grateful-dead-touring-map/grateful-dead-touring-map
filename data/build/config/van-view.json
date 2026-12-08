@@ -1,5 +1,5 @@
 {
- "_note": "Van view config. wall_key: Wall of Sound stops treated as key stops (the 29 verified-confirmed shows from the design, plus Portland 5/19, Atlanta 6/20 and Dijon 9/18). wall_partial and wall_unverified drive the ticket wording. Hornsby absences are read from keyboardist-hornsby-absences.csv.",
+ "_note": "Van view config. wall_key: Wall of Sound stops treated as key stops (the 29 verified-confirmed shows from the design, plus Portland 5/19, Atlanta 6/20, Dijon 9/18 and Hartford 7/31). wall_partial (Cow Palace 3/23, Seattle 5/21) and wall_unverified drive the ticket wording. Roanoke 7/27 (setup size not documented) is in the era band but neither key nor partial. Aligned with docs/wall-of-sound-verification.md as of Dec 8, 2026. Hornsby absences are read from keyboardist-hornsby-absences.csv.",
  "wall_key": [
   "1974-05-12",
   "1974-05-14",
@@ -18,6 +18,7 @@
   "1974-07-21",
   "1974-07-25",
   "1974-07-29",
+  "1974-07-31",
   "1974-08-04",
   "1974-08-05",
   "1974-08-06",
@@ -36,9 +37,7 @@
  ],
  "wall_partial": [
   "1974-03-23",
-  "1974-05-21",
-  "1974-07-27",
-  "1974-07-31"
+  "1974-05-21"
  ],
  "festival_express_lines": [
   [

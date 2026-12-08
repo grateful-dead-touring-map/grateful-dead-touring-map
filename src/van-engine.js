@@ -14,7 +14,7 @@
   // Chapters in lane order. `card` says whether the chapter gets its own 2.0 s card (10 of 11; see the build notes).
   var CHAPTERS = [
     { id: "pigpen", name: "Pigpen", lane: "Keyboards", from: "1965-05-05", to: "1972-06-17", card: true, chip: "Pigpen" },
-    { id: "tc", name: "Tom Constanten", lane: "Keyboards", from: "1968-11-23", to: "1970-01-31", card: true, chip: "Tom Constanten" },
+    { id: "tc", name: "Tom Constanten", lane: "Keyboards", from: "1968-11-25", to: "1970-01-31", card: true, chip: "Tom Constanten" },
     { id: "keith", name: "Keith", lane: "Keyboards", from: "1971-10-19", to: "1979-02-17", card: true, chip: "Keith" },
     { id: "brent", name: "Brent", lane: "Keyboards", from: "1979-04-22", to: "1990-07-23", card: true, chip: "Brent" },
     { id: "vince", name: "Vince", lane: "Keyboards", from: "1990-09-07", to: "1995-07-09", card: true, chip: "Vince" },
@@ -29,7 +29,7 @@
 
   var CARD_TEXT = {
     pigpen: "Pigpen. Ron \u201cPigpen\u201d McKernan, organ and vocals, from the first show with the band, Magoo\u2019s Pizza Parlor, May 5, 1965.",
-    tc: "Tom Constanten joins on keyboards. First show as a full-time member, Athens, Ohio, November 23, 1968.",
+    tc: "Tom Constanten joins on keyboards. First show as a full-time member, Athens, Ohio, November 25, 1968.",
     mickey: "Without Mickey Hart. The drummer steps away after February 18, 1971; the band plays on with one drummer.",
     keith: "Keith Godchaux joins on keyboards. First show with the band, Northrop Auditorium, Minneapolis, October 19, 1971.",
     donna: "Donna Jean Godchaux joins on vocals. First show with the band, Winterland, December 31, 1971; full-time from March 25, 1972.",
