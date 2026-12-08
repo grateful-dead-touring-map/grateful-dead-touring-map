@@ -285,6 +285,13 @@ Venue points replace the city-level `lat` and `lon` in `data/shows-clean.csv` (2
     - **Running coverage:** 801 of 2,357 shows (34.0%): 555 on venue plates and 246 on city plates.
 
 
+62. **Van view: phase 2 batch 3 (2026-12-08, mock only on branch `cursor/van-view-option-c-6f56`, not released).**
+    - **Venue plates:** Hampton Coliseum (V0445, 21 shows), Robert F. Kennedy Memorial Stadium (V0342, 15), Giants Stadium (V0431, 14), McNichols Sports Arena (V0403, 13), Berkeley Community Theatre (V0052, 22), Richfield Coliseum (V0569, 13) and the Uptown Theatre, Chicago (V0416, 17). Each row in `config/van-plates.csv` names its photographs and what is not verified. The Richfield ground-level view is painted from a 1970s aerial only, and the Giants Stadium trim colours are approximate. UPTOWN on the blade sign and marquee is set in type.
+    - **City plate:** New York shows with no plate of their own (71) get Washington Square and Fifth Avenue, with the Empire State Building at the end of the avenue and no World Trade Center, so it is not out of date for 1967 to 1981.
+    - **Avalon Ballroom not painted:** the Regency Center at 1300 Van Ness is the neighbouring building, not the Avalon (which stood at 1268 Sutter Street), so the Avalon keeps the San Francisco city scene until a photograph of 1268 Sutter is found.
+    - **Running coverage:** 987 of 2,357 shows (41.9%): 670 on venue plates and 317 on city plates.
+
+
 ## Open items
 
 - No unresolved incomplete shows remain: 1966-06-12 is resolved (decision 12) and 1969-02-03 was dropped (decision 13).
