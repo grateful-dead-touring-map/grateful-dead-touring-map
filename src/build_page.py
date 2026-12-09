@@ -229,8 +229,59 @@ def main():
             print("venue photos left out because the show now has a poster page or hosted image:", vp_skipped)
     vp_hosted = [v for v in VP.values() if v[0]]
     CR = build_crew(shows, sidx, image_size)
+    van_cfg = json.load(open(os.path.join(DATA, "build", "config", "van-view.json"), encoding="utf-8"))
+    van_cfg.pop("_note", None)
+    van_cfg["wall_unverified"] = sorted(shows.set_index("show_id").loc[i, "date"] for i in wos_unverified)
+    van_cfg["hornsby_absences"] = sorted(pd.read_csv(os.path.join(DATA, "build", "config", "keyboardist-hornsby-absences.csv")).date)
+    vp_cfg = pd.read_csv(os.path.join(DATA, "build", "config", "van-plates.csv"), keep_default_na=False, dtype=str)
+    city_of = {r.venue_id: f"{r.city}, {r.state_abbr if isinstance(r.state_abbr, str) and r.state_abbr else r.country_name}" for r in venues.itertuples()}
+    by_venue, by_city, by_card, train = {}, {}, {}, {}
+    for r in vp_cfg.itertuples():
+        if r.kind not in ("venue", "city", "postcard", "train") or not os.path.exists(os.path.join(ROOT, "docs", r.file)):
+            raise SystemExit(f"van-plates.csv: bad kind or missing file {r.file}")
+        if r.kind in ("venue", "postcard") and r.key not in vidx:
+            raise SystemExit(f"van-plates.csv: unknown venue {r.key}")
+        if r.kind == "city" and r.key not in set(city_of.values()):
+            raise SystemExit(f"van-plates.csv: unknown city {r.key}")
+        if r.kind == "train":
+            if r.key != "car" and not r.key.isdigit() or r.key in train:
+                raise SystemExit(f"van-plates.csv: train key must be car or a unique route order, got {r.key}")
+            train[r.key] = r.file
+        elif r.kind == "postcard":
+            by_card.setdefault(r.key, []).append([r.date_from, r.date_to, r.file, r.label])
+        else:
+            (by_venue if r.kind == "venue" else by_city).setdefault(r.key, []).append([r.date_from, r.date_to, r.file])
+    plates = {}
+    for vid, vi in vidx.items():
+        rows = by_venue.get(vid) or by_city.get(city_of.get(vid))
+        if rows:
+            plates[str(vi)] = sorted(rows)
+    van_cfg["venue_plates"] = plates
+    van_cfg["postcards"] = {str(vidx[vid]): sorted(rows) for vid, rows in by_card.items()}
+    views = sorted((int(k), f) for k, f in train.items() if k != "car")
+    if views and ("car" not in train or [k for k, _ in views] != list(range(1, len(views) + 1))):
+        raise SystemExit("van-plates.csv: train rows need a car row and route orders 1..n")
+    van_cfg["train"] = {"car": train.get("car", ""), "views": [f for _, f in views]}
+    refs = []
+    for r in vp_cfg.itertuples():
+        urls = [u.rstrip(".,") for u in re.findall(r"https?://[^\s;]+", r.references)]
+        if urls:
+            refs.append([("Postcard: " + r.label) if r.kind == "postcard" else r.label, urls])
+    van_cfg["plate_refs"] = refs
+    vn = pd.read_csv(os.path.join(DATA, "build", "config", "van-stop-notes.csv"), keep_default_na=False)
+    if sorted(vn.show_id) != sorted(sidx) or vn.show_id.duplicated().any():
+        raise SystemExit("van-stop-notes.csv: needs exactly one row per show in shows-clean.csv")
+    if (vn.note.str.strip() == "").any() or (vn.note.str.len() > 200).any() or not set(vn.status) <= {"ok", "needs_content"}:
+        raise SystemExit("van-stop-notes.csv: empty note, note over 200 characters, or status other than ok / needs_content")
+    notes_by_i, note_src = [""] * len(S), {}
+    for r in vn.itertuples():
+        notes_by_i[sidx[r.show_id]] = r.note
+        urls = [u.rstrip(".,") for u in re.findall(r"https?://[^\s;]+", r.source)] if r.status == "ok" else []
+        if urls:
+            note_src[str(sidx[r.show_id])] = urls
+    van_cfg["notes"], van_cfg["note_src"] = notes_by_i, note_src
     data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, P=labels, S=S, E=eras, Y=by_year,
-                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, IMG=IMG, PS=ps_names, PL=PL, HO=HO, VP=VP, CR=CR)
+                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, IMG=IMG, PS=ps_names, PL=PL, HO=HO, VP=VP, CR=CR, VAN=van_cfg)
 
     # numbers for the text
     conf = shows.geocode_confidence.value_counts()
@@ -281,6 +332,9 @@ def main():
         "rec_sbd_pct": f"{(rec_types.loc[list(sl['rec'])] == 'sbd').mean() * 100:.0f}",
         "spot_n": len(spot), "spot_ok": int((spot.match == "yes").sum()),
         "wos_n": len(in_band), "wos_venues": in_band.venue_id.nunique(), "wos_start": wos.start_date, "wos_end": wos.end_date,
+        "wos_key": len(van_cfg["wall_key"]), "hornsby_abs": len(van_cfg["hornsby_absences"]),
+        "venue_hand": n(pd.read_csv(os.path.join(DATA, "build", "geocoding", "config", "venue-overrides.csv")).venue_id.nunique()),
+        "keith_only": int((pd.read_csv(os.path.join(DATA, "build", "config", "show-overrides.csv")).query("override_id == 'O03' and field == 'keyboardist'")).show_id.nunique()),
         "lm_n": len(landmarks), "lm_pins": int((landmarks.category != "sound_era").sum()), "notes_n": len(notes), "notes_shows": notes.show_id.nunique(),
         "img_poster": n(len(plinks)), "img_thumbs": n((plinks.thumb_url != "").sum()), "img_hosted": n(len(hosted)), "img_sublinks": n(len(sublinks)), "img_unlicensed": n((hosted.license == "").sum()), "img_licensed": n((hosted.license != "").sum()),
         "img_rec": n(sl_summ["shows_on_dates_with_recording"]),
@@ -297,6 +351,12 @@ def main():
         raise SystemExit("unfilled placeholders: " + ", ".join(s.split("}}")[0] for s in left))
     blob = json.dumps(data, separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
     html = html.replace("__DATA__", blob)
+    for tag, name in (("/*__VAN_ENGINE__*/", "van-engine.js"), ("/*__VAN_NOTEBOOK__*/", "van-notebook.js"), ("/*__VAN_VIEW__*/", "van-view.js")):
+        js = open(os.path.join(HERE, name), encoding="utf-8").read().replace("</", "<\\/")
+        if tag not in html or "{{" in js:
+            raise SystemExit(f"{name}: placeholder missing in the template, or the file contains a double brace")
+        html = html.replace(tag, js)
+    html = html.replace("/*__VAN_CSS__*/", open(os.path.join(HERE, "van-view.css"), encoding="utf-8").read())
     out = os.path.join(ROOT, "docs", "index.html")
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)

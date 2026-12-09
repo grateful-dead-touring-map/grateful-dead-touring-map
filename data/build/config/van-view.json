@@ -1,0 +1,60 @@
+{
+ "_note": "Van view config. wall_key: Wall of Sound stops treated as key stops (the 29 verified-confirmed shows from the design, plus Portland 5/19, Atlanta 6/20, Dijon 9/18 and Hartford 7/31). wall_partial (Cow Palace 3/23, Seattle 5/21) and wall_unverified drive the ticket wording. Roanoke 7/27 (setup size not documented) is in the era band but neither key nor partial. Aligned with docs/wall-of-sound-verification.md as of Dec 8, 2026. Hornsby absences are read from keyboardist-hornsby-absences.csv. Real-place and city window plates are listed in van-plates.csv; every other venue keeps the regional plates.",
+ "wall_key": [
+  "1974-05-12",
+  "1974-05-14",
+  "1974-05-17",
+  "1974-05-19",
+  "1974-05-25",
+  "1974-06-08",
+  "1974-06-16",
+  "1974-06-18",
+  "1974-06-20",
+  "1974-06-23",
+  "1974-06-26",
+  "1974-06-28",
+  "1974-06-30",
+  "1974-07-19",
+  "1974-07-21",
+  "1974-07-25",
+  "1974-07-29",
+  "1974-07-31",
+  "1974-08-04",
+  "1974-08-05",
+  "1974-08-06",
+  "1974-09-09",
+  "1974-09-10",
+  "1974-09-11",
+  "1974-09-14",
+  "1974-09-18",
+  "1974-09-20",
+  "1974-09-21",
+  "1974-10-16",
+  "1974-10-17",
+  "1974-10-18",
+  "1974-10-19",
+  "1974-10-20"
+ ],
+ "wall_partial": [
+  "1974-03-23",
+  "1974-05-21"
+ ],
+ "festival_express_lines": [
+  [
+   "1970-06-27",
+   "First stop of the tour."
+  ],
+  [
+   "1970-06-28",
+   "First stop of the tour."
+  ],
+  [
+   "1970-07-01",
+   "Canada Day."
+  ],
+  [
+   "1970-07-04",
+   "Last stop of the train tour."
+  ]
+ ]
+}
