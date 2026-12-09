@@ -378,6 +378,16 @@ Venue points replace the city-level `lat` and `lon` in `data/shows-clean.csv` (2
     - **Process.** No one was contacted for permission or credit (preferences, Dec 8). Nothing was published; the page stays unlive until Erika approves.
     - **Open for Erika.** Whether "ticket office staff" is the title she wants on the label.
 
+76. **Van view: earliest venue plates, Magoo's first (2026-12-08, Erika asked for more venue images, especially Magoo's; branch `cursor/more-venue-plates`; Erika approved it for release).**
+    - **Why:** the first stop, Magoo's Pizza Parlor (V0001, May 1965), had no venue row and Menlo Park had no city row, so the windshield showed the generic Bay Area hills scene (`plate-bayarea-green.svg`).
+    - **Magoo's:** painted from the City of Menlo Park Planning Division's 1968 Downtown Building Survey on Flickr Commons (CC0 photos of 639 Santa Cruz Avenue: two dated September 1968, one more from the same survey and one circa 1960s). The script Magoo's and PIZZA PARLOR signs follow the photos. Colors are inferred from black-and-white prints, and the 1968 window cards are left off. The 1965 storefront is assumed unchanged by 1968.
+    - **Ten more venue plates:** the Matrix (V0004, 1965 to 1968), Longshoremen's Hall (V0010), Rancho Olompali (V0022), the Panhandle (V0038), the Polo Field for the 1967 Be-In and Solstice (V0053), Café au Go-Go (V0067, from a June 1967 David Gahr photo), Eagles Auditorium (V0081), the O'Keefe Centre (V0084), the Carousel Ballroom for January to June 1968 (V0106, the Fillmore West corner with only the CAROUSEL BALLROOM sign) and Kezar Stadium (V0341, before the 1989 rebuild). Each row names its photographs, credits, rights and what is inferred.
+    - **Date ranges:** a venue with any venue row no longer falls back to its city plate, so four rows map leftover dates to existing scenes: the Matrix in 1970 and the Polo Field in 1969 and 1991 keep the San Francisco city plates, and the March 3, 1971 Carousel listing (held in the Fillmore West hall) uses the 1971 Fillmore West plate.
+    - **Files:** 11 new WebP plates at 1280 x 714 (the cab aspect), 62 to 106 KB, made the same way as the earlier plates (the cab with its windows keyed to magenta, only the window pixels kept over the dash color).
+    - **Checks:** new `tests/van-plate-check.js`: every plate file is a credited WebP under 160 KB at the cab aspect, every row has a label and note, no venue with venue rows leaves a show on the regional scene, no overlapping ranges, the first stop has a venue plate, and plates are not preloaded.
+    - **Erika's review (Dec 8):** Magoo's is the first card she meant; the 1968 photos are fine for the 1965 shows; the Carousel plate is fine. The 1982 Reno-Sparks show keeps the regional scene, with no Sparks plate.
+    - **Running coverage:** 1,694 of 2,285 window-plate shows (74.1%): 978 on venue plates and 716 on city plates. The ranked list of venues still without a venue plate and the unverified items are in the store report `internal/more-venue-plates-report.md`.
+
 ## Open items
 
 - No unresolved incomplete shows remain: 1966-06-12 is resolved (decision 12) and 1969-02-03 was dropped (decision 13).
