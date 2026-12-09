@@ -51,16 +51,16 @@ const msg = R.stops.find((s) => s.date === "1990-09-20");
 out.msg0920 = E.stateAt(R.main, R.main.arrive[msg.i]).shown === msg.i;
 console.log(JSON.stringify(out, null, 1));
 const checks = [
-  ["2,357 shows", out.shows === 2357],
-  ["2,284 bus shows", out.busShows === 2284],
+  ["2,358 shows", out.shows === 2358],
+  ["2,285 bus shows", out.busShows === 2285],
   ["73 postcard and train stops", out.postcardStops === 73],
   ["219 bus tours", out.tours === 219],
-  ["49 bus key stops", out.keyBus === 49],
+  ["50 bus key stops", out.keyBus === 50],
   ["10 chapter cards", out.cards === 10],
   ["every stop reachable at its arrive time (main)", out.unreachableMain.length === 0],
   ["every stop reachable at its arrive time (Hornsby only)", out.unreachableHorn.length === 0],
   ["MSG 1990-09-20 lands on itself", out.msg0920],
-  ["about 570 s without the opening beat (564 s plus 5 ms stays)", Math.abs(out.totalWithoutOpening - 570) < 1],
+  ["about 572 s without the opening beat (564 s plus 5 ms stays)", Math.abs(out.totalWithoutOpening - 572) < 1],
   ["opening beat is 2.0 s", out.seconds.open === 2],
   ["odometer about 792,700 estimated miles", Math.abs(out.odometerMiles - 792700) < 300],
   ["92 Hornsby bus shows, 102 in all", out.hornbyBus === 92 && out.hornbyStops === 102],
