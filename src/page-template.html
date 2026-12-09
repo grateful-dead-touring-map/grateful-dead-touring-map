@@ -2235,7 +2235,7 @@ const D = __DATA__;
       var p = CR.P[id], hon = p[15] === 1, on = CR.ON[id] || [];
       dlgFrom = from;
       dlg.className = "crewdlg" + (hon ? " honor" : "");
-      dlg.innerHTML = '<div class="cd-hd"><b>' + (hon ? "A place of honor" : "The crew") + '</b><button type="button" class="cd-x">Close</button></div><div class="cd-bd"><img src="' + esc(p[3]) + '" alt="' + esc(p[6]) + '" width="' + p[4] + '" height="' + p[5] + '" decoding="async"><div class="cd-main"><h3 id="cdName">' + esc(p[0]) + crewPend(p) + '</h3><p class="crole">' + esc(p[2]) + "</p>" +
+      dlg.innerHTML = '<div class="cd-hd"><b>' + (hon ? "Bill Graham" : "The crew") + '</b><button type="button" class="cd-x">Close</button></div><div class="cd-bd"><img src="' + esc(p[3]) + '" alt="' + esc(p[6]) + '" width="' + p[4] + '" height="' + p[5] + '" decoding="async"><div class="cd-main"><h3 id="cdName">' + esc(p[0]) + crewPend(p) + '</h3><p class="crole">' + esc(p[2]) + "</p>" +
         (CR.C[id] || []).map(function(c){ return "<p>" + esc(c[1]) + "</p>" + crewSrc(c); }).join("") +
         (on.length ? "<h4>On the map</h4><ul>" + on.map(function(i){ return '<li><a class="cd-show" href="#' + showHash(i) + '" data-i="' + i + '">' + esc(S[i][0]) + "</a>, " + esc(V[S[i][1]][0]) + "</li>"; }).join("") + "</ul>" : "") +
         '<p class="ccred">' + esc(p[7]) + "." + (p[1] ? "" : " The name is not yet confirmed.") + "</p></div></div>";
