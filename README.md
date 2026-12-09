@@ -72,6 +72,7 @@ tests/
   van-engine-check.js    node tests/van-engine-check.js: checks the Van view numbers (2,284 bus shows, 73 postcard stops, 219 tours, about 570 s, about 792,700 estimated miles, every stop reachable)
   van-notebook-check.js  node tests/van-notebook-check.js: every stop has a note that fits, no doodle over the text, same stop draws the same page, no Google Fonts
   van-odometer-check.js  node tests/van-odometer-check.js: one gauge-pod odometer, no style switch, placed in the dash clear of the steering wheel and the notebook
+  van-plate-check.js     node tests/van-plate-check.js: window plates are credited WebP files under 160 KB, no venue with plates falls back to the regional scene, the first stop has a venue plate; prints plate coverage
 ```
 
 ## Quickstart
