@@ -161,6 +161,14 @@ sup a{text-decoration:none;font-weight:700}
 .more{display:block;margin:14px auto 0;font:inherit;padding:9px 18px;border:1px solid #000;background:#fff;cursor:pointer}
 .more:hover{background:#000;color:#fff}
 .rules th:first-child,.rules td:first-child{white-space:nowrap}
+.pair{padding:14px 0;border-top:1px solid var(--g2)}
+.pair:first-child{border-top:0;padding-top:0}
+.pair h4{margin:0 0 8px;font-size:15px}
+.pair-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:8px 24px}
+.pair-cols p{margin:0;font-size:14px;max-width:none}
+.pair-cols .k{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--g5);margin-bottom:2px}
+.pair-log{margin:8px 0 0;font-size:12px;color:var(--g5)}
+@media(max-width:760px){.pair-cols{grid-template-columns:minmax(0,1fr)}}
 
 /* lists + boxes */
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
@@ -789,7 +797,7 @@ footer a{color:#fff}
   <a href="#before-after">Before &amp; after</a>
   <a href="#cleanup">Cleanup</a>
   <a href="#geocode">Geocoding &amp; checks</a>
-  <a href="#ai">AI workflow</a>
+  <a href="#ai">Judgment calls</a>
   <a href="#miles">Miles</a>
   <a href="#skills">Skills</a>
   <a href="#notes">Notes</a>
@@ -995,31 +1003,90 @@ footer a{color:#fff}
 
 <section id="ai">
   <div class="wrap">
-    <p class="eyebrow">Workflow</p>
-    <h2>How AI was used, and where a person decided</h2>
-    <p class="lede">An AI coding agent did the typing and the first pass. I set the rules, reviewed the output, and made the judgment calls. The point is not that AI did it, but that every step can be inspected.</p>
-    <div class="cols c3">
-      <details class="box fold"><summary><h3>The AI did</h3></summary>
-        <ul>
-          <li>Drafted cleaning rules and the build script.</li>
-          <li>Ran the scripts and printed counts and diffs after every change.</li>
-          <li>Proposed geocoding matches, venue lookups and alternate-name lookups.</li>
-          <li>Searched public pages for evidence on two incomplete shows and summarized what each source said.</li>
-        </ul>
+    <p class="eyebrow">Judgment calls</p>
+    <h2>What the AI did, and what it took to get it right</h2>
+    <p class="lede">An AI coding agent wrote scripts, ran searches and proposed matches. What made the result trustworthy was knowledge it did not have: who played keyboards on which night, what counts as a show, how the Wall of Sound was documented, what a venue looked like in a given year. I set the rules, supplied that history, checked claims against sources, and turned down output that did not hold up. Each call below is recorded in the decision log.</p>
+    <div class="cols c4">
+      <details class="box fold" open><summary><h3>Six calls: what I had to know and decide</h3></summary>
+        <div class="pairs">
+          <div class="pair">
+            <h4>What counts as a show</h4>
+            <div class="pair-cols">
+              <p><span class="k">The AI</span>Listed the source rows that needed research and summarized what each source said about them.</p>
+              <p><span class="k">What I had to know and decide</span>One row per show, so a multi-night run is never collapsed. I kept 1966-06-12 as a private show around a local LSD conference, because four reference sites list it. I dropped the 1969-02-03 Lincoln, Nebraska row: it has no setlist, tape, poster or ad, and rests on one secondhand recollection, while the Omaha show the next night is well documented.</p>
+            </div>
+            <p class="pair-log">Decision log: 1 and 10 to 13.</p>
+          </div>
+          <div class="pair">
+            <h4>Who was on keyboards, night by night</h4>
+            <div class="pair-cols">
+              <p><span class="k">The AI</span>Applied an era rule to every date and wrote the labels.</p>
+              <p><span class="k">What I had to know and decide</span>The boundaries, and the exceptions a date rule cannot see. Tom Constanten&rsquo;s first full-time show is the Athens, Ohio date of Nov 25, 1968 in the data; an earlier config and Van view card read Nov 23, and I had them reconciled to the data. Keith Godchaux starts Oct 19, 1971, but Pigpen was out ill and did not return until Dec 1 at Boston Music Hall, so the first {{keith_only}} shows carry Keith&rsquo;s name alone. On the {{hornsby_abs}} dates in Bruce Hornsby&rsquo;s run when he did not play, only Vince Welnick is listed. Guest sit-ins (Ned Lagin, Hornsby, Constanten) go in a separate column so they never change a show&rsquo;s era.</p>
+            </div>
+            <p class="pair-log">Decision log: 7 and 56.</p>
+          </div>
+          <div class="pair">
+            <h4>The Wall of Sound era</h4>
+            <div class="pair-cols">
+              <p><span class="k">The AI</span>Searched for sources show by show and summarized them.</p>
+              <p><span class="k">What I had to know and decide</span>The era runs from 1974-03-23 (Cow Palace) through 1974-10-20 (Winterland), {{wos_n}} shows, and I decided what the sources allow the page to say. A source places the Wall at {{wos_key}} of them. Cow Palace is billed on dead.net as &ldquo;The Sound Test,&rdquo; and Seattle (May 21) has a documented smaller setup. Roanoke&rsquo;s setup size is not documented. Miami&rsquo;s first night stays unverified, because the only evidence is an inference from the next night. Three shows moved to confirmed on new evidence (a crew member&rsquo;s account for Portland, an attendee for Atlanta, a crew member&rsquo;s home movie for Dijon), each with a confidence tier. The Van view&rsquo;s key stops follow the same list. Sources disagree on speaker counts, so the page prints none.</p>
+            </div>
+            <p class="pair-log">Decision log: 38, 42, 47, 48 and 53.</p>
+          </div>
+          <div class="pair">
+            <h4>Where each venue stood</h4>
+            <div class="pair-cols">
+              <p><span class="k">The AI</span>Matched venues to OpenStreetMap, Wikidata and Wikipedia records.</p>
+              <p><span class="k">What I had to know and decide</span>Review turned up automatic matches that did not fit the band&rsquo;s history, and {{venue_hand}} venues were set or checked by hand, each with a written reason. The Fillmore West match was an unrelated conference center 1.3 km away. The Boston Tea Party match was the 1773 event; the Dead&rsquo;s six shows there were in fall 1969, after the club moved to Lansdowne Street. Charlotte Coliseum is split into two buildings 11 km apart, the 1955 original and the 1988 arena. Ten buildings that appear under two names, such as Carousel Ballroom and Fillmore West, stay separate venue ids by my decision, so no history is merged.</p>
+            </div>
+            <p class="pair-log">Decision log: 26, 28 and 33.</p>
+          </div>
+          <div class="pair">
+            <h4>Window scenes that match the year</h4>
+            <div class="pair-cols">
+              <p><span class="k">The AI</span>Painted the Van view&rsquo;s window scenes from period photographs.</p>
+              <p><span class="k">What I had to know and decide</span>Winterland changes with the era instead of using one scene: a 1967&ndash;69 look, the 1970&ndash;77 reader board, the 1978 &ldquo;Bill Graham&rsquo;s Winterland&rdquo; header, and the closing-night board of Dec 31, 1978. The first plate showed the Transamerica Pyramid, which was not built until 1969&ndash;72, and it was removed. Madison Square Garden has two plates so the cabs fit the date: Checker cabs for 1979&ndash;83, boxier 1980s taxis after. The Festival Express shows of 1970 (Toronto, Winnipeg, Calgary) look out of train windows, not the van&rsquo;s windshield, because the band crossed Canada on a chartered train.</p>
+            </div>
+            <p class="pair-log">Decision log: 59 and 61. The photographs used are credited under the Van view.</p>
+          </div>
+          <div class="pair">
+            <h4>What a claim is allowed to say</h4>
+            <div class="pair-cols">
+              <p><span class="k">The AI</span>Drafted candidate notes for shows from the data and public pages.</p>
+              <p><span class="k">What I had to know and decide</span>Each note is in our own words, links its source and carries a confidence tier set by its weakest claim; a single secondary source reads &ldquo;reported.&rdquo; Where sources disagree, the note says so instead of choosing. A show with no sourced story keeps a neutral line rather than a guess. The note for June 12, 1980 in Portland, the evening Mount St. Helens erupted again, rests on four sources. A draft note calling the Aug 26, 1983 Portland show the first Wang Dang Doodle was held back, because the setlist data has the song first on Oct 23, 1973. The six 1969 Avalon shows carry a sourced note that the hall had lost its dance permit in October 1968.</p>
+            </div>
+            <p class="pair-log">Decision log: 40, 60 and 70.</p>
+          </div>
+        </div>
       </details>
-      <details class="box fold"><summary><h3>A person decided</h3></summary>
+      <details class="box fold"><summary><h3>Rules I set</h3></summary>
         <ul>
-          <li>Use public sources only; gdshowsdb is master.</li>
+          <li>Public sources only; gdshowsdb is the master list.</li>
           <li>One row per show: repeated rows are real shows.</li>
-          <li>Keep the 1966-06-12 private show; drop the row with no confirmed record.</li>
-          <li>Which licenses to use and what to publish.</li>
+          <li>Unknown values are researched, then kept or dropped on the record, never guessed.</li>
+          <li>Notes about a show go in its popup, not in a footnote.</li>
+          <li>Every image is labeled by type, credited and linked to its source. A drawn placeholder appears only when a show has no real image.</li>
+          <li>Where sources disagree, the page says so and keeps the wording neutral.</li>
+          <li>No visual change goes live until I have seen a screenshot of it, and I chose among mock-ups before anything was built.</li>
+          <li>American spellings throughout.</li>
         </ul>
       </details>
-      <details class="box fold"><summary><h3>Corrected or rejected</h3></summary>
+      <details class="box fold"><summary><h3>How I verified</h3></summary>
         <ul>
-          <li>An alternate-name match put Bethel, NY on Baldwin, NY; a gazetteer hit put Maple, Ontario in Alberta. Both found in review and replaced with manual aliases.</li>
           <li>My own pasted summaries of the incomplete shows were treated as unverified and re-checked against the pages they cited.</li>
-          <li>A &ldquo;UCSF&rdquo; detail from a single hedged note was not repeated in the data.</li>
+          <li>Setlists: {{spot_ok}} of {{spot_n}} sampled shows matched at least 80% of the recording&rsquo;s track list. The two misses are a partial tape and a date with two shows. This checks metadata, not audio, and is not an error rate.</li>
+          <li>I asked for a check for Dark Star spelling variants and similar. It found none, so no song names were merged on that basis.</li>
+          <li>A venue spot-check count that was typed into the page, not computed by its build, was removed at my request. The numbers on this page come from the repository files.</li>
+        </ul>
+      </details>
+      <details class="box fold"><summary><h3>Where the AI was wrong, and the correction</h3></summary>
+        <ul>
+          <li>An alternate-name match put Bethel, NY on Baldwin, NY, and a gazetteer hit put Maple, Ontario in Alberta. Both were replaced with manual aliases.</li>
+          <li>A city lookup matched Ch&acirc;teau d&rsquo;H&eacute;rouville to a town 178 km away. It now points to H&eacute;rouville-en-Vexin.</li>
+          <li>The date rule labeled 18 fall 1971 shows as Pigpen and Keith. Pigpen missed them, and they now read Keith Godchaux.</li>
+          <li>A Cow Palace note called it the first show with the full Wall of Sound. It now reads &ldquo;First show of the Wall of Sound era, billed on dead.net as &lsquo;The Sound Test.&rsquo;&rdquo;</li>
+          <li>A &ldquo;UCSF&rdquo; detail from a single hedged note was not repeated; a law-review footnote places the 1966 LSD conference at the UC Extension Center in San Francisco.</li>
+          <li>In window scenes, a Winterland plate with a later skyline landmark was replaced, a rose vine painted as strawberries was redone to match the c.1978 photograph, and garbled marquee lettering was replaced with lettering set in type.</li>
         </ul>
       </details>
     </div>
