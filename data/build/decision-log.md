@@ -336,6 +336,12 @@ Venue points replace the city-level `lat` and `lon` in `data/shows-clean.csv` (2
     - **Counts:** 2,356 notes ok and 1 needs_content, as before.
     - **Footer wording:** the "Van view art" line under Sources, credits and trademark notice no longer says the scenery does not show real places; it now says the venue and city window scenes are AI-generated paintings made from period photographs, credited under the Van view, and that only the regional scenes do not show real places.
 
+71. **Van view: postcard frame mocks, not live (2026-12-08).** Branch `cursor/van-postcard-stops`, cut from main at c290bd8; nothing merged or published.
+    - **Why:** the flat vector postcards on overseas stops clash with the painted plates. Erika asked for painted venue images in a postcard-type frame, and later said Festival Express stops should stay train windows.
+    - **What exists in the page:** the mocks only appear with `?pcmock=a|b|c|t` on the URL; without it the page is unchanged. A, B and C show the same painted postcard on the dash, propped on the windshield, or filling the whole window area. `t` shows a painted CN car window view for the Festival Express stops. Odometer and notebook stay where they are in every option.
+    - **Postcard stops:** 68 (73 minus 5 Festival Express, which are train windows). Festival Express keeps its own `train` frame. The existing train window view is a flat vector scene (`trainSvg`) that scrolls slowly; the mock replaces it with a painting.
+    - **Paintings:** `postcard-giza-1978.webp`, `postcard-concertgebouw-1972.webp`, `postcard-waikiki-1970.webp`, `trainwin-cn-1970.webp`, all generated from the references in the store report `internal/van-postcard-mocks-references.md` and graded to the plate range. No lettering is painted; captions, stamp and postmark are set in type.
+    - **Not verified:** see the store report (Giza stage layout in 1978, Concertgebouw 1972 street details, which Honolulu building the Jan 1970 shows used, prairie view and car interior against the actual Festival Express consist, stamp and postmark layouts).
 
 ## Open items
 

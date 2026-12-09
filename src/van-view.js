@@ -447,6 +447,53 @@
   }
 
   // ---------- postcards, train, garage
+
+  // ---------- postcard frame mocks (?pcmock=a|b|c|t). Not live: nothing here runs without the query.
+  var MOCK = (/[?&]pcmock=([abct])\b/.exec(location.search) || [])[1] || "";
+  var PC_BASE = "assets/van/";
+  var PC_ART = {
+    egypt: { img: "postcard-giza-1978.webp", greet: "GIZA", print: "Giza. The Sound and Light Theater", hand: "Giza tonight. Pyramids are enormous. The van waits at home.", pos: "50% 50%" },
+    amsterdam: { img: "postcard-concertgebouw-1972.webp", greet: "AMSTERDAM", print: "Amsterdam. The Concertgebouw", hand: "Amsterdam, the Concertgebouw. Wish you were here. The van is in the shop.", pos: "50% 45%" },
+    hawaii: { img: "postcard-waikiki-1970.webp", greet: "HONOLULU", print: "Honolulu. Waikiki and Diamond Head", hand: "Sunshine and a show. The van is parked on the mainland.", pos: "50% 55%" }
+  };
+  function pcArt(st) {
+    if (st.frame === "egypt") return PC_ART.egypt;
+    if (st.frame === "hawaii") return PC_ART.hawaii;
+    if (st.frame === "e72" && st.city === "Amsterdam") return PC_ART.amsterdam;
+    return null;
+  }
+  function mockOf(st) {
+    if (!MOCK || !st) return "";
+    if (st.frame === "train") return MOCK === "t" ? "t" : "";
+    return MOCK !== "t" && pcArt(st) ? MOCK : "";
+  }
+  function deckle(seed) {
+    var r = rng(hash(seed)), pts = [], i, n = 46, m = 34, a = 0.9;
+    function j() { return (r() - 0.5) * 2 * a; }
+    for (i = 0; i < n; i++) pts.push([(i / n) * 100, 0.7 + j()]);
+    for (i = 0; i < m; i++) pts.push([99.3 + j() * 0.5, (i / m) * 100]);
+    for (i = 0; i < n; i++) pts.push([100 - (i / n) * 100, 99.3 + j()]);
+    for (i = 0; i < m; i++) pts.push([0.7 + j() * 0.5, 100 - (i / m) * 100]);
+    return "polygon(" + pts.map(function (q) { return q[0].toFixed(2) + "% " + q[1].toFixed(2) + "%"; }).join(",") + ")";
+  }
+  function pcMarkText(st) { return st.city.toUpperCase() + " " + st.date.slice(8) + " " + MONTHS[+st.date.slice(5, 7) - 1].toUpperCase() + " " + st.date.slice(2, 4); }
+  function pcImg(a) { return 'style="background-image:url(' + PC_BASE + a.img + ');background-position:' + a.pos + '"'; }
+  function mockPostHtml(st, a, m) {
+    var mark = esc(pcMarkText(st));
+    if (m === "a") {
+      return '<div class="pcA flip">' +
+        '<div class="pcA-back" style="clip-path:' + deckle(st.date + "b") + '"><div class="pcA-bk-h">POST CARD</div>' +
+          '<p class="pcA-hand">' + esc(a.hand) + '</p><div class="pcA-addr"><i></i><i></i><i></i></div>' +
+          stampSvg() + '<div class="pcA-mark">' + mark + '</div></div>' +
+        '<div class="pcA-front"><div class="pcA-img" ' + pcImg(a) + '></div><div class="pcA-cap">' + esc(a.print) + '</div></div></div>';
+    }
+    if (m === "b") {
+      return '<div class="pcB flip"><div class="pcB-card"><div class="pcB-img" ' + pcImg(a) + '></div><div class="pcB-cap">' + esc(a.print) + '</div><div class="pcB-gloss"></div></div><i class="pcB-foot"></i></div>';
+    }
+    return '<div class="pcC flip"><div class="pcC-card"><div class="pcC-img" ' + pcImg(a) + '></div>' +
+      '<div class="pcC-greet"><span class="g1">Greetings from</span><span class="g2">' + esc(a.greet) + '</span></div>' +
+      '<div class="pcC-cap">' + esc(a.print) + '</div></div></div>';
+  }
   function postHtml(st) {
     var garage = st.frame === "e72" || st.frame === "egypt";
     var where = st.frame === "hawaii" ? "Hawaii" : st.country;
@@ -463,13 +510,23 @@
   function showPost(st, on) {
     if (!on) { els.vPost.hidden = true; lastPostKey = ""; return; }
     els.vPost.hidden = false;
-    var key = st.i + "";
-    if (key !== lastPostKey) { els.vPost.innerHTML = postHtml(st); lastPostKey = key; }
+    var m = mockOf(st), key = st.i + "|" + m;
+    if (key !== lastPostKey) {
+      els.vPost.className = "van-post" + (m ? " mock-" + m : "");
+      els.vPost.innerHTML = m ? mockPostHtml(st, pcArt(st), m) : postHtml(st);
+      lastPostKey = key;
+    }
   }
+  var lastTrainMock = null;
   function showTrain(st, on) {
     if (!on) { els.vTrain.hidden = true; return; }
     els.vTrain.hidden = false;
-    if (!els.vTrain.firstChild) els.vTrain.innerHTML = trainSvg(st);
+    var m = mockOf(st);
+    if (!els.vTrain.firstChild || lastTrainMock !== m) {
+      els.vTrain.className = "trainwin" + (m ? " tw-mock" : "");
+      els.vTrain.innerHTML = m ? '<div class="tw-img" style="background-image:url(' + PC_BASE + 'trainwin-cn-1970.webp)"></div>' : trainSvg(st);
+      lastTrainMock = m;
+    }
   }
 
   // ---------- notebook: one page per stop, seeded from the show_id (see van-notebook.js)
@@ -528,7 +585,9 @@
     var yb = Math.floor(sceneStop.year / 3);
     var vplate = sfPark ? "" : placePlate(sceneStop);
     var key = sfPark ? "sf" + tod : vplate ? "venue|" + vplate : (sceneStop.region || "Plains") + "|" + sceneStop.season + "|" + yb + "|" + tod;
-    if (!isTrain && !isPost) setScene(plateHtml(sfPark ? { region: "San Francisco", season: "summer", year: 1970, tod: tod } : { region: sceneStop.region || "Plains", season: sceneStop.season, year: sceneStop.year, tod: tod, venuePlate: vplate }), key);
+    var pcm = isPost ? mockOf(disp) : "";
+    if (pcm === "a" || pcm === "b") setScene(plateHtml({ region: "San Francisco", season: "summer", year: 1970, tod: tod }), "sf" + tod);
+    else if (!isTrain && !isPost) setScene(plateHtml(sfPark ? { region: "San Francisco", season: "summer", year: 1970, tod: tod } : { region: sceneStop.region || "Plains", season: sceneStop.season, year: sceneStop.year, tod: tod, venuePlate: vplate }), key);
     showPost(disp, isPost);
     showTrain(disp, isTrain);
     els.vShield.classList.toggle("ovl", !!(isPost || isTrain));
