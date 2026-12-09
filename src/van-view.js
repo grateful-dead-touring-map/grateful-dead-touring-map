@@ -38,44 +38,8 @@
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
   function poly(pts, fill, extra) { return '<polygon points="' + pts.map(function (p) { return p[0].toFixed(0) + "," + p[1].toFixed(0); }).join(" ") + '" fill="' + fill + '"' + (extra || "") + "/>"; }
   function tri(x, y, w, h, fill) { return poly([[x - w / 2, y], [x, y - h], [x + w / 2, y]], fill); }
-  // postcards: destination art
-  function cardArt(st) {
-    var c = st.country, city = st.city, s = '<svg viewBox="0 0 400 270" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">';
-    if (st.frame === "egypt") {
-      s += '<rect width="400" height="270" fill="#27305e"/><circle cx="300" cy="62" r="30" fill="#e8d9a8"/><circle cx="312" cy="56" r="26" fill="#27305e" opacity=".55"/>';
-      s += '<rect y="190" width="400" height="80" fill="#c9a062"/>' + poly([[40, 200], [150, 90], [260, 200]], "#d6b270") + poly([[150, 90], [260, 200], [205, 200]], "#b88f50") + poly([[220, 208], [290, 130], [360, 208]], "#d6b270") + poly([[290, 130], [360, 208], [325, 208]], "#b88f50");
-      for (var i = 0; i < 24; i++) s += '<circle cx="' + ((i * 73) % 400) + '" cy="' + ((i * 37) % 120) + '" r="1.4" fill="#fff"/>';
-    } else if (st.frame === "hawaii") {
-      s += '<rect width="400" height="270" fill="#8fd3ea"/><circle cx="320" cy="62" r="26" fill="#fff4b0"/><rect y="170" width="400" height="100" fill="#2d9cb8"/>' + poly([[0, 170], [90, 120], [200, 170]], "#4d7a4a") + '<path d="M0,215 q40,-18 80,0 t80,0 t80,0 t80,0 t80,0" stroke="#fff" stroke-width="4" fill="none" opacity=".7"/>';
-      s += '<path d="M70,260 q10,-80 -6,-130" stroke="#6a4a2e" stroke-width="7" fill="none"/><path d="M64,130 q-34,-6 -50,16 M64,130 q34,-6 50,16 M64,130 q-14,-28 -40,-28 M64,130 q14,-28 40,-28" stroke="#2f8f3a" stroke-width="6" fill="none"/>';
-    } else if (/London|Newcastle|Manchester|Leycett|Reading/.test(city)) {
-      s += '<rect width="400" height="270" fill="#a9b8c6"/><rect y="200" width="400" height="70" fill="#6f7a78"/>' + '<rect x="60" y="80" width="26" height="130" fill="#b9a67a"/>' + poly([[60, 80], [73, 40], [86, 80]], "#7a6a44") + '<circle cx="73" cy="104" r="9" fill="#f4ecd8" stroke="#3a2d1e" stroke-width="2"/><rect x="150" y="130" width="180" height="80" fill="#a8695a"/>' + poly([[140, 130], [240, 90], [340, 130]], "#5a3a30");
-      for (i = 0; i < 6; i++) s += '<rect x="' + (170 + i * 26) + '" y="150" width="14" height="20" fill="#e9e1b0"/>';
-    } else if (/Paris|Dijon|Lyon/.test(city)) {
-      s += '<rect width="400" height="270" fill="#c8d4e6"/><rect y="210" width="400" height="60" fill="#8a8f95"/>' + poly([[140, 220], [200, 30], [260, 220]], "none", ' stroke="#4a4f57" stroke-width="5"') + '<path d="M165,150 L235,150 M155,190 L245,190 M185,90 L215,90" stroke="#4a4f57" stroke-width="4"/>';
-    } else {
-      s += '<rect width="400" height="270" fill="#b4cadb"/><rect y="200" width="400" height="70" fill="#7d8f6a"/>' + poly([[40, 200], [40, 120], [90, 90], [140, 120], [140, 200]], "#b99f7a") + '<rect x="190" y="110" width="30" height="90" fill="#c4b08a"/>' + poly([[190, 110], [205, 60], [220, 110]], "#7a3f33") + '<rect x="250" y="140" width="110" height="60" fill="#d1bd96"/>' + poly([[245, 140], [305, 100], [365, 140]], "#7a3f33");
-    }
-    return s + "</svg>";
-  }
   function stampSvg() {
     return '<svg viewBox="0 0 54 66" class="pc-stamp" aria-hidden="true" focusable="false"><rect x="1" y="1" width="52" height="64" fill="#fbf4e0" stroke="#b9ab86" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="7" y="7" width="40" height="40" fill="#9fd0d8"/>' + poly([[7, 47], [20, 24], [32, 40], [38, 32], [47, 47]], "#3a7f86") + '<circle cx="36" cy="17" r="6" fill="#f2b705"/><rect x="10" y="52" width="34" height="6" fill="#c0392b"/></svg>';
-  }
-  function garageSvg() {
-    return '<svg viewBox="0 0 230 120" aria-hidden="true" focusable="false"><rect width="230" height="120" fill="#cbc3a8"/><rect y="86" width="230" height="34" fill="#8e8776"/><rect x="150" y="30" width="70" height="8" fill="#6a5a42"/><rect x="154" y="38" width="5" height="48" fill="#6a5a42"/><rect x="211" y="38" width="5" height="48" fill="#6a5a42"/><rect x="160" y="14" width="14" height="16" fill="#b8493c"/><rect x="182" y="22" width="22" height="8" fill="#5a6a72"/><circle cx="34" cy="26" r="9" fill="#e8d9a8"/><rect x="26" y="35" width="16" height="30" fill="#4a6aa0"/>' +
-      '<g transform="translate(34,38) scale(1.6)">' + busSvg(true).replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "") + "</g></svg>";
-  }
-  function trainSvg(st) {
-    var r = rng(hash("train" + st.date)), s = '<svg viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">';
-    s += '<defs><linearGradient id="twsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb4e0"/><stop offset="1" stop-color="#f6e3b4"/></linearGradient></defs><rect width="1000" height="300" fill="#2b2118"/>';
-    s += '<g transform="translate(120,24)"><clipPath id="twc"><rect width="760" height="226" rx="14"/></clipPath><g clip-path="url(#twc)"><rect width="760" height="226" fill="url(#twsky)"/>';
-    s += '<circle cx="560" cy="62" r="20" fill="#fff0b8"/><g class="tw-land"><rect x="0" y="120" width="1400" height="110" fill="#b39a4a"/><path d="M0,128 Q120,100 240,126 T480,124 T720,128 T960,122 T1200,128 T1440,124 L1440,150 L0,150Z" fill="#9aa86a"/>';
-    for (var x = 20; x < 1400; x += 150) s += '<rect x="' + x + '" y="' + (96 + r() * 12) + '" width="3" height="46" fill="#5a4636"/><path d="M' + (x - 30) + ',112 Q' + x + ',120 ' + (x + 120) + ',112" stroke="#2a2a2a" fill="none" stroke-width="1.2"/>';
-    s += '<rect x="300" y="86" width="8" height="46" fill="#9a9288"/><ellipse cx="304" cy="84" rx="12" ry="9" fill="#9a9288"/><rect x="900" y="100" width="70" height="32" fill="#a8483a"/>' + poly([[894, 100], [935, 80], [976, 100]], "#5a2f26");
-    s += '</g></g><rect width="760" height="226" rx="14" fill="none" stroke="#6b4a2e" stroke-width="16"/><rect x="8" y="8" width="744" height="210" rx="10" fill="none" stroke="#3a2a1c" stroke-width="3"/></g>';
-    s += '<rect x="0" y="250" width="1000" height="50" fill="#3a2a1c"/><rect x="20" y="236" width="110" height="64" rx="10" fill="#7c2f2a"/><rect x="20" y="236" width="110" height="10" fill="#9a4a3e"/>';
-    s += '<path d="M130,80 q-20,30 0,70" stroke="#e8d9a8" stroke-width="3" fill="none" opacity=".6"/>';
-    return s + "</svg>";
   }
   function gaugeSvg() {
     var cx = 343, cy = 398, r = 50, k, a, ticks = "";
@@ -204,7 +168,7 @@
         '<div class="van-foot"><button type="button" class="vbtn" id="vHorn" aria-pressed="false">Hornsby shows only: <span id="vHornS">Off</span></button><span id="vTotalTxt"></span><span>Miles are estimates. The band flew most legs; the van keeps the log.</span></div>' +
       '</div>' +
       '<details class="van-log" id="vLog"><summary>Journey log: every stop as plain text</summary><ol id="vLogList"></ol></details>' +
-      '<p class="van-credit">Van view art: the cab, scenery and opening-scene illustrations are AI-generated for this project. They are not photographs. The venue and city window scenes are AI-generated paintings made from period photographs (references below); the regional scenes do not show real places. Notebook handwriting: <a href="https://github.com/googlefonts/caveat">Caveat</a> (SIL Open Font License), bundled with the page.</p>' +
+      '<p class="van-credit">Van view art: the cab, scenery and opening-scene illustrations are AI-generated for this project. They are not photographs. The venue and city window scenes are AI-generated paintings made from period photographs; the postcards and the train-window views are AI-generated paintings made from photographs of the places, mostly later ones (references below). The regional scenes do not show real places. Notebook handwriting: <a href="https://github.com/googlefonts/caveat">Caveat</a> (SIL Open Font License), bundled with the page.</p>' +
         plateRefsHtml();
     ["vShield", "vScene", "vLayerA", "vLayerB", "vSign", "vStubTxt", "vStubHint", "vNb", "vNbArt", "vNbTxt", "vOdo", "vCab", "vPost", "vTrain", "vPop", "vPopK", "vPopT", "vOpen", "vBegin", "vSkip", "vPlay", "vPrev", "vNext", "vNeedle", "vTicket", "vTkMain", "vOpenCard", "vLanes", "vScrub", "vHorn", "vHornS", "vTotalTxt", "vLog", "vLogList"].forEach(function (id) { els[id] = $(id); });
     els.vPlay.addEventListener("click", function () { playing ? pause() : play(); });
@@ -364,7 +328,7 @@
   function plateRefsHtml() {
     var refs = (D.VAN && D.VAN.plate_refs) || [];
     if (!refs.length) return "";
-    return '<details class="van-refs"><summary>Window scene references (' + refs.length + ')</summary><ul>' + refs.map(function (r) {
+    return '<details class="van-refs"><summary>Window, postcard and train scene references (' + refs.length + ')</summary><ul>' + refs.map(function (r) {
       return "<li>" + esc(r[0]) + ": " + r[1].map(function (u) { return '<a href="' + esc(u) + '" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + "</a>"; }).join(", ") + "</li>";
     }).join("") + "</ul></details>";
   }
@@ -448,24 +412,12 @@
 
   // ---------- postcards, train, garage
 
-  // ---------- postcard frame mocks (?pcmock=a|b|c|t). Not live: nothing here runs without the query.
-  var MOCK = (/[?&]pcmock=([abct])\b/.exec(location.search) || [])[1] || "";
-  var PC_BASE = "assets/van/";
-  var PC_ART = {
-    egypt: { img: "postcard-giza-1978.webp", greet: "GIZA", print: "Giza. The Sound and Light Theater", hand: "Giza tonight. Pyramids are enormous. The van waits at home.", pos: "50% 50%" },
-    amsterdam: { img: "postcard-concertgebouw-1972.webp", greet: "AMSTERDAM", print: "Amsterdam. The Concertgebouw", hand: "Amsterdam, the Concertgebouw. Wish you were here. The van is in the shop.", pos: "50% 45%" },
-    hawaii: { img: "postcard-waikiki-1970.webp", greet: "HONOLULU", print: "Honolulu. Waikiki and Diamond Head", hand: "Sunshine and a show. The van is parked on the mainland.", pos: "50% 55%" }
-  };
-  function pcArt(st) {
-    if (st.frame === "egypt") return PC_ART.egypt;
-    if (st.frame === "hawaii") return PC_ART.hawaii;
-    if (st.frame === "e72" && st.city === "Amsterdam") return PC_ART.amsterdam;
+  var CARDS = (D.VAN && D.VAN.postcards) || {}, TRAIN = (D.VAN && D.VAN.train) || { car: "", views: [] };
+  function cardFor(st) {
+    var rows = CARDS[st.vi], k;
+    if (!rows) return null;
+    for (k = 0; k < rows.length; k++) if ((!rows[k][0] || st.date >= rows[k][0]) && (!rows[k][1] || st.date <= rows[k][1])) return { img: rows[k][2], print: rows[k][3] };
     return null;
-  }
-  function mockOf(st) {
-    if (!MOCK || !st) return "";
-    if (st.frame === "train") return MOCK === "t" ? "t" : "";
-    return MOCK !== "t" && pcArt(st) ? MOCK : "";
   }
   function deckle(seed) {
     var r = rng(hash(seed)), pts = [], i, n = 46, m = 34, a = 0.9;
@@ -476,59 +428,87 @@
     for (i = 0; i < m; i++) pts.push([0.7 + j() * 0.5, 100 - (i / m) * 100]);
     return "polygon(" + pts.map(function (q) { return q[0].toFixed(2) + "% " + q[1].toFixed(2) + "%"; }).join(",") + ")";
   }
-  function pcMarkText(st) { return st.city.toUpperCase() + " " + st.date.slice(8) + " " + MONTHS[+st.date.slice(5, 7) - 1].toUpperCase() + " " + st.date.slice(2, 4); }
-  function pcImg(a) { return 'style="background-image:url(' + PC_BASE + a.img + ');background-position:' + a.pos + '"'; }
-  function mockPostHtml(st, a, m) {
-    var mark = esc(pcMarkText(st));
-    if (m === "a") {
-      return '<div class="pcA flip">' +
-        '<div class="pcA-back" style="clip-path:' + deckle(st.date + "b") + '"><div class="pcA-bk-h">POST CARD</div>' +
-          '<p class="pcA-hand">' + esc(a.hand) + '</p><div class="pcA-addr"><i></i><i></i><i></i></div>' +
-          stampSvg() + '<div class="pcA-mark">' + mark + '</div></div>' +
-        '<div class="pcA-front"><div class="pcA-img" ' + pcImg(a) + '></div><div class="pcA-cap">' + esc(a.print) + '</div></div></div>';
-    }
-    if (m === "b") {
-      return '<div class="pcB flip"><div class="pcB-card"><div class="pcB-img" ' + pcImg(a) + '></div><div class="pcB-cap">' + esc(a.print) + '</div><div class="pcB-gloss"></div></div><i class="pcB-foot"></i></div>';
-    }
-    return '<div class="pcC flip"><div class="pcC-card"><div class="pcC-img" ' + pcImg(a) + '></div>' +
-      '<div class="pcC-greet"><span class="g1">Greetings from</span><span class="g2">' + esc(a.greet) + '</span></div>' +
-      '<div class="pcC-cap">' + esc(a.print) + '</div></div></div>';
-  }
+  // the postmark ring holds about 12 capitals per line
+  function pcCity(st) { return st.city.length > 12 ? st.city.split(/[- ]/)[0] : st.city; }
+  var PC_HAND = {
+    e72: ["{c} tonight. Wish you were here. The van is in the shop.", "Greetings from {c}! Europe is grand. The van is in the shop back home.", "Another night, another city: {c}. The van is in the shop."],
+    egypt: ["Giza tonight. The pyramids are enormous. The van waits at home."],
+    hawaii: ["Sunshine and a show in {c}. The van is parked on the mainland."],
+    abroad: ["{c} tonight. Wish you were here. The van stays home.", "Greetings from {c}! The van is parked back home, waiting.", "Another night, another city: {c}. The van stays home."]
+  };
+  function pcHand(st) { var h = PC_HAND[st.frame] || PC_HAND.abroad; return h[hash(st.date + "_" + st.seq) % h.length].replace("{c}", pcCity(st)); }
   function postHtml(st) {
-    var garage = st.frame === "e72" || st.frame === "egypt";
-    var where = st.frame === "hawaii" ? "Hawaii" : st.country;
-    var cap = st.frame === "egypt" ? "Giza, by the pyramids. " + st.venue + " tonight. The van waits at home." :
-      st.frame === "hawaii" ? "Sunshine and a show: " + st.venue + ". The van is parked on the mainland." :
-      st.frame === "e72" ? st.venue + ", " + st.city + ". Wish you were here. The van is in the shop." :
-      st.venue + ", " + st.city + " tonight. The van stays home.";
-    var mark = esc(st.city.toUpperCase() + " " + st.date.slice(8) + " " + MONTHS[+st.date.slice(5, 7) - 1].toUpperCase() + " " + st.date.slice(2, 4));
-    return '<div class="pc flip"><div class="pc-art">' + cardArt(st) + '</div><div class="pc-back">' + stampSvg() + '<div class="pc-mark">' + mark + '</div>' +
-      '<div class="pc-where">Postcard from ' + esc(where) + "</div><p class=\"pc-cap\">" + esc(cap) + '</p><div class="pc-lines"><i></i><i></i></div></div></div>' +
-      (garage ? '<div class="garage">' + garageSvg() + (st.frame === "e72" ? "While the band plays Europe, the van is in the shop in San Francisco." : "The van waits in the shop at home.") + "</div>" : "");
+    var c = cardFor(st), mark = pcCity(st).toUpperCase() + " " + st.date.slice(8) + " " + MONTHS[+st.date.slice(5, 7) - 1].toUpperCase() + " " + st.date.slice(2, 4);
+    var img = c ? ' style="background-image:url(' + c.img + ')"' : "";
+    return '<div class="pcA flip">' +
+      '<div class="pcA-back" style="clip-path:' + deckle(st.date + "b") + '"><div class="pcA-bk-h">POST CARD</div>' +
+        '<p class="pcA-hand">' + esc(pcHand(st)) + '</p><div class="pcA-addr"><i></i><i></i><i></i></div>' +
+        stampSvg() + '<div class="pcA-mark" style="font-size:calc(var(--p) * ' + Math.min(10, 74 / pcCity(st).length).toFixed(2) + ')">' + esc(mark) + "</div></div>" +
+      '<div class="pcA-front"><div class="pcA-img"' + img + '></div><div class="pcA-cap">' + esc(c ? c.print : st.city) + "</div></div></div>";
   }
-  var lastPostKey = "";
+  var lastPostKey = -1;
   function showPost(st, on) {
-    if (!on) { els.vPost.hidden = true; lastPostKey = ""; return; }
+    if (!on) { els.vPost.hidden = true; lastPostKey = -1; return; }
     els.vPost.hidden = false;
-    var m = mockOf(st), key = st.i + "|" + m;
-    if (key !== lastPostKey) {
-      els.vPost.className = "van-post" + (m ? " mock-" + m : "");
-      els.vPost.innerHTML = m ? mockPostHtml(st, pcArt(st), m) : postHtml(st);
-      lastPostKey = key;
+    if (st.i !== lastPostKey) {
+      els.vPost.innerHTML = postHtml(st);
+      els.vPost.setAttribute("role", "img");
+      els.vPost.setAttribute("aria-label", "Postcard: " + (cardFor(st) || { print: st.city }).print + ". " + pcHand(st));
+      lastPostKey = st.i;
+      var nx = tl.list[listPos(st.i) + 1], nc = nx != null ? cardFor(stops[nx]) : null;
+      if (nc && !plateSeen[nc.img]) { plateSeen[nc.img] = 1; new Image().src = nc.img; }
     }
   }
-  var lastTrainMock = null;
-  function showTrain(st, on) {
+  // The train ride: [train stop order, progress in that stop, view]. Between two keys with different views the
+  // window crossfades; time comes from the timeline, so scrubbing lands on the same mix every time.
+  var TRAIN_KEYS = [[0, 0, 0], [2, 0.35, 0], [2, 0.8, 1], [3, 0.05, 1], [3, 0.35, 2], [3, 0.6, 2], [3, 0.95, 3], [4, 0.05, 3], [4, 0.4, 4], [4, 1, 4]];
+  var trainRun = null, twShown = ["", ""];
+  function trainTimes() {
+    if (trainRun && trainRun.tl === tl) return trainRun;
+    var evs = tl.ev.filter(function (e) { return e.k === "train"; }), nv = TRAIN.views.length, keys = [];
+    if (evs.length && nv) {
+      var src = nv === 5 && evs.length === 5 ? TRAIN_KEYS : TRAIN.views.map(function (_, j) { var x = j * (evs.length - 1e-6) / Math.max(1, nv - 1); return [Math.floor(x), x - Math.floor(x), j]; });
+      keys = src.map(function (k) { var e = evs[Math.min(k[0], evs.length - 1)]; return [e.t + k[1] * e.d, k[2]]; });
+    }
+    var span = {};
+    keys.forEach(function (k) { var s = span[k[1]] || (span[k[1]] = [k[0], k[0]]); s[0] = Math.min(s[0], k[0]); s[1] = Math.max(s[1], k[0]); });
+    for (var j in span) { var lo = keys.filter(function (k) { return k[0] < span[j][0]; }).pop(), hi = keys.filter(function (k) { return k[0] > span[j][1]; })[0]; if (lo) span[j][0] = lo[0]; if (hi) span[j][1] = hi[0]; }
+    trainRun = { tl: tl, keys: keys, span: span, evs: evs };
+    return trainRun;
+  }
+  function trainMix(tm) {
+    var k = trainTimes().keys, n;
+    if (!k.length) return null;
+    if (tm <= k[0][0]) return { a: k[0][1], b: k[0][1], w: 0 };
+    for (n = 1; n < k.length; n++) if (tm <= k[n][0]) {
+      var x = (tm - k[n - 1][0]) / Math.max(1e-6, k[n][0] - k[n - 1][0]);
+      return { a: k[n - 1][1], b: k[n][1], w: k[n - 1][1] === k[n][1] ? 0 : x * x * (3 - 2 * x) };
+    }
+    return { a: k[k.length - 1][1], b: k[k.length - 1][1], w: 0 };
+  }
+  function twPan(j, tm) {
+    var s = trainTimes().span[j];
+    if (!s) return 0;
+    return -12 * Math.max(0, Math.min(1, (tm - s[0]) / Math.max(1e-6, s[1] - s[0])));
+  }
+  function showTrain(st, on, tm) {
     if (!on) { els.vTrain.hidden = true; return; }
     els.vTrain.hidden = false;
-    var m = mockOf(st);
-    if (!els.vTrain.firstChild || lastTrainMock !== m) {
-      els.vTrain.className = "trainwin" + (m ? " tw-mock" : "");
-      els.vTrain.innerHTML = m ? '<div class="tw-img" style="background-image:url(' + PC_BASE + 'trainwin-cn-1970.webp)"></div>' : trainSvg(st);
-      lastTrainMock = m;
+    if (!els.vTrain.firstChild) {
+      els.vTrain.innerHTML = '<div class="tw-x"></div><div class="tw-x"></div><div class="tw-car" style="background-image:url(' + TRAIN.car + ')"></div>';
+      twShown = ["", ""];
+      TRAIN.views.forEach(function (u) { new Image().src = u; });
     }
+    if (tm == null) { var ev = trainTimes().evs.filter(function (e) { return e.i === st.i; })[0]; tm = ev ? ev.t : 0; }
+    var m = trainMix(tm), L = els.vTrain.children;
+    if (!m) return;
+    [[m.a, 1], [m.b, m.w]].forEach(function (v, n) {
+      var url = TRAIN.views[v[0]] || "";
+      if (twShown[n] !== url) { L[n].style.backgroundImage = url ? "url(" + url + ")" : "none"; twShown[n] = url; }
+      L[n].style.opacity = n ? v[1].toFixed(3) : "1";
+      L[n].style.transform = "translateX(" + twPan(v[0], tm).toFixed(2) + "%)";
+    });
   }
-
   // ---------- notebook: one page per stop, seeded from the show_id (see van-notebook.js)
   var NOTES = (D.VAN && D.VAN.notes) || [], nbShown = -2;
   var NB_TAB_FIRST = ["wall", "e72", "egypt"], TAB_MAX = VanNotebook.BODY_W[0];
@@ -585,11 +565,10 @@
     var yb = Math.floor(sceneStop.year / 3);
     var vplate = sfPark ? "" : placePlate(sceneStop);
     var key = sfPark ? "sf" + tod : vplate ? "venue|" + vplate : (sceneStop.region || "Plains") + "|" + sceneStop.season + "|" + yb + "|" + tod;
-    var pcm = isPost ? mockOf(disp) : "";
-    if (pcm === "a" || pcm === "b") setScene(plateHtml({ region: "San Francisco", season: "summer", year: 1970, tod: tod }), "sf" + tod);
-    else if (!isTrain && !isPost) setScene(plateHtml(sfPark ? { region: "San Francisco", season: "summer", year: 1970, tod: tod } : { region: sceneStop.region || "Plains", season: sceneStop.season, year: sceneStop.year, tod: tod, venuePlate: vplate }), key);
+    if (isPost) setScene(plateHtml({ region: "San Francisco", season: "summer", year: 1970, tod: tod }), "sf" + tod);
+    else if (!isTrain) setScene(plateHtml(sfPark ? { region: "San Francisco", season: "summer", year: 1970, tod: tod } : { region: sceneStop.region || "Plains", season: sceneStop.season, year: sceneStop.year, tod: tod, venuePlate: vplate }), key);
     showPost(disp, isPost);
-    showTrain(disp, isTrain);
+    showTrain(disp, isTrain, e.k === "train" ? e.t + sh.p * e.d : null);
     els.vShield.classList.toggle("ovl", !!(isPost || isTrain));
     // odometer, gauge
     var total = 0, trip = 0;
