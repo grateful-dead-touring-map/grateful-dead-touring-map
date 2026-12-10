@@ -152,50 +152,6 @@ p{max-width:760px}
 .crew-sm .cimg{flex-basis:72px;width:72px}
 .crew-sm h4{font-size:15px}
 @media (max-width:480px){.crew .cimg{flex-basis:84px;width:84px}.crew-sm .cimg{flex-basis:64px;width:64px}}
-/* crew caricatures around the page: one positioned group (#crewLayer) so a single link skips it; JS places each
-   sticker in a section margin (1320 px and wider) or in a gap between sections, and Bill Graham in the hero slot */
-body{position:relative}
-#crewLayer{position:absolute;left:0;top:0;width:0;height:0}
-.ck{position:absolute;left:0;top:0;z-index:1100;width:76px;padding:0;margin:0;border:3px solid #000;background:#fff;box-shadow:3px 3px 0 var(--gold);cursor:pointer;font:inherit;color:#000;text-align:center;transform:rotate(var(--tilt,0deg));transition:transform .15s;visibility:hidden}
-.crew-ready .ck{visibility:visible}
-.ck img{display:block;width:100%;height:92px;object-fit:cover;object-position:50% 8%}
-.ck:hover,.ck:focus-visible,.ck.armed{transform:scale(1.08);z-index:1150}
-.ck:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
-.ck-tip{display:none;position:absolute;top:8px;width:230px;background:#000;color:#fff;text-align:left;padding:8px 10px;font-size:14px;font-weight:400;line-height:1.3;box-shadow:3px 3px 0 var(--gold);pointer-events:none}
-.ck-tip b{display:block;font-size:15px}
-.ck-tip small{display:block;color:#ddd;font-size:12px;margin-top:2px}
-.ck-tip .ck-hint{display:none;margin-top:5px;color:var(--gold);font-size:12px}
-.ck[data-side="L"] .ck-tip{left:calc(100% + 10px)}
-.ck[data-side="R"] .ck-tip,.ck[data-side="D"] .ck-tip{right:calc(100% + 10px)}
-@media (hover:hover){.ck:hover .ck-tip{display:block}}
-.ck:focus-visible .ck-tip,.ck.armed .ck-tip{display:block}
-.ck.armed .ck-hint{display:block}
-.ck.tipoff .ck-tip{display:none!important}
-.crew-narrow .ck:not(:hover):not(:focus-visible):not(.armed){transform:none}
-.crew-billflow .ck.honor:not(:hover):not(:focus-visible):not(.armed){transform:none}
-.ck.honor{width:100px;border-width:4px;background:#fff8dc;box-shadow:5px 5px 0 var(--gold);z-index:1100}
-.ck.honor img{height:124px;object-position:50% 30%}
-.crew-honor{display:none}
-.crew-gap{display:none}
-.crew-narrow .crew-gap{display:block;height:58px;margin:-6px 0;position:relative;z-index:2;pointer-events:none}
-.crew-narrow .ck{width:60px}
-.crew-narrow .ck img{height:70px}
-.crew-narrow .ck .ck-tip{top:auto;bottom:calc(100% + 8px);left:0;right:auto;width:240px;max-width:calc(100vw - 40px)}
-.crew-narrow .ck.ck-end .ck-tip{left:auto;right:0}
-.crew-billflow .ck.honor{width:120px}
-.crew-billflow .ck.honor img{height:150px}
-.crew-billflow .ck.honor .ck-tip{top:auto;bottom:calc(100% + 8px);right:0;left:auto;width:240px;max-width:calc(100vw - 40px)}
-.crew-billflow .crew-honor{display:flex;grid-column:1 / -1;grid-row:4;justify-content:space-between;align-items:flex-start;gap:18px;margin:18px 0 0}
-.crew-honor p{margin:0;max-width:440px;font-size:15px}
-.crew-slot{flex:0 0 128px;width:128px;height:158px}
-@media (max-width:760px){
-  .crew-billflow .crew-honor{display:block;float:right;width:118px;margin:4px 0 10px 12px}
-  .crew-honor p{display:none}
-  .crew-slot{width:118px;height:140px}
-  .crew-billflow .ck.honor{width:110px}
-  .crew-billflow .ck.honor img{height:136px}
-  .crew-billflow .ck.honor .ck-tip{top:100%;bottom:auto;margin-top:8px}
-}
 dialog.crewdlg{padding:0;border:3px solid #000;background:var(--card,#fff);color:var(--brown,#000);max-width:640px;width:calc(100% - 40px);max-height:88vh;box-shadow:8px 8px 0 var(--gold)}
 dialog.crewdlg::backdrop{background:rgba(0,0,0,.55)}
 .cd-hd{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--red);color:#fff;padding:10px 14px;position:sticky;top:0;z-index:1}
@@ -218,8 +174,7 @@ dialog.crewdlg::backdrop{background:rgba(0,0,0,.55)}
   .crewdlg.honor .cd-bd{flex-direction:column}
   .crewdlg.honor .cd-bd>img{width:210px;flex-basis:auto}
 }
-@media (prefers-reduced-motion:reduce){.ck{transition:none}}
-@media print{#crewLayer,.crew-gap,.crew-honor,.crew-skip,dialog.crewdlg{display:none!important}}
+@media print{dialog.crewdlg{display:none!important}}
 .lg-sizes{display:flex;align-items:flex-end;gap:14px;font-size:12px;color:var(--g5)}
 .lg-sizes div{text-align:center}
 .lg-sizes i{display:block;margin:0 auto 2px;border:1px solid #000;border-radius:50%;background:#fff}
@@ -550,50 +505,10 @@ html{scroll-padding-top:52px}
   #top .eyebrow,#top h1,#top .lede{grid-column:1}
   #top .lede{margin-bottom:0;font-size:18px}
   #top h1{font-size:clamp(24px,2.9vw,32px);text-wrap:wrap}
-  #map-section .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:28px;align-items:end}
-  #map-section .wrap>*{grid-column:1 / -1}
-  #map-section .wrap>h2{grid-column:1;margin:0 0 12px}
-  #map-section .wrap>.lede{grid-column:2;margin:0 0 12px!important}
   #top .byline{grid-column:2;grid-row:1 / span 3;align-self:end}
 }
 
-/* map stage: filters in one row, legend as a side panel on wide screens, map first on phones */
-.stage{display:grid;grid-template-columns:minmax(0,1fr);--mh:clamp(520px,76vh,760px)}
-.stage>*{min-width:0}
-#map{height:var(--mh)}
-.controls{gap:10px 14px;padding:12px 14px;align-items:end}
-.controls .songnote{margin:0;font-size:12px}
-@media (min-width:1000px){
-  .stage{grid-template-columns:minmax(0,1fr) 300px;grid-template-areas:"ctl ctl" "song song" "vtog vtog" "van van" "map leg" "stat stat"}
-  .controls{grid-area:ctl;flex-wrap:wrap;align-items:end}
-  .controls label,.controls .field{flex:0 1 auto}
-  .controls input[type=search],.controls .combo{width:190px}
-  .controls select{min-width:84px}
-  .controls .chk{font-size:13px;line-height:1.25;white-space:nowrap}
-  .controls .songnote{display:none}
-  .songbar{grid-area:song}
-  .van-bar{grid-area:vtog}
-  .van{grid-area:van}
-  #map{grid-area:map}
-  .statline{grid-area:stat}
-  .legend{grid-area:leg;flex-direction:column;flex-wrap:nowrap;gap:18px;max-height:var(--mh);overflow-y:auto;border-bottom:1px solid #000;border-left:0;border-top:0;margin-top:0}
-  .legend .lg-items{display:grid;grid-template-columns:1fr;gap:5px;width:100%}
-  .legend .lg-item{width:100%}
-  .legend .lg-all{width:100%}
-  .lg-eras,.lg-band,.lg-landmarks,.lg-size{width:100%;max-width:none}
-}
-@media (min-width:761px) and (max-width:999px){
-  .stage{grid-template-columns:minmax(0,1fr)}
-  .legend{border-top:0}
-}
 @media (max-width:760px){
-  .stage{display:flex;flex-direction:column}
-  .songbar{order:0}
-  #map{order:1;height:min(66vh,540px)}
-  .statline{order:2;border-top:0;font-size:13px;padding:8px 12px}
-  .controls{order:3;border-top:0}
-  .controls::before{content:"Filter the map";flex:1 1 100%;font-weight:700;font-size:15px}
-  .legend{order:4}
   #map-section .lede{font-size:13px;line-height:1.45}
   #top .eyebrow{display:none}
   #top{padding:16px 0 14px}
@@ -723,7 +638,6 @@ section::before{content:"";position:absolute;top:-11px;left:50%;width:14px;heigh
 
 /* map: warm basemap tint, framed like a poster print */
 #map{border:2px solid var(--brown);background:#ead9b0}
-.stage{box-shadow:6px 6px 0 var(--brown)}
 .leaflet-tile-pane{filter:grayscale(.2) sepia(.55) saturate(1.35) hue-rotate(-6deg) contrast(1) brightness(1.04)}
 .leaflet-bar a{background:var(--card);color:var(--brown);border-color:var(--brown)}
 .leaflet-popup-content-wrapper,.leaflet-tooltip{background:var(--card);border:2px solid var(--brown)}
@@ -861,6 +775,141 @@ footer a{color:#fff}
   #top .byline{grid-column:2;grid-row:3}
 }
 /*__VAN_CSS__*/
+
+/* ===== Cockpit: the map section opens with one full-bleed dark band directly under the divider. The windshield and
+   tour clock sit beside the map on one date; the map key, backstage passes, notes and table fold under the band ===== */
+#map-section{padding:0 0 40px}
+#map-section>.wrap{max-width:1400px}
+.cockpit{background:#14191b;color:#f4f1e8;border-bottom:6px solid var(--gold);padding:22px 0 26px;margin-bottom:26px}
+.ck-in{max-width:1400px;margin:0 auto;padding:0 24px}
+.ck-top{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.ck-title{flex:1 1 380px;min-width:0}
+.cockpit h2{color:var(--gold);text-shadow:2px 2px 0 var(--red);margin:0 0 6px}
+.cockpit .lede{color:#d9e0e2;font-size:15px;line-height:1.5;margin:0!important;max-width:640px}
+.cockpit .controls{flex:0 1 auto;background:#1e2527;border:2px solid var(--gold);color:#f4f1e8;padding:10px 12px;gap:8px 12px;align-items:end;flex-wrap:wrap}
+.cockpit .controls label,.cockpit .field>label{color:#cfd7d9;font-size:11px}
+.cockpit .controls .chk{font-size:12px;line-height:1.25;white-space:nowrap}
+.cockpit .controls .songnote{display:none}
+.cockpit .controls select{min-width:84px}
+.cockpit .controls input[type=search],.cockpit .controls .combo{width:170px}
+.cockpit .songbar{margin:0 0 12px;border:2px solid var(--gold)}
+.ck-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.ck-left,.ck-right{min-width:0;display:flex;flex-direction:column;border:3px solid var(--gold)}
+.ck-left{background:#14191b}
+.ck-right{background:var(--card)}
+.ck-cap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;min-height:48px;padding:5px 8px 5px 12px;background:#0e1213;color:#aeb9bc;font-size:13px;line-height:1.3}
+.ck-cap b{font-family:var(--poster);font-weight:400;font-size:18px;color:var(--gold)}
+.ck-cap .van-toggle,.ck-key{margin-left:auto}
+.ck-cap .van-toggle{min-height:36px;padding:4px 12px;font-size:13px;border-color:#fff}
+.ck-key{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;background:var(--gold);color:var(--brown);border:2px solid #fff;font-size:13px;font-weight:800;text-decoration:none}
+main a.ck-key:hover{background:#fff;color:var(--brown)}
+.cockpit .van{border:0}
+.van-clock-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+.van-clock-hd b{font-family:var(--poster);font-weight:400;font-size:18px;color:var(--gold)}
+.van-clock-hd span{font-size:12px;color:#aeb9bc}
+.ck-off{display:none;margin:0;padding:12px;font-size:14px;color:#d9e0e2}
+.ck-left:has(.van[hidden]) .ck-off{display:block}
+.ck-grid:has(.van[hidden]){grid-template-columns:minmax(0,1fr)}
+.ck-mapbox{position:relative;flex:1 1 auto;min-height:560px}
+.ck-grid:has(.van[hidden]) .ck-mapbox{min-height:clamp(520px,72vh,760px)}
+.cockpit #map{position:absolute;inset:0;height:auto;border:0}
+.cockpit .statline{border:0;border-top:2px solid var(--brown);padding:8px 12px;font-size:13px}
+.cockpit .statline b{font-size:17px}
+.reach{position:absolute;right:10px;bottom:26px;z-index:900;width:250px;background:var(--card);color:var(--brown);border:2px solid var(--brown);box-shadow:4px 4px 0 var(--brown);font-size:12px}
+.reach.closed{width:auto}
+.reach-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 3px 3px 10px;background:var(--brown);color:var(--gold)}
+.reach-hd b{font-size:13px}
+.reach-x{min-height:30px;padding:2px 10px;background:var(--gold);color:var(--brown);border:2px solid var(--gold);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+.reach-x:hover{background:#fff}
+.reach-at{margin:6px 10px 5px;font-weight:700;line-height:1.3}
+.reach-map{height:130px;margin:0 10px;border:2px solid var(--brown);background:#ead9b0}
+.reach-key{list-style:none;margin:6px 10px 0;padding:0}
+.reach-key li{display:flex;align-items:center;gap:6px;margin-top:3px;line-height:1.3}
+.reach-key i{flex:0 0 14px;height:14px;border-radius:50%;border:2px solid var(--brown)}
+.reach-key .z1{background:rgba(209,15,47,.6)}
+.reach-key .z2{background:rgba(243,182,31,.3);border-style:dotted}
+.reach-note{margin:6px 10px 8px;color:var(--g5);font-size:11px;line-height:1.35;font-style:italic}
+details.fold.map-key>.legend{border:2px solid var(--brown);border-top:0}
+details.fold.show-table{margin-top:14px}
+details.fold.show-table>.fold-body{padding:12px 14px 16px}
+#about-map{margin-top:14px}
+@media (max-width:999px){
+  .ck-grid{grid-template-columns:minmax(0,1fr)}
+  .ck-mapbox{min-height:520px}
+}
+@media (max-width:760px){
+  .cockpit{padding:14px 0 16px;margin-bottom:18px}
+  .ck-in{padding:0 12px}
+  .ck-top{display:block;margin-bottom:12px}
+  .cockpit .lede{font-size:14px}
+  .cockpit .controls{margin-top:12px}
+  .cockpit .controls input[type=search],.cockpit .controls .combo{width:100%}
+  .ck-grid{display:flex;flex-direction:column;gap:12px}
+  .ck-right{order:-1}
+  .ck-cap .ck-sub{order:3;flex-basis:100%;padding-bottom:3px}
+  .ck-mapbox,.ck-grid:has(.van[hidden]) .ck-mapbox{flex:none;min-height:0;height:min(62vh,520px)}
+  .reach{right:8px;bottom:24px;width:min(250px,calc(100% - 16px))}
+  .reach.closed{width:auto}
+}
+
+/* crew as backstage passes: Bill Graham's pass is marked Promoter */
+.passes{margin:30px 0 26px}
+#map-section .passes .eyebrow{display:inline-block;margin:0 0 8px}
+.passes h3{margin:0 0 4px;font-family:var(--poster);font-weight:400;font-size:24px;line-height:1.2;text-shadow:2px 2px 0 var(--gold)}
+.passes-lede{margin:0 0 14px;font-size:15px;color:var(--g5)}
+.pass-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:10px}
+.pass{display:flex;min-width:0}
+.pass.honor{grid-column:span 2}
+.pass-btn{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;padding:18px 6px 10px;background:#fff;color:var(--brown);border:2px solid var(--brown);border-radius:8px;box-shadow:3px 3px 0 var(--brown);font:inherit;text-align:center;cursor:pointer;transition:transform .15s}
+.pass-btn:hover{transform:translateY(-3px)}
+.pass-btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pass-hole{position:absolute;top:6px;left:50%;width:24px;height:7px;margin-left:-12px;border-radius:4px;background:var(--cream);border:2px solid var(--brown)}
+.pass-band{align-self:stretch;margin:0 -6px 8px;padding:2px 0;background:var(--blue);color:#fff;font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.pass.honor .pass-btn{background:#fff8dc}
+.pass.honor .pass-band{background:var(--red)}
+.pass-btn img{display:block;width:100%;max-width:88px;height:auto;border:2px solid var(--brown);background:var(--cream2)}
+.pass.honor .pass-btn img{max-width:150px}
+.pass-name{margin-top:6px;font-size:13px;font-weight:800;line-height:1.2}
+.pass-role{font-size:11px;line-height:1.3;color:var(--g5);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pass .crew-pend{margin:2px 0 0}
+@media (prefers-reduced-motion:reduce){.pass-btn{transition:none}}
+@media (max-width:1199px){.pass-grid{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}}
+@media (max-width:760px){
+  .pass-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:2px 16px 12px;scroll-padding:0 16px}
+  .pass{flex:0 0 118px;scroll-snap-align:start}
+  .pass.honor{flex-basis:150px}
+}
+
+/* case study in seven tabs; with no script every chapter shows in order, and print always shows all seven */
+.cs-head{padding:44px 0 4px}
+.cs-head .eyebrow{display:inline-block}
+.cs-head h2{margin:10px 0 6px}
+.cs-head .lede{margin:0}
+.cs-bar{position:sticky;top:var(--navh,44px);z-index:1000;background:var(--cream)}
+.cs-tabs{display:flex;flex-wrap:wrap;padding-top:14px;border-bottom:3px solid var(--brown)}
+.cs-tabs[hidden]{display:none}
+.cs-tabs button{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 -2px 0 0;padding:8px 14px;background:var(--card);color:var(--brown);border:2px solid var(--brown);border-bottom:0;font:inherit;font-size:14px;font-weight:800;cursor:pointer}
+.cs-tabs button:hover{background:var(--cream2)}
+.cs-tabs button i{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:2px solid var(--brown);font-style:normal;font-size:11px}
+.cs-tabs button[aria-selected=true]{background:var(--brown);color:var(--gold)}
+.cs-tabs button[aria-selected=true] i{background:var(--gold);color:var(--brown)}
+.cs-tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:-5px}
+.cs-panels.tabbed>section{border-top:0;padding:32px 0 48px}
+.cs-panels.tabbed>section::before{display:none}
+.cs-panels.tabbed>section[hidden]{padding:0;margin:0}
+.cs-panels.tabbed>section:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.cs-panels.tabbed [id]{scroll-margin-top:calc(var(--navh,44px) + 78px)}
+@media (max-width:760px){
+  .cs-head{padding-top:32px}
+  .cs-tabs{flex-wrap:nowrap;overflow-x:auto;padding-top:10px}
+  .cs-tabs button{flex:0 0 auto;white-space:nowrap;font-size:13px;padding:8px 10px}
+  .cs-panels.tabbed>section{padding:24px 0 40px}
+}
+@media print{
+  .cs-bar{display:none!important}
+  .cs-panels.tabbed>section[hidden]{display:block!important;content-visibility:visible!important;padding:24px 0!important}
+  .reach{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -883,9 +932,6 @@ footer a{color:#fff}
   <a href="#skills">Skills</a>
   <a href="#notes">Notes</a>
 </div></nav>
-<a class="skip crew-skip" href="#crewEnd">Skip the crew</a>
-<div id="crewLayer" role="group" aria-label="The crew and Bill Graham: caricatures that open a card"></div>
-<span id="crewEnd" tabindex="-1"></span>
 <dialog id="crewCard" class="crewdlg" aria-labelledby="cdName"></dialog>
 
 <main id="main">
@@ -893,7 +939,6 @@ footer a{color:#fff}
 <section id="top">
   <div class="wrap">
     <p class="eyebrow">Case study</p>
-    <div class="crew-honor"><p><b>Meet the crew.</b> Small caricatures of the crew are tucked along the page. Hover or tap one for a name and title, then open its card.</p><div class="crew-slot" id="crewSlot"></div></div>
     <h1>From a hand-built map to a dataset you can check</h1>
     <p class="lede">I rebuilt a Grateful Dead touring map from public sources, with every cleaning decision written down and an AI-assisted workflow you can audit.</p>
     <div class="byline">
@@ -904,12 +949,13 @@ footer a{color:#fff}
 </section>
 
 <section id="map-section">
-  <div class="wrap">
-    <p class="eyebrow">Map</p>
-    <h2>Every show on one map</h2>
-    <p class="lede" style="margin-bottom:20px">One dot per venue: size shows how many shows were played there, color shows the keyboardist era. Click a dot, then a date, for its setlist and a recording link.</p>
-
-    <div class="stage">
+  <div class="cockpit">
+    <div class="ck-in">
+    <div class="ck-top">
+      <div class="ck-title">
+        <h2>Every show on one map</h2>
+        <p class="lede">One dot per venue: size shows how many shows were played there, color shows the keyboardist era. Click a dot, then a date, for its setlist and a recording link. The windshield rides the same tour: the bus on the map marks its stop.</p>
+      </div>
     <form class="controls" id="controls" onsubmit="return false" aria-label="Map filters">
       <label>From year<select id="yFrom"></select></label>
       <label>To year<select id="yTo"></select></label>
@@ -926,7 +972,40 @@ footer a{color:#fff}
       <span id="songHint" class="sr-only">Song box: type to search, use the arrow keys to choose, Enter to apply.</span>
       <span id="detailHint" class="songnote">Click a date in a venue popup or the table for show details.</span>
     </form>
+    </div>
     <div class="songbar" id="songBar" role="status" aria-live="polite" hidden></div>
+    <div class="ck-grid">
+      <div class="ck-left">
+        <div class="ck-cap"><b>Windshield</b><span class="ck-sub">A 1965 van rides the tour, one stop at a time.</span><button type="button" id="vanToggle" class="van-toggle" aria-pressed="true" aria-controls="van">Van view: <span class="van-toggle-state">On</span></button></div>
+        <div class="van" id="van" role="region" aria-label="Van view and tour clock: the tour as seen from a van windshield" hidden></div>
+        <p class="ck-off">The van view is off, so the map has the cockpit to itself. Turn it back on to ride the tour from the windshield.</p>
+        <div class="van-status sr-only" id="vanStatus" role="status" aria-live="polite"></div>
+      </div>
+      <div class="ck-right">
+        <div class="ck-cap"><b>Map</b><span class="ck-sub">Every show in the filters; the bus marks the windshield&rsquo;s stop.</span><a class="ck-key" href="#map-key">Map key</a></div>
+        <div class="ck-mapbox">
+          <div id="map" role="region" aria-label="Interactive map of Grateful Dead shows"></div>
+          <aside class="reach" id="reach" aria-labelledby="reachTitle">
+            <div class="reach-hd"><b id="reachTitle">Wall of Sound reach</b><button type="button" class="reach-x" id="reachX" aria-expanded="true" aria-controls="reachBody">Hide</button></div>
+            <div class="reach-body" id="reachBody">
+              <p class="reach-at" id="reachAt">First Wall of Sound show</p>
+              <div class="reach-map" id="reachMap" role="img" aria-label="Small map of the venue with two circles: a solid circle about 600 feet across from the stage and a dotted circle out to about half a mile"></div>
+              <ul class="reach-key">
+                <li><i class="z1" aria-hidden="true"></i>Clean sound to about 600 ft (the band, 1974)</li>
+                <li><i class="z2" aria-hidden="true"></i>Out to about half a mile (Owsley; lower confidence)</li>
+              </ul>
+              <p class="reach-note">Placeholder: the reach treatment is still being designed. It follows the windshield to the latest Wall of Sound show.</p>
+            </div>
+          </aside>
+        </div>
+        <div class="statline" id="stats" aria-live="polite"></div>
+      </div>
+    </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <details class="fold map-key" id="map-key">
+      <summary>Map key: keyboardist eras, Wall of Sound era, landmarks and dot sizes</summary>
     <div class="legend" id="legend">
       <div class="lg-eras">
         <span class="lg-title" id="lg-title">Keyboardist era <span class="muted">(click to filter)</span></span>
@@ -949,12 +1028,15 @@ footer a{color:#fff}
         <div class="lg-sizes" id="lgSizes" aria-hidden="true"></div>
       </div>
     </div>
-    <div class="van-bar" id="vanBar"><button type="button" id="vanToggle" class="van-toggle" aria-pressed="true" aria-controls="van">Van view: <span class="van-toggle-state">On</span></button><span class="van-bar-note">Ride the tour from the windshield of a 1965 van. The map below is unchanged either way.</span></div>
-    <div class="van" id="van" role="region" aria-label="Van view: the tour as seen from a van windshield" hidden></div>
-    <div class="van-status sr-only" id="vanStatus" role="status" aria-live="polite"></div>
-    <div id="map" role="region" aria-label="Interactive map of Grateful Dead shows"></div>
-    <div class="statline" id="stats" aria-live="polite"></div>
+    </details>
+
+    <div class="passes" id="crew">
+      <p class="eyebrow">Backstage passes</p>
+      <h3>The people behind the shows</h3>
+      <p class="passes-lede">The road crew, the office staff and the promoter. Each pass opens a card with their story and the shows they appear on.</p>
+      <ul class="pass-grid" id="passGrid" aria-label="Backstage passes"></ul>
     </div>
+
     <details class="fold about" id="about-map">
       <summary>About this map: how to use it, data and notes</summary>
       <div class="fold-body">
@@ -971,7 +1053,10 @@ footer a{color:#fff}
       </div>
     </details>
 
-    <p class="small muted" style="margin:24px 0 6px">Shows in the current selection (scroll inside the table; the header stays in view).</p>
+    <details class="fold show-table" id="show-table">
+    <summary>Every show in the current selection, as a table</summary>
+    <div class="fold-body">
+    <p class="small muted" style="margin:0 0 6px">One row per show, following the map filters (scroll inside the table; the header stays in view).</p>
     <div class="tablewrap scroll" id="tblwrap" tabindex="0" aria-label="Shows in the current selection">
       <table id="tbl">
         <thead><tr><th>Date<span class="thint">Select a date for details</span></th><th>Venue</th><th>Place</th><th>Keyboardist</th><th>Setlist and recording</th><th class="num" title="Estimated distance from the previous show in the full dataset">Est. miles from previous</th></tr></thead>
@@ -979,9 +1064,21 @@ footer a{color:#fff}
       </table>
     </div>
     <button class="more" id="more" type="button">Show more rows</button>
+    </div>
+    </details>
   </div>
 </section>
 
+<div class="case" id="case">
+<section id="case-study" class="cs-head">
+  <div class="wrap">
+    <p class="eyebrow">The case study</p>
+    <h2>How the map was built, and checked</h2>
+    <p class="lede">Seven chapters on how the data was rebuilt, checked and measured, from the first Tableau map to the notes.</p>
+  </div>
+</section>
+<div class="cs-bar"><div class="wrap"><div class="cs-tabs" id="csTabs" role="tablist" aria-label="Case study chapters" hidden></div></div></div>
+<div class="cs-panels" id="csPanels">
 <section id="before-after">
   <div class="wrap">
     <p class="eyebrow">The story</p>
@@ -1265,6 +1362,8 @@ footer a{color:#fff}
     </details>
   </div>
 </section>
+</div>
+</div>
 
 </main>
 
@@ -1594,7 +1693,7 @@ const D = __DATA__;
   function noteTag(i){ return notesFor(i).length ? '<span class="note-tag">Note</span>' : ""; }
   var CR = D.CR || {P: {}, O: [], N: {}, C: {}, ON: {}};
   var CREW_CONF = {high: "High confidence", medium: "Medium confidence", low: "Low confidence"};
-  function crewHon(c){ return CR.P[c[0]][15] === 1; }
+  function crewHon(c){ return CR.P[c[0]][12] === 1; }
   function crewLabel(i){
     var ns = CR.N[i] || [], hon = ns.filter(crewHon);
     return !ns.length ? "" : hon.length === ns.length ? CR.P[hon[0][0]][0] : hon.length ? "Crew and " + CR.P[hon[0][0]][0] : "Crew";
@@ -2110,9 +2209,96 @@ const D = __DATA__;
   }
   window.addEventListener("hashchange", fromHash);
 
+  // case study tabs: every chapter stays in the HTML; a closed tab is hidden="until-found", so find-in-page can still reach it
+  var csTabs = (function(){
+    var bar = $("csTabs"), box = $("csPanels");
+    if (!bar || !box) return null;
+    var LABELS = {"before-after": "Before and after", cleanup: "Cleanup", geocode: "Geocoding and checks", ai: "Judgment calls", miles: "Miles", skills: "Skills", notes: "Notes"};
+    var panels = [].filter.call(box.children, function(n){ return n.tagName === "SECTION"; });
+    bar.innerHTML = panels.map(function(sec, k){
+      return '<button type="button" role="tab" id="tab-' + sec.id + '" aria-controls="' + sec.id + '" aria-selected="false" tabindex="-1"><i aria-hidden="true">' + (k + 1) + "</i>" + esc(LABELS[sec.id] || sec.id) + "</button>";
+    }).join("");
+    var tabs = [].slice.call(bar.children);
+    panels.forEach(function(sec, k){
+      sec.setAttribute("role", "tabpanel");
+      sec.setAttribute("aria-labelledby", "tab-" + sec.id);
+      sec.tabIndex = 0;
+      sec.addEventListener("beforematch", function(){ select(k); });
+    });
+    function select(k, focus){
+      tabs.forEach(function(t, j){
+        var on = j === k;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        if (on) panels[j].removeAttribute("hidden"); else panels[j].setAttribute("hidden", "until-found");
+      });
+      if (focus) tabs[k].focus();
+    }
+    bar.addEventListener("click", function(ev){ var t = ev.target.closest('[role="tab"]'); if (t) select(tabs.indexOf(t)); });
+    bar.addEventListener("keydown", function(ev){
+      var k = tabs.indexOf(document.activeElement), n = tabs.length;
+      var to = ev.key === "ArrowRight" ? (k + 1) % n : ev.key === "ArrowLeft" ? (k + n - 1) % n : ev.key === "Home" ? 0 : ev.key === "End" ? n - 1 : -1;
+      if (k >= 0 && to >= 0) { ev.preventDefault(); select(to, true); }
+    });
+    box.classList.add("tabbed");
+    bar.hidden = false;
+    select(0);
+    var nav = document.querySelector(".nav"), navH = function(){ document.documentElement.style.setProperty("--navh", (nav ? nav.offsetHeight : 0) + "px"); };
+    navH();
+    window.addEventListener("resize", navH);
+    return {showFor: function(el){ for (var k = 0; k < panels.length; k++) if (panels[k].contains(el)) { select(k); return; } }};
+  })();
+
+  // Wall of Sound reach inset on the map. Placeholder zones until the reach treatment is designed; it follows the tour clock.
+  (function reachInset(){
+    var box = $("reach"), mapEl = $("reachMap"), at = $("reachAt"), btn = $("reachX"), body = $("reachBody"), van = $("van");
+    if (!box || !mapEl) return;
+    var wall = [];
+    S.forEach(function(s, i){ if (s[9] & 16) wall.push(i); });
+    if (!wall.length) { box.hidden = true; return; }
+    var LBL = {first: "First Wall of Sound show", next: "Next Wall of Sound show", now: "This stop", latest: "Latest Wall of Sound show", last: "Last Wall of Sound show"};
+    var m = null, zones = [], cur = -1;
+    function pick(i){
+      if (i < 0) return {i: wall[0], k: "first"};
+      var best = -1;
+      for (var k = 0; k < wall.length && wall[k] <= i; k++) best = wall[k];
+      if (best < 0) return {i: wall[0], k: "next"};
+      return {i: best, k: best === i ? "now" : best === wall[wall.length - 1] ? "last" : "latest"};
+    }
+    function draw(){
+      var p = pick(cur), s = S[p.i], v = V[s[1]], ll = [v[3], v[4]];
+      at.textContent = LBL[p.k] + ": " + s[0] + ", " + v[0];
+      if (body.hidden) return;
+      if (!m) {
+        m = L.map(mapEl, {zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false, zoomSnap: 0.5});
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 18}).addTo(m);
+        zones = [
+          L.circle(ll, {radius: 805, color: "#26170f", weight: 2, dashArray: "2 6", fillColor: "#f3b61f", fillOpacity: 0.16, interactive: false}),
+          L.circle(ll, {radius: 183, color: "#26170f", weight: 2.5, fillColor: "#d10f2f", fillOpacity: 0.55, interactive: false}),
+          L.circleMarker(ll, {radius: 4, color: "#fff", weight: 2, fillColor: "#26170f", fillOpacity: 1, interactive: false})
+        ];
+        zones.forEach(function(z){ z.addTo(m); });
+      }
+      m.invalidateSize();
+      m.setView(ll, 13.5, {animate: false});
+      zones.forEach(function(z){ z.setLatLng(ll); });
+    }
+    function setOpen(on){
+      body.hidden = !on;
+      box.classList.toggle("closed", !on);
+      btn.textContent = on ? "Hide" : "Show";
+      btn.setAttribute("aria-expanded", on ? "true" : "false");
+      draw();
+    }
+    btn.addEventListener("click", function(){ setOpen(body.hidden); });
+    if (van) van.addEventListener("vanstop", function(ev){ cur = ev.detail.i; draw(); });
+    setOpen(!window.matchMedia("(max-width: 760px)").matches);
+  })();
+
   function openFolds(id){
     try { id = decodeURIComponent(id); } catch (e) {}
     var el = id && document.getElementById(id);
+    if (el && csTabs) csTabs.showFor(el);
     for (var d = el && el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
     return el;
   }
@@ -2122,107 +2308,23 @@ const D = __DATA__;
   });
   window.addEventListener("hashchange", function(){ openFolds(location.hash.slice(1)); });
 
-  (function crewStickers(){
-    var layer = $("crewLayer"), dlg = $("crewCard"), slot = $("crewSlot"), nav = document.querySelector(".nav"), de = document.documentElement;
-    if (!layer || !dlg || !CR.O.length) return;
-    var btns = {}, honorId = null, gaps = [], narrowNow = null, queued = false, armed = null, ptype = "", dlgFrom = null, toShow = -1;
-    CR.O.forEach(function(id){
-      var p = CR.P[id], hon = p[15] === 1, b = document.createElement("button");
-      if (hon) honorId = id;
-      b.type = "button";
-      b.className = "ck" + (hon ? " honor" : "");
-      b.setAttribute("data-id", id);
-      b.setAttribute("data-side", hon ? "R" : p[12]);
-      b.setAttribute("aria-label", p[0] + ", " + p[2] + (p[1] ? "" : " (name pending)") + ". Opens a card.");
-      b.style.setProperty("--tilt", (hon ? 2 : p[14]) + "deg");
-      b.innerHTML = '<img src="' + esc(p[8]) + '" alt="" width="' + p[9] + '" height="' + p[10] + '" decoding="async"' + (hon ? "" : ' loading="lazy"') + ">" +
-        '<span class="ck-tip" aria-hidden="true"><b>' + esc(p[0]) + "</b><small>" + esc(p[2]) + "</small>" + crewPend(p) + '<span class="ck-hint">Tap again to open the card</span></span>';
-      layer.appendChild(b);
-      btns[id] = b;
+  (function crewPasses(){
+    var grid = $("passGrid"), dlg = $("crewCard"), dlgFrom = null, toShow = -1;
+    if (!grid || !dlg || !CR.O.length) return;
+    grid.innerHTML = CR.O.map(function(id){
+      var p = CR.P[id], hon = p[12] === 1, im = hon ? [p[3], p[4], p[5]] : [p[8], p[9], p[10]];
+      return '<li class="pass' + (hon ? " honor" : "") + '"><button type="button" class="pass-btn" data-id="' + esc(id) + '">' +
+        '<span class="pass-hole" aria-hidden="true"></span><span class="pass-band">' + esc(p[11]) + "</span>" +
+        '<img src="' + esc(im[0]) + '" alt="" width="' + im[1] + '" height="' + im[2] + '" loading="lazy" decoding="async">' +
+        '<span class="pass-name">' + esc(p[0]) + "</span>" + crewPend(p) + '<span class="pass-role">' + esc(p[2]) + '</span><span class="sr-only">. Opens a card.</span></button></li>';
+    }).join("");
+    grid.addEventListener("click", function(ev){
+      var b = ev.target.closest(".pass-btn");
+      if (b) openCrew(b.getAttribute("data-id"), b);
     });
-
-    function setGaps(on){
-      gaps.forEach(function(g){ g.el.remove(); });
-      gaps = [];
-      if (!on) return;
-      var by = {};
-      CR.O.forEach(function(id){
-        var p = CR.P[id], sec = p[15] ? null : $(p[11]);
-        if (!sec) return;
-        if (!by[p[11]]) { var el = document.createElement("div"); el.className = "crew-gap"; el.setAttribute("aria-hidden", "true"); sec.after(el); by[p[11]] = {el: el, ids: []}; gaps.push(by[p[11]]); }
-        by[p[11]].ids.push(id);
-      });
-    }
-    function layout(){
-      queued = false;
-      var narrow = de.clientWidth < 1320;
-      if (narrow !== narrowNow) { narrowNow = narrow; de.classList.toggle("crew-narrow", narrow); setGaps(narrow); }
-      var flow = narrow || de.clientWidth < 1360;
-      de.classList.toggle("crew-billflow", flow);
-      var base = document.body.getBoundingClientRect(), wr = document.querySelector("#top .wrap").getBoundingClientRect();
-      var put = function(b, x, y){ b.style.left = Math.round(x - base.left) + "px"; b.style.top = Math.round(y - base.top) + "px"; };
-      if (!narrow) {
-        CR.O.forEach(function(id){
-          var p = CR.P[id], b = btns[id];
-          if (p[15]) {
-            if (!flow) put(b, wr.right + 6, $("top").getBoundingClientRect().top + 14);
-            return;
-          }
-          var r = $(p[11]).getBoundingClientRect();
-          put(b, p[12] === "L" ? wr.left - 92 : p[12] === "R" ? wr.right + 16 : wr.right - 100, r.top + p[13]);
-        });
-      } else {
-        var x0 = wr.left + 24, w = wr.width - 48;
-        gaps.forEach(function(g){
-          var r = g.el.getBoundingClientRect(), n = g.ids.length;
-          g.ids.forEach(function(id, k){
-            var b = btns[id], bw = b.offsetWidth;
-            var end = n > 1 ? k === n - 1 : CR.P[id][12] === "R";
-            b.classList.toggle("ck-end", end);
-            put(b, n > 1 ? x0 + k * (w - bw) / (n - 1) : end ? x0 + w - bw : x0, r.top + (r.height - b.offsetHeight) / 2);
-          });
-        });
-      }
-      if (flow && honorId && slot) {
-        var hb = btns[honorId];
-        slot.style.height = hb.offsetHeight + "px";
-        var sr = slot.getBoundingClientRect();
-        put(hb, sr.left, sr.top);
-      }
-      de.classList.add("crew-ready");
-    }
-    function queue(){ if (!queued) { queued = true; requestAnimationFrame(layout); } }
-    window.addEventListener("resize", queue);
-    window.addEventListener("load", queue);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
-    if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
-    layout();
-
-    function disarm(){ if (armed) { armed.classList.remove("armed"); armed = null; } }
-    layer.addEventListener("pointerdown", function(ev){ ptype = ev.pointerType; });
-    document.addEventListener("pointerdown", function(ev){ if (armed && !armed.contains(ev.target)) disarm(); }, true);
-    layer.addEventListener("click", function(ev){
-      var b = ev.target.closest(".ck");
-      if (!b) return;
-      var tap = ev.detail > 0 && (ptype === "touch" || ptype === "pen");
-      ptype = "";
-      if (tap && armed !== b) { disarm(); armed = b; b.classList.add("armed"); return; }
-      disarm();
-      openCrew(b.getAttribute("data-id"), b);
-    });
-    document.addEventListener("keydown", function(ev){
-      if (ev.key !== "Escape" || dlg.open) return;
-      var b = layer.querySelector(".ck.armed, .ck:focus-visible, .ck:hover");
-      if (b) b.classList.add("tipoff");
-      disarm();
-    });
-    var untip = function(ev){ var b = ev.target.closest && ev.target.closest(".ck"); if (b) b.classList.remove("tipoff"); };
-    layer.addEventListener("mouseleave", untip, true);
-    layer.addEventListener("focusout", untip);
-    document.querySelector(".crew-skip").addEventListener("click", function(ev){ ev.preventDefault(); $("crewEnd").focus(); });
 
     function openCrew(id, from){
-      var p = CR.P[id], hon = p[15] === 1, on = CR.ON[id] || [];
+      var p = CR.P[id], hon = p[12] === 1, on = CR.ON[id] || [];
       dlgFrom = from;
       dlg.className = "crewdlg" + (hon ? " honor" : "");
       dlg.innerHTML = '<div class="cd-hd"><b>' + (hon ? "Bill Graham" : "The crew") + '</b><button type="button" class="cd-x">Close</button></div><div class="cd-bd"><img src="' + esc(p[3]) + '" alt="' + esc(p[6]) + '" width="' + p[4] + '" height="' + p[5] + '" decoding="async"><div class="cd-main"><h3 id="cdName">' + esc(p[0]) + crewPend(p) + '</h3><p class="crole">' + esc(p[2]) + "</p>" +

@@ -1,8 +1,6 @@
-/* Van view: header band above the map. Everything here is scoped to .van or .van-* */
+/* Van view: the windshield and tour clock in the map cockpit. Everything here is scoped to .van or .van-* */
 @font-face{font-family:"Van Caveat";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/caveat-500.woff2) format("woff2")}
 @font-face{font-family:"Van Caveat";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/caveat-700.woff2) format("woff2")}
-.van-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border:1px solid #000;border-bottom:0;padding:8px 14px;background:var(--g1)}
-.van-bar-note{font-size:13px;color:var(--g5)}
 .van-toggle{font:inherit;font-size:14px;font-weight:700;padding:8px 16px;min-height:44px;border:2px solid #000;background:#fff;color:#000;cursor:pointer;border-radius:0;display:inline-flex;gap:6px;align-items:center}
 .van-toggle[aria-pressed="true"]{background:#000;color:#fff}
 .van-toggle:hover{background:var(--blue);border-color:var(--blue);color:#fff}

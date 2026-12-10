@@ -1,5 +1,6 @@
-/* Van view: the header band above the map. Runs inside the page's closure (uses $, esc, fmt, map, L, openCard, reduced).
-   Pure timeline logic is in van-engine.js (window.VanEngine). Scenery is drawn here as generated, original SVG. */
+/* Van view: the windshield and tour clock beside the map in the cockpit. Runs inside the page's closure (uses $, esc, fmt, map, L, openCard, reduced).
+   Pure timeline logic is in van-engine.js (window.VanEngine). Scenery is drawn here as generated, original SVG.
+   Each change of the shown stop fires a "vanstop" event on #van (detail: {i: show index or -1, date}) for other cockpit parts. */
 (function () {
   var host = $("van"), toggle = $("vanToggle"), statusEl = $("vanStatus");
   if (!host || !toggle || !window.VanEngine || !window.VanNotebook) return;
@@ -17,7 +18,7 @@
   var tl = R.main, hornOnly = false, t = 0, playing = false, raf = 0, lastTs = 0;
   var built = false, enabled = false, lastShown = { stop: -2, kind: "", sceneKey: "", t: -1 };
   var els = {}, vanLayer = null, busMk = null, routeLine = null, litMk = null, posOf = {};
-  var routePts = [], routeCount = 0, routeStamp = 0, lastBusLL = null, lastDomT = 0, routeFaint = null, faintStamp = 0, tourQ = [];
+  var routePts = [], routeCount = 0, routeStamp = 0, lastBusLL = null, lastDomT = 0, routeFaint = null, faintStamp = 0, tourQ = [], lastStopEv = -2;
 
   // ---------- art: a 1965 split-window bus, original
   function busSvg(open) {
@@ -154,6 +155,7 @@
         '</div>' +
       '</div>' +
       '<div class="van-dash">' +
+        '<div class="van-clock-hd"><b>Tour clock</b><span>Drives the windshield and the bus on the map together.</span></div>' +
         '<div class="van-row">' +
           '<div class="van-ctl" role="group" aria-label="Playback">' +
             '<button type="button" class="vbtn" id="vPlay" aria-label="Play">Play</button>' +
@@ -596,6 +598,7 @@
         setSign(shown >= 0 ? lastShowOf(shown) : -1, st);
         setNotebook(st && !showOpen ? shown : -1);
         statusStop(shown);
+        if (shown !== lastStopEv) { lastStopEv = shown; host.dispatchEvent(new CustomEvent("vanstop", { detail: { i: shown, date: st ? st.date : "" } })); }
         lastShown.stop = shown; lastShown.kind = kind;
         updateMap(sh, st);
       }
@@ -700,13 +703,14 @@
     if (on) {
       build(); host.hidden = false; ensureMap();
       if (!els.vLanes.firstChild) fillLanes();
-      lastShown = { stop: -2, kind: "", sceneKey: "", t: -1 }; sceneKey = "";
+      lastShown = { stop: -2, kind: "", sceneKey: "", t: -1 }; sceneKey = ""; lastStopEv = -2;
       render2();
       if (hornOnly) dimOthers(true);
       if (!opts.silent) announce("Van view on. Press Begin or Play to ride the tour.");
     } else {
       var inside = host.contains(document.activeElement);
       pause(); host.hidden = true; dropMap(); hornOnly = false; tl = R.main;
+      lastStopEv = -2; host.dispatchEvent(new CustomEvent("vanstop", { detail: { i: -1, date: "" } }));
       if (built) { els.vHorn.setAttribute("aria-pressed", "false"); els.vHornS.textContent = "Off"; fillLanes(); }
       if (inside) toggle.focus();
       if (!opts.silent) announce("Van view off. The map is unchanged.");

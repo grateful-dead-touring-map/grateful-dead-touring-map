@@ -25,16 +25,16 @@ def n(x):
 
 
 def build_crew(shows, sidx, image_size):
-    """Crew caricatures (data/crew.csv, data/crew-notes.csv). Each person is a small standalone caricature on the
-    page (a sticker in a section margin, or a row on narrow screens) that opens a card with the "card" notes.
+    """Crew caricatures (data/crew.csv, data/crew-notes.csv). Each person is a backstage pass under the map cockpit
+    (pass_label is the band printed on the pass) that opens a card with the "card" notes.
     A note placed on a show id also shows in that show's venue popup and show card. Kept apart from notes.csv
     so crew never count as noted shows. A status other than confirmed renders a "Name pending" badge."""
     people = pd.read_csv(os.path.join(DATA, "crew.csv"), keep_default_na=False)
     cnotes = pd.read_csv(os.path.join(DATA, "crew-notes.csv"), keep_default_na=False)
     if people.person_id.duplicated().any() or not people.status.isin(["confirmed", "pending"]).all():
         raise SystemExit("crew.csv: duplicate person_id, or a status that is not confirmed or pending")
-    if people.honor.astype(int).sum() > 1 or not people.sticker_side.isin(["L", "R", "D"]).all():
-        raise SystemExit("crew.csv: more than one place of honor, or a sticker_side that is not L, R or D")
+    if people.honor.astype(int).sum() > 1 or not people.pass_label.isin(["Promoter", "Crew", "Office"]).all():
+        raise SystemExit("crew.csv: more than one place of honor, or a pass_label that is not Promoter, Crew or Office")
     P, order = {}, []
     for r in people.itertuples():
         paths = [os.path.join(ROOT, "docs", f) for f in (r.image_file, r.thumb_file)]
@@ -43,7 +43,7 @@ def build_crew(shows, sidx, image_size):
         w, h = image_size(paths[0])
         tw, th = image_size(paths[1])
         P[r.person_id] = [r.name, 1 if r.status == "confirmed" else 0, r.role, r.image_file, w, h, r.image_alt, r.credit,
-                          r.thumb_file, tw, th, r.sticker_section, r.sticker_side, int(r.sticker_top), int(r.sticker_tilt), int(r.honor)]
+                          r.thumb_file, tw, th, r.pass_label, int(r.honor)]
         order.append(r.person_id)
     N, C, ON = {}, {}, {}
     for r in cnotes.itertuples():
