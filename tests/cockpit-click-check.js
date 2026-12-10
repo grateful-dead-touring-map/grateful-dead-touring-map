@@ -136,6 +136,36 @@ async function run(browser, base, w) {
   await p.evaluate(() => document.getElementById("vPlay").click());
   check(w, "van next and play still work", t1 > t0 && pl.playing && pl.t > t1, { t0, t1, pl });
 
+  // every other way to open a show card moves the van to that exact show, paused
+  const target = async (pick) => p.evaluate((pick) => {
+    const cur = +document.getElementById("vOpenCard").getAttribute("data-i"), links = [...document.querySelectorAll(pick)];
+    const a = links.filter((x) => +x.getAttribute("data-i") !== cur && +x.getAttribute("data-i") > 20)[3];
+    return a ? +a.getAttribute("data-i") : -1;
+  }, pick);
+  const landed = (name, i, s0) => async () => {
+    await p.waitForTimeout(500); const s = await st();
+    check(w, name + " moves the van to that show and stays paused, card open", s.stop === i && !s.playing && s.card === (await p.evaluate((i) => D.S[i][0], i)) && s.t !== s0.t, { i, s0, s });
+  };
+  await p.evaluate(() => { window.__vanView.jumpDate("1977-05-08"); window.__vanView.play(); }); await p.waitForTimeout(300);
+  let s0 = await st(), ti = await target("#tbl a.cardlink");
+  await p.evaluate((i) => document.querySelector('#tbl a.cardlink[data-i="' + i + '"]').click(), ti);
+  await landed("show table row", ti, s0)();
+  await p.keyboard.press("Escape");
+
+  await p.evaluate(() => { window.__vanView.jumpDate("1977-05-08"); window.__vanView.play(); document.getElementById("vLog").open = true; }); await p.waitForTimeout(300);
+  s0 = await st(); ti = await target("#vLogList a[data-i]");
+  await p.evaluate((i) => document.querySelector('#vLogList a[data-i="' + i + '"]').click(), ti);
+  await landed("journey log entry", ti, s0)();
+  await p.keyboard.press("Escape");
+
+  await p.evaluate(() => { window.__vanView.jumpDate("1977-05-08"); window.__vanView.play(); }); await p.waitForTimeout(300);
+  s0 = await st();
+  const cw = await p.evaluate(() => { const b = [...document.querySelectorAll(".pass-btn")].find((x) => CR_ON(x)); function CR_ON(x) { return D.CR.ON[x.getAttribute("data-id")] && D.CR.ON[x.getAttribute("data-id")].length; } b.click(); const a = document.querySelector("#crewCard a.cd-show"); return a ? +a.getAttribute("data-i") : -1; });
+  const pausedByPass = await st();
+  check(w, "crew pass card pauses the van where it is", pausedByPass.crew && !pausedByPass.playing && pausedByPass.stop === s0.stop && Math.abs(pausedByPass.t - s0.t) < 1, { s0, pausedByPass });
+  await p.evaluate(() => document.querySelector("#crewCard a.cd-show").click());
+  await landed("crew card show link", cw, s0)();
+
   check(w, "no console errors", errs.length === 0, errs);
   await ctx.close();
 }

@@ -2170,8 +2170,8 @@ const D = __DATA__;
   function openCard(i, o){
     o = o || {};
     pauseVan();
-    if (o.trigger && o.trigger.closest && o.trigger.closest(".leaflet-popup")) vanTo(i);
-    else map.closePopup();
+    if (o.van || (o.trigger && o.trigger.closest && o.trigger.closest(".leaflet-popup"))) vanTo(i);
+    if (!(o.trigger && o.trigger.closest && o.trigger.closest(".leaflet-popup"))) map.closePopup();
     clearTimeout(cardTimer);
     var ae = document.activeElement;
     if (o.trigger) cardTrigger = o.trigger;
@@ -2217,7 +2217,7 @@ const D = __DATA__;
     if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     ev.preventDefault();
     var inTable = !!a.closest("#tbl");
-    openCard(+a.getAttribute("data-i"), {trigger:a, scroll:inTable, zoom:inTable ? Math.max(map.getZoom(), 9) : 0});
+    openCard(+a.getAttribute("data-i"), {trigger:a, van:inTable, scroll:inTable, zoom:inTable ? Math.max(map.getZoom(), 9) : 0});
   }, true);
   card.addEventListener("click", function(ev){
     if (ev.target.closest("#scClose")) closeCard();
@@ -2358,6 +2358,7 @@ const D = __DATA__;
     function openCrew(id, from){
       var p = CR.P[id], hon = p[12] === 1, on = CR.ON[id] || [];
       dlgFrom = from;
+      pauseVan();
       map.closePopup();
       closeCard(false);
       dlg.className = "crewdlg" + (hon ? " honor" : "");
@@ -2380,7 +2381,7 @@ const D = __DATA__;
     dlg.addEventListener("close", function(){
       var f = dlgFrom, i = toShow;
       dlgFrom = null; toShow = -1;
-      if (i >= 0) openCard(i, {trigger: f, scroll: true, zoom: 10});
+      if (i >= 0) openCard(i, {trigger: f, van: true, scroll: true, zoom: 10});
       else if (f && document.body.contains(f)) f.focus({preventScroll: true});
     });
   })();

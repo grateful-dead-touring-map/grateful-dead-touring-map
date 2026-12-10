@@ -181,6 +181,10 @@
     els.vSign.addEventListener("click", function () { var i = +els.vSign.getAttribute("data-i"); if (i >= 0) { pause(); openCard(i, { trigger: els.vSign }); } });
     els.vOpenCard.addEventListener("click", function () { var i = +els.vOpenCard.getAttribute("data-i"); if (i >= 0) { pause(); openCard(i, { trigger: els.vOpenCard }); } });
     els.vScrub.addEventListener("input", function () { pause(); seek(+els.vScrub.value); });
+    els.vLogList.addEventListener("click", function (ev) {
+      var a = ev.target.closest && ev.target.closest("a[data-i]");
+      if (a && !ev.button && !ev.metaKey && !ev.ctrlKey && !ev.shiftKey && !ev.altKey) goStop(+a.getAttribute("data-i"));
+    });
     els.vLog.addEventListener("toggle", function () { if (els.vLog.open && !els.vLogList.firstChild) fillLog(); });
     host.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && playing) { pause(); } });
   }
@@ -665,7 +669,7 @@
       else if (st.frame !== "van") lines += ' <span class="lg-m">Postcard stop.</span>';
       if (st.landmark) lines += ' <span class="lg-m">Landmark: ' + esc(st.landmark) + ".</span>";
       else if (st.noted) lines += ' <span class="lg-m">Noted show: see card.</span>';
-      h += '<li><a href="#' + (st.seq ? st.date + "_" + st.seq : st.date) + '">Show card</a> ' + lines + "</li>";
+      h += '<li><a data-i="' + i + '" href="#' + (st.seq ? st.date + "_" + st.seq : st.date) + '">Show card</a> ' + lines + "</li>";
     });
     els.vLogList.innerHTML = h;
   }
