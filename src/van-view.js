@@ -143,7 +143,7 @@
           '<div class="van-post" id="vPost" hidden></div>' +
           '<div class="trainwin" id="vTrain" hidden></div>' +
           '<div class="van-pop" id="vPop" hidden><div class="card"><b id="vPopK"></b><p id="vPopT"></p></div></div>' +
-          '<div class="van-open" id="vOpen"><img src="assets/van/opening-scene-welcome-a.svg" alt="" width="992" height="550" decoding="async">' +
+          '<div class="van-open" id="vOpen"><img src="assets/van/opening-scene-calico-mail-desk.webp" alt="Calico, ticket office staff from 1983 to 2008, at the mail desk opening the envelopes fans mailed in, holding one that reads Get on the bus" width="992" height="550" decoding="async">' +
             '<div class="ob"><h3>Get on the bus</h3><div class="bt"><button type="button" class="go" id="vBegin">Begin</button><button type="button" class="skip" id="vSkip">Skip the opening</button></div></div></div>' +
         '</div>' +
         '<div class="van-onglass">' +
