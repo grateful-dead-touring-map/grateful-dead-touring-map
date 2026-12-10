@@ -1,0 +1,51 @@
+/* Option B: chapters with a pinned map */
+.mkB .wrap{max-width:1400px}
+#map-section.mkB{padding-top:0}
+.mkB-grid{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:36px;align-items:start}
+.mkB-pin{position:sticky;top:58px;padding-top:24px}
+.mkB-pinbox{position:relative;border:2px solid var(--brown);box-shadow:6px 6px 0 var(--brown);background:var(--card)}
+.mkB #map{height:calc(100vh - 150px);min-height:520px;border:0}
+.mkB #stats{border:0;border-top:2px solid var(--brown)}
+.mkB-maptag{position:absolute;left:12px;top:12px;z-index:900;background:var(--brown);color:var(--gold);font-weight:800;font-size:13px;padding:5px 10px;border:2px solid #fff;margin-left:44px}
+.mkB-reach{position:absolute;right:14px;bottom:62px;width:290px;z-index:900;display:none}
+.mkB-grid.reach-on .mkB-reach{display:block}
+.mkB-ch{min-height:calc(100vh - 80px);padding:34px 0 40px 18px;border-bottom:2px dashed var(--g3);border-left:6px solid transparent}
+.mkB-ch.on{border-left-color:var(--red)}
+.mkB-ch:last-child{border-bottom:0}
+.mkB-ch h2{margin:6px 0 12px;font-size:clamp(26px,2.6vw,34px)}
+.mkB-p{font-size:16px;line-height:1.55;margin:0 0 12px}
+.mkB-facts{display:flex;list-style:none;margin:0 0 14px;padding:0;border:2px solid var(--brown);box-shadow:4px 4px 0 var(--brown)}
+.mkB-facts li{flex:1;padding:10px 12px;border-right:2px solid var(--brown);font-size:13px;font-weight:600;background:var(--card)}
+.mkB-facts li:nth-child(1){background:var(--red);color:#fff}
+.mkB-facts li:nth-child(2){background:var(--blue);color:#fff}
+.mkB-facts li:nth-child(3){background:var(--gold);border-right:0}
+.mkB-facts b{display:block;font-family:var(--poster);font-weight:400;font-size:24px;line-height:1.1}
+.mkB-crew{margin:18px 0 16px;padding:14px 14px 12px;background:var(--card);border:2px solid var(--brown);border-top:6px solid var(--gold)}
+.mkB-crew-row{display:flex;flex-wrap:wrap;gap:14px 16px;margin-top:10px;align-items:flex-end}
+.mkB-crew-row .mk-crew{width:92px}
+.mkB-crew-row .mk-crew.honor{width:130px}
+.mkB-ride{font:inherit;font-size:14px;font-weight:800;padding:9px 14px;border:2px solid var(--brown);background:var(--brown);color:var(--gold);cursor:pointer;box-shadow:3px 3px 0 var(--gold)}
+.mkB-pro{opacity:1}
+.mkB-pro #van{border:2px solid var(--brown);box-shadow:5px 5px 0 var(--brown);margin-top:8px}
+.mkB-pro .van-log,.mkB-pro .van-credit,.mkB-pro .van-refs{font-size:11px}
+.mkB-ex .controls{border:2px solid var(--brown);border-bottom:0;margin-top:12px}
+.mkB-ex .legend{border:2px solid var(--brown);flex-direction:column;gap:14px}
+.mkB-ex .legend .lg-items{display:grid;grid-template-columns:1fr 1fr;gap:5px;width:100%}
+.mkB-ex .lede{font-size:15px;margin:0 0 6px}
+@media (max-width:760px){
+  .mkB-grid{display:flex;flex-direction:column-reverse;gap:0}
+  .mkB-pin{position:relative;top:auto;z-index:1;padding-top:14px;width:100%;align-self:stretch}
+  .mkB-pinbox{box-shadow:none;border-width:0 0 3px}
+  .mkB #map{height:56vh;min-height:0}
+  .mkB #stats{font-size:13px;padding:8px 12px}
+  .mkB-pinbox{border-width:2px}
+  .mkB-maptag{font-size:11px;padding:3px 7px;top:8px}
+  .mkB-reach{display:none!important}
+  .mkB-ch{min-height:0;padding:22px 0 26px}
+  .mkB-crew-row .mk-crew{width:74px}
+  .mkB-crew-row .mk-crew img{width:66px;height:80px}
+  .mkB-crew-row .mk-crew.honor{width:100px}
+  .mkB-crew-row .mk-crew.honor img{width:96px;height:120px}
+  .mkB-facts b{font-size:19px}
+  .mkB .lane-t button{font-size:0}
+}

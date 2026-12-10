@@ -1,0 +1,42 @@
+/* Layout mock layer, shared by options A, B and C. Mock only. */
+#crewLayer{display:none!important}
+.stage>*,.stage .legend,.stage #map{grid-area:auto!important}
+.crew-honor,.crew-gap,.crew-skip{display:none!important}
+#vanBar{display:none!important}
+
+.banner{position:relative}
+.mk-badge{position:absolute;right:20px;top:14px;background:var(--gold);color:var(--brown);border:2px solid #fff;padding:5px 10px;font-size:12px;line-height:1.25;text-align:right;box-shadow:3px 3px 0 #000;z-index:5}
+.mk-badge b{display:block;font-size:14px;letter-spacing:.04em}
+@media (max-width:760px){.mk-badge{right:8px;top:6px;padding:3px 7px;font-size:10px}.mk-badge b{font-size:12px}.mk-badge span{display:none}}
+
+/* crew cards (all beneath the divider under the Case Study intro) */
+.mk-crew{display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;margin:0;border:0;background:none;font:inherit;color:var(--brown);cursor:pointer;text-align:center}
+.mk-crew img{display:block;width:72px;height:88px;object-fit:cover;object-position:50% 10%;border:3px solid var(--brown);background:#fff;box-shadow:3px 3px 0 var(--gold);transition:transform .15s}
+.mk-crew:hover img,.mk-crew:focus-visible img{transform:translateY(-3px) rotate(-1.5deg)}
+.mk-crew .mk-cn{font-weight:800;font-size:13px;line-height:1.15}
+.mk-crew .mk-cr{font-size:11px;line-height:1.2;color:var(--g5);max-width:120px}
+.mk-crew.honor img{width:112px;height:140px;object-position:50% 25%;border-width:4px;background:#fff8dc;box-shadow:5px 5px 0 var(--gold)}
+.mk-crew.honor .mk-cn{font-family:var(--poster);font-weight:400;font-size:18px}
+
+/* reach slot */
+.mk-reach{background:var(--card);border:2px solid var(--brown);box-shadow:4px 4px 0 var(--brown);font-size:12px;line-height:1.3;color:var(--brown)}
+.mk-reach-hd{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:6px 9px;background:var(--brown);color:#fff}
+.mk-reach-hd b{font-family:var(--poster);font-weight:400;font-size:15px;color:var(--gold)}
+.mk-reach-hd span{font-size:11px;color:#efe3c6}
+.mk-reach-map{height:170px;border-bottom:2px solid var(--brown)}
+.mk-reach-map .leaflet-tile-pane{filter:grayscale(.2) sepia(.55) saturate(1.35) hue-rotate(-6deg)}
+.mk-reach-key{display:grid;gap:3px;padding:6px 9px 2px}
+.mk-reach-key i{display:inline-block;width:12px;height:12px;border:2px solid var(--brown);border-radius:50%;margin-right:6px;vertical-align:-2px}
+.mk-reach-key i.z1{background:rgba(209,15,47,.6)}
+.mk-reach-key i.z2{background:rgba(243,182,31,.3);border-style:dotted}
+.mk-reach-note{padding:2px 9px 7px;font-size:11px;font-style:italic;color:var(--g4)}
+
+/* small shared bits */
+.mk-label{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--g5)}
+.mk-seg{display:inline-flex;border:2px solid var(--brown);background:var(--card)}
+.mk-seg button{font:inherit;font-size:13px;font-weight:800;padding:7px 14px;border:0;border-right:2px solid var(--brown);background:none;color:var(--brown);cursor:pointer}
+.mk-seg button:last-child{border-right:0}
+.mk-seg button[aria-pressed=true]{background:var(--brown);color:var(--gold)}
+.mk-clock-hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;color:#f4f1e8}
+.mk-clock-hd b{font-family:var(--poster);font-weight:400;font-size:18px;color:var(--gold)}
+.mk-clock-hd span{font-size:12px;color:#cfd7d9}

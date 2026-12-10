@@ -1,0 +1,79 @@
+/* Option C: cockpit */
+#map-section.mkC{padding-top:0}
+.mkC .wrap{max-width:1360px}
+.mkC-cockpit{background:#14191b;color:#f4f1e8;border-bottom:6px solid var(--gold);padding:22px 0 26px;margin-bottom:22px}
+.mkC-in{max-width:1400px;margin:0 auto;padding:0 24px}
+.mkC-top{display:grid;grid-template-columns:minmax(380px,1fr) auto;gap:18px;align-items:end;margin-bottom:14px}
+.mkC-title h2{color:var(--gold);text-shadow:2px 2px 0 var(--red);margin:0 0 4px}
+.mkC-title .lede{color:#d9e0e2;font-size:15px;margin:0!important;max-width:620px}
+.mkC .controls{border:2px solid var(--gold);background:#1e2527;padding:8px 10px;gap:8px 10px}
+.mkC .controls label,.mkC .field>label{color:#cfd7d9;font-size:11px}
+.mkC .controls input[type=search],.mkC .controls .combo{width:170px}
+.mkC .controls .songnote{display:none}
+.mkC .controls .chk{font-size:12px;white-space:nowrap}
+.mkC-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.mkC-left{grid-area:auto!important;border:3px solid var(--gold);background:#14191b;display:flex;flex-direction:column}
+.mkC-right{border:3px solid var(--gold);background:var(--card);display:flex;flex-direction:column;position:relative}
+.mkC-cap{display:flex;align-items:center;gap:10px;padding:5px 10px;background:#0e1213;font-size:12px;color:#aeb9bc}
+.mkC-cap b{font-family:var(--poster);font-weight:400;font-size:16px;color:var(--gold)}
+.mkC-key{margin-left:auto;font:inherit;font-size:12px;font-weight:800;background:var(--gold);color:var(--brown);border:2px solid #fff;padding:2px 10px;cursor:pointer}
+.mkC-clock{padding:8px 12px 0;background:#1e2527;flex:1}
+.mkC-clock .van-dash{border-top:0;padding:6px 0 10px;background:none}
+.mkC-mapbox{position:relative;flex:1;min-height:0}
+.mkC #map{height:100%;min-height:560px;border:0}
+.mkC-reach{position:absolute;right:10px;bottom:10px;width:250px;z-index:900}
+.mkC-reach .mk-reach-map{height:130px}
+.mkC #stats{border:0;border-top:2px solid var(--brown);font-size:13px;padding:8px 12px}
+.mkC #stats b{font-size:17px}
+.mkC-legend .legend{border:2px solid var(--brown);border-top:0;flex-direction:row}
+.mkC #van{border:0;background:none;margin-top:8px}
+.mkC #van .van-log,.mkC #van .van-credit,.mkC #van .van-refs{background:#14191b}
+
+.mkC-passes{margin:30px 0 8px}
+.mkC-passes-hd h3{margin:4px 0;font-family:var(--poster);font-weight:400;font-size:22px}
+.mkC-passes-hd p{margin:0 0 14px;font-size:14px;color:var(--g5)}
+.mkC-pass-grid{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:10px}
+.mkC-pass{position:relative;background:#fff;border:2px solid var(--brown);border-radius:6px;padding:20px 6px 10px;box-shadow:3px 3px 0 var(--brown);display:flex;flex-direction:column;align-items:center}
+.mkC-pass .mk-crew img{width:100%;max-width:84px;height:auto;aspect-ratio:84/100;box-shadow:none;border-width:2px}
+.mkC-pass .mk-crew .mk-cr{font-size:10.5px}
+.mkC-hole{position:absolute;top:6px;left:50%;width:22px;height:6px;margin-left:-11px;border-radius:3px;background:var(--cream);border:2px solid var(--brown)}
+.mkC-band{display:block;width:calc(100% + 12px);margin:0 -6px 8px;background:var(--blue);color:#fff;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:2px 0}
+.mkC-pass.honor{grid-column:span 2;background:#fff8dc}
+.mkC-pass.honor .mkC-band{background:var(--red)}
+.mkC-pass.honor .mk-crew img{max-width:120px;aspect-ratio:120/150}
+.mkC-table{margin-top:22px}
+.mkC-table .fold-body{padding:12px 14px 16px}
+.mkC #about-map{margin-top:14px}
+
+.mkC-cs{padding-top:48px}
+.mkC-cs h2{margin:6px 0 16px}
+.mkC-tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:3px solid var(--brown)}
+.mkC-tabs button{display:flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:800;padding:10px 14px;border:2px solid var(--brown);border-bottom:0;margin-right:-2px;background:var(--card);color:var(--brown);cursor:pointer}
+.mkC-tabs button i{font-style:normal;display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;border:2px solid var(--brown);font-size:11px}
+.mkC-tabs button[aria-selected=true]{background:var(--brown);color:var(--gold)}
+.mkC-tabs button[aria-selected=true] i{background:var(--gold);color:var(--brown)}
+.mkC-panels>section{border-top:0;padding:28px 0 8px}
+.mkC-panels>section::before{display:none}
+.mkC-panels>section .wrap{padding:0;max-width:none}
+.mkC-panels>section>.wrap>.eyebrow{display:none}
+
+@media (max-width:760px){
+  .mkC-cockpit{padding:14px 0 16px}
+  .mkC-in{padding:0 10px}
+  .mkC-top{display:block}
+  .mkC-top .controls{margin-top:10px}
+  .mkC .controls input[type=search],.mkC .controls .combo{width:100%}
+  .mkC-grid{display:flex;flex-direction:column;gap:10px}
+  .mkC-left .van-onglass{display:none}
+  .mkC #map{min-height:0;height:46vh}
+  .mkC-reach{display:none}
+  .mkC .lane-t button{font-size:0}
+  .mkC-pass-grid{display:flex;overflow-x:auto;gap:10px;padding-bottom:8px;margin-right:-16px;padding-right:16px}
+  .mkC-pass{flex:0 0 104px}
+  .mkC-pass.honor{flex:0 0 140px}
+  .mkC-legend .legend{flex-direction:column}
+  .mkC-tabs{flex-wrap:nowrap;overflow-x:auto}
+  .mkC-tabs button{white-space:nowrap;font-size:13px;padding:8px 10px}
+}
+@media (min-width:761px){.mkC .controls{flex-wrap:nowrap}.mkC .controls input[type=search],.mkC .controls .combo{width:150px}.mkC-title h2{white-space:nowrap}}
+.mkC .controls::before{color:#f4f1e8}
