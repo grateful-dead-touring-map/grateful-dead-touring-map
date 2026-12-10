@@ -891,7 +891,8 @@ footer a{color:#fff}
 .van-bus.dim:after{content:"\1F527";position:absolute;right:-6px;top:-8px;font-size:13px}
 .van-bus svg{width:100%;height:100%;display:block}
 .van-bus.flip svg{transform:scaleX(-1)}
-@media (max-width:760px){
+/* a windshield narrower than 760 px (phones, the cockpit's side column) moves the stub, odometer and notebook below the art, where they stay legible */
+@container (max-width:760px){
   .van-onglass{position:static;display:flex;flex-wrap:wrap;gap:10px 8px;padding:14px 10px 12px;align-items:flex-start;justify-content:center;background:radial-gradient(120% 60% at 30% 20%,rgba(255,246,220,.55),rgba(255,246,220,0) 60%),linear-gradient(#ead3a4,#e0c493 55%,#cdab7a);box-shadow:inset 0 5px 0 #6b4e33,inset 0 9px 10px rgba(60,38,16,.35),inset 0 -6px 10px rgba(60,38,16,.25);pointer-events:auto;--p:.66px}
   .van-stub,.van-odo,.van-nb,.stub-hint{position:static}
   .van-nb{flex:0 0 auto;order:3;width:min(100%,300px);height:auto;aspect-ratio:276/176;transform:rotate(-1.2deg);filter:drop-shadow(2px 3px 3px rgba(0,0,0,.45))}
@@ -899,6 +900,8 @@ footer a{color:#fff}
   .van-odo{flex:0 0 auto;order:2;width:min(100%,330px);height:auto;aspect-ratio:232/84}
   .odo-patch{display:none}
   .stub-hint{flex:1 0 100%;order:5;background:none;padding:0;text-align:center;font-size:12px;color:#4a3420}
+}
+@media (max-width:760px){
   .lane{grid-template-columns:54px 1fr}
   .lane-n{font-size:10px}
   .playhead{left:62px}
@@ -947,7 +950,7 @@ footer a{color:#fff}
 .cockpit .controls select{min-width:84px}
 .cockpit .controls input[type=search],.cockpit .controls .combo{width:170px}
 .cockpit .songbar{margin:0 0 12px;border:2px solid var(--gold)}
-.ck-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.ck-grid{display:grid;grid-template-columns:minmax(0,37fr) minmax(0,63fr);gap:16px;align-items:stretch}
 .ck-left,.ck-right{min-width:0;display:flex;flex-direction:column;border:3px solid var(--gold)}
 .ck-left{background:#14191b}
 .ck-right{background:var(--card)}
@@ -969,6 +972,7 @@ main a.ck-key:hover{background:#fff;color:var(--brown)}
 .cockpit #map{position:absolute;inset:0;height:auto;border:0}
 .cockpit .statline{border:0;border-top:2px solid var(--brown);padding:8px 12px;font-size:13px}
 .cockpit .statline b{font-size:17px}
+.reach[hidden]{display:none}
 .reach{position:absolute;right:10px;bottom:26px;z-index:900;width:250px;background:var(--card);color:var(--brown);border:2px solid var(--brown);box-shadow:4px 4px 0 var(--brown);font-size:12px}
 .reach.closed{width:auto}
 .reach-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 3px 3px 10px;background:var(--brown);color:var(--gold)}
@@ -990,6 +994,25 @@ details.fold.show-table>.fold-body{padding:12px 14px 16px}
 @media (max-width:999px){
   .ck-grid{grid-template-columns:minmax(0,1fr)}
   .ck-mapbox{min-height:520px}
+}
+/* wide screens: the map takes the larger column beside the windshield, and the tour clock runs the full width under both */
+@media (min-width:1000px){
+  .ck-grid{grid-template-areas:"lcap right" "shield right" "dash dash" "log log" "credit credit" "refs refs";grid-template-rows:auto 1fr;row-gap:0}
+  .ck-left,.cockpit .van{display:contents}
+  .cockpit .van[hidden]{display:none}
+  .ck-right{grid-area:right}
+  .ck-mapbox{min-height:480px}
+  .ck-left>.ck-cap{grid-area:lcap;border:3px solid var(--gold);border-bottom:0}
+  .cockpit .van-shield{grid-area:shield;display:flex;flex-direction:column;border:3px solid var(--gold);border-top:0}
+  .cockpit .van-onglass{flex:1 1 auto;align-content:center}
+  .cockpit .van-odo{width:min(100%,280px)}
+  .cockpit .van-dash{grid-area:dash;margin-top:16px;border:3px solid var(--gold);border-bottom:0}
+  .cockpit .van-log{grid-area:log;border:3px solid var(--gold);border-width:0 3px}
+  .cockpit .van-credit{grid-area:credit;max-width:none;border:3px solid var(--gold);border-width:0 3px}
+  .cockpit .van-refs{grid-area:refs;border:3px solid var(--gold);border-top:0}
+  .ck-grid:has(.van[hidden]){grid-template-areas:"lcap" "off" "right"}
+  .ck-off{grid-area:off;border:3px solid var(--gold);border-top:0}
+  .ck-grid:has(.van[hidden]) .ck-right{margin-top:16px}
 }
 @media (max-width:760px){
   .cockpit{padding:14px 0 16px;margin-bottom:18px}
@@ -1139,7 +1162,7 @@ details.fold.show-table>.fold-body{padding:12px 14px 16px}
         <div class="ck-cap"><b>Map</b><span class="ck-sub">Every show in the filters; the bus marks the windshield&rsquo;s stop.</span><a class="ck-key" href="#map-key">Map key</a></div>
         <div class="ck-mapbox">
           <div id="map" role="region" aria-label="Interactive map of Grateful Dead shows"></div>
-          <aside class="reach" id="reach" aria-labelledby="reachTitle">
+          <aside class="reach" id="reach" aria-labelledby="reachTitle" hidden>
             <div class="reach-hd"><b id="reachTitle">Wall of Sound reach</b><button type="button" class="reach-x" id="reachX" aria-expanded="true" aria-controls="reachBody">Hide</button></div>
             <div class="reach-body" id="reachBody">
               <p class="reach-at" id="reachAt">First Wall of Sound show</p>
@@ -2064,6 +2087,8 @@ const D = {"y0":1965,"y1":1995,"K":["Pigpen","Pigpen & Tom Constanten","Keith Go
 
   var map = L.map("map", {preferCanvas:true, worldCopyJump:true, minZoom:2, zoomControl:true, attributionControl:false}).setView([39.5,-96], window.matchMedia("(max-width: 760px)").matches ? 3 : 4);
   L.control.attribution({prefix:false}).addTo(map);
+  // the cockpit resizes the map without a window resize (van view on or off), which Leaflet does not notice by itself
+  if (window.ResizeObserver) new ResizeObserver(function(){ map.invalidateSize({animate:false}); }).observe($("map"));
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom:18,
     attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -2972,10 +2997,11 @@ function placeholderPoster(show) {
     return {showFor: function(el){ for (var k = 0; k < panels.length; k++) if (panels[k].contains(el)) { select(k); return; } }};
   })();
 
-  // Wall of Sound reach inset on the map. Placeholder zones until the reach treatment is designed; it follows the tour clock.
+  // Wall of Sound reach inset on the map; it follows the tour clock. The slot stays hidden (and this does nothing) until the real
+  // reach layer replaces the placeholder zones: remove the hidden attribute on #reach to show it.
   (function reachInset(){
     var box = $("reach"), mapEl = $("reachMap"), at = $("reachAt"), btn = $("reachX"), body = $("reachBody"), van = $("van");
-    if (!box || !mapEl) return;
+    if (!box || box.hidden || !mapEl) return;
     var wall = [];
     S.forEach(function(s, i){ if (s[9] & 16) wall.push(i); });
     if (!wall.length) { box.hidden = true; return; }

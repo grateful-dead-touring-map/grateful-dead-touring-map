@@ -115,7 +115,8 @@
 .van-bus.dim:after{content:"\1F527";position:absolute;right:-6px;top:-8px;font-size:13px}
 .van-bus svg{width:100%;height:100%;display:block}
 .van-bus.flip svg{transform:scaleX(-1)}
-@media (max-width:760px){
+/* a windshield narrower than 760 px (phones, the cockpit's side column) moves the stub, odometer and notebook below the art, where they stay legible */
+@container (max-width:760px){
   .van-onglass{position:static;display:flex;flex-wrap:wrap;gap:10px 8px;padding:14px 10px 12px;align-items:flex-start;justify-content:center;background:radial-gradient(120% 60% at 30% 20%,rgba(255,246,220,.55),rgba(255,246,220,0) 60%),linear-gradient(#ead3a4,#e0c493 55%,#cdab7a);box-shadow:inset 0 5px 0 #6b4e33,inset 0 9px 10px rgba(60,38,16,.35),inset 0 -6px 10px rgba(60,38,16,.25);pointer-events:auto;--p:.66px}
   .van-stub,.van-odo,.van-nb,.stub-hint{position:static}
   .van-nb{flex:0 0 auto;order:3;width:min(100%,300px);height:auto;aspect-ratio:276/176;transform:rotate(-1.2deg);filter:drop-shadow(2px 3px 3px rgba(0,0,0,.45))}
@@ -123,6 +124,8 @@
   .van-odo{flex:0 0 auto;order:2;width:min(100%,330px);height:auto;aspect-ratio:232/84}
   .odo-patch{display:none}
   .stub-hint{flex:1 0 100%;order:5;background:none;padding:0;text-align:center;font-size:12px;color:#4a3420}
+}
+@media (max-width:760px){
   .lane{grid-template-columns:54px 1fr}
   .lane-n{font-size:10px}
   .playhead{left:62px}
