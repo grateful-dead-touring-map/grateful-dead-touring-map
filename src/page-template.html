@@ -1547,6 +1547,8 @@ const D = __DATA__;
   }
   function relayout(popup){
     // Popup.update() would re-render the original content and close the open dates, so only re-measure.
+    // The setlists load async, so the popup may already be closed by the time this runs.
+    if (!popup._map) return;
     popup._updateLayout(); popup._updatePosition(); popup._adjustPan();
   }
   function fillShow(d, popup){
@@ -2159,8 +2161,14 @@ const D = __DATA__;
       if (bottom > mr.top + 40) map.panBy([0, mr.height / 2 - (bottom - mr.top) / 2], {animate:false});
     }
   }
+  // Newest wins: opening any show card, popup or crew card closes the others and pauses the van (without seeking),
+  // except that a card opened from a popup's own date link keeps that popup.
+  function pauseVan(){ var vv = window.__vanView; if (vv && vv.state().playing) vv.pause(); }
+  map.on("popupopen", function(){ pauseVan(); closeCard(false); });
   function openCard(i, o){
     o = o || {};
+    pauseVan();
+    if (!(o.trigger && o.trigger.closest && o.trigger.closest(".leaflet-popup"))) map.closePopup();
     clearTimeout(cardTimer);
     var ae = document.activeElement;
     if (o.trigger) cardTrigger = o.trigger;
@@ -2347,6 +2355,8 @@ const D = __DATA__;
     function openCrew(id, from){
       var p = CR.P[id], hon = p[12] === 1, on = CR.ON[id] || [];
       dlgFrom = from;
+      map.closePopup();
+      closeCard(false);
       dlg.className = "crewdlg" + (hon ? " honor" : "");
       dlg.innerHTML = '<div class="cd-hd"><b>' + (hon ? "Bill Graham" : "The crew") + '</b><button type="button" class="cd-x">Close</button></div><div class="cd-bd"><img src="' + esc(p[3]) + '" alt="' + esc(p[6]) + '" width="' + p[4] + '" height="' + p[5] + '" decoding="async"><div class="cd-main"><h3 id="cdName">' + esc(p[0]) + crewPend(p) + '</h3><p class="crole">' + esc(p[2]) + "</p>" +
         (CR.C[id] || []).map(function(c){ return "<p>" + esc(c[1]) + "</p>" + crewSrc(c); }).join("") +
