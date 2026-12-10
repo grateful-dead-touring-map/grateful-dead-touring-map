@@ -2175,6 +2175,7 @@ const D = {"y0":1965,"y1":1995,"K":["Pigpen","Pigpen & Tom Constanten","Keith Go
     el.__wired = true;
     el.addEventListener("toggle", function(ev){
       var d = ev.target;
+      if (d.tagName === "DETAILS" && d.open) vanTo(+d.getAttribute("data-i"));
       if (d.tagName === "DETAILS" && d.open && !d.getAttribute("data-done")) fillShow(d, popup);
       else relayout(popup);
     }, true);
@@ -2381,7 +2382,7 @@ const D = {"y0":1965,"y1":1995,"K":["Pigpen","Pigpen & Tom Constanten","Keith Go
           m.unbindTooltip(); m.bindTooltip(tip, {direction:dir, offset:off, className:"lm-tip"}); m.openTooltip();
         };
         m.on("mouseover", showTip); m.on("mouseout", function(){ m.closeTooltip(); });
-        m.on("popupopen", function(){ m.closeTooltip(); });
+        m.on("popupopen", function(){ m.closeTooltip(); vanTo(si); });
         m.addTo(lmLayer);
         var el = m.getElement();
         el.setAttribute("aria-label", "Landmark: " + lm[0] + ", " + S[si][0] + ", " + V[vi][0] + ". Press Enter for details.");
@@ -2407,7 +2408,7 @@ const D = {"y0":1965,"y1":1995,"K":["Pigpen","Pigpen & Tom Constanten","Keith Go
     venues.forEach(function(o){
       var m = L.circleMarker(o.ll, {radius:o.r, color:DOT_STROKE, weight:DOT_WEIGHT, opacity:DOT_OPACITY, fillColor:COL[o.era], fillOpacity:.88});
       m.bindTooltip(esc(V[o.v][0]) + " \u00b7 " + o.n + " show" + (o.n === 1 ? "" : "s"), {sticky:true, direction:"top"});
-      m.on("click", function(){ m.unbindTooltip(); m.bindPopup(popup(o), popupOpts()).openPopup(); wirePopup(m.getPopup()); });
+      m.on("click", function(){ m.unbindTooltip(); m.bindPopup(popup(o), popupOpts()).openPopup(); wirePopup(m.getPopup()); vanTo(null, o.v); });
       m.addTo(layer);
       o.m = m;
     });
@@ -2882,14 +2883,16 @@ function placeholderPoster(show) {
       if (bottom > mr.top + 40) map.panBy([0, mr.height / 2 - (bottom - mr.top) / 2], {animate:false});
     }
   }
-  // Newest wins: opening any show card, popup or crew card closes the others and pauses the van (without seeking),
-  // except that a card opened from a popup's own date link keeps that popup.
+  // Newest wins: opening any show card, popup or crew card closes the others and pauses the van, except that a card opened
+  // from a popup's own date link keeps that popup. A map click also moves the van to that venue's (or that show's) stop, still paused.
   function pauseVan(){ var vv = window.__vanView; if (vv && vv.state().playing) vv.pause(); }
+  function vanTo(show, venue){ var vv = window.__vanView; if (vv && vv.state().enabled) vv.goStop(show, venue); }
   map.on("popupopen", function(){ pauseVan(); closeCard(false); });
   function openCard(i, o){
     o = o || {};
     pauseVan();
-    if (!(o.trigger && o.trigger.closest && o.trigger.closest(".leaflet-popup"))) map.closePopup();
+    if (o.trigger && o.trigger.closest && o.trigger.closest(".leaflet-popup")) vanTo(i);
+    else map.closePopup();
     clearTimeout(cardTimer);
     var ae = document.activeElement;
     if (o.trigger) cardTrigger = o.trigger;
@@ -3828,7 +3831,24 @@ function placeholderPoster(show) {
       else { var ch = byId[key]; if (ch) { var f = tl.list.filter(function (i) { return stops[i].chapters.indexOf(ch.id) >= 0; })[0]; if (f != null) seek(tl.depart[f]); } }
     }
   } else { enabled = false; toggle.setAttribute("aria-pressed", "false"); toggle.querySelector(".van-toggle-state").textContent = "Off"; }
-  window.__vanView = { engine: R, setOn: setOn, play: play, pause: pause, seek: seek, state: function () { return { t: t, total: tl.total, enabled: enabled, playing: playing }; }, jumpDate: jumpDate };
+  // Map clicks: land the van on a show (exact) or, for a venue, on its stop nearest the clock (the earliest on a tie). Stays paused.
+  function goStop(show, venue) {
+    if (!enabled || !tl.list.length) return -1;
+    var pick = -1, k, q, d, best = Infinity;
+    if (show != null && show >= 0 && tl.arrive[show] != null) pick = show;
+    else if (venue != null) {
+      for (k = 0; k < tl.list.length; k++) {
+        q = tl.list[k];
+        if (stops[q].vi !== venue) continue;
+        d = Math.abs(tl.arrive[q] - t);
+        if (d < best - 1e-9) { best = d; pick = q; }
+      }
+    }
+    if (pick < 0) return -1;
+    pause(); seek(tl.arrive[pick]);
+    return pick;
+  }
+  window.__vanView = { engine: R, goStop: goStop, setOn: setOn, play: play, pause: pause, seek: seek, state: function () { return { t: t, total: tl.total, enabled: enabled, playing: playing }; }, jumpDate: jumpDate };
 })();
 
   window.__gdmap = {map: map, render: render, layer: layer, routeLayer: routeLayer, venues: function(){ return venues; }, selection: function(){ return sel; }};

@@ -717,5 +717,22 @@
       else { var ch = byId[key]; if (ch) { var f = tl.list.filter(function (i) { return stops[i].chapters.indexOf(ch.id) >= 0; })[0]; if (f != null) seek(tl.depart[f]); } }
     }
   } else { enabled = false; toggle.setAttribute("aria-pressed", "false"); toggle.querySelector(".van-toggle-state").textContent = "Off"; }
-  window.__vanView = { engine: R, setOn: setOn, play: play, pause: pause, seek: seek, state: function () { return { t: t, total: tl.total, enabled: enabled, playing: playing }; }, jumpDate: jumpDate };
+  // Map clicks: land the van on a show (exact) or, for a venue, on its stop nearest the clock (the earliest on a tie). Stays paused.
+  function goStop(show, venue) {
+    if (!enabled || !tl.list.length) return -1;
+    var pick = -1, k, q, d, best = Infinity;
+    if (show != null && show >= 0 && tl.arrive[show] != null) pick = show;
+    else if (venue != null) {
+      for (k = 0; k < tl.list.length; k++) {
+        q = tl.list[k];
+        if (stops[q].vi !== venue) continue;
+        d = Math.abs(tl.arrive[q] - t);
+        if (d < best - 1e-9) { best = d; pick = q; }
+      }
+    }
+    if (pick < 0) return -1;
+    pause(); seek(tl.arrive[pick]);
+    return pick;
+  }
+  window.__vanView = { engine: R, goStop: goStop, setOn: setOn, play: play, pause: pause, seek: seek, state: function () { return { t: t, total: tl.total, enabled: enabled, playing: playing }; }, jumpDate: jumpDate };
 })();

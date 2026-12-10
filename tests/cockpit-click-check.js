@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* Browser check for the cockpit's "newest wins" click rule, at 1440 and 390 px:
-   - clicking a venue dot while the van plays pauses it without moving the tour clock;
+   - clicking a venue dot while the van plays pauses it and moves the van to that venue's stop (the one nearest the clock),
+     and a popup date moves it to that exact show; the van stays paused either way;
    - the windshield stub replaces map details (show card swapped, venue popup closed);
    - a venue dot closes an open show card; a popup's own date link keeps that popup;
    - a crew pass closes the show card and popup; Escape returns focus; next and play still work.
@@ -34,25 +35,28 @@ async function run(browser, base, w) {
   p.on("pageerror", (e) => errs.push(e.message));
   p.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
   const st = () => p.evaluate(() => {
+    const cs = +document.getElementById("vOpenCard").getAttribute("data-i");
     const c = document.getElementById("showCard"), vv = window.__vanView.state(), pc = document.querySelector(".leaflet-popup-content");
     return { popup: pc ? pc.textContent.slice(0, 40) : null, card: c.classList.contains("open") ? document.getElementById("scTitle").textContent : null,
-      crew: document.getElementById("crewCard").open, playing: vv.playing, t: vv.t, focus: document.activeElement.id || document.activeElement.className };
+      crew: document.getElementById("crewCard").open, playing: vv.playing, t: vv.t, stop: cs, stopVenue: cs >= 0 ? D.V[D.S[cs][1]][0] : null, popupVenue: pc && pc.querySelector("h4") ? pc.querySelector("h4").textContent : null, focus: document.activeElement.id || document.activeElement.className };
   });
   const toMap = () => p.evaluate(() => { const m = document.getElementById("map"); scrollTo(0, m.getBoundingClientRect().top + scrollY - 60); });
   // a venue dot inside the visible map, clear of the show card, nearest the van's stop
-  const dot = () => p.evaluate(() => {
+  const dot = (opt) => p.evaluate((opt) => {
+    opt = opt || {};
+    const cur = +document.getElementById("vOpenCard").getAttribute("data-i"), curV = cur >= 0 ? D.S[cur][1] : -1;
     const g = window.__gdmap, m = g.map, r = document.getElementById("map").getBoundingClientRect(), c = document.getElementById("showCard");
     const cr = c.classList.contains("open") ? c.getBoundingClientRect() : null, mid = m.latLngToContainerPoint(m.getCenter());
-    const pts = g.venues().map((v) => { const q = m.latLngToContainerPoint(v.ll); return { x: r.left + q.x, y: r.top + q.y, q, d: q.distanceTo(mid) }; })
+    const pts = g.venues().filter((v) => (!opt.other || v.v !== curV) && true).map((v) => { const q = m.latLngToContainerPoint(v.ll); return { x: r.left + q.x, y: r.top + q.y, q, d: q.distanceTo(mid) }; })
       .filter((o) => o.q.x > 40 && o.q.y > 40 && o.q.x < r.width - 40 && o.q.y < r.height - 40 && o.y > 70 && o.y < innerHeight - 20 && !(cr && o.x > cr.left - 30 && o.y > cr.top - 30))
       .sort((a, b) => a.d - b.d);
     return pts.slice(0, 6).map((o) => ({ x: o.x, y: o.y }));
-  });
+  }, opt);
   // the van marker can sit on top of the nearest dot, so fall through to the next ones until a popup opens
-  const clickDot = async () => {
-    for (const d of await dot()) {
+  const clickDot = async (opt) => {
+    for (const d of await dot(opt)) {
       await p.mouse.click(d.x, d.y); await p.waitForTimeout(300);
-      if (await p.$(".leaflet-popup-content a.cardlink")) return;
+      if (await p.$(".leaflet-popup-content a.cardlink") ) return;
     }
     throw new Error("no clickable venue dot in view");
   };
@@ -63,15 +67,45 @@ async function run(browser, base, w) {
   await toMap(); await p.waitForTimeout(300);
 
   await p.evaluate(() => window.__vanView.play()); await p.waitForTimeout(400);
-  await clickDot(); const a = await st(); await p.waitForTimeout(600); const b = await st();
-  check(w, "venue dot pauses the playing van", a.popup && !b.playing && b.t === a.t, { a, b });
+  const before = await st();
+  await clickDot({ other: true }); const a = await st(); await p.waitForTimeout(600); const b = await st();
+  check(w, "venue dot pauses the playing van, no autoplay", a.popup && !a.playing && !b.playing && b.t === a.t, { a, b });
+  check(w, "venue dot moves the van to that venue's stop", a.popupVenue && a.stopVenue === a.popupVenue && a.t !== before.t, { before, a });
   await p.evaluate(() => window.__gdmap.map.closePopup());
+
+  const nearest = await p.evaluate(() => {
+    const vv = window.__vanView, R = vv.engine, ar = R.main.arrive, vi = R.stops[0].vi;
+    const multi = R.main.list.reduce((m, i) => (m[R.stops[i].vi] = (m[R.stops[i].vi] || []).concat(i), m), {});
+    const vs = Object.keys(multi).filter((k) => multi[k].length >= 3).map(Number), v = vs[0], list = multi[v];
+    const mid = list[1], tt = ar[mid] + 0.02;
+    vv.seek(tt);
+    const got = vv.goStop(null, v);
+    const exp = list.slice().sort((x, y) => Math.abs(ar[x] - tt) - Math.abs(ar[y] - tt) || ar[x] - ar[y])[0];
+    vv.seek(0); const far = vv.goStop(null, v);
+    return { got, exp, far, first: list[0], playing: vv.state().playing };
+  });
+  check(w, "venue click picks the stop nearest the clock, the earliest from the start", nearest.got === nearest.exp && nearest.far === nearest.first && !nearest.playing, nearest);
+  await p.evaluate(() => window.__vanView.seek(window.__vanView.state().t));
 
   await toMap(); await clickDot();
   await p.locator(".leaflet-popup-content a.cardlink").first().click(); await p.waitForTimeout(500);
   const md = await st();
   check(w, "popup date link opens its card and keeps the popup", md.card && md.popup, md);
 
+  await p.keyboard.press("Escape"); await p.evaluate(() => window.__gdmap.map.closePopup()); await p.waitForTimeout(400);
+  await toMap();
+  await p.evaluate(() => { const o = window.__gdmap.venues().filter((v) => v.n > 2)[0]; window.__gdmap.map.setView(o.ll, window.__gdmap.map.getZoom(), { animate: false }); o.m.fire("click"); });
+  await p.waitForTimeout(400);
+  const dates = await p.evaluate(() => [...document.querySelectorAll(".leaflet-popup-content details")].map((d) => +d.getAttribute("data-i")));
+  const atClick = await st(), want = dates.find((i) => i !== atClick.stop);
+  await p.evaluate((i) => document.querySelector('.leaflet-popup-content details[data-i="' + i + '"]').setAttribute("open", ""), want); await p.waitForTimeout(300);
+  const ex = await st();
+  check(w, "a popup date moves the van to that exact show and stays paused", dates.length > 1 && ex.stop === want && !ex.playing && ex.popup, { dates, want, atClick, ex });
+  await p.evaluate(() => window.__gdmap.map.closePopup()); await p.waitForTimeout(400);
+  await toMap(); await clickDot();
+  await p.locator(".leaflet-popup-content a.cardlink").first().click(); await p.waitForTimeout(500);
+
+  await p.evaluate(() => window.__vanView.jumpDate("1977-05-08"));
   if (!mob) {
     await p.locator("#vSign").click(); await p.waitForTimeout(500);
     const s = await st();

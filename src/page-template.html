@@ -1566,6 +1566,7 @@ const D = __DATA__;
     el.__wired = true;
     el.addEventListener("toggle", function(ev){
       var d = ev.target;
+      if (d.tagName === "DETAILS" && d.open) vanTo(+d.getAttribute("data-i"));
       if (d.tagName === "DETAILS" && d.open && !d.getAttribute("data-done")) fillShow(d, popup);
       else relayout(popup);
     }, true);
@@ -1772,7 +1773,7 @@ const D = __DATA__;
           m.unbindTooltip(); m.bindTooltip(tip, {direction:dir, offset:off, className:"lm-tip"}); m.openTooltip();
         };
         m.on("mouseover", showTip); m.on("mouseout", function(){ m.closeTooltip(); });
-        m.on("popupopen", function(){ m.closeTooltip(); });
+        m.on("popupopen", function(){ m.closeTooltip(); vanTo(si); });
         m.addTo(lmLayer);
         var el = m.getElement();
         el.setAttribute("aria-label", "Landmark: " + lm[0] + ", " + S[si][0] + ", " + V[vi][0] + ". Press Enter for details.");
@@ -1798,7 +1799,7 @@ const D = __DATA__;
     venues.forEach(function(o){
       var m = L.circleMarker(o.ll, {radius:o.r, color:DOT_STROKE, weight:DOT_WEIGHT, opacity:DOT_OPACITY, fillColor:COL[o.era], fillOpacity:.88});
       m.bindTooltip(esc(V[o.v][0]) + " \u00b7 " + o.n + " show" + (o.n === 1 ? "" : "s"), {sticky:true, direction:"top"});
-      m.on("click", function(){ m.unbindTooltip(); m.bindPopup(popup(o), popupOpts()).openPopup(); wirePopup(m.getPopup()); });
+      m.on("click", function(){ m.unbindTooltip(); m.bindPopup(popup(o), popupOpts()).openPopup(); wirePopup(m.getPopup()); vanTo(null, o.v); });
       m.addTo(layer);
       o.m = m;
     });
@@ -2161,14 +2162,16 @@ const D = __DATA__;
       if (bottom > mr.top + 40) map.panBy([0, mr.height / 2 - (bottom - mr.top) / 2], {animate:false});
     }
   }
-  // Newest wins: opening any show card, popup or crew card closes the others and pauses the van (without seeking),
-  // except that a card opened from a popup's own date link keeps that popup.
+  // Newest wins: opening any show card, popup or crew card closes the others and pauses the van, except that a card opened
+  // from a popup's own date link keeps that popup. A map click also moves the van to that venue's (or that show's) stop, still paused.
   function pauseVan(){ var vv = window.__vanView; if (vv && vv.state().playing) vv.pause(); }
+  function vanTo(show, venue){ var vv = window.__vanView; if (vv && vv.state().enabled) vv.goStop(show, venue); }
   map.on("popupopen", function(){ pauseVan(); closeCard(false); });
   function openCard(i, o){
     o = o || {};
     pauseVan();
-    if (!(o.trigger && o.trigger.closest && o.trigger.closest(".leaflet-popup"))) map.closePopup();
+    if (o.trigger && o.trigger.closest && o.trigger.closest(".leaflet-popup")) vanTo(i);
+    else map.closePopup();
     clearTimeout(cardTimer);
     var ae = document.activeElement;
     if (o.trigger) cardTrigger = o.trigger;
