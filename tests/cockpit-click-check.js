@@ -166,6 +166,40 @@ async function run(browser, base, w) {
   await p.evaluate(() => document.querySelector("#crewCard a.cd-show").click());
   await landed("crew card show link", cw, s0)();
 
+  // a show date in the address bar: on load, and when the hash changes on the page
+  const stOf = (pg) => pg.evaluate(() => {
+    const v = window.__vanView.state(), i = +document.getElementById("vOpenCard").getAttribute("data-i");
+    return { playing: v.playing, enabled: v.enabled, t: v.t, stop: i >= 0 ? D.S[i][0] : null, card: document.getElementById("showCard").classList.contains("open") ? document.getElementById("scTitle").textContent : null, popup: !!document.querySelector(".leaflet-popup"), focus: document.activeElement.id || document.activeElement.className };
+  });
+  const fresh = async (url) => { const q = await ctx.newPage(); q.on("pageerror", (e) => errs.push(e.message)); await q.goto(base + url, { waitUntil: "networkidle" }); await q.waitForTimeout(900); return q; };
+  let q = await fresh("#1969-02-27"), h = await stOf(q);
+  check(w, "#date on load moves the van to that show, paused, card open", h.stop === "1969-02-27" && h.card === "1969-02-27" && !h.playing, h); await q.close();
+  q = await fresh("?drive=1977-05-08#1969-02-27"); h = await stOf(q);
+  check(w, "#date wins over ?drive= on load", h.stop === "1969-02-27" && !h.playing, h); await q.close();
+  q = await fresh("?drive=1977-05-08#map-section"); h = await stOf(q);
+  check(w, "?drive= with a #map-section anchor still lands on the drive stop, no card", h.stop === "1977-05-08" && !h.card && !h.playing, h); await q.close();
+  q = await fresh("#1969-02-27_9"); h = await stOf(q);
+  check(w, "an unknown #date leaves the van at the start", h.stop === null && h.t === 0 && !h.card, h); await q.close();
+
+  q = await fresh("?drive=1977-05-08");
+  await q.evaluate(() => { window.__vanView.play(); const m = document.getElementById("map"); scrollTo(0, m.getBoundingClientRect().top + scrollY - 60); }); await q.waitForTimeout(400);
+  await q.evaluate(() => window.__gdmap.venues()[0].m.fire("click")); await q.waitForTimeout(300);
+  const pre = await stOf(q);
+  await q.evaluate(() => { location.hash = "#1973-02-26"; }); await q.waitForTimeout(700);
+  h = await stOf(q);
+  check(w, "hash change while playing moves the van to that show, paused, card open, popup closed", pre.popup && h.stop === "1973-02-26" && h.card === "1973-02-26" && !h.playing && !h.popup, { pre, h });
+  await q.keyboard.press("Escape"); await q.waitForTimeout(400);
+  const es = await stOf(q);
+  check(w, "Escape closes the card and the van stays put", !es.card && es.stop === "1973-02-26" && !es.playing && es.focus === "map", es);
+  await q.evaluate(() => { location.hash = "#map-section"; }); await q.waitForTimeout(400);
+  h = await stOf(q);
+  check(w, "a #map-section anchor change does not move the van or open a card", h.stop === "1973-02-26" && !h.card, h);
+  await q.evaluate(() => window.__vanView.setOn(false)); const off0 = await stOf(q);
+  await q.evaluate(() => { location.hash = "#1966-05-19"; }); await q.waitForTimeout(600);
+  h = await stOf(q);
+  check(w, "with the van view off a hash change opens the card and does not touch the van", h.card === "1966-05-19" && !h.enabled && h.t === off0.t, { off0, h });
+  await q.close();
+
   check(w, "no console errors", errs.length === 0, errs);
   await ctx.close();
 }

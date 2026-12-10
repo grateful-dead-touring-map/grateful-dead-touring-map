@@ -720,6 +720,8 @@
       if (mq[1] === "drive") jumpDate(key);
       else { var ch = byId[key]; if (ch) { var f = tl.list.filter(function (i) { return stops[i].chapters.indexOf(ch.id) >= 0; })[0]; if (f != null) seek(tl.depart[f]); } }
     }
+    var hi = showIndex(location.hash.replace(/^#/, ""));
+    if (hi >= 0) goStop(hi);
   } else { enabled = false; toggle.setAttribute("aria-pressed", "false"); toggle.querySelector(".van-toggle-state").textContent = "Off"; }
   // Map clicks: land the van on a show (exact) or, for a venue, on its stop nearest the clock (the earliest on a tie). Stays paused.
   function goStop(show, venue) {

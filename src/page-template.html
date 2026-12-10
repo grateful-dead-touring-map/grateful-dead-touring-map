@@ -2235,7 +2235,7 @@ const D = __DATA__;
   card.addEventListener("keydown", function(ev){ if (ev.key === "Escape") { ev.preventDefault(); ev.stopPropagation(); closeCard(); } });
   function fromHash(){
     var h = location.hash.replace(/^#/, ""), i = showIndex(h);
-    if (i >= 0) { if (i !== cardOpen) openCard(i, {scroll:true, zoom:10}); }
+    if (i >= 0) { if (i !== cardOpen) openCard(i, {van:true, scroll:true, zoom:10}); }
     else if (!h && cardOpen >= 0) closeCard();
   }
   window.addEventListener("hashchange", fromHash);
