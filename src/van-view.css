@@ -104,7 +104,6 @@
 .playhead{position:absolute;top:0;bottom:0;width:2px;background:var(--gold);box-shadow:0 0 0 1px rgba(0,0,0,.6);pointer-events:none;z-index:3;left:86px}
 .van-scrub{width:100%;accent-color:#f2b705;height:20px;margin:0}
 .van-foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:#cfd7d9}
-.van-foot .vbtn{min-height:36px;padding:4px 12px;font-size:13px}
 .van-log{border-top:1px solid #3a464a;background:#14191b;color:#e8ecec;padding:6px 14px 10px}
 .van-log summary{cursor:pointer;font-weight:700;font-size:14px;padding:6px 0}
 .van-log ol{max-height:260px;overflow:auto;margin:6px 0 0;padding-left:24px;font-size:13px;line-height:1.5}

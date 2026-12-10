@@ -131,8 +131,7 @@
   }
 
   // ---- timeline over a list of stop indexes
-  function timeline(stops, list, o) {
-    o = o || {};
+  function timeline(stops, list) {
     var ev = [], t = 0, n = stops.length;
     var cum = 0, lastVan = -1, lastCov = -1, fromCum = {};
     var arrive = {}, depart = {}, endT = {}, cumAt = {}, legInfo = {}, tripBase = {};
@@ -140,7 +139,6 @@
     var postN = { e72: 0, egypt: 0 };
     list.forEach(function (i) { var f = stops[i].frame; if (postN[f] != null) postN[f]++; });
     var inList = {}; list.forEach(function (i) { inList[i] = 1; });
-    var cardSet = o.cards || null;   // chapter ids that get cards in this timeline
     var chStart = {};
     list.forEach(function (i) {
       stops[i].chapters.forEach(function (c) { if (chStart[c] == null) chStart[c] = i; });
@@ -148,7 +146,7 @@
     var cardAt = {};
     CHAPTERS.forEach(function (c) {
       if (chStart[c.id] == null) return;
-      if (cardSet ? cardSet.indexOf(c.id) < 0 : !c.card) return;
+      if (!c.card) return;
       (cardAt[chStart[c.id]] = cardAt[chStart[c.id]] || []).push(c.id);
     });
     var boundaryAt = {}; CHAPTERS.forEach(function (c) { if (chStart[c.id] != null) boundaryAt[chStart[c.id]] = 1; });
@@ -164,7 +162,7 @@
       if (extra) for (var x in extra) e[x] = extra[x];
       ev.push(e); t += d; return e;
     }
-    if (!o.noOpen) push("open", PACE.open, -1);
+    push("open", PACE.open, -1);
     var base = 0;
     list.forEach(function (i, li) {
       var st = stops[i];
@@ -219,9 +217,7 @@
     var stops = makeStops(D);
     var all = stops.map(function (s) { return s.i; });
     var main = timeline(stops, all);
-    var horn = all.filter(function (i) { return stops[i].chapters.indexOf("hornsby") >= 0; });
-    var hornTl = timeline(stops, horn, { noOpen: true, cards: ["hornsby"] });
-    return { stops: stops, main: main, horn: hornTl, hornList: horn, chapters: CHAPTERS, lanes: LANES, pace: PACE, cardText: CARD_TEXT };
+    return { stops: stops, main: main, chapters: CHAPTERS, lanes: LANES, pace: PACE, cardText: CARD_TEXT };
   }
 
   // time to index lookups

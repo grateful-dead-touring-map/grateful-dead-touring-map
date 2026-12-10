@@ -25,9 +25,9 @@ out.cards = R.main.ev.filter((e) => e.k === "card").length;
 out.totalSeconds = R.main.total;
 out.totalWithoutOpening = R.main.total - R.pace.open;
 out.odometerMiles = Math.round(R.main.miles);
-out.hornbyStops = R.hornList.length;
-out.hornbyBus = R.hornList.filter((i) => R.stops[i].frame === "van").length;
-out.hornbySeconds = R.horn.total;
+const hornList = R.stops.filter((s) => s.chapters.indexOf("hornsby") >= 0);
+out.hornbyStops = hornList.length;
+out.hornbyBus = hornList.filter((s) => s.frame === "van").length;
 out.chapters = {};
 R.chapters.forEach((c) => {
   const m = R.stops.filter((s) => s.chapters.indexOf(c.id) >= 0);
@@ -46,7 +46,6 @@ function unreachable(tl) {
   }).map((i) => R.stops[i].date);
 }
 out.unreachableMain = unreachable(R.main);
-out.unreachableHorn = unreachable(R.horn);
 const msg = R.stops.find((s) => s.date === "1990-09-20");
 out.msg0920 = E.stateAt(R.main, R.main.arrive[msg.i]).shown === msg.i;
 console.log(JSON.stringify(out, null, 1));
@@ -58,7 +57,6 @@ const checks = [
   ["50 bus key stops", out.keyBus === 50],
   ["10 chapter cards", out.cards === 10],
   ["every stop reachable at its arrive time (main)", out.unreachableMain.length === 0],
-  ["every stop reachable at its arrive time (Hornsby only)", out.unreachableHorn.length === 0],
   ["MSG 1990-09-20 lands on itself", out.msg0920],
   ["about 572 s without the opening beat (564 s plus 5 ms stays)", Math.abs(out.totalWithoutOpening - 572) < 1],
   ["opening beat is 2.0 s", out.seconds.open === 2],

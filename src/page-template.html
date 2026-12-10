@@ -1483,7 +1483,6 @@ const D = __DATA__;
   var routeLayer = L.layerGroup().addTo(map);
   lmLayer = L.layerGroup().addTo(map);
 
-  var vanAfterDraw = null;
   var songId = null, songName = "";
   var dayCount = {}; S.forEach(function(s){ dayCount[s[0]] = (dayCount[s[0]] || 0) + 1; });
   var sidOf = function(s){ return s[0] + "_" + s[8]; };
@@ -1802,7 +1801,6 @@ const D = __DATA__;
       o.m = m;
     });
     drawLandmarks();
-    if (vanAfterDraw) vanAfterDraw();
   }
 
   function reposition(){

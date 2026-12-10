@@ -15,7 +15,7 @@
   function isRed() { return reduced(); }
 
   // ---------- state
-  var tl = R.main, hornOnly = false, t = 0, playing = false, raf = 0, lastTs = 0;
+  var tl = R.main, t = 0, playing = false, raf = 0, lastTs = 0;
   var built = false, enabled = false, lastShown = { stop: -2, kind: "", sceneKey: "", t: -1 };
   var els = {}, vanLayer = null, busMk = null, routeLine = null, litMk = null, posOf = {};
   var routePts = [], routeCount = 0, routeStamp = 0, lastBusLL = null, lastDomT = 0, routeFaint = null, faintStamp = 0, tourQ = [], lastStopEv = -2;
@@ -167,12 +167,12 @@
         '<div class="van-ticket" id="vTicket"><div class="tk-main" id="vTkMain"></div><button type="button" class="tk-open" id="vOpenCard">Open card</button></div>' +
         '<div class="van-lanes" id="vLanes"></div>' +
         '<input type="range" class="van-scrub" id="vScrub" min="0" max="1" step="0.01" value="0" aria-label="Position in the tour">' +
-        '<div class="van-foot"><button type="button" class="vbtn" id="vHorn" aria-pressed="false">Hornsby shows only: <span id="vHornS">Off</span></button><span id="vTotalTxt"></span><span>Miles are estimates. The band flew most legs; the van keeps the log.</span></div>' +
+        '<div class="van-foot"><span id="vTotalTxt"></span><span>Miles are estimates. The band flew most legs; the van keeps the log.</span></div>' +
       '</div>' +
       '<details class="van-log" id="vLog"><summary>Journey log: every stop as plain text</summary><ol id="vLogList"></ol></details>' +
       '<p class="van-credit">Van view art: the cab, scenery and opening-scene illustrations are AI-generated for this project. They are not photographs. The venue and city window scenes are AI-generated paintings made from period photographs; the postcards and the train-window views are AI-generated paintings made from photographs of the places, mostly later ones (references below). The regional scenes do not show real places. Notebook handwriting: <a href="https://github.com/googlefonts/caveat">Caveat</a> (SIL Open Font License), bundled with the page.</p>' +
         plateRefsHtml();
-    ["vShield", "vScene", "vLayerA", "vLayerB", "vSign", "vStubTxt", "vStubHint", "vNb", "vNbArt", "vNbTxt", "vOdo", "vCab", "vPost", "vTrain", "vPop", "vPopK", "vPopT", "vOpen", "vBegin", "vSkip", "vPlay", "vPrev", "vNext", "vNeedle", "vTicket", "vTkMain", "vOpenCard", "vLanes", "vScrub", "vHorn", "vHornS", "vTotalTxt", "vLog", "vLogList"].forEach(function (id) { els[id] = $(id); });
+    ["vShield", "vScene", "vLayerA", "vLayerB", "vSign", "vStubTxt", "vStubHint", "vNb", "vNbArt", "vNbTxt", "vOdo", "vCab", "vPost", "vTrain", "vPop", "vPopK", "vPopT", "vOpen", "vBegin", "vSkip", "vPlay", "vPrev", "vNext", "vNeedle", "vTicket", "vTkMain", "vOpenCard", "vLanes", "vScrub", "vTotalTxt", "vLog", "vLogList"].forEach(function (id) { els[id] = $(id); });
     els.vPlay.addEventListener("click", function () { playing ? pause() : play(); });
     els.vPrev.addEventListener("click", function () { pause(); step(-1); });
     els.vNext.addEventListener("click", function () { pause(); step(1); });
@@ -181,7 +181,6 @@
     els.vSign.addEventListener("click", function () { var i = +els.vSign.getAttribute("data-i"); if (i >= 0) { pause(); openCard(i, { trigger: els.vSign }); } });
     els.vOpenCard.addEventListener("click", function () { var i = +els.vOpenCard.getAttribute("data-i"); if (i >= 0) { pause(); openCard(i, { trigger: els.vOpenCard }); } });
     els.vScrub.addEventListener("input", function () { pause(); seek(+els.vScrub.value); });
-    els.vHorn.addEventListener("click", function () { setHorn(!hornOnly); });
     els.vLog.addEventListener("toggle", function () { if (els.vLog.open && !els.vLogList.firstChild) fillLog(); });
     host.addEventListener("keydown", function (ev) { if (ev.key === "Escape" && playing) { pause(); } });
   }
@@ -190,16 +189,15 @@
   // ---------- lanes
   function fillLanes() {
     var total = tl.total, rows = {}, html = "";
-    var chs = hornOnly ? [byId.hornsby] : CH;
     function span(c) {
       var first = -1, last = -1;
       tl.list.forEach(function (i, k) { if (stops[i].chapters.indexOf(c.id) >= 0) { if (first < 0) first = k; last = k; } });
       if (first < 0) return null;
       return [tl.depart[tl.list[first]], tl.endT[tl.list[last]], tl.list[first]];
     }
-    var lanes = hornOnly ? ["Keyboards"] : R.lanes;
+    var lanes = R.lanes;
     lanes.forEach(function (ln) {
-      var items = chs.filter(function (c) { return c.lane === ln; }).map(function (c) { return { c: c, s: span(c) }; }).filter(function (x) { return x.s; });
+      var items = CH.filter(function (c) { return c.lane === ln; }).map(function (c) { return { c: c, s: span(c) }; }).filter(function (x) { return x.s; });
       items.sort(function (a, b) { return a.s[0] - b.s[0]; });
       var tracks = [];
       items.forEach(function (x) {
@@ -212,7 +210,7 @@
         bars += '<button type="button" class="' + (CH_DARK[c.id] ? "dark" : "") + '" data-first="' + x.s[2] + '" style="left:' + l.toFixed(3) + '%;width:' + w.toFixed(3) + '%;top:' + (x.k * 16 + 1) + 'px;background:' + CH_COL[c.id] + '" aria-label="' + esc(c.name + ", " + c.from + " to " + c.to + ". Jump to its first stop.") + '" title="' + esc(c.name + ": " + c.from + " to " + c.to) + '">' + esc(c.id === "hornsby" ? "with Bruce Hornsby" : c.name) + "</button>";
       });
       var ticks = "";
-      if (ln === "Abroad" && !hornOnly) stops.forEach(function (s) { if (s.frame === "train" && tl.depart[s.i] != null) ticks += '<i class="tick" style="left:' + (tl.depart[s.i] / total * 100).toFixed(3) + '%;background:#9fd0d8" title="Festival Express 1970 (train)"></i>'; });
+      if (ln === "Abroad") stops.forEach(function (s) { if (s.frame === "train" && tl.depart[s.i] != null) ticks += '<i class="tick" style="left:' + (tl.depart[s.i] / total * 100).toFixed(3) + '%;background:#9fd0d8" title="Festival Express 1970 (train)"></i>'; });
       html += '<div class="lane"><span class="lane-n">' + esc(ln) + '</span><div class="lane-t" style="height:' + (n * 16 + 2) + 'px">' + bars + ticks + "</div></div>";
     });
     els.vLanes.innerHTML = html + '<div class="playhead" id="vHead"></div>';
@@ -230,7 +228,7 @@
   // ---------- state at time t
   function listPos(i) { return tl.list.indexOf(i); }
   function stateAt(tm) { return VanEngine.stateAt(tl, tm); }
-  // the band's previous show for the Last show stub, from the full tour even when the Hornsby filter is on
+  // the band's previous show for the Last show stub
   function lastShowOf(i) { var k = R.main.list.indexOf(i); return k > 0 ? R.main.list[k - 1] : -1; }
   function parkedVan(i) {
     var k = listPos(i); while (k >= 0) { if (stops[tl.list[k]].frame === "van") return tl.list[k]; k--; } return -1;
@@ -249,24 +247,12 @@
   function dropMap() {
     if (vanLayer) { map.removeLayer(vanLayer); vanLayer = null; busMk = null; litMk = null; routeLine = null; routeFaint = null; }
     lastBusLL = null; routeCount = -1;
-    dimOthers(false);
   }
   function pinLL(i) {
     var s = stops[i], vs = window.__gdmap && window.__gdmap.venues ? window.__gdmap.venues() : [];
     for (var k = 0; k < vs.length; k++) if (vs[k].v === s.vi && vs[k].ll) return { ll: vs[k].ll, r: vs[k].r };
     return { ll: L.latLng(s.lat, s.lon), r: 6 };
   }
-  var hornVenues = null;
-  function dimOthers(on) {
-    var vs = window.__gdmap && window.__gdmap.venues ? window.__gdmap.venues() : [];
-    if (on && !hornVenues) { hornVenues = {}; R.hornList.forEach(function (i) { hornVenues[stops[i].vi] = 1; }); }
-    vs.forEach(function (o) {
-      if (!o.m) return;
-      var lit = !on || hornVenues[o.v];
-      o.m.setStyle({ opacity: lit ? 0.95 : 0.22, fillOpacity: lit ? 0.88 : 0.14 });
-    });
-  }
-  vanAfterDraw = function () { if (enabled && hornOnly) dimOthers(true); };
   function updateMap(sh, st) {
     if (!vanLayer) return;
     var van = parkedVan(sh.shown >= 0 ? sh.shown : -1);
@@ -542,7 +528,7 @@
   function render2() { applyState(stateAt(t), true); }
   function applyState(sh, force) {
     var e = sh.e, shown = sh.shown, st = shown >= 0 ? stops[shown] : null, now = performance.now();
-    var showOpen = e.k === "open" && !hornOnly;
+    var showOpen = e.k === "open";
     els.vOpen.hidden = !showOpen;
     var popOn = e.k === "card";
     els.vPop.hidden = !popOn;
@@ -653,15 +639,6 @@
       seek(tl.arrive[list[tgt]]);
     }
   }
-  function setHorn(on) {
-    hornOnly = on; pause();
-    tl = on ? R.horn : R.main;
-    els.vHorn.setAttribute("aria-pressed", on ? "true" : "false"); els.vHornS.textContent = on ? "On" : "Off";
-    t = 0; routeCount = -1; lastShown = { stop: -2, kind: "", sceneKey: "", t: -1 };
-    ensureMapRoute(); fillLanes(); dimOthers(on); if (on && !isRed()) { t = 0; }
-    render2();
-    announce(on ? "Hornsby shows only: on. The map keeps every pin; the other pins are dimmed." : "Hornsby shows only: off.");
-  }
   function ensureMapRoute() {
     routePts = []; tourQ = [];
     var q0 = 0;
@@ -705,20 +682,18 @@
       if (!els.vLanes.firstChild) fillLanes();
       lastShown = { stop: -2, kind: "", sceneKey: "", t: -1 }; sceneKey = ""; lastStopEv = -2;
       render2();
-      if (hornOnly) dimOthers(true);
       if (!opts.silent) announce("Van view on. Press Begin or Play to ride the tour.");
     } else {
       var inside = host.contains(document.activeElement);
-      pause(); host.hidden = true; dropMap(); hornOnly = false; tl = R.main;
+      pause(); host.hidden = true; dropMap(); tl = R.main;
       lastStopEv = -2; host.dispatchEvent(new CustomEvent("vanstop", { detail: { i: -1, date: "" } }));
-      if (built) { els.vHorn.setAttribute("aria-pressed", "false"); els.vHornS.textContent = "Off"; fillLanes(); }
       if (inside) toggle.focus();
       if (!opts.silent) announce("Van view off. The map is unchanged.");
     }
   }
   toggle.addEventListener("click", function () { setOn(!enabled); });
 
-  // a date (YYYY-MM-DD) or a show_id (YYYY-MM-DD_n); only stops in the current timeline (main or Hornsby-only)
+  // a date (YYYY-MM-DD) or a show_id (YYYY-MM-DD_n); only stops in the tour
   function jumpDate(d) {
     var m = /^(\d{4}-\d{2}-\d{2})(?:_(\d+))?$/.exec(d || ""); if (!m) return -1;
     for (var k = 0; k < tl.list.length; k++) {
@@ -742,5 +717,5 @@
       else { var ch = byId[key]; if (ch) { var f = tl.list.filter(function (i) { return stops[i].chapters.indexOf(ch.id) >= 0; })[0]; if (f != null) seek(tl.depart[f]); } }
     }
   } else { enabled = false; toggle.setAttribute("aria-pressed", "false"); toggle.querySelector(".van-toggle-state").textContent = "Off"; }
-  window.__vanView = { engine: R, setOn: setOn, play: play, pause: pause, seek: seek, state: function () { return { t: t, total: tl.total, enabled: enabled, playing: playing, horn: hornOnly }; }, setHorn: setHorn, jumpDate: jumpDate };
+  window.__vanView = { engine: R, setOn: setOn, play: play, pause: pause, seek: seek, state: function () { return { t: t, total: tl.total, enabled: enabled, playing: playing }; }, jumpDate: jumpDate };
 })();
