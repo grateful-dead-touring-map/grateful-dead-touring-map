@@ -194,14 +194,17 @@ def main():
     # show card, with no band, filter, key or legend item. Kept apart from NT so the van does not treat these shows as
     # noted stops (no extra pause, no "Noted show" line). The window must start and end on show dates.
     AW = []
-    away = pd.read_csv(os.path.join(DATA, "build", "config", "drummer-away.csv"), keep_default_na=False)
-    for r in away.itertuples():
-        in_window = shows[(shows.date >= r.first_date) & (shows.date <= r.last_date)]
-        if in_window.empty or in_window.date.min() != r.first_date or in_window.date.max() != r.last_date:
-            raise SystemExit(f"drummer-away.csv {r.first_date} to {r.last_date}: first or last date is not a show date in shows-clean.csv")
-        if len(r.note_text) > 200 or r.confidence not in conf_ok or not r.source_url.startswith("http") or r.source_type not in {"band_archive", "reference_database", "fan_research"}:
-            raise SystemExit(f"drummer-away.csv {r.first_date}: note over 200 characters, bad confidence, source_url or source_type")
-        AW.append([r.first_date, r.last_date, r.note_text, r.source_title, r.source_url, r.source_type, r.confidence])
+    # data/build/config/popup-notes.csv uses the same channel for a plain note on one show or a run of shows (for
+    # example a venue correction), also without any effect on the van.
+    for note_file in ("drummer-away.csv", "popup-notes.csv"):
+        away = pd.read_csv(os.path.join(DATA, "build", "config", note_file), keep_default_na=False)
+        for r in away.itertuples():
+            in_window = shows[(shows.date >= r.first_date) & (shows.date <= r.last_date)]
+            if in_window.empty or in_window.date.min() != r.first_date or in_window.date.max() != r.last_date:
+                raise SystemExit(f"{note_file} {r.first_date} to {r.last_date}: first or last date is not a show date in shows-clean.csv")
+            if len(r.note_text) > 200 or r.confidence not in conf_ok or not r.source_url.startswith("http") or r.source_type not in {"band_archive", "reference_database", "fan_research"}:
+                raise SystemExit(f"{note_file} {r.first_date}: note over 200 characters, bad confidence, source_url or source_type")
+            AW.append([r.first_date, r.last_date, r.note_text, r.source_title, r.source_url, r.source_type, r.confidence])
     ps_names = list(dict.fromkeys(list(plinks.source_name) + list(sublinks.source_name)))
     PL = {}
     for r in sublinks.itertuples():
