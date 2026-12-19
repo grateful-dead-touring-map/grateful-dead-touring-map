@@ -12,9 +12,9 @@
   var W700 = [242,210,237,559,450,600,564,117,330,330,363,446,198,326,198,330,450,450,450,450,450,434,471,446,450,438,198,198,446,446,446,374,643,511,523,477,587,534,466,494,574,409,315,508,426,729,619,505,468,492,544,495,458,482,490,720,524,504,522,330,330,330,446,446,353,446,444,364,402,334,300,364,473,196,213,374,178,569,459,362,378,377,360,350,331,370,331,517,343,341,315,330,330,330,446];
   var FONT = "'Van Caveat', cursive";
   var INK = "#243a8c", RED = "#9a2a1f";
-  var VW = 276, VH = 176, TX = 38, TXR = 270;
+  var VW = 276, VH = 176, TX = 55, TXR = 270;
   var PEN = [146, 146, 276, 176];
-  var TAB_Y = 20, HD_Y = 42, BODY_Y = [63, 84, 105, 126, 147, 168];
+  var TAB_Y = 21, HD_Y = 42, BODY_Y = [63, 84, 105, 126, 147, 168];
   var BODY_W = BODY_Y.map(function (y) { return y + 4 >= PEN[1] ? PEN[0] - 8 - TX : TXR - TX; });
   var TAB_SIZE = 14.5, TAB_LS = 0.9;
 
@@ -109,19 +109,18 @@
 
   function hit(a, b) { return !(a[2] <= b[0] || a[0] >= b[2] || a[3] <= b[1] || a[1] >= b[3]); }
 
-  // a handwritten line: per-glyph rotation and baseline drift, a slight slant, seeded
+  // a handwritten line on its ruled line: a light per-glyph wobble and the same slant throughout, seeded
   function hand(text, x, y, size, bold, fill, ls, rnd) {
     var n = text.length, rot = [], dy = [], drift = 0, prev = 0;
     for (var i = 0; i < n; i++) {
-      drift += (rnd() - 0.5) * 0.35;
-      var target = (drift + (rnd() - 0.5) * 0.9) * 0.8;
+      drift += (rnd() - 0.5) * 0.12;
+      var target = Math.max(-0.6, Math.min(0.6, drift + (rnd() - 0.5) * 0.4));
       dy.push(f1(target - prev)); prev = target;
-      rot.push(f1((rnd() - 0.5) * 4.2));
+      rot.push(f1((rnd() - 0.5) * 2.4));
     }
-    var base = (rnd() - 0.5) * 1.4, sk = -5 - rnd() * 3;
     return '<text x="0" y="0" font-size="' + size + '"' + (bold ? ' font-weight="700"' : ' font-weight="500"') + ' fill="' + fill + '"' +
       (ls ? ' letter-spacing="' + ls + '"' : "") + ' rotate="' + rot.join(" ") + '" dy="' + dy.join(" ") + '"' +
-      ' transform="translate(' + f1(x) + "," + f1(y) + ") rotate(" + base.toFixed(2) + ") skewX(" + sk.toFixed(1) + ')">' + esc(text) + "</text>";
+      ' transform="translate(' + f1(x) + "," + f1(y) + ") skewX(-6)\">" + esc(text) + "</text>";
   }
 
   // o: { seed, tab, head:[candidates, longest first], body }. Returns { svg, manifest, lines, size }.

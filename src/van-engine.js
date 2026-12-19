@@ -5,9 +5,10 @@
 (function (root) {
   "use strict";
 
-  // stay: the shortest dwell. Back-to-back nights at one venue (and postcards in one hall) would otherwise share one
-  // instant, so Prev, Next and jumps could not land on nights 2 and later of a run.
-  var PACE = { arrive: 0.6, drive: 0.139, gapScale: 0.5, key: 1.0, card: 2.0, off: 0.4, open: 2.0, stay: 0.005 };
+  // show: every bus stop, including each extra night at one venue, holds the same fixed beat, however far the drive was and
+  // however many days passed since the last show. Only the drive scales (with miles). stay: the near-zero "drive" between
+  // nights at one venue, and postcards in one hall. Key shows hold longer. card: long enough to read a milestone card.
+  var PACE = { drive: 0.139, key: 0.5, card: 1.05, off: 0.4, open: 2.0, stay: 0.005, show: 0.1725 };
   var FE_FROM = "1970-06-27", FE_TO = "1970-07-04";
   var E72_FROM = "1972-04-07", E72_TO = "1972-05-26";
   var EGYPT_FROM = "1978-09-14", EGYPT_TO = "1978-09-16";
@@ -29,7 +30,7 @@
   ];
   var LANES = ["Keyboards", "Vocals", "Sound", "Abroad"];
 
-  var FIRST_CARD = { label: "The first show", text: "Magoo\u2019s Pizza Parlor, May 5, 1965: the Warlocks, who became the Grateful Dead, play their first show. Press Play to ride along." };
+  var FIRST_CARD = { label: "The first show", text: "Magoo\u2019s Pizza Parlor, May 5, 1965: the Warlocks, who became the Grateful Dead, play their first show." };
   var CARD_TEXT = {
     tc: "Tom Constanten joins on keyboards. First show as a full-time member, Athens, Ohio, November 25, 1968.",
     keith: "Keith Godchaux joins on keyboards. First show with the band, Northrop Auditorium, Minneapolis, October 19, 1971.",
@@ -133,7 +134,7 @@
   function timeline(stops, list) {
     var ev = [], t = 0, n = stops.length;
     var cum = 0, lastVan = -1, lastCov = -1, fromCum = {};
-    var arrive = {}, depart = {}, endT = {}, cumAt = {}, legInfo = {}, tripBase = {};
+    var arrive = {}, depart = {}, endT = {}, cumAt = {}, legInfo = {}, tripBase = {}, runHead = {}, head = -1;
     var tourStart = {}, tours = 0, tripAt = 0;
     var postN = { e72: 0, egypt: 0 };
     list.forEach(function (i) { var f = stops[i].frame; if (postN[f] != null) postN[f]++; });
@@ -176,23 +177,19 @@
       if (cov) { fromCum[i] = cum; cum += covLeg.miles; legInfo[i] = covLeg; lastCov = i; }
       if (st.frame === "van") {
         var newTour = lastVan < 0 || dayNum(st.date) - dayNum(stops[lastVan].date) >= 10;
-        if (newTour && lastVan >= 0) {
-          var gap = dayNum(st.date) - dayNum(stops[lastVan].date);
-          push("gap", PACE.gapScale * (0.6 + 0.6 * Math.log2(gap / 10)), i, { days: gap, from: lastVan });
-        }
         var dl = lastVan >= 0 ? legMiles(stops, lastVan, i, lastVan === i - 1) : { miles: 0 };
         var newVenue = lastVan < 0 || stops[lastVan].vi !== st.vi;
         if (lastVan >= 0) {
           d = newVenue && dl.miles >= 0.5 ? PACE.drive * Math.min(0.35 + 0.30 * Math.sqrt(dl.miles / 100), 2.4) : PACE.stay;
           push("drive", d, i, { from: lastVan, miles: dl.miles });
         }
-        if (newTour) { tours++; tourStart[i] = 1; push("arrive", PACE.arrive, i); }
+        if (newTour) { tours++; tourStart[i] = 1; }
         arrive[i] = t;
-        if (st.key) push("key", PACE.key, i);
-        else if (li + 1 < list.length) {
-          var nx = list[li + 1], ns = stops[nx];
-          if (ns.frame !== "van" || cardAt[nx] || dayNum(ns.date) - dayNum(st.date) >= 10) push("stay", PACE.stay, i);
-        }
+        // every show holds the same fixed beat, whatever the calendar gap before it; nights of a run share the
+        // run head's note so it stays up while the run plays
+        if (newVenue || newTour || st.key || cardAt[i]) { runHead[i] = i; head = i; } else runHead[i] = head;
+        var hold = st.key && li > 0;
+        push(hold ? "key" : "stay", hold ? PACE.key : PACE.show, i);
         lastVan = i;
       } else {
         var dwell;
@@ -210,7 +207,7 @@
       cumAt[i] = cum;
       endT[i] = t;
     });
-    return { ev: ev, total: t, tours: tours, arrive: arrive, depart: depart, endT: endT, cumAt: cumAt, legInfo: legInfo, tripBase: tripBase, fromCum: fromCum, tourStart: tourStart, list: list, chStart: chStart, miles: cum };
+    return { ev: ev, runHead: runHead, total: t, tours: tours, arrive: arrive, depart: depart, endT: endT, cumAt: cumAt, legInfo: legInfo, tripBase: tripBase, fromCum: fromCum, tourStart: tourStart, list: list, chStart: chStart, miles: cum };
   }
 
   function build(D) {
@@ -233,7 +230,7 @@
     var s = { e: e, p: p, k: e.k, stop: e.i, shown: e.i };
     var prev = function (i) { var k = tl.list.indexOf(i); return k > 0 ? tl.list[k - 1] : -1; };
     if (e.k === "open") s.shown = -1;
-    else if (e.k === "card" || e.k === "gap") s.shown = prev(e.i);
+    else if (e.k === "card") s.shown = prev(e.i);
     else if (e.k === "drive") s.shown = p < 0.5 && e.from != null ? e.from : e.i;
     return s;
   }

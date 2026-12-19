@@ -3,7 +3,9 @@
 
 Run `python3 src/estimate_miles.py` and `python3 data/build/build_setlists.py` first. The
 output is a single self-contained page (data inlined as JSON); setlists are loaded lazily by
-the page from docs/assets/setlists.json. Readers of the page need no build step.
+the page from docs/assets/setlists.json, and the Van view's road and flight geometry from
+docs/assets/van-routes.json (written here from data/routes.json; see data/build/build_routes.py).
+Readers of the page need no build step.
 """
 import json
 import math
@@ -388,7 +390,25 @@ def main():
     with open(out, "w", encoding="utf-8") as f:
         f.write(html)
     print(f"wrote {out} ({len(html) / 1024:.0f} KB)")
+    write_routes(shows, vidx)
     print({k: vals[k] for k in ["rows", "venues", "places", "ia_have", "shared_names", "air_share", "peak_year", "laps"]})
+
+
+def write_routes(shows, vidx):
+    """docs/assets/van-routes.json, loaded by the Van view when it opens: data/routes.json (from
+    data/build/build_routes.py) keyed by page indexes. g: {"venueA-venueB": encoded polyline from A to B},
+    a: ["fromShow-toShow", ...] legs drawn as flights. Unlisted legs are drawn straight."""
+    rt = json.load(open(os.path.join(DATA, "routes.json"), encoding="utf-8"))
+    sidx = {s: i for i, s in enumerate(shows.show_id)}
+    try:
+        g = {"-".join(str(vidx[v]) for v in k.split("|")): p for k, p in rt["ground"].items()}
+        a = [f"{sidx[x]}-{sidx[y]}" for x, y in rt["air"]]
+    except KeyError as e:
+        raise SystemExit(f"data/routes.json names {e} that is not in venues.csv or shows-clean.csv (rerun data/build/build_routes.py)")
+    out = os.path.join(ROOT, "docs", "assets", "van-routes.json")
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump({"g": g, "a": a}, f, separators=(",", ":"))
+    print(f"wrote {out} ({os.path.getsize(out) / 1024:.0f} KB)")
 
 
 if __name__ == "__main__":

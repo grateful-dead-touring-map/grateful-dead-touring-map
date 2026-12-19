@@ -1,26 +1,25 @@
 #!/usr/bin/env node
-/* Checks the Van view odometer: one gauge-pod instrument, no style switch, seated in the dash clear of the wheel.
-   Run after src/build_page.py: node tests/van-odometer-check.js */
+/* Checks the Van view odometer: the mile counter behind the wheel is the one instrument, a wide pod of mileage drums
+   sitting inside the art and clear of the notebook. Run after src/build_page.py: node tests/van-odometer-check.js */
 const fs = require("fs"), path = require("path");
 const html = fs.readFileSync(path.join(__dirname, "..", "docs", "index.html"), "utf8");
 const css = fs.readFileSync(path.join(__dirname, "..", "src", "van-view.css"), "utf8");
 const js = fs.readFileSync(path.join(__dirname, "..", "src", "van-view.js"), "utf8");
-// Art units (1070 x 510): the steering wheel rim reaches x 482 at dash height; the notebook starts at about x 690.
-const WHEEL_RIGHT = 482, NOTEBOOK_LEFT = 690, DASH_TOP = 330, DASH_BOTTOM = 440;
-const m = /\.van-odo\{position:absolute;left:calc\(var\(--p\) \* ([\d.]+)\);top:calc\(var\(--p\) \* ([\d.]+)\);width:calc\(var\(--p\) \* ([\d.]+)\);height:calc\(var\(--p\) \* ([\d.]+)\)\}/.exec(css);
-const box = m ? m.slice(1).map(Number) : null;
-const out = { box, svgCount: (js.match(/class="odo-svg/g) || []).length };
+// Art units (1070 x 510): the notebook starts at about x 690; the bezel adds 8 around the pod.
+const NOTEBOOK_LEFT = 690, ART_W = 1070, ART_H = 510;
+const g = /var OX = ([\d.]+), OY = ([\d.]+), OW = ([\d.]+), OH = ([\d.]+)/.exec(js);
+const [ox, oy, ow, oh] = g ? g.slice(1).map(Number) : [];
+const out = { pod: g ? { ox, oy, ow, oh } : null };
 console.log(JSON.stringify(out));
 const checks = [
-  ["odometer box found in the CSS", !!box],
-  ["clear of the steering wheel", box && box[0] > WHEEL_RIGHT],
-  ["clear of the notebook", box && box[0] + box[2] <= NOTEBOOK_LEFT],
-  ["inside the dash band", box && box[1] >= DASH_TOP && box[1] + box[3] <= DASH_BOTTOM],
-  ["box keeps the instrument's 232 x 84 proportions", box && Math.abs(box[2] / box[3] - 232 / 84) < 0.01],
-  ["one instrument, no second style", out.svgCount === 1 && js.indexOf("odo-b") < 0 && js.indexOf("data-style") < 0],
+  ["mile counter geometry found", !!g],
+  ["a mile counter, not a dial: wider than tall, no needle", g && ow > 2 * oh && js.indexOf("vNeedle") < 0],
+  ["the whole pod and bezel sit inside the art", g && ox - ow / 2 - 8 >= 0 && oy - oh / 2 - 8 >= 0 && oy + oh / 2 + 8 <= ART_H && ox + ow / 2 + 8 <= ART_W],
+  ["clear of the notebook", g && ox + ow / 2 + 8 < NOTEBOOK_LEFT],
+  ["one instrument: no separate odometer panel or years dial", css.indexOf(".van-odo") < 0 && js.indexOf("odoSvg") < 0 && js.indexOf("vOd_s") < 0 && js.indexOf("vOd_nd") < 0],
   ["no style switch, ?odo parameter or setOdoStyle", js.indexOf("odo=") < 0 && js.indexOf("setOdoStyle") < 0 && js.indexOf("vOdoB") < 0 && css.indexOf("odosw") < 0],
-  ["six mileage drums and four show drums", /drumsSvg\("vOd_m", 6,/.test(js) && /drumsSvg\("vOd_s", 4,/.test(js)],
-  ["odometer is in the built page", html.indexOf('id="vOdo"') > 0 && html.indexOf("vOd_nd") > 0]
+  ["six mileage drums in the pod", /drumsSvg\("vOd_m", n,/.test(js) && /n = 6/.test(js)],
+  ["odometer is in the built page, labeled for screen readers", /id="vOdo"[^>]*role="img"/.test(html) || /id=\\?"vOdo\\?"[^>]*role=\\?"img/.test(html)]
 ];
 let bad = 0;
 checks.forEach(([name, ok]) => { console.log((ok ? "ok   " : "FAIL ") + name); if (!ok) bad++; });

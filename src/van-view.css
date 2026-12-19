@@ -1,15 +1,15 @@
 /* Van view: the windshield and tour clock in the map cockpit. Everything here is scoped to .van or .van-* */
 @font-face{font-family:"Van Caveat";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/caveat-500.woff2) format("woff2")}
 @font-face{font-family:"Van Caveat";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/caveat-700.woff2) format("woff2")}
-.van-toggle{font:inherit;font-size:14px;font-weight:700;padding:8px 16px;min-height:44px;border:2px solid #000;background:#fff;color:#000;cursor:pointer;border-radius:0;display:inline-flex;gap:6px;align-items:center}
-.van-toggle[aria-pressed="true"]{background:#000;color:#fff}
-.van-toggle:hover{background:var(--blue);border-color:var(--blue);color:#fff}
-.van-toggle:focus-visible,.van button:focus-visible,.van input:focus-visible,.van summary:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
-.van{border:1px solid #000;border-bottom:0;background:#14191b;color:#f4f1e8;--vb:#3a7f86;--vc:#efe6cf;--gold:#f2b705}
+.van button:focus-visible,.van input:focus-visible,.van summary:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+.van{border:1px solid #000;border-bottom:0;background:#211810;color:#f3e9d2;--vb:#3a7f86;--vc:#efe6cf;--gold:#f3b61f;--vline:rgba(243,233,210,.13);--vmuted:#c4b393}
 .van[hidden]{display:none}
 .van-notlive{display:none}
 .van-shield{position:relative;background:#222;container-type:inline-size;--p:calc(100cqw / 1070)}
-.van-art{position:relative;overflow:hidden;aspect-ratio:1070/510;background:#2a2118}
+.van-art{position:relative;overflow:hidden;aspect-ratio:1070/700;background:#2a2118}
+/* the driver's seat: the 1070 x 510 cab drawn 1.75x and cropped to art units x 30-641, y 95-495, so the wheel spans
+   more than half the width with the lower windshield still in view */
+.van-zoom{position:absolute;left:0;top:0;width:100%;aspect-ratio:1070/510;transform-origin:0 0;transform:scale(1.75) translate(calc(var(--p) * -30),calc(var(--p) * -95))}
 .van-scene{position:absolute;left:0;top:calc(var(--p) * -10);width:100%;aspect-ratio:1376/768}
 .van-layer{position:absolute;inset:0;transition:opacity .45s ease;opacity:1}
 .van-layer.out{opacity:0}
@@ -26,124 +26,135 @@
 .vp.tod3{filter:brightness(.78) saturate(.9)}
 .van-cab{position:absolute;left:0;top:calc(var(--p) * -10);width:100%;aspect-ratio:1376/768;z-index:3;pointer-events:none;background:url(assets/van/cab-frame.svg) 0 0/100% 100% no-repeat}
 .van-gauge{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+.van-cab.van-wheel{z-index:4;background-image:url(assets/van/cab-wheel.webp)}
 .van-onglass{position:absolute;inset:0;z-index:6;pointer-events:none}
 .van-onglass>*{pointer-events:auto}
-.van-shield.ovl .van-stub,.van-shield.ovl .stub-hint{visibility:hidden}
-.van-stub{position:absolute;left:calc(var(--p) * 716);top:calc(var(--p) * 44);width:calc(var(--p) * 236);height:calc(var(--p) * 122);transform:rotate(-2.5deg);border:0;padding:0;background:none;cursor:pointer;font:inherit;color:#2a2014;text-align:left;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
-.van-stub[hidden]{display:none}
-.van-stub:hover{transform:rotate(-1.5deg) translateY(-1px)}
-.stub-bg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.stub-bg text{font-family:"DejaVu Sans",Verdana,sans-serif}
-.stub-txt{position:absolute;left:calc(var(--p) * 16);top:calc(var(--p) * 17);width:calc(var(--p) * 148);display:flex;flex-direction:column;gap:calc(var(--p) * 2)}
-.stub-txt .st-k{font-size:calc(var(--p) * 11);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7d2a22;line-height:1.2}
-.stub-txt .st-v{font-family:"DejaVu Serif",Georgia,serif;font-weight:700;font-size:calc(var(--p) * 19);line-height:1.08;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:calc(var(--p) * 2)}
-.stub-txt .st-v.lg{font-size:calc(var(--p) * 16)}
-.stub-txt .st-v.xl{font-size:calc(var(--p) * 13.5);line-height:1.12;-webkit-line-clamp:3}
-.stub-txt .st-c{font-size:calc(var(--p) * 12.5);line-height:1.25;color:#4a3a28;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.stub-hint{position:absolute;left:calc(var(--p) * 730);top:calc(var(--p) * 172);font-size:calc(var(--p) * 12);color:#fff;background:rgba(20,25,27,.82);padding:calc(var(--p) * 2) calc(var(--p) * 8);border-radius:2px;pointer-events:none}
-.stub-hint[hidden]{display:none}
-.van-odo{position:absolute;left:calc(var(--p) * 484);top:calc(var(--p) * 354);width:calc(var(--p) * 204);height:calc(var(--p) * 73.86)}
-.odo-svg{display:block;width:100%;height:100%;overflow:visible}
-.van-nb{position:absolute;left:calc(var(--p) * 690);top:calc(var(--p) * 300);width:calc(var(--p) * 276);height:calc(var(--p) * 176);transform:rotate(-2.2deg);filter:drop-shadow(calc(var(--p) * 2) calc(var(--p) * 4) calc(var(--p) * 4.5) rgba(40,26,8,.5))}
-.van-onglass>.van-nb{pointer-events:none}
+.van-nb{position:absolute;left:calc(var(--p) * 690);top:calc(var(--p) * 300);width:calc(var(--p) * 276);height:calc(var(--p) * 176);transform:rotate(-2.2deg);filter:drop-shadow(calc(var(--p) * 2) calc(var(--p) * 4) calc(var(--p) * 4.5) rgba(40,26,8,.5));border:0;padding:0;background:none;font:inherit;color:inherit;cursor:pointer;transition:transform .15s}
+.van-nb:hover{transform:rotate(-1.2deg) translateY(-2px)}
+.nb-hint{position:absolute;left:calc(var(--p) * 700);top:calc(var(--p) * 482);font-size:calc(var(--p) * 12);color:#fff;background:rgba(20,25,27,.82);padding:calc(var(--p) * 2) calc(var(--p) * 8);border-radius:2px;pointer-events:none}
+.nb-hint[hidden]{display:none}
 .van-nb[hidden]{display:none}
 .vnb-art,.vnb-svg{display:block;width:100%;height:100%;overflow:visible}
 .van-nb.ink-in .dw{stroke-dasharray:1;stroke-dashoffset:1;animation:vnbdraw .4s ease-out forwards}
 @keyframes vnbdraw{to{stroke-dashoffset:0}}
+.van-nb.fade-in .vnb-art{animation:vnbfade .45s ease-out}
+@keyframes vnbfade{from{opacity:.15}to{opacity:1}}
 
-.van-credit{margin:0;padding:6px 14px 8px;font-size:12px;line-height:1.4;color:#aeb9bc;border-top:1px solid #3a464a;background:#14191b}
-.van-credit a{color:#f2b705}
-.van-refs{padding:0 14px 8px;font-size:12px;line-height:1.45;color:#aeb9bc;background:#14191b}
-.van-refs summary{cursor:pointer;color:#d9e0e2}
-.van-refs ul{margin:4px 0 0;padding-left:18px;max-height:220px;overflow:auto}
-.van-refs a{color:#f2b705}
+.van-more{display:flex;flex-wrap:wrap;gap:0 28px;padding:4px 16px;border-top:1px solid var(--vline);background:none}
+.van-more>details{flex:1 1 320px;min-width:0}
+.van-more summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:500;color:var(--vmuted)}
+.van-more summary:hover{color:#f3e9d2}
+.van-credit{margin:2px 0 6px;font-size:12px;line-height:1.45;color:var(--vmuted);max-width:none}
+.van-credit a,.van-refs a{color:var(--gold)}
+.van-refs{font-size:12px;line-height:1.45;color:var(--vmuted)}
+.van-refs ul{margin:4px 0 10px;padding-left:18px;max-height:220px;overflow:auto}
 .van-pop{position:absolute;z-index:8;inset:0;display:grid;place-items:center;background:rgba(10,13,14,.72);padding:16px;text-align:center}
 .van-pop[hidden]{display:none}
 .van-pop .card{max-width:620px;background:#f4ecd8;color:#241a10;border:3px solid #241a10;padding:16px 22px;box-shadow:6px 6px 0 rgba(0,0,0,.5)}
 .van-pop .card b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7d2a22;margin-bottom:4px}
 .van-pop .card p{margin:0;font-size:clamp(15px,2vw,19px);line-height:1.4}
-.van .van-pop .van-pop-play{display:block;margin:14px auto 2px;min-width:160px;min-height:52px;padding:10px 28px;font-size:22px;font-weight:800;letter-spacing:.04em;background:#f3b61f;color:#1a1208;border:3px solid #241a10;box-shadow:4px 4px 0 #241a10;cursor:pointer}
-.van .van-pop .van-pop-play[hidden]{display:none}
-.van .van-pop .van-pop-play:hover{background:#ffc93a}
-.van .van-pop .van-pop-play:focus-visible{outline:3px solid #1d4ed8;outline-offset:3px}
-@media (max-width:760px){
-  .van-pop.first{padding:6px}
-  .van-pop.first .card{padding:6px 12px 8px;border-width:2px;box-shadow:3px 3px 0 rgba(0,0,0,.5)}
-  .van-pop.first .card b{font-size:10px;margin-bottom:1px}
-  .van-pop.first .card p{font-size:13px;line-height:1.3}
-  .van .van-pop .van-pop-play{margin-top:7px;min-height:46px;min-width:150px;padding:6px 22px;font-size:19px;border-width:2px;box-shadow:3px 3px 0 #241a10}
-}
-.van .van-pop .van-pop-play:disabled{opacity:.55;cursor:not-allowed}
-.van .van-pop .van-pop-play::before{content:"\25B6\FE0E\00a0"}
-.van .van-pop .van-pop-play[aria-pressed="true"]::before{content:"\275A\275A\00a0"}
 .van-post{position:absolute;z-index:5;inset:0;pointer-events:none}
 .van-post[hidden]{display:none}
 .trainwin{position:absolute;inset:0;z-index:5;overflow:hidden;background:#1a1612}
 .tw-x{position:absolute;left:0;top:0;bottom:0;width:116%;background:center/cover no-repeat;will-change:opacity,transform}
 .tw-car{position:absolute;inset:0;background:50% 58%/cover no-repeat}
-.van-open{position:absolute;z-index:9;inset:0;background:linear-gradient(90deg,#e7c9bd,#efe6cf 18%,#efe6cf 82%,#cfe0dc);display:grid;place-items:center;transition:opacity .4s}
+/* the cover: Calico at her true proportions (992 x 550 art; cropping or stretching it to the column blurs it), with
+   Get on the bus, the one way to start the tour, on its own band below so it never covers the drawing */
+.van-open{position:absolute;z-index:9;inset:0;display:flex;flex-direction:column;background:#efe6cf;transition:opacity .4s}
 .van-open[hidden]{display:none}
-.van-open img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 40%}
-.van-open .ob{position:absolute;left:0;right:0;bottom:0;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(0deg,rgba(15,20,22,.88),rgba(15,20,22,.0));flex-wrap:wrap}
-.van-open h3{margin:0;font-size:clamp(18px,3vw,26px);color:#fff;text-shadow:0 1px 3px #000}
-.van-open .bt{display:flex;gap:10px;align-items:center}
-.van button.go,.van .vbtn{font:inherit;font-size:15px;font-weight:700;padding:9px 18px;border:2px solid #fff;background:var(--gold);color:#111;cursor:pointer;border-radius:0}
-.van button.go:hover,.van .vbtn:hover{background:#fff}
-.van .skip{background:none;border:0;color:#fff;text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}
-.van-dash{background:linear-gradient(#2a3236,#1e2527);border-top:6px solid #0e1213;padding:12px 14px 12px;display:grid;gap:10px}
-.van-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.van-open img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;background:#efe6cf}
+.van-open .ob{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:56px 14px 12px;background:linear-gradient(rgba(239,230,207,0),rgba(239,230,207,.9) 45%,#efe6cf)}
+.van-open .ob-sub{margin:0;font-size:13px;color:#6b5638;text-align:center}
+.van button.go{font:inherit;min-height:54px;padding:10px 32px;font-size:20px;font-weight:800;white-space:nowrap;color:#1a1208;background:var(--gold);border:0;border-radius:999px;box-shadow:0 4px 12px rgba(60,40,15,.28);cursor:pointer}
+.van button.go::before{content:"\25B6\FE0E\00a0\00a0";font-size:.8em}
+.van button.go:hover{background:#ffc93a}
+.van .vbtn{font:inherit;font-weight:700;cursor:pointer}
+.van .vbtn[hidden]{display:none}
+/* the tour clock: one bar under the windshield and the map; controls on the left, the band's timeline under them */
+.van-dash{background:none;padding:12px 16px 10px;display:grid;gap:10px}
+.van-row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .van-ctl{display:flex;gap:6px;align-items:center}
-.van .vbtn{padding:7px 14px;background:#f4f1e8;font-size:14px;min-width:44px;min-height:44px}
+.van .vbtn{display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;min-width:44px;min-height:40px;font-size:14px;background:transparent;color:#f3e9d2;border:1px solid rgba(243,233,210,.28);border-radius:999px}
+.van .vbtn:hover{background:rgba(243,233,210,.1)}
+/* one fixed width for Play and Pause so the row never shifts; the icons are drawn, not font glyphs, so both sit on the text's centre line */
+.van .vbtn.vplay{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:112px;padding:6px 16px;font-size:15px;font-weight:800;background:var(--gold);color:#1a1208;border-color:var(--gold)}
+.van .vbtn.vplay:hover{background:#ffc93a}
+.van .vbtn.vplay::before{content:"";flex:none;width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
+.van .vbtn.vplay[aria-pressed="true"]::before{width:4px;height:12px;border:0;border-left:3px solid currentColor;border-right:3px solid currentColor;box-sizing:content-box}
+.van .vbtn.vstep{font-size:12px;width:40px;min-width:40px;padding:0}
+.van .vbtn.vrate{min-width:52px;font-variant-numeric:tabular-nums}
 .van .vbtn[aria-pressed="true"]{background:var(--gold)}
-.van .vbtn:disabled{opacity:.45;cursor:not-allowed}
-.van-x1{font-size:13px;font-weight:700;border:1px solid #6d7a7e;padding:3px 8px;color:#cfd7d9}
-.van-ticket{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;background:#f4ecd8;color:#241a10;border:2px solid #241a10;padding:8px 12px;position:relative}
-.van-ticket:before,.van-ticket:after{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#1e2527;border:2px solid #241a10}
-.van-ticket:before{left:-8px}.van-ticket:after{right:-8px}
-.tk-main{flex:1 1 320px;min-width:0}
-.tk-main b{font-size:16px}
-.tk-sub{font-size:13px;color:#4a3b2a}
-.tk-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
-.tk-chip{font-size:12px;font-weight:700;padding:1px 8px;border:1px solid #241a10;background:#fff;color:#111}
-.tk-open{font:inherit;font-weight:700;font-size:14px;border:2px solid #241a10;background:#241a10;color:#fff;padding:8px 14px;cursor:pointer;min-height:44px}
-.tk-open:hover{background:#fff;color:#241a10}
+.van .vbtn:disabled{opacity:.4;cursor:not-allowed}
+/* the side panel's fold tab shows only on wide screens (page layout); the Map key button and the Keyboards lane's
+   "map dot colors" caption show once the tour is on the road, when they stand in for the map's colour legend */
+.van-fold{display:none}
+.van .vbtn.vkey{display:none;min-height:32px;padding:4px 12px;font-size:12px}
+.lane-sub{display:none;margin-top:1px;font-size:9px;letter-spacing:0;text-transform:none;opacity:.85}
+@media (min-width:761px){
+  .touring .van .vbtn.vkey{display:inline-flex}
+  .touring .lane-sub{display:block}
+}
+.van-time{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums;color:var(--vmuted)}
 .van-lanes{position:relative;display:grid;gap:3px;padding-left:0}
 .lane{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:stretch}
-.lane-n{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#b9c4c7;padding-top:3px}
-.lane-t{position:relative;background:#0c1012;border:1px solid #3a464a}
+.lane-n{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--vmuted);padding-top:3px}
+.lane-t{position:relative;background:#140e09;border:1px solid var(--vline);border-radius:3px}
 .lane-t button{position:absolute;height:15px;border:0;margin:0;padding:0 4px;color:#111;font:inherit;font-size:11px;font-weight:700;line-height:15px;text-align:left;overflow:hidden;white-space:nowrap;cursor:pointer;text-overflow:clip;border-right:1px solid rgba(0,0,0,.4)}
 .lane-t button:hover{filter:brightness(1.2);outline:1px solid #fff;z-index:2}
 .lane-t button.dark{color:#fff}
 .lane-t i.tick{position:absolute;top:0;bottom:0;width:2px;background:#fff}
-.playhead{position:absolute;top:0;bottom:0;width:2px;background:var(--gold);box-shadow:0 0 0 1px rgba(0,0,0,.6);pointer-events:none;z-index:3;left:86px}
-.van-scrub{width:100%;accent-color:#f2b705;height:20px;margin:0}
-.van-foot{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:#cfd7d9}
-.van-log{border-top:1px solid #3a464a;background:#14191b;color:#e8ecec;padding:6px 14px 10px}
-.van-log summary{cursor:pointer;font-weight:700;font-size:14px;padding:6px 0}
-.van-log ol{max-height:260px;overflow:auto;margin:6px 0 0;padding-left:24px;font-size:13px;line-height:1.5}
-.van-log li a{color:#f2b705}
-.van-log li .lg-m{color:#aeb9bc}
+.playhead{position:absolute;top:0;bottom:0;width:2px;background:var(--gold);box-shadow:0 0 0 1px rgba(0,0,0,.6);z-index:3;left:86px;cursor:ew-resize;touch-action:none}
+/* a wide invisible grip and a knob on top, so the line is easy to catch */
+.playhead::before{content:"";position:absolute;top:0;bottom:0;left:-8px;right:-8px}
+.playhead::after{content:"";position:absolute;top:-5px;left:-5px;width:12px;height:12px;border-radius:50%;background:inherit;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.van-lanes{touch-action:pan-y}
+.van-lanes.scrubbing{cursor:ew-resize;user-select:none}
+.van-lanes.scrubbing .lane-t button{pointer-events:none}
+.van-scrub{width:100%;accent-color:var(--gold);height:20px;margin:0}
+.van-log{color:#f3e9d2}
+.van-log ol{max-height:260px;overflow:auto;margin:0 0 10px;padding-left:24px;font-size:13px;line-height:1.5}
+.van-log li a{color:var(--gold)}
+.van-log li .lg-m{color:var(--vmuted)}
 .van-bus{filter:drop-shadow(0 1px 1px rgba(0,0,0,.6));transition:opacity .2s}
 .van-bus.dim{opacity:.55}
 .van-bus.dim:after{content:"\1F527";position:absolute;right:-6px;top:-8px;font-size:13px}
-.van-bus svg{width:100%;height:100%;display:block}
+.van-bus svg{width:100%;height:100%;display:block;transform-origin:50% 85%}
 .van-bus.flip svg{transform:scaleX(-1)}
-/* a windshield narrower than 760 px (phones, the cockpit's side column) moves the stub, odometer and notebook below the art, where they stay legible */
+/* a windshield narrower than 760 px (phones, the floating card) moves the notebook below the art, where they stay legible */
 @container (max-width:760px){
   .van-onglass{position:static;display:flex;flex-wrap:wrap;gap:10px 8px;padding:14px 10px 12px;align-items:flex-start;justify-content:center;background:radial-gradient(120% 60% at 30% 20%,rgba(255,246,220,.55),rgba(255,246,220,0) 60%),linear-gradient(#ead3a4,#e0c493 55%,#cdab7a);box-shadow:inset 0 5px 0 #6b4e33,inset 0 9px 10px rgba(60,38,16,.35),inset 0 -6px 10px rgba(60,38,16,.25);pointer-events:auto;--p:.66px}
-  .van-stub,.van-odo,.van-nb,.stub-hint{position:static}
+  .van-nb,.nb-hint{position:static}
   .van-nb{flex:0 0 auto;order:3;width:min(100%,300px);height:auto;aspect-ratio:276/176;transform:rotate(-1.2deg);filter:drop-shadow(2px 3px 3px rgba(0,0,0,.45))}
-  .van-stub{flex:0 0 auto}
-  .van-odo{flex:0 0 auto;order:2;width:min(100%,330px);height:auto;aspect-ratio:232/84}
-  .odo-patch{display:none}
-  .stub-hint{flex:1 0 100%;order:5;background:none;padding:0;text-align:center;font-size:12px;color:#4a3420}
+  .nb-hint{flex:1 0 100%;order:5;background:none;padding:0;text-align:center;font-size:12px;color:#4a3420}
 }
 @media (max-width:760px){
   .lane{grid-template-columns:54px 1fr}
   .lane-n{font-size:10px}
   .playhead{left:62px}
   .lane-t button{font-size:0;padding:0}
-  .van-ticket{padding:8px 10px}
+  /* phones: the note's hint goes, padding tightens,
+     so the map, the windshield and the whole note fit one screen */
+  .van-onglass{gap:6px 8px;padding:8px 10px;align-items:center}
+  .van-onglass .nb-hint{display:none}
+  .van-nb{width:min(100%,220px)}
+  .van-dash{padding:6px 0 8px;gap:6px}
+  /* the tour clock keeps Play, speed, time and the Keyboards lane (the map's dot colours); the other lanes and the
+     step buttons go, so the map, the note and the clock share one screen */
+  .van .vbtn.vstep,.lane:not(.lane-keyboards){display:none}
+  .van .vbtn.vplay{min-height:38px}
+  /* the cover shows Calico's label and face over Get on the bus, short enough that the map stays on screen above it */
+  .van-shield:has(.van-open:not([hidden])){min-height:280px}
+  /* on the bus, phones drop the windshield art (scene, wheel, odometer): the note names the show, so the map, the note
+     and the tour clock fit one screen. The art comes back only to carry a chapter card, a postcard abroad or the train. */
+  .van-shield:has(.van-open[hidden]) .van-art:not(:has(>.van-pop:not([hidden]),>.van-post:not([hidden]),>.trainwin:not([hidden]))){display:none}
+  /* a chapter card (the first show, a milestone) takes the note panel's place and footprint (8 px padding around a
+     220 x 140 note = 156 px), on the same dash, instead of standing over the full windshield art */
+  .van-shield:has(.van-pop:not([hidden])) .van-zoom,.van-shield:has(.van-pop:not([hidden])) .van-onglass{display:none}
+  .van-shield:has(.van-pop:not([hidden])) .van-art{aspect-ratio:auto;min-height:156px;display:grid;background:radial-gradient(120% 60% at 30% 20%,rgba(255,246,220,.55),rgba(255,246,220,0) 60%),linear-gradient(#ead3a4,#e0c493 55%,#cdab7a);box-shadow:inset 0 5px 0 #6b4e33,inset 0 9px 10px rgba(60,38,16,.35),inset 0 -6px 10px rgba(60,38,16,.25)}
+  .van-pop{position:static;background:none;padding:12px 10px 8px}
+  .van-pop .card{width:min(100%,300px);box-sizing:border-box;padding:9px 14px 10px;border-width:2px;transform:rotate(-1.2deg);box-shadow:2px 3px 3px rgba(0,0,0,.45)}
+  .van-pop .card b{font-size:10px;margin-bottom:3px}
+  .van-pop .card p{font-size:14px;line-height:1.35}
 }
 @media (prefers-reduced-motion:reduce){
   .van-layer,.van-open{transition:none}
@@ -152,6 +163,7 @@
 .van.reduced .van-layer,.van.reduced .van-open{transition:none}
 .van.reduced .pcA.flip{animation:none}
 .van.reduced .van-nb.ink-in .dw{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
+.van.reduced .van-nb.fade-in .vnb-art{animation:none}
 
 .pcA.flip{animation:pcdrop .4s ease-out}
 @keyframes pcdrop{from{opacity:0;transform:translateY(calc(var(--p) * -24))}to{opacity:1;transform:none}}

@@ -2,7 +2,7 @@
 /* Browser check for the cockpit's "newest wins" click rule, at 1440 and 390 px:
    - clicking a venue dot while the van plays pauses it and moves the van to that venue's stop (the one nearest the clock),
      and a popup date moves it to that exact show; the van stays paused either way;
-   - the windshield stub replaces map details (show card swapped, venue popup closed);
+   - the windshield note replaces map details (show card swapped, venue popup closed);
    - a venue dot closes an open show card; a popup's own date link keeps that popup;
    - a crew pass closes the show card and popup; Escape returns focus; next and play still work.
    Needs playwright-core and Chrome. Run after src/build_page.py:
@@ -35,7 +35,7 @@ async function run(browser, base, w) {
   p.on("pageerror", (e) => errs.push(e.message));
   p.on("console", (m) => { if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errs.push(m.text()); });
   const st = () => p.evaluate(() => {
-    const cs = +document.getElementById("vOpenCard").getAttribute("data-i");
+    const cs = window.__vanView.state().stop;
     const c = document.getElementById("showCard"), vv = window.__vanView.state(), pc = document.querySelector(".leaflet-popup-content");
     return { popup: pc ? pc.textContent.slice(0, 40) : null, card: c.classList.contains("open") ? document.getElementById("scTitle").textContent : null,
       crew: document.getElementById("crewCard").open, playing: vv.playing, t: vv.t, stop: cs, stopVenue: cs >= 0 ? D.V[D.S[cs][1]][0] : null, popupVenue: pc && pc.querySelector("h4") ? pc.querySelector("h4").textContent : null, focus: document.activeElement.id || document.activeElement.className };
@@ -44,22 +44,30 @@ async function run(browser, base, w) {
   // a venue dot inside the visible map, clear of the show card, nearest the van's stop
   const dot = (opt) => p.evaluate((opt) => {
     opt = opt || {};
-    const cur = +document.getElementById("vOpenCard").getAttribute("data-i"), curV = cur >= 0 ? D.S[cur][1] : -1;
+    const cur = window.__vanView.state().stop, curV = cur >= 0 ? D.S[cur][1] : -1;
     const g = window.__gdmap, m = g.map, r = document.getElementById("map").getBoundingClientRect(), c = document.getElementById("showCard");
     const cr = c.classList.contains("open") ? c.getBoundingClientRect() : null, mid = m.latLngToContainerPoint(m.getCenter());
     const curVen = g.venues().filter((v) => v.v === curV)[0], curPt = curVen ? m.latLngToContainerPoint(curVen.ll) : null;
-    const pts = g.venues().filter((v) => (!opt.other || v.v !== curV) && true).map((v) => { const q = m.latLngToContainerPoint(v.ll); return { x: r.left + q.x, y: r.top + q.y, q, d: q.distanceTo(mid) }; })
+    const pts = g.venues().filter((v) => (!opt.other || v.v !== curV) && g.layer.hasLayer(v.m)).map((v) => { const q = m.latLngToContainerPoint(v.ll); return { x: r.left + q.x, y: r.top + q.y, q, d: q.distanceTo(mid) }; })
       .filter((o) => !curPt || o.q.distanceTo(curPt) > 26)
       .filter((o) => o.q.x > 40 && o.q.y > 40 && o.q.x < r.width - 40 && o.q.y < r.height - 40 && o.y > 70 && o.y < innerHeight - 20 && !(cr && o.x > cr.left - 30 && o.y > cr.top - 30))
+      .filter((o) => { const h = document.elementFromPoint(o.x, o.y); return h && !h.closest(".mapui, .reach, .leaflet-control"); })   // not under the map's own buttons
       .sort((a, b) => a.d - b.d);
     const seen = {}, uniq = pts.filter((o) => { const k = Math.round(o.x / 8) + "," + Math.round(o.y / 8); return seen[k] ? false : (seen[k] = 1); });
     return uniq.slice(0, 12).map((o) => ({ x: o.x, y: o.y }));
   }, opt);
   // the van marker can sit on top of the nearest dot, so fall through to the next ones until a popup opens
+  // the van marker or a landmark icon can sit on top of the nearest dot, and a landmark click moves the clock (so the
+  // revealed dots change): re-pick after every miss, skipping points already tried
   const clickDot = async (opt) => {
-    for (const d of await dot(opt)) {
+    const tried = new Set();
+    for (let n = 0; n < 12; n++) {
+      const d = (await dot(opt)).find((o) => !tried.has(Math.round(o.x) + "," + Math.round(o.y)));
+      if (!d) break;
+      tried.add(Math.round(d.x) + "," + Math.round(d.y));
       await p.mouse.click(d.x, d.y); await p.waitForTimeout(300);
-      if (await p.$(".leaflet-popup-content a.cardlink") ) return;
+      if (await p.$(".leaflet-popup-content .pop-shows a.cardlink")) return;   // a venue popup
+      await p.evaluate(() => { window.__gdmap.map.closePopup(); });
     }
     throw new Error("no clickable venue dot in view");
   };
@@ -69,55 +77,61 @@ async function run(browser, base, w) {
   await p.waitForTimeout(800);
   await toMap(); await p.waitForTimeout(300);
 
-  await p.evaluate(() => window.__vanView.play()); await p.waitForTimeout(400);
+  await p.evaluate(() => window.__vanView.play()); await p.waitForTimeout(1800);   // Play frames the current stretch of the tour first
+  for (let k = 0; k < 2; k++) { await p.locator("#map .leaflet-control-zoom-out").click(); await p.waitForTimeout(350); }   // a reader zooms out mid-tour; the camera leaves them be until the next shot
   const before = await st();
   await clickDot({ other: true }); const a = await st(); await p.waitForTimeout(600); const b = await st();
   check(w, "venue dot pauses the playing van, no autoplay", a.popup && !a.playing && !b.playing && b.t === a.t, { a, b });
   check(w, "venue dot moves the van to that venue's stop", a.popupVenue && a.stopVenue === a.popupVenue && a.t !== before.t, { before, a });
-  await p.evaluate(() => window.__gdmap.map.closePopup());
+  await p.evaluate(() => { window.__gdmap.map.closePopup(); });
 
   const nearest = await p.evaluate(() => {
     const vv = window.__vanView, R = vv.engine, ar = R.main.arrive, vi = R.stops[0].vi;
     const multi = R.main.list.reduce((m, i) => (m[R.stops[i].vi] = (m[R.stops[i].vi] || []).concat(i), m), {});
-    const vs = Object.keys(multi).filter((k) => multi[k].length >= 3).map(Number), v = vs[0], list = multi[v];
-    const mid = list[1], tt = ar[mid] + 0.02;
+    const vs = Object.keys(multi).filter((k) => multi[k].length >= 3 && ar[multi[k][2]] - ar[multi[k][1]] > 1).map(Number), v = vs[0], list = multi[v];
+    // just before the next visit: still the latest visit reached, not the nearer one ahead
+    const mid = list[1], tt = ar[list[2]] - 0.02;
     vv.seek(tt);
     const got = vv.goStop(null, v);
-    const exp = list.slice().sort((x, y) => Math.abs(ar[x] - tt) - Math.abs(ar[y] - tt) || ar[x] - ar[y])[0];
     vv.seek(0); const far = vv.goStop(null, v);
-    return { got, exp, far, first: list[0], playing: vv.state().playing };
+    return { got, exp: mid, far, first: list[0], playing: vv.state().playing };
   });
-  check(w, "venue click picks the stop nearest the clock, the earliest from the start", nearest.got === nearest.exp && nearest.far === nearest.first && !nearest.playing, nearest);
-  await p.evaluate(() => window.__vanView.seek(window.__vanView.state().t));
+  check(w, "venue click picks the venue's latest stop the tour has reached, its first stop from the start", nearest.got === nearest.exp && nearest.far === nearest.first && !nearest.playing, nearest);
+  // the map only shows the tour so far, so return to a stop with plenty of dots, framed at regional zoom
+  const home = () => p.evaluate(() => { const i = window.__vanView.jumpDate("1977-05-08"); window.__gdmap.map.setView([D.V[D.S[i][1]][3], D.V[D.S[i][1]][4]], 5, { animate: false }); });
+  await home();
 
   await p.waitForTimeout(900); await toMap(); await clickDot();
   await p.locator(".leaflet-popup-content a.cardlink").first().click(); await p.waitForTimeout(500);
   const md = await st();
   check(w, "popup date link opens its card and keeps the popup", md.card && md.popup, md);
 
-  await p.keyboard.press("Escape"); await p.evaluate(() => window.__gdmap.map.closePopup()); await p.waitForTimeout(400);
+  await p.keyboard.press("Escape"); await p.evaluate(() => { window.__gdmap.map.closePopup(); }); await p.waitForTimeout(400);
   await toMap();
-  await p.evaluate(() => { const o = window.__gdmap.venues().filter((v) => v.n > 2)[0]; window.__gdmap.map.setView(o.ll, window.__gdmap.map.getZoom(), { animate: false }); o.m.fire("click"); });
+  await p.evaluate(() => { const o = window.__gdmap.venues().filter((v) => v.n > 2 && window.__gdmap.layer.hasLayer(v.m))[0]; window.__gdmap.map.setView(o.ll, window.__gdmap.map.getZoom(), { animate: false }); o.m.fire("click"); });
   await p.waitForTimeout(400);
   const dates = await p.evaluate(() => [...document.querySelectorAll(".leaflet-popup-content details")].map((d) => +d.getAttribute("data-i")));
   const atClick = await st(), want = dates.find((i) => i !== atClick.stop);
   await p.evaluate((i) => document.querySelector('.leaflet-popup-content details[data-i="' + i + '"]').setAttribute("open", ""), want); await p.waitForTimeout(300);
   const ex = await st();
   check(w, "a popup date moves the van to that exact show and stays paused", dates.length > 1 && ex.stop === want && !ex.playing && ex.popup, { dates, want, atClick, ex });
-  await p.evaluate(() => window.__gdmap.map.closePopup()); await p.waitForTimeout(400);
+  await p.evaluate(() => { window.__gdmap.map.closePopup(); }); await p.waitForTimeout(400);
+  await home();
   await toMap(); await clickDot();
   await p.locator(".leaflet-popup-content a.cardlink").first().click(); await p.waitForTimeout(500);
 
   await p.evaluate(() => window.__vanView.jumpDate("1977-05-08"));
   if (!mob) {
-    await p.locator("#vSign").click(); await p.waitForTimeout(500);
+    await p.locator("#vNb").click(); await p.waitForTimeout(500);
     const s = await st();
-    check(w, "stub replaces map details", s.card && s.card !== md.card && !s.popup, s);
+    check(w, "the note replaces map details", s.card && s.card !== md.card && !s.popup, s);
   }
 
+  // regional zoom on the van's stop, placed high enough in the map to stay clear of the show card (a bottom sheet on phones)
+  await p.evaluate(() => { const m = window.__gdmap.map, i = window.__vanView.state().stop; m.setView([D.V[D.S[i][1]][3], D.V[D.S[i][1]][4]], 5, { animate: false }); if (innerWidth < 761) m.panBy([0, m.getSize().y / 2 - 70], { animate: false }); });
   await toMap(); await clickDot(); const dc = await st();
   check(w, "venue dot closes the open show card", dc.popup && !dc.card, dc);
-  await p.evaluate(() => window.__gdmap.map.closePopup());
+  await p.evaluate(() => { window.__gdmap.map.closePopup(); });
 
   await toMap(); await clickDot();
   await p.locator(".leaflet-popup-content a.cardlink").first().click(); await p.waitForTimeout(400);
@@ -128,9 +142,9 @@ async function run(browser, base, w) {
   const cc = await st();
   check(w, "Escape closes the crew card and returns focus to its pass", !cc.crew && /pass-btn/.test(cc.focus), cc);
 
-  await p.locator("#vSign").focus(); await p.keyboard.press("Enter"); await p.waitForTimeout(400);
+  await p.locator("#vNb").focus(); await p.keyboard.press("Enter"); await p.waitForTimeout(400);
   const k1 = await st(); await p.keyboard.press("Escape"); await p.waitForTimeout(300); const k2 = await st();
-  check(w, "Enter on the stub opens its card, Escape returns focus to the stub", k1.card && !k2.card && k2.focus === "vSign", { k1, k2 });
+  check(w, "Enter on the note opens its card, Escape returns focus to the note", k1.card && !k2.card && k2.focus === "vNb", { k1, k2 });
 
   const t0 = (await st()).t;
   if (await reachable("#vNext")) await p.locator("#vNext").click(); else await p.evaluate(() => document.getElementById("vNext").click());
@@ -141,7 +155,7 @@ async function run(browser, base, w) {
 
   // every other way to open a show card moves the van to that exact show, paused
   const target = async (pick) => p.evaluate((pick) => {
-    const cur = +document.getElementById("vOpenCard").getAttribute("data-i"), links = [...document.querySelectorAll(pick)];
+    const cur = window.__vanView.state().stop, links = [...document.querySelectorAll(pick)];
     const a = links.filter((x) => +x.getAttribute("data-i") !== cur && +x.getAttribute("data-i") > 20)[3];
     return a ? +a.getAttribute("data-i") : -1;
   }, pick);
@@ -171,7 +185,7 @@ async function run(browser, base, w) {
 
   // a show date in the address bar: on load, and when the hash changes on the page
   const stOf = (pg) => pg.evaluate(() => {
-    const v = window.__vanView.state(), i = +document.getElementById("vOpenCard").getAttribute("data-i");
+    const v = window.__vanView.state(), i = window.__vanView.state().stop;
     return { playing: v.playing, enabled: v.enabled, t: v.t, stop: i >= 0 ? D.S[i][0] : null, card: document.getElementById("showCard").classList.contains("open") ? document.getElementById("scTitle").textContent : null, popup: !!document.querySelector(".leaflet-popup"), focus: document.activeElement.id || document.activeElement.className };
   });
   const fresh = async (url) => { const q = await ctx.newPage(); q.on("pageerror", (e) => errs.push(e.message)); await q.goto(base + url, { waitUntil: "networkidle" }); await q.waitForTimeout(900); return q; };
@@ -186,7 +200,7 @@ async function run(browser, base, w) {
 
   q = await fresh("?drive=1977-05-08");
   await q.evaluate(() => { window.__vanView.play(); const m = document.getElementById("map"); scrollTo(0, m.getBoundingClientRect().top + scrollY - 60); }); await q.waitForTimeout(400);
-  await q.evaluate(() => window.__gdmap.venues()[0].m.fire("click")); await q.waitForTimeout(300);
+  await q.evaluate(() => { window.__gdmap.venues().filter((v) => window.__gdmap.layer.hasLayer(v.m))[0].m.fire("click"); }); await q.waitForTimeout(300);
   const pre = await stOf(q);
   await q.evaluate(() => { location.hash = "#1973-02-26"; }); await q.waitForTimeout(700);
   h = await stOf(q);
@@ -206,19 +220,19 @@ async function run(browser, base, w) {
   // Reset button: map filters and the van view both go back to the start
   q = await fresh("?drive=1977-05-08");
   const rs = () => q.evaluate(() => {
-    const v = window.__vanView.state(), open = document.getElementById("vOpen"), nb = document.getElementById("vNb"), sg = document.getElementById("vSign");
-    return { t: v.t, playing: v.playing, enabled: v.enabled, openCard: !open.hidden, notebook: !nb.hidden, stub: !sg.hidden,
+    const v = window.__vanView.state(), open = document.getElementById("vOpen"), nb = document.getElementById("vNb");
+    return { t: v.t, playing: v.playing, enabled: v.enabled, openCard: !open.hidden, notebook: !nb.hidden,
       odo: document.getElementById("vOdo").getAttribute("aria-label"), card: document.getElementById("showCard").classList.contains("open"),
       popup: !!document.querySelector(".leaflet-popup"), crew: document.getElementById("crewCard").open, hash: location.hash,
       yFrom: document.getElementById("yFrom").value, yTo: document.getElementById("yTo").value, search: document.getElementById("q").value,
-      route: document.getElementById("route").checked, toggle: document.querySelector(".van-toggle-state").textContent };
+      route: document.getElementById("route").checked };
   });
   await q.evaluate(() => { const m = document.getElementById("map"); scrollTo(0, m.getBoundingClientRect().top + scrollY - 60); });
   await q.evaluate(() => window.__vanView.play());
   await q.waitForTimeout(600);
-  await q.evaluate(() => { window.__vanView.goStop(1025); window.__gdmap.venues()[0].m.fire("click"); });
+  await q.evaluate(() => { window.__vanView.goStop(1025); window.__gdmap.venues().filter((v) => window.__gdmap.layer.hasLayer(v.m))[0].m.fire("click"); });
   await q.waitForTimeout(300);
-  await q.evaluate(() => document.getElementById("vSign").click()); await q.waitForTimeout(500);
+  await q.evaluate(() => document.getElementById("vNb").click()); await q.waitForTimeout(500);
   await q.evaluate(() => {
     const y = document.getElementById("yFrom"); y.value = "1972"; y.dispatchEvent(new Event("change", { bubbles: true }));
     const s = document.getElementById("q"); s.value = "Cornell"; s.dispatchEvent(new Event("input", { bubbles: true }));
@@ -226,19 +240,19 @@ async function run(browser, base, w) {
   });
   await q.waitForTimeout(300);
   const busy = await rs();
-  check(w, "before Reset: the van is mid-tour, a card is open and the filters are changed", !busy.openCard && busy.stub && busy.card && busy.t > 0 && busy.yFrom !== busy.yTo && busy.search === "Cornell" && busy.route, busy);
+  check(w, "before Reset: the van is mid-tour, a card is open and the filters are changed", !busy.openCard && busy.notebook && busy.card && busy.t > 0 && busy.yFrom !== busy.yTo && busy.search === "Cornell" && busy.route, busy);
   await q.evaluate(() => document.getElementById("reset").click()); await q.waitForTimeout(700);
   const after = await rs();
-  check(w, "Reset returns the van to the Begin card, paused at the start, stub and notebook cleared", after.openCard && after.t === 0 && !after.playing && !after.notebook && !after.stub && /^0 estimated miles so far.*Show 0 of/.test(after.odo), after);
+  check(w, "Reset returns the van to the Begin card, paused at the start, notebook cleared", after.openCard && after.t === 0 && !after.playing && !after.notebook && /^0 estimated miles so far.*Show 0 of/.test(after.odo), after);
   check(w, "Reset closes the popup and the show card and clears the hash", !after.popup && !after.card && !after.crew && after.hash === "", after);
   check(w, "Reset still resets the map filters", after.yFrom === "1965" && after.yTo === "1995" && after.search === "" && !after.route, after);
-  check(w, "Reset leaves the Van view on", after.enabled && after.toggle === "On", after);
+  check(w, "Reset leaves the Van view on", after.enabled, after);
   await q.evaluate(() => window.__vanView.goStop(1025)); await q.evaluate(() => document.querySelector(".pass-btn").click()); await q.waitForTimeout(300);
   await q.evaluate(() => { document.getElementById("crewCard").close(); window.__vanView.goStop(1025); document.querySelector(".pass-btn").click(); });
   await q.evaluate(() => document.getElementById("reset").click()); await q.waitForTimeout(500);
   const cr2 = await rs();
   check(w, "Reset closes an open crew card", !cr2.crew && cr2.openCard, cr2);
-  await q.evaluate(() => { window.__vanView.goStop(1025); window.__gdmap.venues()[0].m.fire("click"); }); await q.waitForTimeout(300);
+  await q.evaluate(() => { window.__vanView.goStop(1025); window.__gdmap.venues().filter((v) => window.__gdmap.layer.hasLayer(v.m))[0].m.fire("click"); }); await q.waitForTimeout(300);
   const pp = await rs();
   await q.evaluate(() => document.getElementById("reset").click()); await q.waitForTimeout(500);
   const pa = await rs();
@@ -246,7 +260,7 @@ async function run(browser, base, w) {
   await q.evaluate(() => { window.__vanView.goStop(1025); window.__vanView.setOn(false); });
   await q.evaluate(() => document.getElementById("reset").click()); await q.waitForTimeout(400);
   const off = await rs();
-  check(w, "with the Van view off, Reset leaves it off", !off.enabled && off.toggle === "Off", off);
+  check(w, "with the Van view off, Reset leaves it off", !off.enabled, off);
   await q.evaluate(() => window.__vanView.setOn(true)); await q.waitForTimeout(400);
   const back = await rs();
   check(w, "turning it back on shows the opening state", back.openCard && back.t === 0 && !back.playing, back);
@@ -265,39 +279,28 @@ async function run(browser, base, w) {
   check(w, "the away note does not make stops noted or key (no extra pauses; NT is untouched)", away.n === 274 && away.noted === 8 && away.notesN === 34, away);
   await q.close();
 
-  // First-show card at stop 1: its own wording, held while playing until Play or Next; later chapter cards unchanged
-  const pop1 = (pg) => pg.evaluate(() => { const v = window.__vanView.state(), i = +document.getElementById("vOpenCard").getAttribute("data-i"); return { on: !document.getElementById("vPop").hidden, k: document.getElementById("vPopK").textContent, txt: document.getElementById("vPopT").textContent, playing: v.playing, t: +v.t.toFixed(2), stop: i >= 0 ? D.S[i][0] : null }; });
-  const FIRST = "Magoo\u2019s Pizza Parlor, May 5, 1965: the Warlocks, who became the Grateful Dead, play their first show. Press Play to ride along.";
+  // The cover: Calico fills the windshield and Get on the bus is the one start button; it goes straight to the
+  // first-show card, which no longer holds, and the tour clock's Play (hidden until then) reads Pause
+  const pop1 = (pg) => pg.evaluate(() => { const v = window.__vanView.state(), i = v.stop; return { on: !document.getElementById("vPop").hidden, k: document.getElementById("vPopK").textContent, txt: document.getElementById("vPopT").textContent, playing: v.playing, t: +v.t.toFixed(2), stop: i >= 0 ? D.S[i][0] : null }; });
+  const FIRST = "Magoo\u2019s Pizza Parlor, May 5, 1965: the Warlocks, who became the Grateful Dead, play their first show.";
   q = await fresh(""); await q.evaluate(() => { window.__vanView.setOn(true); document.getElementById("vShield").scrollIntoView(); }); await q.waitForTimeout(300);
-  await q.evaluate(() => document.getElementById("vBegin").click()); await q.waitForTimeout(5200);
+  const cov = await q.evaluate(() => { const o = document.getElementById("vOpen"), sh = document.getElementById("vShield").getBoundingClientRect(), r = o.getBoundingClientRect(), b = document.getElementById("vBegin"), br = b.getBoundingClientRect(), hit = document.elementFromPoint(br.left + br.width / 2, br.top + br.height / 2);
+    return { shown: !o.hidden, fills: Math.abs(r.height - document.getElementById("vShield").clientHeight) < 2 && Math.abs(r.width - document.getElementById("vShield").clientWidth) < 2, text: b.textContent, h: br.height, onTop: hit === b, clockPlay: !document.getElementById("vPlay").hidden, pop: !document.getElementById("vPop").hidden }; });
+  check(w, "cover: Calico fills the windshield, Get on the bus is the only start button (tappable), the clock's Play is hidden", cov.shown && cov.fills && cov.text === "Get on the bus" && cov.h >= 44 && cov.onTop && !cov.clockPlay && !cov.pop, cov);
+  await q.evaluate(() => document.getElementById("vBegin").click()); await q.waitForTimeout(500);
   h = await pop1(q);
-  check(w, "Begin plays the opening, then the first-show card holds (paused) past its 2.0 s slot", h.on && h.k === "The first show" && h.txt === FIRST && !h.playing && Math.abs(h.t - 2) < 0.05, h);
-  const pb = await q.evaluate(() => { const e = document.getElementById("vPopPlay"), r = e.getBoundingClientRect(), cs = getComputedStyle(e), art = document.getElementById("vArt").getBoundingClientRect(), h = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2), c = (x) => x.match(/\d+/g).slice(0, 3).map(Number);
-    return { shown: !e.hidden, text: e.textContent, w: r.width, h: r.height, bg: c(cs.backgroundColor), fg: c(cs.color), inArt: r.top >= art.top - 1 && r.bottom <= art.bottom + 1 && r.left >= art.left && r.right <= art.right, onTop: h === e, enabled: !e.disabled }; });
-  const lum = (a) => { const f = a.map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }); return .2126 * f[0] + .7152 * f[1] + .0722 * f[2]; };
-  const pbContrast = (lum(pb.bg) > lum(pb.fg) ? lum(pb.bg) + .05 : lum(pb.fg) + .05) / (lum(pb.bg) > lum(pb.fg) ? lum(pb.fg) + .05 : lum(pb.bg) + .05);
-  check(w, "first-show card has a large gold Play button inside the windshield, fully visible and tappable (44 px or more, contrast 7:1 or more)", pb.shown && pb.text === "Play" && pb.h >= 44 && pb.w >= 120 && pb.bg[0] > 200 && pb.bg[2] < 100 && pbContrast >= 7 && pb.inArt && pb.onTop && pb.enabled, { pb, pbContrast });
-  await q.evaluate(() => document.getElementById("vPopPlay").click()); await q.waitForTimeout(600);
-  const hp = await pop1(q);
-  check(w, "Play moves on from the first-show card and keeps playing", !hp.on && hp.playing && hp.t > 4, hp);
-  const pp2 = await q.evaluate(() => ({ pop: !document.getElementById("vPop").hidden, clock: document.getElementById("vPlay").textContent, label: document.getElementById("vPlay").getAttribute("aria-pressed") }));
-  check(w, "the card's Play does what the Tour clock Play does: the card goes away, the tour plays and the Tour clock button reads Pause", !pp2.pop && pp2.clock === "Pause" && pp2.label === "true", pp2);
+  const ck = await q.evaluate(() => ({ cover: !document.getElementById("vOpen").hidden, play: !document.getElementById("vPlay").hidden, txt: document.getElementById("vPlay").textContent, pressed: document.getElementById("vPlay").getAttribute("aria-pressed") }));
+  check(w, "Get on the bus starts the tour at the first-show card, no second press", h.on && h.k === "The first show" && h.txt === FIRST && h.playing && !ck.cover, { h, ck });
+  check(w, "after starting, the tour clock shows Pause", ck.play && ck.txt === "Pause" && ck.pressed === "true", ck);
+  await q.waitForTimeout(12400);   // the tour plays at 0.7/3 speed: about 2.9 s of tour time
+  h = await pop1(q);
+  check(w, "the first-show card does not hold: playback runs on to the road", !h.on && h.playing && h.t > 4.5, h);
   await q.evaluate(() => document.getElementById("vPlay").click());
-  const pp3 = await q.evaluate(() => { window.__vanView.seek(0.5); return { btn: !document.getElementById("vPopPlay").hidden, txt: document.getElementById("vPopPlay").textContent }; });
-  check(w, "back at the first card, paused: the button is there again and reads Play", pp3.btn && pp3.txt === "Play", pp3);
-  const lat = await q.evaluate(() => { const vv = window.__vanView, c = vv.engine.main.ev.filter((e) => e.k === "card" && !e.first)[0]; vv.seek(c.t + 0.1); return !document.getElementById("vPop").hidden && document.getElementById("vPopPlay").hidden; });
-  check(w, "later chapter cards have no Play button", lat, lat);
-  await q.evaluate(() => { window.__vanView.seek(0.5); window.__vanView.play(); }); await q.waitForTimeout(300);
-  const hp0 = await pop1(q);
-  check(w, "pressing Tour clock Play from the first card behaves the same (card goes away, keeps playing)", !hp0.on && hp0.playing, hp0);
   await q.close();
-  q = await fresh(""); await q.evaluate(() => { window.__vanView.setOn(true); document.getElementById("vBegin").click(); }); await q.waitForTimeout(4600);
-  await q.evaluate(() => document.getElementById("vNext").click()); await q.waitForTimeout(400);
-  h = await pop1(q);
-  check(w, "Next from the first-show card goes to the first stop, paused", !h.on && h.stop === "1965-05-05" && !h.playing, h);
+  q = await fresh("");
   const later = await q.evaluate(() => { const vv = window.__vanView, c = vv.engine.main.ev.filter((e) => e.k === "card" && e.ch.indexOf("keith") >= 0)[0]; vv.seek(c.t + 0.1); return { k: document.getElementById("vPopK").textContent, txt: document.getElementById("vPopT").textContent, from: c.t }; });
   check(w, "later chapter cards keep their label and wording", later.k === "New chapter" && /^Keith Godchaux joins on keyboards/.test(later.txt), later);
-  await q.evaluate((c) => { window.__vanView.seek(c - 0.2); window.__vanView.play(); }, later.from); await q.waitForTimeout(2800);
+  await q.evaluate((c) => { window.__vanView.seek(c - 0.2); window.__vanView.play(); }, later.from); await q.waitForTimeout(9000);   // long drives in this window play slower
   h = await pop1(q);
   check(w, "a later chapter card does not hold: playback runs through it", h.playing && h.t > later.from + 2, { h, from: later.from });
   await q.close();

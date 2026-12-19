@@ -2,11 +2,10 @@
    Pure timeline logic is in van-engine.js (window.VanEngine). Scenery is drawn here as generated, original SVG.
    Each change of the shown stop fires a "vanstop" event on #van (detail: {i: show index or -1, date}) for other cockpit parts. */
 (function () {
-  var host = $("van"), toggle = $("vanToggle"), statusEl = $("vanStatus");
-  if (!host || !toggle || !window.VanEngine || !window.VanNotebook) return;
+  var host = $("van"), statusEl = $("vanStatus");
+  if (!host || !window.VanEngine || !window.VanNotebook) return;
   var R = VanEngine.build(D), stops = R.stops, CH = R.chapters, byId = {};
   CH.forEach(function (c) { byId[c.id] = c; });
-  var STORE = "gd-van-view";
   var CH_COL = { pigpen: "#0072B2", tc: "#56B4E9", keith: "#D55E00", brent: "#009E73", vince: "#E69F00", hornsby: "#F0E442", donna: "#CC79A7", wall: "#5b7cff", e72: "#e5546b", egypt: "#c98a4b" };
   var CH_DARK = { pigpen: 1, wall: 1 };
   var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -18,7 +17,13 @@
   var tl = R.main, t = 0, playing = false, raf = 0, lastTs = 0;
   var built = false, enabled = false, lastShown = { stop: -2, kind: "", sceneKey: "", t: -1 };
   var els = {}, vanLayer = null, busMk = null, routeLine = null, litMk = null, posOf = {};
-  var routePts = [], routeCount = 0, routeStamp = 0, lastBusLL = null, lastDomT = 0, routeFaint = null, faintStamp = 0, tourQ = [], lastStopEv = -2;
+  var routePts = [], routeCount = 0, routeStamp = 0, lastBusLL = null, lastDomT = 0, routeFaint = null, faintStamp = 0, tourQ = [], lastStopEv = -2, lastStarted = false, curStop = -1;
+  var routeLive = null, liveS = 0;   // the leg being driven, drawn from its start up to the van (liveS: distance along it)
+  // route geometry (assets/van-routes.json, loaded when the view first opens): RT.g road polylines by venue pair,
+  // RT.a flown legs by show pair. legs caches each leg's points and cumulative lengths; routeLL is the whole
+  // drawn route, routeOff[q] the index in it of routePts[q]'s stop.
+  var RT = null, rtState = "", legs = {}, routeLL = [], routeOff = [];
+  var busIcon = null, planeIcon = null, busFly = false, busWest = false, sLat = 0, sLon = 0;
 
   // ---------- art: a 1965 split-window bus, original
   function busSvg(open) {
@@ -34,6 +39,12 @@
       '<g fill="#1b1b1b" stroke="#000" stroke-width="1"><circle cx="19" cy="33" r="6.5"/><circle cx="50" cy="33" r="6.5"/></g>' +
       '<g fill="#cfd6d6"><circle cx="19" cy="33" r="2.6"/><circle cx="50" cy="33" r="2.6"/></g></svg>';
   }
+  // the band in the air, seen from above with the nose up (rotated to the flight's heading)
+  function planeSvg() {
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="M12 1.6c1 0 1.5 1.2 1.5 2.6V9.2l8.2 4.7v2.3l-8.2-2.4v4.9l2.4 1.8V22.3L12 21.3l-3.9 1v-1.8l2.4-1.8v-4.9l-8.2 2.4v-2.3l8.2-4.7V4.2c0-1.4.5-2.6 1.5-2.6z" fill="#efe6cf" stroke="#13353a" stroke-width="1.1" stroke-linejoin="round"/>' +
+      '<path d="M12 3.4v15.2M5 13.6l7-2.6 7 2.6" fill="none" stroke="#3a7f86" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  }
 
   function rng(seed) { var a = seed >>> 0; return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var x = Math.imul(a ^ a >>> 15, 1 | a); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
   function hash(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
@@ -42,19 +53,27 @@
   function stampSvg() {
     return '<svg viewBox="0 0 54 66" class="pc-stamp" aria-hidden="true" focusable="false"><rect x="1" y="1" width="52" height="64" fill="#fbf4e0" stroke="#b9ab86" stroke-width="1.5" stroke-dasharray="3 2"/><rect x="7" y="7" width="40" height="40" fill="#9fd0d8"/>' + poly([[7, 47], [20, 24], [32, 40], [38, 32], [47, 47]], "#3a7f86") + '<circle cx="36" cy="17" r="6" fill="#f2b705"/><rect x="10" y="52" width="34" height="6" fill="#c0392b"/></svg>';
   }
+  // the mile counter behind the wheel is the van's one instrument: a wide chrome-bezel pod over the art's gauge
+  // housing, seen through the wheel (cab-wheel.webp redraws the wheel on top), whose drums roll the estimated miles so
+  // far (art units, 1070 x 510; OX, OY is the pod's centre)
+  var OX = 342, OY = 392, OW = 214, OH = 80, DRUM_H = 34;
   function gaugeSvg() {
-    var cx = 343, cy = 398, r = 50, k, a, ticks = "";
-    for (k = 0; k <= 10; k++) {
-      a = (210 - k * 24) * Math.PI / 180;
-      var big = k % 5 === 0, r2 = big ? r - 14 : r - 11;
-      ticks += '<line x1="' + (cx + (r - 6) * Math.cos(a)).toFixed(1) + '" y1="' + (cy - (r - 6) * Math.sin(a)).toFixed(1) + '" x2="' + (cx + r2 * Math.cos(a)).toFixed(1) + '" y2="' + (cy - r2 * Math.sin(a)).toFixed(1) + '" stroke="#2a2014" stroke-width="' + (big ? 2 : 1.2) + '"/>';
-    }
-    return '<svg class="van-gauge" viewBox="0 0 1070 510" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><radialGradient id="vgf" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#f7f0dc"/><stop offset="1" stop-color="#d9ccaa"/></radialGradient><linearGradient id="vgc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".5" stop-color="#9aa3a6"/><stop offset="1" stop-color="#e3e7e8"/></linearGradient></defs>' +
-      '<circle cx="' + cx + '" cy="' + cy + '" r="' + (r + 7) + '" fill="url(#vgc)" stroke="#2a2a2a" stroke-width="2"/><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="url(#vgf)" stroke="#2a2014" stroke-width="2"/>' + ticks +
-      '<g id="vNeedle"><path d="M' + cx + ',' + cy + ' L' + (cx - r * 0.62 * Math.cos(Math.PI / 6)).toFixed(1) + ',' + (cy + r * 0.62 * 0.5).toFixed(1) + '" stroke="#b8402c" stroke-width="2.4" stroke-linecap="round"/></g><circle cx="' + cx + '" cy="' + cy + '" r="4.5" fill="#2a2014"/></svg>';
+    var n = 6, dw = 25, gap = 2.5, ww = n * dw + (n - 1) * gap, wx = OX - ww / 2, wy = OY - 6, x0 = OX - OW / 2, y0 = OY - OH / 2;
+    return '<svg class="van-gauge" id="vOdo" viewBox="0 0 1070 510" preserveAspectRatio="none" role="img" aria-label="Odometer" focusable="false"><defs>' +
+      '<linearGradient id="vgc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".45" stop-color="#9aa3a6"/><stop offset=".55" stop-color="#7d8689"/><stop offset="1" stop-color="#e3e7e8"/></linearGradient>' +
+      '<linearGradient id="vgf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2d2f"/><stop offset="1" stop-color="#0b0c0d"/></linearGradient>' +
+      '<linearGradient id="vOd_cyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".62"/><stop offset=".22" stop-color="#000" stop-opacity=".08"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset=".78" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></linearGradient>' +
+      '<linearGradient id="vgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '<filter id="vgsh" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#2a1a08" flood-opacity=".45"/></filter></defs>' +
+      '<rect x="' + (x0 - 8) + '" y="' + (y0 - 8) + '" width="' + (OW + 16) + '" height="' + (OH + 16) + '" rx="' + (OH / 2 + 8) + '" fill="url(#vgc)" stroke="#2a2a2a" stroke-width="2.5" filter="url(#vgsh)"/>' +
+      '<rect x="' + x0 + '" y="' + y0 + '" width="' + OW + '" height="' + OH + '" rx="' + OH / 2 + '" fill="url(#vgf)" stroke="#000" stroke-width="2"/>' +
+      '<text x="' + OX + '" y="' + (wy - 9) + '" text-anchor="middle" font-family="DejaVu Sans,Verdana,Arial,sans-serif" font-size="11.5" font-weight="700" letter-spacing="3" fill="#efe9d8">MILES ON THE ROAD</text>' +
+      '<rect x="' + (wx - 4) + '" y="' + (wy - 3) + '" width="' + (ww + 8) + '" height="' + (DRUM_H + 6) + '" rx="3" fill="#050607" stroke="#4a4e52" stroke-width="1.2"/>' +
+      '<g font-family="DejaVu Sans Mono,Menlo,Consolas,monospace">' + drumsSvg("vOd_m", n, wx, wy, dw, DRUM_H, gap, "#181a1c", "#f2eedf", 26) + '</g>' +
+      '<rect x="' + x0 + '" y="' + y0 + '" width="' + OW + '" height="' + OH + '" rx="' + OH / 2 + '" fill="url(#vgl)" pointer-events="none"/>' +
+      '</svg>';
   }
-  // ---------- odometer: gauge pod recessed into the dash panel between the wheel and the notebook. Local units 232 x 84 (scaled into art x 484..688, y 354..428).
-  var ODO_DIGITS = "0123456789".split("").concat(["0"]), odoLast = { m: -1, s: -1, f: -1 };
+  var ODO_DIGITS = "0123456789".split("").concat(["0"]), odoLast = { m: -1 };
   function drumsSvg(id, n, x, y, w, h, gap, bg, ink, size, weight) {
     var out = "", k, j;
     for (k = 0; k < n; k++) {
@@ -65,47 +84,6 @@
       out += '</g></g><rect x="' + cx + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="url(#vOd_cyl)"/>';
     }
     return out;
-  }
-  function odoSvg() {
-    var s = '<svg class="odo-svg" viewBox="0 0 232 84" aria-hidden="true" focusable="false"><defs>' +
-      '<filter id="vOd_tx" filterUnits="userSpaceOnUse" x="-20" y="-6" width="260" height="104"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .32  0 0 0 0 .18  0 0 0 .5 -.12"/><feComposite in2="SourceGraphic" operator="in"/></filter>' +
-      '<filter id="vOd_fe" filterUnits="userSpaceOnUse" x="-30" y="-12" width="290" height="112"><feGaussianBlur stdDeviation="2.4"/></filter>' +
-      '<filter id="vOd_bl" x="-.1" y="-.3" width="1.2" height="1.6"><feGaussianBlur stdDeviation="1.2"/></filter>' +
-      '<mask id="vOd_mk" maskUnits="userSpaceOnUse" x="-30" y="-12" width="290" height="112"><rect x="-12" y="1" width="244" height="91" rx="14" fill="#fff" filter="url(#vOd_fe)"/></mask>' +
-      '<linearGradient id="vOd_dp" gradientUnits="userSpaceOnUse" x1="0" y1="-6" x2="0" y2="98"><stop offset="0" stop-color="#ecd8ae"/><stop offset=".68" stop-color="#e5cb9e"/><stop offset=".88" stop-color="#c8a882"/><stop offset="1" stop-color="#ab8b6c"/></linearGradient>' +
-      '<linearGradient id="vOd_wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e4128"/><stop offset=".45" stop-color="#a5825a"/><stop offset="1" stop-color="#f7e8c4"/></linearGradient>' +
-      '<linearGradient id="vOd_ch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa3a8"/><stop offset=".3" stop-color="#e3e8ea"/><stop offset=".62" stop-color="#bcc5ca"/><stop offset="1" stop-color="#f1f4f5"/></linearGradient>' +
-      '<radialGradient id="vOd_face" cx=".45" cy=".7" r=".85"><stop offset="0" stop-color="#25282c"/><stop offset="1" stop-color="#0c0e10"/></radialGradient>' +
-      '<linearGradient id="vOd_in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".7"/><stop offset=".3" stop-color="#000" stop-opacity="0"/></linearGradient>' +
-      '<linearGradient id="vOd_cyl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".62"/><stop offset=".22" stop-color="#000" stop-opacity=".08"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset=".78" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".62"/></linearGradient>' +
-      '</defs>' +
-      // dash paint over the panel, feathered into the art
-      '<g class="odo-patch" mask="url(#vOd_mk)"><rect x="-20" y="-6" width="260" height="104" fill="url(#vOd_dp)"/><ellipse cx="70" cy="80" rx="100" ry="10" fill="#c99f6e" opacity=".12"/><ellipse cx="150" cy="10" rx="80" ry="9" fill="#fff6dc" opacity=".3"/><rect x="-20" y="-6" width="260" height="104" fill="#fff" filter="url(#vOd_tx)"/></g>' +
-      // the cut in the dash: shaded upper wall, lit lower lip, inked edge like the art
-      '<path d="M24,80 H208" stroke="#fff6dc" stroke-width="2.4" stroke-linecap="round" opacity=".75" filter="url(#vOd_bl)"/>' +
-      '<rect x="8" y="6" width="216" height="72" rx="28" fill="url(#vOd_wall)" stroke="#3b2a1c" stroke-width="1.3"/>' +
-      '<rect x="11.5" y="10" width="209" height="64.5" rx="24.5" fill="url(#vOd_ch)" stroke="#2c2a26" stroke-width=".8"/>' +
-      '<rect x="15.5" y="14" width="201" height="57" rx="20.5" fill="url(#vOd_face)" stroke="#050505" stroke-width="1"/>' +
-      '<g font-family="DejaVu Sans,Verdana,Arial,sans-serif" fill="#e9e2cc">' +
-      '<text x="27" y="24.6" font-size="6.2" font-weight="700" letter-spacing=".8">MILES SO FAR</text>' +
-      '<text x="27" y="52.2" font-size="5.1" fill="#c4bca6" letter-spacing=".3">ESTIMATED, WHOLE TOUR</text>' +
-      '<text x="27" y="65.2" font-size="6.2" font-weight="700" letter-spacing=".8">SHOW</text>' +
-      '<text x="89" y="65.2" font-size="6.2" font-weight="700" letter-spacing=".4">OF ' + fmt(stops.length) + "</text></g>" +
-      '<rect x="25" y="26.3" width="99" height="20" rx="1.5" fill="#050505"/>' +
-      '<g font-family="DejaVu Sans Mono,Menlo,Consolas,monospace">' + drumsSvg("vOd_m", 6, 26.5, 27.3, 14.5, 18, 1.6, "#181a1c", "#f2eedf", 13.5) +
-      '<rect x="52" y="57.1" width="34" height="10" rx="1" fill="#050505"/>' + drumsSvg("vOd_s", 4, 53, 57.8, 7.4, 8.6, .7, "#181a1c", "#f2eedf", 6.8) + "</g>";
-    var cx = 178, cy = 53, r = 20.5, k, tk = "";
-    for (k = 0; k <= 10; k++) {
-      var a = Math.PI - k * Math.PI / 10, big = k % 5 === 0, r1 = r - (big ? 6 : 4);
-      tk += '<line x1="' + (cx + r * Math.cos(a)).toFixed(2) + '" y1="' + (cy - r * Math.sin(a)).toFixed(2) + '" x2="' + (cx + r1 * Math.cos(a)).toFixed(2) + '" y2="' + (cy - r1 * Math.sin(a)).toFixed(2) + '" stroke="#e9e2cc" stroke-width="' + (big ? 1.3 : .7) + '"/>';
-    }
-    s += '<circle cx="' + cx + '" cy="' + (cy - 7) + '" r="24" fill="#1b1e21" stroke="url(#vOd_ch)" stroke-width="1.8"/>' + tk +
-      '<g font-family="DejaVu Sans,Verdana,Arial,sans-serif" fill="#e9e2cc" font-size="4.4" font-weight="700"><text x="' + (cx - r + 4) + '" y="' + (cy + 5) + '" text-anchor="middle">1</text><text x="' + (cx + r - 2.5) + '" y="' + (cy + 5) + '" text-anchor="end">' + fmt(stops.length) + '</text><text x="' + cx + '" y="' + (cy - 9) + '" text-anchor="middle" letter-spacing=".8">TOUR</text></g>' +
-      '<g id="vOd_nd" transform="rotate(0 ' + cx + " " + cy + ')"><path d="M' + (cx - 3) + "," + cy + " L" + (cx - r + 3) + "," + cy + '" stroke="#e0552c" stroke-width="1.6" stroke-linecap="round"/></g><circle cx="' + cx + '" cy="' + cy + '" r="2.6" fill="#c8ccce" stroke="#222" stroke-width=".6"/>' +
-      // the dash overhang shades the top of the face; faint glass glare
-      '<rect x="15.5" y="14" width="201" height="57" rx="20.5" fill="url(#vOd_in)"/>' +
-      '<path d="M40,68 L70,17 H96 L66,68Z" fill="#fff" opacity=".045"/></svg>';
-    return s;
   }
   function rollDrums(id, n, v, fracOn, h) {
     var whole = Math.floor(v), frac = fracOn ? v - whole : 0, k, p = 1;
@@ -119,17 +97,12 @@
     }
   }
   function setOdo(total, showNo, rolling) {
-    var m = Math.min(Math.max(total, 0), 999999.99), pr = showNo / stops.length, fr = rolling ? Math.round(m * 20) / 20 : Math.floor(m);
-    if (fr !== odoLast.m) { odoLast.m = fr; rollDrums("vOd_m", 6, fr, rolling, 18); }
-    if (showNo !== odoLast.s) {
-      odoLast.s = showNo;
-      rollDrums("vOd_s", 4, showNo, false, 8.6);
-      var nd = document.getElementById("vOd_nd");
-      if (nd) nd.setAttribute("transform", "rotate(" + (pr * 180).toFixed(2) + " 178 53)");
-    }
-    var label = fmtOdo(total) + " estimated miles so far, whole tour. Show " + fmt(showNo) + " of " + fmt(stops.length) + ".";
+    var m = Math.min(Math.max(total, 0), 999999.99), fr = rolling ? Math.round(m * 20) / 20 : Math.floor(m);
+    if (fr !== odoLast.m) { odoLast.m = fr; rollDrums("vOd_m", 6, fr, rolling, DRUM_H); }
+    var label = fmtOdo(total) + " estimated miles so far. Show " + fmt(showNo) + " of " + fmt(stops.length) + ".";
     if (label !== odoLast.l) { odoLast.l = label; els.vOdo.setAttribute("aria-label", label); }
   }
+
   // ---------- DOM
   function build() {
     if (built) return;
@@ -138,49 +111,71 @@
     host.innerHTML =
       '<div class="van-shield" id="vShield">' +
         '<div class="van-art" id="vArt">' +
-          '<div class="van-scene" id="vScene"><div class="van-layer" id="vLayerA"></div><div class="van-layer out" id="vLayerB"></div></div>' +
-          '<div class="van-cab" id="vCab" aria-hidden="true"></div>' +
-          gaugeSvg() +
+          // the driver's seat: the windshield, cab, speedometer and wheel are framed close on the wheel
+          '<div class="van-zoom">' +
+            '<div class="van-scene" id="vScene"><div class="van-layer" id="vLayerA"></div><div class="van-layer out" id="vLayerB"></div></div>' +
+            '<div class="van-cab" id="vCab" aria-hidden="true"></div>' +
+            gaugeSvg() +
+            '<div class="van-cab van-wheel" aria-hidden="true"></div>' +
+          '</div>' +
           '<div class="van-post" id="vPost" hidden></div>' +
           '<div class="trainwin" id="vTrain" hidden></div>' +
-          '<div class="van-pop" id="vPop" hidden><div class="card"><b id="vPopK"></b><p id="vPopT"></p><button type="button" class="vbtn van-pop-play" id="vPopPlay" aria-label="Play" hidden>Play</button></div></div>' +
-          '<div class="van-open" id="vOpen"><img src="assets/van/opening-scene-calico-mail-desk-v2.webp" alt="Calico, ticket office staff from 1983 to 2008, at the mail desk opening the envelopes fans mailed in, holding one that reads Get on the bus" width="992" height="550" decoding="async">' +
-            '<div class="ob"><h3>Get on the bus</h3><div class="bt"><button type="button" class="go" id="vBegin">Begin</button><button type="button" class="skip" id="vSkip">Skip the opening</button></div></div></div>' +
+          '<div class="van-pop" id="vPop" hidden><div class="card"><b id="vPopK"></b><p id="vPopT"></p></div></div>' +
         '</div>' +
         '<div class="van-onglass">' +
-          '<button type="button" class="van-stub" id="vSign" hidden><svg class="stub-bg" viewBox="0 0 236 122" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4,6 H232 V50 a8,8 0 0 0 0,22 V116 H4 V72 a8,8 0 0 0 0,-22Z" fill="#f4ecd8" stroke="#6a4a2e" stroke-width="2"/><line x1="168" y1="8" x2="168" y2="114" stroke="#6a4a2e" stroke-width="1.5" stroke-dasharray="4 4"/><rect x="-8" y="-2" width="54" height="16" fill="rgba(230,215,150,.75)" transform="rotate(-8 20 6)"/><rect x="196" y="0" width="54" height="16" fill="rgba(230,215,150,.75)" transform="rotate(10 220 8)"/><text x="200" y="64" text-anchor="middle" font-weight="700" font-size="10" fill="#7d2a22" transform="rotate(90 200 64)">ADMIT ONE</text></svg><span class="stub-txt" id="vStubTxt"></span></button>' +
-          '<span class="stub-hint" id="vStubHint" hidden>Click the stub to open that show card</span>' +
-          '<div class="van-odo" id="vOdo" role="img" aria-label="Odometer">' + odoSvg() + '</div>' +
-          '<div class="van-nb" id="vNb" hidden><div class="vnb-art" id="vNbArt"></div><p class="sr-only" id="vNbTxt"></p></div>' +
+          '<button type="button" class="van-nb" id="vNb" hidden><span class="vnb-art" id="vNbArt"></span><span class="sr-only" id="vNbTxt"></span></button>' +
+          '<span class="nb-hint" id="vNbHint" hidden>Click the note for the setlist and recordings</span>' +
         '</div>' +
+        // the cover: a portrait scene of Calico at the mail desk fills the panel until the reader gets on the bus, the one way
+        // to start the tour. The button sits at the panel's foot, right above the tour clock's Play/Pause that takes over from it.
+        '<div class="van-open" id="vOpen"><img src="assets/van/opening-scene-calico-v3-mobile.webp" alt="Calico, ticket office staff from 1983 to 2008, at the mail desk opening the envelopes fans mailed in, holding one that reads Get on the bus" width="800" height="1000" decoding="async">' +
+          '<div class="ob"><p class="ob-sub">30 years, ' + fmt(stops.length) + ' shows, about ' + Math.round(realAt(tl.total) / 60) + ' minutes</p><button type="button" class="go" id="vBegin">Get on the bus</button></div></div>' +
       '</div>' +
+      // wide screens: a tab on the side panel's edge folds it away to give the map the whole stage (hidden on phones)
+      '<button type="button" class="van-fold" id="vFold" aria-expanded="true" aria-controls="vShield" aria-label="Collapse the side panel"></button>' +
       '<div class="van-dash">' +
-        '<div class="van-clock-hd"><b>Tour clock</b><span>Drives the windshield and the bus on the map together.</span></div>' +
         '<div class="van-row">' +
-          '<div class="van-ctl" role="group" aria-label="Playback">' +
-            '<button type="button" class="vbtn" id="vPlay" aria-label="Play">Play</button>' +
-            '<button type="button" class="vbtn" id="vPrev" aria-label="Previous stop">&#9664; Prev</button>' +
-            '<button type="button" class="vbtn" id="vNext" aria-label="Next stop">Next &#9654;</button>' +
-            '<span class="van-x1" title="Playback speed">1x</span>' +
+          '<div class="van-ctl" role="group" aria-label="Tour clock playback">' +
+            '<button type="button" class="vbtn vplay" id="vPlay" aria-label="Play">Play</button>' +
+            '<button type="button" class="vbtn vstep" id="vPrev" aria-label="Previous stop">&#9664;</button>' +
+            '<button type="button" class="vbtn vstep" id="vNext" aria-label="Next stop">&#9654;</button>' +
+            '<button type="button" class="vbtn vrate" id="vRate" aria-label="Playback speed 1x">1x</button>' +
           '</div>' +
+          // on the road the map's colour legend gives way to the Keyboards lane below; the full key stays a click away
+          '<button type="button" class="vbtn vkey" id="vKey" aria-controls="keyPanel">Map key</button>' +
+          '<span class="van-time" id="vTotalTxt"></span>' +
         '</div>' +
-        '<div class="van-ticket" id="vTicket"><div class="tk-main" id="vTkMain"></div><button type="button" class="tk-open" id="vOpenCard">Open card</button></div>' +
         '<div class="van-lanes" id="vLanes"></div>' +
         '<input type="range" class="van-scrub" id="vScrub" min="0" max="1" step="0.01" value="0" aria-label="Position in the tour">' +
-        '<div class="van-foot"><span id="vTotalTxt"></span><span>Miles are estimates. The band flew most legs; the van keeps the log.</span></div>' +
       '</div>' +
-      '<details class="van-log" id="vLog"><summary>Journey log: every stop as plain text</summary><ol id="vLogList"></ol></details>' +
-      '<p class="van-credit">Van view art: the cab, scenery and opening-scene illustrations are AI-generated for this project. They are not photographs. The venue and city window scenes are AI-generated paintings made from period photographs; the postcards and the train-window views are AI-generated paintings made from photographs of the places, mostly later ones (references below). The regional scenes do not show real places. Notebook handwriting: <a href="https://github.com/googlefonts/caveat">Caveat</a> (SIL Open Font License), bundled with the page.</p>' +
-        plateRefsHtml();
-    ["vShield", "vScene", "vLayerA", "vLayerB", "vSign", "vStubTxt", "vStubHint", "vNb", "vNbArt", "vNbTxt", "vOdo", "vCab", "vPost", "vTrain", "vPop", "vPopK", "vPopT", "vPopPlay", "vOpen", "vBegin", "vSkip", "vPlay", "vPrev", "vNext", "vNeedle", "vTicket", "vTkMain", "vOpenCard", "vLanes", "vScrub", "vTotalTxt", "vLog", "vLogList"].forEach(function (id) { els[id] = $(id); });
+      '<div class="van-more">' +
+        '<details class="van-log" id="vLog"><summary>Journey log: every stop as plain text</summary><ol id="vLogList"></ol></details>' +
+        plateRefsHtml() +
+      '</div>';
+    // the map's stat line (shows, venues, places, countries so far) sits at the foot of the panel, under the note
+    var statEl = $("stats");
+    if (statEl) host.querySelector(".van-onglass").insertAdjacentElement("afterend", statEl);
+    ["vShield", "vScene", "vLayerA", "vLayerB", "vNb", "vNbHint", "vNbArt", "vNbTxt", "vOdo", "vCab", "vPost", "vTrain", "vPop", "vPopK", "vPopT", "vOpen", "vBegin", "vPlay", "vPrev", "vNext", "vRate", "vLanes", "vScrub", "vTotalTxt", "vLog", "vLogList", "vFold", "vKey"].forEach(function (id) { els[id] = $(id); });
+    els.vFold.addEventListener("click", function () {
+      var f = host.classList.toggle("folded");
+      els.vFold.setAttribute("aria-expanded", f ? "false" : "true");
+      els.vFold.setAttribute("aria-label", f ? "Expand the side panel" : "Collapse the side panel");
+      els.vShield.inert = f;
+      // once the panel has slid, the next framing fits the tour to the map it now leaves uncovered
+      setTimeout(function () { camKey = ""; }, 320);
+    });
+    els.vKey.addEventListener("click", function () { var k = $("keyBtn"); if (k) k.click(); });
     els.vPlay.addEventListener("click", function () { playing ? pause() : play(); });
-    els.vPopPlay.addEventListener("click", function () { playing ? pause() : play(); });
     els.vPrev.addEventListener("click", function () { pause(); step(-1); });
     els.vNext.addEventListener("click", function () { pause(); step(1); });
-    els.vBegin.addEventListener("click", function () { if (isRed()) { seek(R.pace.open); } else play(); });
-    els.vSkip.addEventListener("click", function () { seek(R.pace.open); });
-    els.vSign.addEventListener("click", function () { var i = +els.vSign.getAttribute("data-i"); if (i >= 0) { pause(); openCard(i, { trigger: els.vSign }); } });
-    els.vOpenCard.addEventListener("click", function () { var i = +els.vOpenCard.getAttribute("data-i"); if (i >= 0) { pause(); openCard(i, { trigger: els.vOpenCard }); } });
+    els.vRate.addEventListener("click", function () {
+      MULT = RATES[(RATES.indexOf(MULT) + 1) % RATES.length];
+      els.vRate.textContent = MULT + "x"; els.vRate.setAttribute("aria-label", "Playback speed " + MULT + "x");
+      render2();
+    });
+    // straight past the opening slot to the first-show card, then on the road (reduced motion: the first stop, paused)
+    els.vBegin.addEventListener("click", function () { seek(R.pace.open); if (isRed()) step(1); else play(); });
+    els.vNb.addEventListener("click", function () { if (nbShown >= 0) { pause(); openCard(nbShown, { trigger: els.vNb }); } });
     els.vScrub.addEventListener("input", function () { pause(); seek(+els.vScrub.value); });
     els.vLogList.addEventListener("click", function (ev) {
       var a = ev.target.closest && ev.target.closest("a[data-i]");
@@ -212,14 +207,32 @@
       var n = Math.max(1, tracks.length), bars = "";
       items.forEach(function (x) {
         var l = x.s[0] / total * 100, w = Math.max((x.s[1] - x.s[0]) / total * 100, 0.5), c = x.c;
-        bars += '<button type="button" class="' + (CH_DARK[c.id] ? "dark" : "") + '" data-first="' + x.s[2] + '" style="left:' + l.toFixed(3) + '%;width:' + w.toFixed(3) + '%;top:' + (x.k * 16 + 1) + 'px;background:' + CH_COL[c.id] + '" aria-label="' + esc(c.name + ", " + c.from + " to " + c.to + ". Jump to its first stop.") + '" title="' + esc(c.name + ": " + c.from + " to " + c.to) + '">' + esc(c.id === "hornsby" ? "with Bruce Hornsby" : c.name) + "</button>";
+        bars += '<button type="button" class="' + (CH_DARK[c.id] ? "dark" : "") + '" data-first="' + x.s[2] + '" style="left:' + l.toFixed(3) + '%;width:' + w.toFixed(3) + '%;top:' + (x.k * 16 + 1) + 'px;background:' + CH_COL[c.id] + '" aria-label="' + esc(c.name + ", " + c.from + " to " + c.to + ". Jump to its first stop.") + '" title="' + esc(c.name + ": " + c.from + " to " + c.to) + '">' + esc(c.id === "hornsby" ? "Bruce Hornsby" : c.name) + "</button>";
       });
       var ticks = "";
       if (ln === "Abroad") stops.forEach(function (s) { if (s.frame === "train" && tl.depart[s.i] != null) ticks += '<i class="tick" style="left:' + (tl.depart[s.i] / total * 100).toFixed(3) + '%;background:#9fd0d8" title="Festival Express 1970 (train)"></i>'; });
-      html += '<div class="lane"><span class="lane-n">' + esc(ln) + '</span><div class="lane-t" style="height:' + (n * 16 + 2) + 'px">' + bars + ticks + "</div></div>";
+      html += '<div class="lane lane-' + ln.toLowerCase() + '"><span class="lane-n">' + esc(ln) + (ln === "Keyboards" ? '<small class="lane-sub">map dot colors</small>' : "") + '</span><div class="lane-t" style="height:' + (n * 16 + 2) + 'px">' + bars + ticks + "</div></div>";
     });
-    els.vLanes.innerHTML = html + '<div class="playhead" id="vHead"></div>';
+    els.vLanes.innerHTML = html + '<div class="playhead" id="vHead" aria-hidden="true"></div>';
     els.vHead = $("vHead");
+    // drag the playhead (or press anywhere on the lanes off a chapter bar) to scrub; the range input below stays the
+    // keyboard and screen-reader control
+    els.vLanes.onpointerdown = function (ev) {
+      if (ev.button !== 0 || ev.target.closest("button")) return;
+      var lane = els.vLanes.querySelector(".lane-t"); if (!lane) return;
+      var r = lane.getBoundingClientRect();
+      function at(x) { seek(Math.max(0, Math.min(1, (x - r.left) / r.width)) * tl.total); }
+      ev.preventDefault();
+      pause();
+      els.vLanes.setPointerCapture(ev.pointerId);
+      els.vLanes.classList.add("scrubbing");
+      at(ev.clientX);
+      els.vLanes.onpointermove = function (m) { at(m.clientX); };
+      els.vLanes.onpointerup = els.vLanes.onpointercancel = function () {
+        els.vLanes.onpointermove = els.vLanes.onpointerup = els.vLanes.onpointercancel = null;
+        els.vLanes.classList.remove("scrubbing");
+      };
+    };
     els.vLanes.querySelectorAll("button[data-first]").forEach(function (b) { b.addEventListener("click", function () { pause(); seek(tl.arrive[+b.getAttribute("data-first")] != null ? tl.depart[+b.getAttribute("data-first")] : 0); }); });
     els.vScrub.max = String(total.toFixed(2));
   }
@@ -233,24 +246,281 @@
   // ---------- state at time t
   function listPos(i) { return tl.list.indexOf(i); }
   function stateAt(tm) { return VanEngine.stateAt(tl, tm); }
-  // the band's previous show for the Last show stub
-  function lastShowOf(i) { var k = R.main.list.indexOf(i); return k > 0 ? R.main.list[k - 1] : -1; }
   function parkedVan(i) {
     var k = listPos(i); while (k >= 0) { if (stops[tl.list[k]].frame === "van") return tl.list[k]; k--; } return -1;
   }
 
   // ---------- map layer
+  // ---------- camera: while the tour plays, the tour is cut into shots and the map holds still for each one.
+  // Shows close together form a stay (each within METRO_MI of the stay's first show: a run at the Fillmore, a week
+  // around the Bay Area), framed tight, at metro zoom. A stay that goes by too fast to hold a shot (under SHOT_MIN
+  // seconds of playback) joins its quick neighbors into a swing (a week of one-nighters across the Northeast), framed
+  // wide enough for the whole swing, as long as it stays under SWING_MI across. A stop too brief to fly to (under
+  // SHOT_FLY s) folds into a held neighbor when that leaves the neighbor under PASS_MI across (Stockton between two
+  // Fillmore runs). The camera moves only when the band heads for the next shot: the flight starts with the drive,
+  // pulls out over the country (or the ocean) and settles on the new shot. The windshield card can float over the
+  // left of the map, so every framing keeps the shows in the part of the map it leaves uncovered.
+  // A stay that holds the screen for DEEP_S seconds or more (the long Bay Area stretches of the early years) may zoom
+  // in to CAM_DEEPZ, close enough to see the streets around the venue; a briefer one stops at CAM_MAXZ, so a quick
+  // stop doesn't dive in only to pull straight back out.
+  // If the reader zooms or drags the map while the tour plays, the camera leaves them be for the rest of the current
+  // shot, then picks the van back up when the band heads for the next one (the reader can look around San Bernardino;
+  // the camera still takes them to Seattle).
+  var camBusy = false, camKey = "", camHold = null, camShot = null;
+  var METRO_MI = 35, SHOT_MIN = 4, SHOT_FLY = 2, PASS_MI = 300, SWING_MI = 1200, CAM_MAXZ = 10, CAM_MINZ = 3;
+  var DEEP_S = 8, CAM_DEEPZ = 13;
+  var shotOf = null, shots = [];
+  map.on("moveend", function () { camBusy = false; });
+  // a plain scroll or a one-finger swipe passes over the map to the page, so neither counts as taking the camera
+  ["wheel", "gesturestart", "mousedown", "touchstart", "keydown", "dblclick"].forEach(function (k) {
+    map.getContainer().addEventListener(k, function (e) {
+      if (k === "wheel" && !e.ctrlKey && !e.metaKey) return;
+      if (k === "touchstart" && e.touches.length < 2) return;
+      if (playing && camShot != null) camHold = camShot;
+    }, { passive: true, capture: true });   // capture: Leaflet stops these at its zoom buttons
+  });
+  function miles(a, b) {
+    var R = 3958.8, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lon - a.lon) * r;
+    var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+    return 2 * R * Math.asin(Math.sqrt(h));
+  }
+  function box(a, b) { return { s: Math.min(a.s, b.s), n: Math.max(a.n, b.n), w: Math.min(a.w, b.w), e: Math.max(a.e, b.e) }; }
+  function across(b) { return miles({ lat: b.s, lon: b.w }, { lat: b.n, lon: b.e }); }
+  function buildShots() {
+    shots = [];
+    tl.list.forEach(function (i) {
+      var s = stops[i], c = shots[shots.length - 1], at = { s: s.lat, n: s.lat, w: s.lon, e: s.lon };
+      if (c && miles(stops[c.m[0]], s) <= METRO_MI) { c.m.push(i); c.b = box(c.b, at); }
+      else shots.push({ m: [i], b: at });
+    });
+    // len: seconds of playback, from setting out for the shot's first show to leaving its last
+    shots.forEach(function (c) { c.len = realAt(tl.endT[c.m[c.m.length - 1]]) - realAt(tl.depart[c.m[0]]); });
+    // the briefest shot joins a neighbor first, until every shot holds long enough or has nothing it may join
+    for (;;) {
+      var best = -1, mate = -1, bestLen = SHOT_MIN;
+      shots.forEach(function (c, k) {
+        if (c.len >= bestLen) return;
+        var pick = -1, cost = Infinity;
+        [k - 1, k + 1].forEach(function (j) {
+          var o = shots[j]; if (!o) return;
+          var wide = across(box(c.b, o.b)), quick = o.len < SHOT_MIN;
+          if (wide > (quick ? SWING_MI : c.len < SHOT_FLY ? PASS_MI : -1)) return;
+          var w = quick ? wide : wide + 1e5;   // another quick stay before a held one, then the tighter frame
+          if (w < cost) { cost = w; pick = j; }
+        });
+        if (pick >= 0) { best = k; mate = pick; bestLen = c.len; }
+      });
+      if (best < 0) break;
+      var k0 = Math.min(best, mate), a = shots[k0], b = shots[k0 + 1];
+      shots.splice(k0, 2, { m: a.m.concat(b.m), b: box(a.b, b.b), len: a.len + b.len });
+    }
+    shotOf = {};
+    shots.forEach(function (c, k) { c.m.forEach(function (i) { shotOf[i] = k; }); });
+  }
+  // map pixels the windshield card covers at the left of the map (0 when it sits beside or above the map, or is hidden),
+  // read at each framing because the reader can hide the windshield
+  function camInset() { return Math.min(cardInset(), map.getSize().x * 0.6); }
+  // the part of the map the reader can see past the card
+  function seenBounds(inset) {
+    var sz = map.getSize();
+    return L.latLngBounds(map.containerPointToLatLng([inset, sz.y]), map.containerPointToLatLng([sz.x, 0]));
+  }
+  // center and zoom that fit bounds b into the uncovered part of the map, with a margin
+  // (or, given a zoom, the center at that zoom; null when the bounds would not fit at it); maxZ defaults to CAM_MAXZ
+  function camView(b, inset, atZ, maxZ) {
+    var sz = map.getSize(), px = Math.min(60, (sz.x - inset) * .1), py = Math.min(60, sz.y * .12);
+    var topLeft = L.point(inset + px, py), botRight = L.point(px, py), llb = L.latLngBounds([b.s, b.w], [b.n, b.e]);
+    var fit = map.getBoundsZoom(llb, false, topLeft.add(botRight));
+    if (atZ != null && fit < atZ) return null;
+    var z = atZ != null ? atZ : Math.max(CAM_MINZ, Math.min(fit, maxZ || CAM_MAXZ));
+    var sw = map.project(llb.getSouthWest(), z), ne = map.project(llb.getNorthEast(), z);
+    return { b: llb, z: z, c: map.unproject(sw.add(ne).divideBy(2).add(botRight.subtract(topLeft).divideBy(2)), z) };
+  }
+  function frame(sh) {
+    if (!shotOf) buildShots();
+    // heading somewhere (a drive) frames where the band is going, so the flight starts with the drive
+    var i = sh.k === "drive" ? sh.e.i : sh.shown;
+    if (i == null || i < 0 || shotOf[i] == null) return;
+    // a long drive out to another shot (leaving California for Portland, a flight east) first pulls back to show the
+    // whole leg while the van is on it; arriving then settles on the new shot
+    var e = sh.e, from = sh.k === "drive" && e.from != null && e.from >= 0 ? e.from : -1;
+    if (from >= 0 && shotOf[from] !== shotOf[i] && driveReal(e)) {
+      var legKey = "leg" + from + "-" + i;
+      if (legKey === camKey) return;
+      camKey = legKey;
+      var a = stops[from], b = stops[i], leg = camView(box({ s: a.lat, n: a.lat, w: a.lon, e: a.lon }, { s: b.lat, n: b.lat, w: b.lon, e: b.lon }), camInset());
+      var seenL = seenBounds(camInset());
+      if (Math.abs(leg.z - map.getZoom()) < 0.35 && seenL.pad(-0.05).contains(leg.b)) return;
+      camBusy = true;
+      if (isRed()) { map.setView(leg.c, leg.z, { animate: false }); camBusy = false; return; }
+      map.flyTo(leg.c, leg.z, { duration: Math.max(0.8, driveReal(e) * (1 - sh.p) * 0.4) / MULT });
+      return;
+    }
+    if ("shot" + shotOf[i] === camKey) return;
+    camKey = "shot" + shotOf[i];
+    var shot = shots[shotOf[i]], inset = camInset(), v = camView(shot.b, inset, null, shot.len >= DEEP_S ? CAM_DEEPZ : CAM_MAXZ), zNow = map.getZoom(), seen = seenBounds(inset);
+    // zoom is continuous, so "the same zoom" means within a third of a level
+    if (Math.abs(v.z - zNow) < 0.35 && seen.pad(-0.1).contains(v.b)) return;   // already a good frame: hold still
+    camBusy = true;
+    if (isRed()) { map.setView(v.c, v.z, { animate: false }); camBusy = false; return; }
+    // the flight lasts as long as the drive (or, landing after a long leg's overview, a short settle), but lands with
+    // time to spare in a short shot
+    var flight = Math.min(sh.k === "drive" ? Math.min(Math.max(driveReal(sh.e) * (1 - sh.p), 1.8), 3.25) : 1.6, Math.max(1.2, shot.len * 0.45)) / MULT;
+    // a shot next door at the same zoom (or one that still fits one level out) glides over; any other flies,
+    // pulling out and settling back in. Small zoom changes are where a camera feels twitchy, so they are avoided.
+    var z = v.z, c = v.c;
+    if (v.z > zNow && v.z - zNow <= 1.25) { var keep = camView(shot.b, inset, zNow); if (keep) { z = zNow; c = keep.c; } }
+    if (Math.abs(z - zNow) < 0.35 && seen.pad(0.6).contains(c)) map.panTo(c, { animate: true, duration: Math.min(1.6, flight), easeLinearity: 0.2 });
+    else map.flyTo(c, z, { duration: flight });
+  }
+  // jump (no flight) to the shot framing the stop at sh; used while paused, where a flight per drag step would lag
+  function snapTo(sh, pos) {
+    if (!shotOf) buildShots();
+    var i = sh.k === "drive" ? sh.e.i : sh.shown;
+    if (i == null || i < 0 || shotOf[i] == null) return;
+    // mid-drive between two shots, the frame takes in the van as well as where it is headed
+    var shot = shots[shotOf[i]], b = pos ? box(shot.b, { s: pos.lat, n: pos.lat, w: pos.lng, e: pos.lng }) : shot.b;
+    var v = camView(b, camInset(), null, shot.len >= DEEP_S ? CAM_DEEPZ : CAM_MAXZ);
+    camKey = "shot" + shotOf[i]; camShot = shotOf[i]; camHold = null; camBusy = false;
+    // already there (the zoomend this fires re-renders once more): nothing to do, so no loop
+    if (Math.abs(v.z - map.getZoom()) < 0.05 && map.getCenter().distanceTo(v.c) < 50) return;
+    map.stop(); map.setView(v.c, v.z, { animate: false });
+  }
+  function follow(sh, ll) {
+    var i = sh.k === "drive" ? sh.e.i : sh.shown;
+    camShot = i != null && i >= 0 && shotOf && shotOf[i] != null ? shotOf[i] : camShot;
+    if (camHold != null) {
+      if (camHold === camShot) return;
+      camHold = null; camKey = ""; camBusy = false;   // the band is off to the next shot: take the camera back
+    }
+    frame(sh);   // a new shot interrupts any flight still under way
+    if (camBusy || !ll) return;
+    var inset = camInset();
+    if (seenBounds(inset).pad(-0.08).contains(ll)) return;
+    // bring the bus back to the middle of the uncovered map
+    camBusy = true;
+    map.panTo(map.unproject(map.project(ll).subtract([inset / 2, 0])), { animate: !isRed(), duration: 1.3, easeLinearity: 0.2 });
+  }
   function ensureMap() {
     if (vanLayer) return;
     vanLayer = L.layerGroup().addTo(map);
-    routeFaint = L.polyline([], { color: "#f2b705", weight: 1, opacity: .22, interactive: false }).addTo(vanLayer);
+    routeFaint = L.polyline([], { color: "#f2b705", weight: 1, opacity: .13, interactive: false }).addTo(vanLayer);
     routeLine = L.polyline([], { color: "#f2b705", weight: 3, opacity: .95, interactive: false }).addTo(vanLayer);
+    routeLive = L.polyline([], { color: "#f2b705", weight: 3, opacity: .95, interactive: false }).addTo(vanLayer);
     litMk = L.circleMarker([0, 0], { radius: 12, color: "#f2b705", weight: 3.5, fill: false, interactive: false });
-    busMk = L.marker([0, 0], { icon: L.divIcon({ className: "van-bus", html: busSvg(false), iconSize: [30, 20], iconAnchor: [28, 3] }), interactive: false, keyboard: false, zIndexOffset: 1000 });
+    // anchored where the wheels meet the road (the svg rotates about the same point), so the van rides on the line
+    busIcon = L.divIcon({ className: "van-bus", html: busSvg(false), iconSize: [30, 20], iconAnchor: [15, 17] });
+    planeIcon = L.divIcon({ className: "van-bus", html: planeSvg(), iconSize: [24, 24], iconAnchor: [12, 12] });
+    busFly = false;
+    busMk = L.marker([0, 0], { icon: busIcon, interactive: false, keyboard: false, zIndexOffset: 1000 });
     ensureMapRoute();
+    loadRoutes();
+  }
+  // road and flight geometry; until it loads (or if it cannot, as on a page opened from disk) legs are straight
+  function loadRoutes() {
+    if (rtState) return;
+    rtState = "loading";
+    fetch("assets/van-routes.json").then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (d) {
+      var a = {};
+      d.a.forEach(function (k) { a[k] = 1; });
+      RT = { g: d.g, a: a }; rtState = "ok"; legs = {}; realCum = null;   // flights now known: their real time changes
+      if (vanLayer) { ensureMapRoute(); if (enabled) { lastShown.stop = -2; render2(); } }
+    }).catch(function () { rtState = "failed"; });
+  }
+  function decodePl(s) {
+    var pts = [], i = 0, lat = 0, lon = 0;
+    while (i < s.length) {
+      for (var c = 0; c < 2; c++) {
+        var shift = 0, res = 0, b;
+        do { b = s.charCodeAt(i++) - 63; res |= (b & 31) << shift; shift += 5; } while (b >= 32);
+        var v = res & 1 ? ~(res >> 1) : res >> 1;
+        if (c) lon += v; else lat += v;
+      }
+      pts.push([lat / 1e5, lon / 1e5]);
+    }
+    return pts;
+  }
+  // great-circle arc, longitudes unwrapped so the line never jumps across the map
+  function arcPts(la1, lo1, la2, lo2) {
+    var r = Math.PI / 180, c1 = Math.cos(la1 * r), c2 = Math.cos(la2 * r);
+    var x1 = c1 * Math.cos(lo1 * r), y1 = c1 * Math.sin(lo1 * r), z1 = Math.sin(la1 * r);
+    var x2 = c2 * Math.cos(lo2 * r), y2 = c2 * Math.sin(lo2 * r), z2 = Math.sin(la2 * r);
+    var d = Math.acos(Math.max(-1, Math.min(1, x1 * x2 + y1 * y2 + z1 * z2))), N = 48, pts = [], prev = lo1;
+    if (d < 1e-6) return [[la1, lo1], [la2, lo2]];
+    for (var k = 0; k <= N; k++) {
+      var f = k / N, A = Math.sin((1 - f) * d) / Math.sin(d), B = Math.sin(f * d) / Math.sin(d);
+      var x = A * x1 + B * x2, y = A * y1 + B * y2, z = A * z1 + B * z2, lon = Math.atan2(y, x) / r;
+      while (lon - prev > 180) lon -= 360;
+      while (lon - prev < -180) lon += 360;
+      pts.push([Math.atan2(z, Math.sqrt(x * x + y * y)) / r, lon]); prev = lon;
+    }
+    return pts;
+  }
+  // a leg from stop a to stop b: its points (lat, lon, LatLngs) and cumulative length (degrees, longitude scaled by latitude)
+  function legOf(a, b, fly) {
+    var key = a + "-" + b + (fly ? "a" : ""), g = legs[key];
+    if (g) return g;
+    var A = stops[a], B = stops[b], air = !!fly || !!(RT && RT.a[a + "-" + b]), pts = null;
+    if (air) pts = arcPts(A.lat, A.lon, B.lat, B.lon);
+    else if (RT) {
+      var enc = RT.g[A.vi + "-" + B.vi];
+      if (enc) pts = decodePl(enc);
+      else if ((enc = RT.g[B.vi + "-" + A.vi])) pts = decodePl(enc).reverse();
+    }
+    if (!pts) pts = [[A.lat, A.lon], [B.lat, B.lon]];
+    var n = pts.length, lat = new Float64Array(n), lon = new Float64Array(n), cum = new Float64Array(n), ll = new Array(n), r = Math.PI / 180;
+    for (var k = 0; k < n; k++) {
+      lat[k] = pts[k][0]; lon[k] = pts[k][1]; ll[k] = L.latLng(lat[k], lon[k]);
+      if (k) { var dy = lat[k] - lat[k - 1], dx = (lon[k] - lon[k - 1]) * Math.cos((lat[k] + lat[k - 1]) * r / 2); cum[k] = cum[k - 1] + Math.sqrt(dx * dx + dy * dy); }
+    }
+    return (legs[key] = { air: air, lat: lat, lon: lon, cum: cum, ll: ll, total: cum[n - 1] });
+  }
+  // the point a distance s along leg g, into sLat, sLon
+  function sample(g, s) {
+    var c = g.cum, lo = 0, hi = c.length - 1;
+    if (s <= 0 || hi === 0) { sLat = g.lat[0]; sLon = g.lon[0]; return; }
+    if (s >= c[hi]) { sLat = g.lat[hi]; sLon = g.lon[hi]; return; }
+    while (hi - lo > 1) { var m = (lo + hi) >> 1; if (c[m] <= s) lo = m; else hi = m; }
+    var f = c[hi] > c[lo] ? (s - c[lo]) / (c[hi] - c[lo]) : 0;
+    sLat = g.lat[lo] + (g.lat[hi] - g.lat[lo]) * f; sLon = g.lon[lo] + (g.lon[hi] - g.lon[lo]) * f;
+  }
+  // bus or plane at progress p along leg g: points it along the road (screen direction, Mercator-scaled) and returns its LatLng
+  function moveAlong(g, p) {
+    // a plane eases off the runway and settles into the landing; a van keeps its road speed
+    if (g.air) p = p < 0.5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p);
+    var s = g.total * p, w = g.total * 0.015;
+    liveS = s;
+    sample(g, Math.min(s + w, g.total)); var la1 = sLat, lo1 = sLon;
+    sample(g, Math.max(s - w, 0)); var dx = lo1 - sLon, dy = -(la1 - sLat) / Math.cos((la1 + sLat) * Math.PI / 360);
+    sample(g, s);
+    setBusMode(g.air);
+    var el = busMk.getElement(), svg = el && el.firstChild;
+    if (svg && (dx || dy)) {
+      if (g.air) svg.style.transform = "rotate(" + (Math.atan2(dx, -dy) * 180 / Math.PI).toFixed(1) + "deg)";
+      else {
+        // heading relative to the way the van faces; it turns around only once the road bends 15° past vertical,
+        // so winding north-south roads don't flip it back and forth
+        var tilt = Math.atan2(dy, busWest ? -dx : dx) * 180 / Math.PI;
+        if (Math.abs(tilt) > 105) { busWest = !busWest; tilt = Math.atan2(dy, busWest ? -dx : dx) * 180 / Math.PI; }
+        svg.style.transform = (busWest ? "scaleX(-1) " : "") + "rotate(" + tilt.toFixed(1) + "deg)";
+        el.classList.toggle("flip", busWest);
+      }
+    }
+    return L.latLng(sLat, sLon);
+  }
+  // swap the bus and plane icons (only when the mode changes); a parked bus sits level, facing its last way
+  function setBusMode(fly) {
+    var el = busMk.getElement();
+    if (fly !== busFly) { busFly = fly; busMk.setIcon(fly ? planeIcon : busIcon); el = busMk.getElement(); }
+    if (el && !fly) el.classList.toggle("flip", busWest);
+  }
+  function parkBus() {
+    setBusMode(false);
+    var el = busMk.getElement();
+    if (el && el.firstChild) el.firstChild.style.transform = busWest ? "scaleX(-1)" : "";
   }
   function dropMap() {
-    if (vanLayer) { map.removeLayer(vanLayer); vanLayer = null; busMk = null; litMk = null; routeLine = null; routeFaint = null; }
+    if (vanLayer) { map.removeLayer(vanLayer); vanLayer = null; busMk = null; litMk = null; routeLine = null; routeFaint = null; routeLive = null; }
     lastBusLL = null; routeCount = -1;
   }
   function pinLL(i) {
@@ -258,19 +528,33 @@
     for (var k = 0; k < vs.length; k++) if (vs[k].v === s.vi && vs[k].ll) return { ll: vs[k].ll, r: vs[k].r };
     return { ll: L.latLng(s.lat, s.lon), r: 6 };
   }
+  // a trip abroad (London, Cairo, Montego Bay) opens on its first card or postcard while the band flies over from the
+  // last show at home: that event plays as a flight (a plane along the great-circle arc, easing out of the take-off and
+  // into the landing, the camera pulled back over the ocean) instead of a jump cut
+  function hopOf(sh) {
+    var from = hopFrom(sh.e);
+    if (from < 0) return null;
+    return { k: "drive", p: sh.p, shown: sh.shown, e: { k: "drive", from: from, i: sh.e.i, d: sh.e.d, hop: hopReal(sh.e) } };
+  }
   function updateMap(sh, st) {
     if (!vanLayer) return;
+    var hop = hopOf(sh);
+    if (hop) sh = hop;
     var van = parkedVan(sh.shown >= 0 ? sh.shown : -1);
-    var pos = null, dir = 0;
-    if (sh.k === "drive" && sh.e.from != null && sh.e.from >= 0) {
-      var a = stops[sh.e.from], b = stops[sh.e.i];
-      pos = L.latLng(a.lat + (b.lat - a.lat) * sh.p, a.lon + (b.lon - a.lon) * sh.p); dir = b.lon - a.lon;
-    } else if (van >= 0) { pos = pinLL(van).ll; }
-    if (pos) {
-      busMk.setLatLng(pos);
-      if (!map.hasLayer(busMk)) busMk.addTo(vanLayer);
-      if (dir) { var el = busMk.getElement(); if (el) el.classList.toggle("flip", dir < 0); }
-    } else if (map.hasLayer(busMk)) vanLayer.removeLayer(busMk);
+    var pos = null, drive = sh.k === "drive" && sh.e.from != null && sh.e.from >= 0;
+    if (!map.hasLayer(busMk) && (drive || van >= 0)) busMk.addTo(vanLayer);
+    var leg = drive ? legOf(sh.e.from, sh.e.i, !!hop) : null;
+    if (drive) pos = moveAlong(leg, sh.p);
+    else if (van >= 0) { pos = pinLL(van).ll; parkBus(); }
+    // the line trails the van the whole way: the leg's points it has passed, then the van itself
+    if (leg) {
+      var k = 0;
+      while (k + 1 < leg.cum.length && leg.cum[k + 1] <= liveS) k++;
+      var trail = leg.ll.slice(0, k + 1); trail.push(pos);
+      routeLive.setLatLngs(trail);
+    } else if (routeLive.getLatLngs().length) routeLive.setLatLngs([]);
+    if (pos) busMk.setLatLng(pos);
+    else if (map.hasLayer(busMk)) vanLayer.removeLayer(busMk);
     var el2 = busMk.getElement();
     if (el2) {
       var garage = shownStop(sh) && (stops[shownStop(sh)].frame === "e72" || stops[shownStop(sh)].frame === "egypt");
@@ -284,15 +568,20 @@
       litMk.setLatLng(pl.ll); litMk.setRadius(pl.r + 5);
       if (!map.hasLayer(litMk)) litMk.addTo(vanLayer);
       litMk.bringToFront();
-      if (lastShown.stop !== cur && !map.getBounds().pad(-0.12).contains(pl.ll)) map.panTo(pl.ll, { animate: false });
     } else if (map.hasLayer(litMk)) vanLayer.removeLayer(litMk);
+    // paused (scrubbing, dragging the playhead, stepping): when the van or the lit show leaves the view, cut straight to
+    // that stretch's shot so the van is always on screen
+    var seeAt = pos || (cur >= 0 ? pinLL(cur).ll : null);
+    if (!playing && seeAt && !seenBounds(camInset()).pad(-0.08).contains(seeAt)) snapTo(sh, pos);
+    // keep the bus in view only while it is on the road with the band (abroad it waits at home; the map stays on the shows)
+    if (playing) follow(sh, sh.k === "drive" && pos ? pos : cur >= 0 && stops[cur].frame === "van" ? pinLL(cur).ll : null);
     var idx = 0;
     if (cur >= 0) { for (var q = 0; q < routePts.length && routePts[q][0] <= cur; q++) idx = q + 1; }
     var now = performance.now();
     if (idx !== routeCount && (now - routeStamp > 140 || !playing)) {
-      var q0 = idx > 0 ? tourQ[idx - 1] : 0, ll = function (r) { return [r[1], r[2]]; };
-      routeLine.setLatLngs(routePts.slice(q0, idx).map(ll));
-      if (!playing || now - faintStamp > 1500) { routeFaint.setLatLngs(routePts.slice(0, Math.max(idx - 1, 0)).map(ll)); faintStamp = now; }
+      // this tour so far bright, everything before the last stop faint
+      routeLine.setLatLngs(idx > 0 ? routeLL.slice(routeOff[tourQ[idx - 1]], routeOff[idx - 1] + 1) : []);
+      if (!playing || now - faintStamp > 1500) { routeFaint.setLatLngs(idx > 1 ? routeLL.slice(0, routeOff[idx - 2] + 1) : []); faintStamp = now; }
       routeCount = idx; routeStamp = now;
     }
   }
@@ -320,10 +609,11 @@
   var VENUE_PLATE = (D.VAN && D.VAN.venue_plates) || {};
   function plateRefsHtml() {
     var refs = (D.VAN && D.VAN.plate_refs) || [];
-    if (!refs.length) return "";
-    return '<details class="van-refs"><summary>Window, postcard and train scene references (' + refs.length + ')</summary><ul>' + refs.map(function (r) {
-      return "<li>" + esc(r[0]) + ": " + r[1].map(function (u) { return '<a href="' + esc(u) + '" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + "</a>"; }).join(", ") + "</li>";
-    }).join("") + "</ul></details>";
+    return '<details class="van-refs"><summary>About the art: AI-generated illustrations' + (refs.length ? ", with " + refs.length + " scene references" : "") + '</summary>' +
+      '<p class="van-credit">The cab, scenery and opening-scene illustrations are AI-generated for this project. They are not photographs. The venue and city window scenes are AI-generated paintings made from period photographs; the postcards and the train-window views are AI-generated paintings made from photographs of the places, mostly later ones (references below). The regional scenes do not show real places. Notebook handwriting: <a href="https://github.com/googlefonts/caveat">Caveat</a> (SIL Open Font License), bundled with the page.</p>' +
+      (refs.length ? "<ul>" + refs.map(function (r) {
+        return "<li>" + esc(r[0]) + ": " + r[1].map(function (u) { return '<a href="' + esc(u) + '" rel="noopener">' + esc(u.replace(/^https?:\/\/(www\.)?/, "").split("/")[0]) + "</a>"; }).join(", ") + "</li>";
+      }).join("") + "</ul>" : "") + "</details>";
   }
   function placePlate(st) {
     var rows = VENUE_PLATE[st.vi], k;
@@ -356,51 +646,11 @@
   function tourIndexOf(i) { var n = 0; for (var k = 0; k <= listPos(i); k++) if (tl.tourStart[tl.list[k]]) n = k; return n; }
   function todFor(i) { return hash("tod" + tourIndexOf(i)) % 4; }
 
-  // ---------- ticket
-  function chipHtml(st) {
-    var labels = st.chapters.map(function (c) { return byId[c].chip; });
-    return labels.map(function (l) { return '<span class="tk-chip">' + esc(l) + "</span>"; }).join("");
-  }
   function legText(i) {
     var st = stops[i], lg = tl.legInfo[i];
     if (!lg || !(st.frame === "van" || st.frame === "hawaii" || st.frame === "e72" || st.frame === "egypt")) return "";
     if (!lg.miles) return "";
-    return "leg " + fmt(lg.miles) + " mi (" + (lg.flag || "est.") + (lg.flag === "estimate" || lg.flag === "weak estimate" || lg.flag === "road estimate" ? "" : "") + ")";
-  }
-  function ticketHtml(i) {
-    var st = stops[i], extra = [];
-    var line2 = [];
-    if (st.frame === "train") line2.push("Festival Express (train)");
-    if (st.fe) line2.push(st.fe);
-    if (st.frame === "e72" || st.frame === "egypt" || st.frame === "hawaii" || st.frame === "abroad") line2.push("Postcard stop: the van waits");
-    var lt = legText(i); if (lt) line2.push(lt);
-    if (st.wallClass === "partial") extra.push("Wall of Sound era, a test or smaller setup");
-    else if (st.wallClass === "unverified") extra.push("Wall of Sound era, Wall not verified for this night");
-    else if (st.wallClass === "era") extra.push("Wall of Sound era");
-    if (st.landmark) extra.push("Landmark: " + st.landmark);
-    else if (st.noted) extra.push("Noted show: see card");
-    return '<b>' + esc(dlabel(st.date)) + " &middot; " + esc(st.venue) + ", " + esc(placeOf(st)) + '</b>' +
-      '<div class="tk-sub">' + esc(line2.join(" \u00b7 ")) + (extra.length ? (line2.length ? " \u00b7 " : "") + esc(extra.join(" \u00b7 ")) : "") + "</div>" +
-      '<div class="tk-chips">' + chipHtml(st) + "</div>";
-  }
-  function setTicket(i) {
-    if (i < 0) {
-      els.vTkMain.innerHTML = "<b>The ticket envelope is open.</b><div class=\"tk-sub\">Press Begin. The first stop is May 5, 1965, Magoo\u2019s Pizza Parlor, Menlo Park, CA.</div>";
-      els.vOpenCard.setAttribute("data-i", "-1"); els.vOpenCard.disabled = true; return;
-    }
-    els.vTkMain.innerHTML = ticketHtml(i);
-    els.vOpenCard.setAttribute("data-i", String(i)); els.vOpenCard.disabled = false;
-    els.vOpenCard.setAttribute("aria-label", "Open show card for " + dlabel(stops[i].date) + ", " + stops[i].venue);
-  }
-
-  function setSign(prevI, st) {
-    var sg = els.vSign;
-    if (prevI < 0 || !st) { sg.hidden = true; els.vStubHint.hidden = true; return; }
-    var p = stops[prevI];
-    sg.hidden = false; els.vStubHint.hidden = false;
-    sg.setAttribute("data-i", String(prevI));
-    sg.setAttribute("aria-label", "Last show: " + p.venue + ", " + placeOf(p) + ", " + dlabel(p.date) + ". Opens its show card.");
-    els.vStubTxt.innerHTML = '<span class="st-k">Last show</span><span class="st-v' + (p.venue.length > 22 ? " xl" : p.venue.length > 14 ? " lg" : "") + '" title="' + esc(p.venue) + '">' + esc(p.venue) + '</span><span class="st-c">' + esc(placeOf(p)) + '</span><span class="st-c">' + esc(dlabel(p.date)) + "</span>";
+    return "leg " + fmt(lg.miles) + " mi (" + (lg.flag || "est.") + ")";
   }
 
   // ---------- postcards, train, garage
@@ -517,14 +767,15 @@
   function setNotebook(i) {
     if (i === nbShown) return;
     nbShown = i;
-    if (i < 0 || !NOTES[i]) { els.vNb.hidden = true; els.vNbTxt.textContent = ""; return; }
+    if (i < 0 || !NOTES[i]) { els.vNb.hidden = true; els.vNbHint.hidden = true; els.vNbTxt.textContent = ""; return; }
     var st = stops[i], d = dlabel(st.date);
     var pg = VanNotebook.page({ seed: st.date + "_" + st.seq, tab: nbTab(st), head: [d + ". " + st.venue.split(",")[0] + ".", d + "."], body: NOTES[i] });
     els.vNbArt.innerHTML = pg.svg;
-    els.vNb.hidden = false;
-    els.vNb.classList.remove("ink-in");
-    if (!isRed() && !playing) { void els.vNb.offsetWidth; els.vNb.classList.add("ink-in"); }
-    els.vNbTxt.textContent = "Notebook, " + d + ": " + NOTES[i];
+    els.vNb.hidden = false; els.vNbHint.hidden = false;
+    els.vNb.classList.remove("ink-in", "fade-in");
+    // paused: the page inks itself in; playing: the next page settles in with a soft fade, never a hard swap
+    if (!isRed()) { void els.vNb.offsetWidth; els.vNb.classList.add(playing ? "fade-in" : "ink-in"); }
+    els.vNbTxt.textContent = "Notebook, " + d + ", " + st.venue + ": " + NOTES[i] + " Opens its show card.";
   }
 
   // ---------- render
@@ -540,8 +791,6 @@
       var cardIds = e.ch;
       els.vPopK.textContent = e.first ? R.firstCard.label : cardIds.length > 1 ? "New chapters" : "New chapter";
       els.vPopT.textContent = e.first ? R.firstCard.text : cardIds.map(function (c) { return R.cardText[c]; }).join(" ");
-      els.vPopPlay.hidden = !e.first;
-      els.vPop.classList.toggle("first", !!e.first);
     }
     var cur = st;
     var kind = e.k;
@@ -550,17 +799,16 @@
     var dispI = ahead ? e.i : shown;
     // scene
     var sc = disp || stops[tl.list[0]];
-    var isTrain = disp && disp.frame === "train" && e.k !== "gap" && e.k !== "card";
-    var isPost = disp && (disp.frame === "e72" || disp.frame === "egypt" || disp.frame === "hawaii" || disp.frame === "abroad") && e.k !== "gap" && e.k !== "card";
+    var isTrain = disp && disp.frame === "train" && e.k !== "card";
+    var isPost = disp && (disp.frame === "e72" || disp.frame === "egypt" || disp.frame === "hawaii" || disp.frame === "abroad") && e.k !== "card";
     var parkedI = parkedVan(dispI >= 0 ? dispI : -1), ps = parkedI >= 0 ? stops[parkedI] : stops[tl.list[0]];
     var sceneStop = (disp && disp.frame === "van") ? disp : ps;
-    var sfPark = e.k === "gap";
-    var tod = todFor(sfPark ? e.i : (dispI >= 0 ? dispI : tl.list[0]));
+    var tod = todFor(dispI >= 0 ? dispI : tl.list[0]);
     var yb = Math.floor(sceneStop.year / 3);
-    var vplate = sfPark ? "" : placePlate(sceneStop);
-    var key = sfPark ? "sf" + tod : vplate ? "venue|" + vplate : (sceneStop.region || "Plains") + "|" + sceneStop.season + "|" + yb + "|" + tod;
+    var vplate = placePlate(sceneStop);
+    var key = vplate ? "venue|" + vplate : (sceneStop.region || "Plains") + "|" + sceneStop.season + "|" + yb + "|" + tod;
     if (isPost) setScene(plateHtml({ region: "San Francisco", season: "summer", year: 1970, tod: tod }), "sf" + tod);
-    else if (!isTrain) setScene(plateHtml(sfPark ? { region: "San Francisco", season: "summer", year: 1970, tod: tod } : { region: sceneStop.region || "Plains", season: sceneStop.season, year: sceneStop.year, tod: tod, venuePlate: vplate }), key);
+    else if (!isTrain) setScene(plateHtml({ region: sceneStop.region || "Plains", season: sceneStop.season, year: sceneStop.year, tod: tod, venuePlate: vplate }), key);
     showPost(disp, isPost);
     showTrain(disp, isTrain, e.k === "train" ? e.t + sh.p * e.d : null);
     els.vShield.classList.toggle("ovl", !!(isPost || isTrain));
@@ -571,66 +819,116 @@
       if (e.k === "drive") {
         var a = tl.fromCum[e.i] != null ? tl.fromCum[e.i] : 0, b = tl.cumAt[e.i];
         total = a + (b - a) * sh.p;
-      } else if (e.k === "card" || e.k === "gap") total = shown >= 0 ? tl.cumAt[shown] : 0;
+      } else if (e.k === "card") total = shown >= 0 ? tl.cumAt[shown] : 0;
       else total = tl.cumAt[ci] != null ? tl.cumAt[ci] : 0;
-      var bi = e.k === "drive" || e.k === "arrive" || e.k === "key" || e.k === "postcard" || e.k === "train" ? e.i : shown;
+      var bi = e.k === "drive" || e.k === "key" || e.k === "postcard" || e.k === "train" ? e.i : shown;
       trip = total - (tl.tripBase[bi] != null ? tl.tripBase[bi] : 0);
       if (e.k === "card") trip = 0;
     }
     var moving = e.k === "drive" && e.d > 0 && !isRed();
-    els.vNeedle.setAttribute("transform", "rotate(" + (moving ? 130 : 0) + " 343 398)");
     var showNo = shown >= 0 ? shown + 1 : 0;
     setOdo(total, showNo, moving && playing);
-    // ticket, sign, callout, map: only when the shown stop or kind changes (or throttled)
+    // notebook, map: only when the shown stop or kind changes (or throttled)
     if (force || shown !== lastShown.stop || kind !== lastShown.kind) {
-      if (force || now - lastDomT > 70 || kind === "key" || kind === "postcard" || kind === "train" || kind === "card" || kind === "gap" || kind === "open" || !playing) {
+      if (force || now - lastDomT > 70 || kind === "key" || kind === "postcard" || kind === "train" || kind === "card" || kind === "open" || !playing) {
         lastDomT = now;
-        var ti = e.k === "drive" ? shown : shown;
-        setTicket(showOpen ? -1 : (shown >= 0 ? shown : (e.k === "card" ? e.i : -1)));
-        setSign(shown >= 0 ? lastShowOf(shown) : -1, st);
-        setNotebook(st && !showOpen ? shown : -1);
-        statusStop(shown);
-        if (shown !== lastStopEv) { lastStopEv = shown; host.dispatchEvent(new CustomEvent("vanstop", { detail: { i: shown, date: st ? st.date : "" } })); }
+        curStop = showOpen ? -1 : (shown >= 0 ? shown : (e.k === "card" ? e.i : -1));
+        // while playing, a run of nights at one venue keeps its first night's note up (the engine holds one beat for the
+        // whole run); paused, stepping or scrubbing shows the exact night
+        setNotebook(st && !showOpen ? (playing && tl.runHead[shown] != null ? tl.runHead[shown] : shown) : -1);
+        // started: past the opening scene, so the map shows the tour so far instead of every show
+        if (shown !== lastStopEv || !showOpen !== lastStarted) {
+          lastStopEv = shown; lastStarted = !showOpen;
+          var revealTo = st ? st.date : curStop >= 0 ? stops[curStop].date : "";
+          host.dispatchEvent(new CustomEvent("vanstop", { detail: { i: shown, date: revealTo, started: !showOpen } }));
+        }
         lastShown.stop = shown; lastShown.kind = kind;
         updateMap(sh, st);
       }
     } else if (e.k === "drive") updateMap(sh, st);
-    if (kind === "gap") {
-      els.vTkMain.innerHTML = '<b>Off the road for ' + e.days + ' days</b><div class="tk-sub">The van is parked in San Francisco. Next stop: ' + esc(dlabel(stops[e.i].date)) + ', ' + esc(stops[e.i].venue) + ".</div>";
-    }
     els.vScrub.value = String(t.toFixed(2));
-    els.vTotalTxt.textContent = "Tour time " + fmtTime(t) + " of " + fmtTime(tl.total);
+    els.vTotalTxt.textContent = (st ? st.date.slice(0, 4) + " \u00b7 " : "") + fmtTime(realAt(t) / MULT) + " / " + fmtTime(realAt(tl.total) / MULT);
     placeHead();
     els.vPrev.disabled = t <= 0.001; els.vNext.disabled = t >= tl.total - 0.001;
-    var rm = isRed(); els.vPlay.disabled = rm; els.vPopPlay.disabled = rm; els.vPlay.title = rm ? "Motion is reduced on this device: step with Previous and Next" : "";
+    var rm = isRed(); els.vPlay.disabled = rm; els.vPlay.title = rm ? "Motion is reduced on this device: step with Previous and Next" : "";
+    els.vPlay.hidden = showOpen;   // before the tour starts, Get on the bus is the only start button
     host.classList.toggle("reduced", rm);
   }
   function fmtTime(s) { var m = Math.floor(s / 60), r = Math.floor(s % 60); return m + ":" + (r < 10 ? "0" : "") + r; }
-  var statusT = 0;
-  function statusStop(i) { /* the bus icon's aria-label carries the live position; no extra announcements while playing */ }
 
   // ---------- playback
-  // The first-show card holds while playing until Play or Next is pressed; its 2.0 s slot in the timeline is unchanged.
-  var firstEv = tl.ev.filter(function (e) { return e.k === "card" && e.first; })[0];
-  function inFirstCard(tm) { return !!firstEv && tm >= firstEv.t && tm < firstEv.t + firstEv.d; }
+  // SPEED: timeline seconds per real second. 0.7/3 plays the tour at about a quarter of the engine's pacing, so there is time
+  // to see where the last show was and read each stop. The tour clock shows real time.
+  var SPEED = 0.7 / 3;
+  // MULT: the reader's playback speed (the vRate button cycles RATES); camera flights shorten with it
+  var RATES = [1, 1.5, 2, 3], MULT = 1;
+  // A drive to a new region (over LONG_MI) gets real time of its own, growing with the distance (about 1.6 s for 400
+  // miles, 2.8 s coast to coast), so the bus visibly travels instead of jumping. The timeline itself is unchanged:
+  // playback just runs slower through those drives. realAt maps timeline time to the seconds a reader experiences.
+  // A flight abroad (hopOf) is not a drive: it rides the trip's first card or postcard, which gets a plane's time
+  // (about 7.5 s New York to London, 8.5 s from California), long enough to watch it climb out and come down.
+  var LONG_MI = 350, realCum = null, hops = null;
+  // the event that opens each trip abroad -> the stop at home the band flies from
+  function hopFrom(e) {
+    if (!hops || hops.tl !== tl) {
+      hops = { tl: tl, m: new Map() };
+      var seen = {};
+      tl.ev.forEach(function (x) {
+        if (x.i == null || x.i < 0 || seen[x.i]) return;
+        seen[x.i] = 1;
+        if ((x.k !== "card" && x.k !== "postcard") || stops[x.i].frame === "van") return;
+        var k = listPos(x.i) - 1;
+        if (k >= 0 && stops[tl.list[k]].frame === "van") hops.m.set(x, tl.list[k]);
+      });
+    }
+    var f = hops.m.get(e);
+    return f == null ? -1 : f;
+  }
+  function hopReal(e) {
+    var from = hopFrom(e);
+    return from < 0 ? 0 : Math.max(e.d / SPEED, 4 + 2 * Math.sqrt(miles(stops[from], stops[e.i]) / 1000));
+  }
+  function driveReal(e) {
+    if (e.k !== "drive" || e.from == null || e.from < 0) return 0;
+    if (e.hop) return e.hop;
+    var mi = miles(stops[e.from], stops[e.i]);
+    return mi > LONG_MI ? Math.max(e.d / SPEED, (0.5 + 0.5 * Math.sqrt(mi / 300)) / 0.7) : 0;
+  }
+  function rateAt(e) { var r = driveReal(e) || hopReal(e); return r ? e.d / r : SPEED; }
+  function realAt(tm) {
+    if (!realCum || realCum.tl !== tl) {
+      var acc = 0; realCum = { tl: tl, at: [] };
+      tl.ev.forEach(function (e) { realCum.at.push(acc); acc += e.d / rateAt(e); });
+      realCum.total = acc;
+    }
+    if (tm >= tl.total) return realCum.total;
+    var k = VanEngine.eventIndexAt(tl.ev, tm), e = tl.ev[k];
+    return realCum.at[k] + Math.max(0, tm - e.t) / rateAt(e);
+  }
   function play() {
     if (isRed()) return;
     if (t >= tl.total - 0.01) t = 0;
-    if (inFirstCard(t)) t = firstEv.t + firstEv.d;
-    playing = true; [els.vPlay, els.vPopPlay].forEach(function (b) { b.textContent = "Pause"; b.setAttribute("aria-label", "Pause"); b.setAttribute("aria-pressed", "true"); });
+    playing = true; [els.vPlay].forEach(function (b) { b.textContent = "Pause"; b.setAttribute("aria-label", "Pause"); b.setAttribute("aria-pressed", "true"); });
+    // frame the stretch of the tour at the playhead (from the first stop when starting at the opening)
+    var sh0 = stateAt(t);
+    camKey = ""; camBusy = false; camHold = null; camShot = null;
+    frame(sh0.shown >= 0 || sh0.k === "drive" ? sh0 : { k: "arrive", shown: tl.list[0], e: {} });
     lastTs = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
   }
   function pause() {
     playing = false; cancelAnimationFrame(raf);
-    if (built && odoLast.m % 1) { odoLast.m = Math.floor(odoLast.m); rollDrums("vOd_m", 6, odoLast.m, false, 18); }
-    if (els.vPlay) [els.vPlay, els.vPopPlay].forEach(function (b) { b.textContent = "Play"; b.setAttribute("aria-label", "Play"); b.setAttribute("aria-pressed", "false"); });
+    if (built && odoLast.m % 1) { odoLast.m = Math.floor(odoLast.m); rollDrums("vOd_m", 6, odoLast.m, false, DRUM_H); }
+    if (els.vPlay) [els.vPlay].forEach(function (b) { b.textContent = "Play"; b.setAttribute("aria-label", "Play"); b.setAttribute("aria-pressed", "false"); });
   }
   function tick(ts) {
     if (!playing) return;
-    var dt = lastTs ? Math.min((ts - lastTs) / 1000, 0.1) : 0; lastTs = ts;
-    var was = t;
-    t = Math.min(t + dt, tl.total);
-    if (firstEv && was < firstEv.t && t >= firstEv.t) { t = firstEv.t + 0.0001; render2(); pause(); return; }
+    var real = lastTs ? Math.min((ts - lastTs) / 1000, 0.1) * MULT : 0; lastTs = ts;
+    // advance through events at each one's own rate (long drives run slower), carrying leftover time across boundaries
+    while (real > 1e-6 && t < tl.total) {
+      var e = tl.ev[VanEngine.eventIndexAt(tl.ev, t + 1e-9)], rate = rateAt(e), end = e.t + e.d;
+      var step = Math.min(real * rate, Math.max(end - t, 1e-6));
+      t = Math.min(t + step, tl.total); real -= step / rate;
+    }
     render2();
     if (t >= tl.total) { pause(); return; }
     raf = requestAnimationFrame(tick);
@@ -661,6 +959,13 @@
         routePts.push([i, s.lat, s.lon]); tourQ.push(q0);
       }
     });
+    // the drawn route: each leg's road or arc, joined end to start
+    routeLL = []; routeOff = [];
+    routePts.forEach(function (r, q) {
+      if (!q) routeLL.push(L.latLng(r[1], r[2]));
+      else { var g = legOf(routePts[q - 1][0], r[0]).ll; for (var k = 1; k < g.length; k++) routeLL.push(g[k]); }
+      routeOff.push(routeLL.length - 1);
+    });
     routeCount = -1;
   }
   function announce(msg) { statusEl.textContent = ""; setTimeout(function () { statusEl.textContent = msg; }, 30); }
@@ -686,9 +991,6 @@
   function setOn(on, opts) {
     opts = opts || {};
     enabled = on;
-    toggle.setAttribute("aria-pressed", on ? "true" : "false");
-    toggle.querySelector(".van-toggle-state").textContent = on ? "On" : "Off";
-    try { localStorage.setItem(STORE, on ? "on" : "off"); } catch (e) {}
     if (on) {
       build(); host.hidden = false; ensureMap();
       if (!els.vLanes.firstChild) fillLanes();
@@ -698,12 +1000,11 @@
     } else {
       var inside = host.contains(document.activeElement);
       pause(); host.hidden = true; dropMap(); tl = R.main;
-      lastStopEv = -2; host.dispatchEvent(new CustomEvent("vanstop", { detail: { i: -1, date: "" } }));
-      if (inside) toggle.focus();
+      lastStopEv = -2; lastStarted = false; curStop = -1; host.dispatchEvent(new CustomEvent("vanstop", { detail: { i: -1, date: "", started: false } }));
+      if (inside) $("searchBtn").focus();
       if (!opts.silent) announce("Van view off. The map is unchanged.");
     }
   }
-  toggle.addEventListener("click", function () { setOn(!enabled); });
 
   // a date (YYYY-MM-DD) or a show_id (YYYY-MM-DD_n); only stops in the tour
   function jumpDate(d) {
@@ -715,13 +1016,9 @@
     return -1;
   }
 
-  // ---------- start: saved choice, then ?drive= or ?chapter=
-  var saved = null;
-  try { saved = localStorage.getItem(STORE); } catch (e) {}
-  var qs = location.search, mq = /[?&](drive|chapter)=([^&]+)/.exec(qs);
-  var startOn = saved !== "off";
-  if (mq) startOn = true;
-  if (startOn) {
+  // ---------- start: the van view is always on; ?drive= or ?chapter= picks the starting point
+  var mq = /[?&](drive|chapter)=([^&]+)/.exec(location.search);
+  {
     setOn(true, { silent: true });
     if (mq) {
       var key = decodeURIComponent(mq[2]), at = -1;
@@ -730,14 +1027,20 @@
     }
     var hi = showIndex(location.hash.replace(/^#/, ""));
     if (hi >= 0) goStop(hi);
-  } else { enabled = false; toggle.setAttribute("aria-pressed", "false"); toggle.querySelector(".van-toggle-state").textContent = "Off"; }
-  // Map clicks: land the van on a show (exact) or, for a venue, on its stop nearest the clock (the earliest on a tie). Stays paused.
+  }
+  // Map clicks: land the van on a show (exact) or, for a venue, on its latest stop the tour has reached (else its stop nearest the clock). Stays paused.
   function goStop(show, venue) {
     if (!enabled || !tl.list.length) return -1;
     var pick = -1, k, q, d, best = Infinity;
     if (show != null && show >= 0 && tl.arrive[show] != null) pick = show;
     else if (venue != null) {
+      // the venue's latest stop the tour has reached, so the map (which shows the tour so far) keeps its dots;
+      // a venue not reached yet goes to its stop nearest the clock
       for (k = 0; k < tl.list.length; k++) {
+        q = tl.list[k];
+        if (stops[q].vi === venue && tl.arrive[q] <= t + 1e-6) pick = q;
+      }
+      if (pick < 0) for (k = 0; k < tl.list.length; k++) {
         q = tl.list[k];
         if (stops[q].vi !== venue) continue;
         d = Math.abs(tl.arrive[q] - t);
@@ -753,5 +1056,5 @@
     pause(); t = 0;
     if (enabled) { lastShown = { stop: -2, kind: "", sceneKey: "", t: -1 }; sceneKey = ""; lastStopEv = -2; render2(); }
   }
-  window.__vanView = { engine: R, goStop: goStop, reset: reset, setOn: setOn, play: play, pause: pause, seek: seek, state: function () { return { t: t, total: tl.total, enabled: enabled, playing: playing }; }, jumpDate: jumpDate };
+  window.__vanView = { engine: R, goStop: goStop, reset: reset, setOn: setOn, play: play, pause: pause, seek: seek, state: function () { return { t: t, total: tl.total, enabled: enabled, playing: playing, stop: curStop }; }, jumpDate: jumpDate };
 })();
