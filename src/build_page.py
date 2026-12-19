@@ -9,6 +9,7 @@ import json
 import math
 import os
 import re
+from html import escape as html_escape
 
 import pandas as pd
 
@@ -65,6 +66,23 @@ def build_crew(shows, sidx, image_size):
     if missing:
         raise SystemExit(f"crew-notes.csv: no card note for {missing}")
     return {"P": P, "O": order, "N": N, "C": C, "ON": {k: sorted(v) for k, v in ON.items()}}
+
+
+def build_credits():
+    """Deadheads who helped shape the map (data/credits.csv: name, credit). Row order is page order, so the first row is credited first.
+    Returns the list items for the credits section; the text is escaped here, so plain text in the CSV is enough."""
+    rows = pd.read_csv(os.path.join(DATA, "credits.csv"), keep_default_na=False)
+    if list(rows.columns) != ["name", "credit"] or rows.empty:
+        raise SystemExit("credits.csv: needs the columns name, credit and at least one row")
+    if rows.name.str.strip().eq("").any() or rows.name.duplicated().any() or rows.credit.str.strip().eq("").any():
+        raise SystemExit("credits.csv: every row needs a name (no repeats) and a credit")
+    if (rows.credit.str.len() > 300).any() or rows.credit.str.contains("  ").any() or rows.name.str.contains("  ").any():
+        raise SystemExit("credits.csv: credit over 300 characters, or a double space")
+    items = []
+    for i, r in enumerate(rows.itertuples(), 1):
+        items.append(f'      <li class="credit"><span class="credit-no" aria-hidden="true">{i}</span>'
+                     f'<div class="credit-body"><h3>{html_escape(r.name)}</h3><p>{html_escape(r.credit)}</p></div></li>')
+    return "\n".join(items)
 
 
 def main():
@@ -368,6 +386,7 @@ def main():
         "vp_n": n(len(VP)), "vp_hosted": n(len(vp_hosted)), "vp_link": n(len(VP) - len(vp_hosted)), "vp_images": n(len({v[0] for v in vp_hosted})),
         "vp_venues": n(len({v[9] for v in VP.values()})),
         "tableau_url": TABLEAU_URL, "repo_url": REPO_URL,
+        "credits_html": build_credits(),
     }
     html = open(os.path.join(HERE, "page-template.html"), encoding="utf-8").read()
     vals["poster_js"] = open(os.path.join(HERE, "placeholder-poster.js"), encoding="utf-8").read().split("if (typeof module")[0].rstrip()

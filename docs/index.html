@@ -1429,6 +1429,18 @@ footer a{color:#fff}
 /* a touch of ink spread on the stub and sign numbers */
 .poster .tile b{text-shadow:0 0 1px currentColor}
 
+/* credits: ticket-stub entries on the poster stock */
+.poster .credits{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.poster .credit{position:relative;display:flex;align-items:stretch;background:var(--news-d);color:var(--plum);border-radius:6px;overflow:hidden}
+.poster .credit::after{content:"";position:absolute;inset:4px;border:2px solid var(--plum);border-radius:4px;filter:var(--ink-wobble);pointer-events:none}
+.poster .credit-no{flex:0 0 64px;display:flex;align-items:center;justify-content:center;background:var(--teal);color:var(--news);font:400 34px/1 "Poster Wood",serif;border-right:2px dashed var(--news)}
+.poster .credit:first-child .credit-no{background:var(--poppy)}
+.poster .credit-body{padding:16px 20px 18px 18px}
+.poster .credit h3{margin:0 0 6px;font:400 clamp(22px,2.6vw,28px)/1.15 "Poster Wood",serif;letter-spacing:.005em;color:var(--plum)}
+.poster .credit p{margin:0;max-width:none;font-size:16px;line-height:1.5;color:var(--plum)}
+.poster .credits-note{margin:20px 0 0;font-size:15px;color:var(--g5)}
+@media (max-width:760px){.poster .credit-no{flex-basis:50px;font-size:28px}.poster .credit-body{padding:14px 16px 16px 14px}}
+
 /* last word: the van view, show card and crew card keep the live page's look */
 :where(.van,.showcard,dialog.crewdlg) a{color:var(--brown);text-decoration-color:var(--red);text-decoration-thickness:2px}
 :where(.van,.showcard,dialog.crewdlg) h3{font-family:inherit;font-weight:800;letter-spacing:.02em}
@@ -1483,6 +1495,7 @@ footer a{color:#fff}
   <a href="#miles">Miles</a>
   <a href="#skills">Skills</a>
   <a href="#notes">Notes</a>
+  <a href="#credits">Credits</a>
 </div></nav>
 <dialog id="crewCard" class="crewdlg" aria-labelledby="cdName"></dialog>
 
@@ -1925,6 +1938,18 @@ footer a{color:#fff}
 </section>
 </div>
 </div>
+
+<section id="credits">
+  <div class="wrap">
+    <p class="eyebrow">Thank you</p>
+    <h2>Deadheads who helped shape this map</h2>
+    <p class="lede">Fans who caught a mistake or pointed me to a better source. The map is more accurate because of them.</p>
+    <ol class="credits">
+      <li class="credit"><span class="credit-no" aria-hidden="true">1</span><div class="credit-body"><h3>Trail Jumper</h3><p>Spotted that the marker for the Nov. 27, 1970 show, billed as Syndrome at the Chicago Coliseum, was in the wrong place. Thank you for the sharp eye.</p></div></li>
+    </ol>
+    <p class="credits-note">Found something off? The email address is in the footer.</p>
+  </div>
+</section>
 
 </main>
 

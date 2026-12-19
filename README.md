@@ -46,6 +46,7 @@ data/
   notes.csv              34 short sourced notes shown in the venue popups (own words, 200 characters or fewer)
   crew.csv               12 caricature entries (11 crew and staff, Bill Graham): name, status, role, image and thumbnail, alt text, credit and the pass label (Promoter, Crew or Office)
   crew-notes.csv         21 sourced crew notes: 12 card notes (placement `card`) and 9 show notes (placement is a show id); kept apart from notes.csv so crew never count as noted shows
+  credits.csv            Deadheads credited in the "Deadheads who helped shape this map" section: name, credit (one row each, shown in file order)
   images.csv             one row per show with image_status (hosted, linked or none) and, for linked shows, the source page the card links to
   venue-photos.csv       235 shows with a venue photo (195 hosted, 40 link-only): label, flag line, source, author, license, rights statement and any concern; a separate layer from images.csv
   poster-links.csv       964 shows with a poster page at its source (show_id, source_name, source_url, thumb_url); links only, no images copied
@@ -74,6 +75,10 @@ tests/
   van-odometer-check.js  node tests/van-odometer-check.js: one gauge-pod odometer, no style switch, placed in the dash clear of the steering wheel and the notebook
   van-plate-check.js     node tests/van-plate-check.js: window plates are credited WebP files under 160 KB, no venue with plates falls back to the regional scene, the first stop has a venue plate; prints plate coverage
 ```
+
+## Adding a name to the credits section
+
+Add one line to `data/credits.csv` as `name,credit`, then run `python3 src/build_page.py`. Rows show in file order, so the newest contributor goes at the bottom. Put the credit in quotes if it has a comma, keep it to a sentence or two (300 characters at most), and write plain text: the build escapes it. Use a non-breaking space inside dates so they do not split across lines. The build stops with a message if a name is blank or repeated.
 
 ## Quickstart
 
