@@ -38,7 +38,7 @@
     wall: "Wall of Sound era, March 23 to October 20, 1974.",
     brent: "Brent Mydland joins on keyboards. First show with the band, Spartan Stadium, San Jose, April 22, 1979.",
     vince: "Vince Welnick joins on keyboards. First show with the band, Richfield Coliseum, September 7, 1990.",
-    hornsby: "With Bruce Hornsby. He sits in on keyboards from his first show, Madison Square Garden, September 15, 1990, to March 24, 1992."
+    hornsby: "Bruce Hornsby goes from guest to regular at Madison Square Garden on September 15, 1990. His run ends March 24, 1992."
   };
 
   function rad(x) { return x * Math.PI / 180; }

@@ -115,7 +115,7 @@ show_id,note,source,status
 1966-12-10_0,Night 2 of 3 at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1966-12-11_0,Last of 3 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1966-12-14_0,One night in Kentfield. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1966-12-17_0,One night in Ladera. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
+1966-12-17_0,Ladera teenagers saved the proceeds of earlier dances to book the Dead for their Christmas dance in the school's multipurpose room.,https://deadsources.blogspot.com/2017/02/december-17-1966-ladera-school-ladera-ca.html; https://inmenlo.com/2017/02/13/grateful-dead-in-ladera-yes-it-really-happened-50-years-ago/,ok
 1966-12-20_0,One night in San Francisco. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1966-12-21_0,One night in Santa Clara. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1966-12-23_0,First of 2 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -170,7 +170,7 @@ show_id,note,source,status
 1967-04-14_0,First of 3 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1967-04-15_0,Night 2 of 3 at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1967-04-16_0,Last of 3 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1967-04-26_0,"One show in San Francisco, a low-confidence TV spot (see its notes). Pigpen is on keyboards.","shows-clean.csv (city, venue_id); data/notes.csv N34; shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
+1967-04-26_0,KQED's Channel 9 handbill advertised Video Sutra II for April 26 at 8 p.m. It lists the Grateful Dead alongside Andy Warhol and Michael McClure.,data/notes.csv N34; https://results.concertpostergallery.com/lot/29842; https://entertainment.ha.com/itm/music-memorabilia/posters/grateful-dead-andy-warhol-1967-kqed-video-sutra-ii-cardboard-tv-appearance-poster/a/7306-26569.s; https://deadessays.blogspot.com/2018/06/1967-show-list.html,ok
 1967-04-28_0,About 380 miles from the last listed show (estimate). Pigpen is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1967-04-29_0,About 310 miles from the last listed show (estimate). Pigpen is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1967-04-30_0,One night in Venice. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -306,7 +306,7 @@ show_id,note,source,status
 1968-04-26_0,First of 3 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1968-04-27_0,Night 2 of 3 at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1968-04-28_0,Last of 3 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1968-05-03_0,Played on Columbia's closed campus during the 1968 student strike. Sources differ on the exact spot.,data/notes.csv N09; https://en.wikipedia.org/wiki/Columbia_University_protests_of_1968,ok
+1968-05-03_0,Columbia photo 67 shows Garcia on the plaza at Ferris Booth Hall. The band's archive warns that the setlist may be incomplete.,data/notes.csv N09; https://www.columbia.edu/cu/computinghistory/1968/gallery/jerrygarcia.html; https://www.magazine.columbia.edu/article/hidden-histories-columbia; https://www.dead.net/show/may-3-1968,ok
 1968-05-04_0,One night in Stony Brook. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1968-05-05_0,One night in New York. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1968-05-07_0,First of 3 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -617,9 +617,9 @@ show_id,note,source,status
 1970-06-24_1,Second show listed for this date. Pigpen is on keyboards.,shows-clean.csv (show_seq); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1970-06-27_0,Festival Express train tour: the first stop of the tour.,data/build/config/van-view.json (festival_express_lines); data/landmarks.csv LM11,ok
 1970-06-27_1,Festival Express train tour: the first stop of the tour.,data/build/config/van-view.json (festival_express_lines); data/landmarks.csv LM11,ok
-1970-06-28_0,"Festival Express, a chartered-train tour of Toronto, Winnipeg and Calgary. dead.net lists this date as a free concert in Toronto.",data/notes.csv N12; https://en.wikipedia.org/wiki/Festival_Express,ok
-1970-07-01_0,"Festival Express stop in Winnipeg on Canada Day, 1970.",data/notes.csv N13; https://en.wikipedia.org/wiki/Festival_Express,ok
-1970-07-04_0,"Festival Express stop in Calgary at McMahon Stadium, the last stop of the 1970 train tour.",data/notes.csv N14; https://en.wikipedia.org/wiki/Festival_Express,ok
+1970-06-28_0,The band's archive calls this free Toronto show part of the Trans Continental Pop Festival.,data/notes.csv N12; https://www.dead.net/show/june-28-1970,ok
+1970-07-01_0,The Winnipeg show was part of the Red River Exhibition. The band flags the surviving setlist as incomplete and its order as uncertain.,data/notes.csv N13; https://www.dead.net/show/july-1-1970; https://www.canada.ca/en/canadian-heritage/campaigns/canada-day/about.html,ok
+1970-07-04_0,A stage photo places the band at McMahon Stadium. The band archive also warns that the Calgary setlist is incomplete and its order uncertain.,data/notes.csv N14; https://www.dead.net/archives/1970/photos/grateful-dead-side-stage-playing-calgary; https://www.dead.net/show/july-3-1970; https://jerrybase.com/events/19700704-02,ok
 1970-07-08_0,"About 1,510 miles from the last listed show (estimate). Pigpen is on keyboards.",shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1970-07-09_0,First of 4 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1970-07-10_0,Night 2 of 4 at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -686,7 +686,7 @@ show_id,note,source,status
 1971-01-21_0,One night in Davis. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-01-22_0,About 400 miles from the last listed show (estimate). Pigpen is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1971-01-24_0,One night in Seattle. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1971-02-18_0,First of 6 nights at this venue. Ned Lagin is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv (gratefuldb.com/musicians/206; gratefuldeadoftheday.com/guest/ned-lagin; spiritcats.com/nedbase.html)",ok
+1971-02-18_0,First of six nights. The Dead debuted 'Wharf Rat' in concert between two stretches of 'Dark Star'. Tape 120486 captures a rehearsal. Ned Lagin is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv; https://www.dead.net/show/february-18-1971; https://archive.org/download/gd1971-02-01.sbd.Studio.Rehearsal.120486.flac16/info.txt",ok
 1971-02-19_0,Mickey Hart was away from the band at this time (February 1971 to October 1974).,data/build/config/drummer-away.csv; https://www.dead.net/show/february-18-1971,ok
 1971-02-20_0,Night 3 of 6 at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-02-21_0,Night 4 of 6 at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -725,7 +725,7 @@ show_id,note,source,status
 1971-05-30_0,Last of 2 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-06-21_0,"Played at the Château d'Hérouville, a recording-studio château northwest of Paris. The card shows its gates. Pigpen is on keyboards.",shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv; shows-clean.csv (venue_id); data/build/config/van-plates.csv (postcard),ok
 1971-07-02_0,"The Dead's last show at Fillmore West. Bill Graham closed the hall on July 4, 1971.",data/notes.csv N15; https://www.dead.net/show/july-2-1971,ok
-1971-07-31_0,"About 2,740 miles from the last listed show (estimate). Pigpen is on keyboards.",shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
+1971-07-31_0,The Dead gave 'Sugaree' its concert debut at the Yale Bowl. JerryBase places the earlier French run-through among the soundcheck songs on June 21.,https://www.dead.net/show/july-31-1971; https://jerrybase.com/events/19710621-02,ok
 1971-08-04_0,"About 2,630 miles from the last listed show (estimate). Pigpen is on keyboards.",shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1971-08-05_0,First of 2 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-08-06_0,Last of 2 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -735,7 +735,7 @@ show_id,note,source,status
 1971-08-23_0,First of 2 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-08-24_0,Last of 2 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-08-26_0,About 750 miles from the last listed show (estimate). Pigpen is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
-1971-10-19_0,"Keith Godchaux joins on keyboards. First show with the band, Northrop Auditorium, Minneapolis, October 19, 1971.",src/van-engine.js CARD_TEXT; data/build/config/keyboardist-eras.csv,ok
+1971-10-19_0,"Keith Godchaux played his first show with the Dead at Northrop Auditorium in Minneapolis. 'Jack Straw', 'Mexicali Blues' and 'One More Saturday Night' all debuted that night.",data/build/config/keyboardist-eras.csv; https://www.dead.net/show/october-19-1971,ok
 1971-10-21_0,First of 2 nights at this venue. Keith Godchaux is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-10-22_0,Last of 2 nights at this venue. Keith Godchaux is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1971-10-23_0,First of 2 nights at this venue. Keith Godchaux is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -881,7 +881,7 @@ show_id,note,source,status
 1973-06-29_0,First of 3 nights at this venue. Keith and Donna Jean Godchaux are in the band.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1973-06-30_0,Night 2 of 3 at this venue. Keith and Donna Jean Godchaux are in the band.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1973-07-01_0,Last of 3 nights at this venue. Keith and Donna Jean Godchaux are in the band.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1973-07-27_0,First of 2 nights at this venue. Keith and Donna Jean Godchaux are in the band.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
+1973-07-27_0,The gates opened early at Watkins Glen. Fans heard the Dead play a free public soundcheck the day before Summer Jam.,https://www.dead.net/show/july-27-1973; https://www.dead.net/watkins-glen-summer-jam-773-part-1,ok
 1973-07-28_0,"Summer Jam at Watkins Glen with the Allman Brothers Band and The Band. The New York Times reported about 600,000 people.",data/notes.csv N18; https://www.nytimes.com/1973/07/30/archives/festival-at-watkins-glen-ends-in-mud-and-elation-watkins-glen.html,ok
 1973-07-31_0,First of 2 nights at this venue. Keith and Donna Jean Godchaux are in the band.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1973-08-01_0,Last of 2 nights at this venue. Keith and Donna Jean Godchaux are in the band.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -897,7 +897,7 @@ show_id,note,source,status
 1973-09-26_0,One night in Buffalo. Keith and Donna Jean Godchaux are in the band.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1973-10-19_0,"About 1,180 miles from the last listed show (estimate). Keith and Donna Jean Godchaux are in the band.",shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1973-10-21_0,About 430 miles from the last listed show (estimate). Keith and Donna Jean Godchaux are in the band.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
-1973-10-23_0,One night in Bloomington. Keith and Donna Jean Godchaux are in the band.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
+1973-10-23_0,The tape lists 'Wang Dang Doodle' as a soundcheck. The concert opened with 'Promised Land'.,https://archive.org/download/gd1973-10-23.sbd.miller.92792.sbeok.flac16/gd1973-10-23.92792.txt; https://www.dead.net/and-out-garden-madison-square-garden-1083; https://www.dead.net/show/october-23-1973,ok
 1973-10-25_0,One night in Madison. Keith and Donna Jean Godchaux are in the band.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1973-10-27_0,One night in Indianapolis. Keith and Donna Jean Godchaux are in the band.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1973-10-29_0,First of 2 nights at this venue. Keith and Donna Jean Godchaux are in the band.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -935,7 +935,7 @@ show_id,note,source,status
 1974-06-08_0,Wall of Sound era. A source places the Wall at this show; its size changed from show to show.,"docs/wall-of-sound-verification.md (full_system_confirmed, high); http://deadsources.blogspot.com/2012/12/june-8-1974-oakland-coliseum-stadium.html",ok
 1974-06-16_0,Wall of Sound era. A source places the Wall at this show; its size changed from show to show.,"docs/wall-of-sound-verification.md (full_system_confirmed, high); https://www.dead.net/mars-hotel-50-loose-lucy",ok
 1974-06-18_0,Wall of Sound era. A source places the Wall at this show; its size changed from show to show.,"docs/wall-of-sound-verification.md (full_system_confirmed, medium); https://www.dead.net/road-trips/road-trips-volume-2-number-3",ok
-1974-06-20_0,"Wall of Sound confirmed, low confidence: one attendee recalls it. The venue was the Omni, per 1974 listings and ads.",data/notes.csv N32; https://www.dead.net/venue/fox-theatre-0,ok
+1974-06-20_0,"Reviewing the show at the Omni, Wayne Harrison described hundreds of stacked JBL speakers and equipment from Alembic.",https://www.worldradiohistory.com/Archive-All-Music/Walrus/1974/Walrus-1974-07-24.pdf#page=22; https://www.dead.net/show/june-20-1974; data/notes.csv N32,ok
 1974-06-22_0,A 29-minute Playing in the Band from this Wall of Sound night was later released on a bonus disc.,https://en.wikipedia.org/wiki/Dave's_Picks_Volume_34; https://www.deadlistening.com/2008/02/1974-june-22-23-jai-alai-fronton.html,ok
 1974-06-23_0,Wall of Sound era. A source places the Wall at this show; its size changed from show to show.,"docs/wall-of-sound-verification.md (full_system_confirmed, medium); https://en.wikipedia.org/wiki/Wall_of_Sound_(Grateful_Dead",ok
 1974-06-26_0,Wall of Sound era. A source places the Wall at this show; its size changed from show to show.,"docs/wall-of-sound-verification.md (full_system_confirmed, medium); http://lostlivedead.blogspot.com/2025/08/the-grateful-dead-in-new-england-1973.html",ok
@@ -1118,9 +1118,9 @@ show_id,note,source,status
 1978-08-30_0,First listed show in 53 days. Keith and Donna Jean Godchaux are in the band.,shows-clean.csv (date order); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1978-08-31_0,Last of 2 nights at this venue. Keith and Donna Jean Godchaux are in the band.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1978-09-02_0,"About 1,720 miles from the last listed show (estimate). Keith and Donna Jean Godchaux are in the band.",shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
-1978-09-14_0,"First of three nights at the Gizah Sound and Light Theater by the pyramids, a benefit per JerryBase.",data/notes.csv N23; https://jerrybase.com/events/19780914-01,ok
-1978-09-15_0,Middle night of the three shows at the Giza pyramids (Sept 14-16). The card shows the pyramids at night.,data/landmarks.csv LM20 (also_show_ids); https://jerrybase.com/events/19780914-01; shows-clean.csv (venue_id); data/build/config/van-plates.csv (postcard),ok
-1978-09-16_0,"Last of the three Egypt nights, a benefit per JerryBase. A lunar eclipse is noted during the show.",data/notes.csv N24; https://jerrybase.com/events/19780916-01,ok
+1978-09-14_0,The Dead brought a generator to power their sound and recording equipment at the pyramids. The band lists 'Ollin Arageed' as the opener.,data/notes.csv N23; https://www.dead.net/features/news/dead-rock-cradle-civilization; https://www.dead.net/show/september-14-1978,ok
+1978-09-15_0,The second night at the pyramids opens with 'Ollin Arageed' and 'Promised Land'.,data/landmarks.csv LM20 (also_show_ids); https://www.dead.net/show/september-15-1978; https://www.dead.net/features/news/dead-rock-cradle-civilization; data/setlist-entries.csv (1978-09-15_0),ok
+1978-09-16_0,"On the night of the eclipse, the band played 'Sunrise' for the last time.",data/notes.csv N24; https://www.dead.net/features/news/dead-rock-cradle-civilization; https://www.dead.net/show/september-16-1978; https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade1971.html,ok
 1978-10-17_0,First listed show in 31 days. Keith and Donna Jean Godchaux are in the band.,shows-clean.csv (date order); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1978-10-18_0,Night 2 of 5 at this venue. Keith and Donna Jean Godchaux are in the band.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1978-10-20_0,Night 3 of 5 at this venue. Keith and Donna Jean Godchaux are in the band.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -1375,8 +1375,8 @@ show_id,note,source,status
 1981-10-10_0,One night in Bremen. Brent Mydland is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1981-10-12_0,About 380 miles from the last listed show (estimate). Brent Mydland is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1981-10-13_0,"One night in Rüsselsheim, at the Walter Köbel Halle. The card shows the town's old fortress. Brent Mydland is on keyboards.","shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv; shows-clean.csv (venue_id); data/build/config/van-plates.csv (postcard)",ok
-1981-10-15_0,First of 2 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1981-10-16_0,Last of 2 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
+1981-10-15_0,"Four days after Garcia and Weir played an acoustic set here, the full band returned for the first of two 'Oops' concerts.",https://jerrygarcia.com/show/1981-10-11-melk-weg-amsterdam-none/; https://www.dead.net/show/october-15-1981; https://www.dead.net/features/blair-jackson/blair-s-golden-road-blog-forgotten-europe-tour,ok
+1981-10-16_0,Bob Weir turned 34. The Dead opened with an acoustic set and played 'Hully Gully' in the electric set.,https://www.dead.net/show/october-16-1981; https://www.dead.net/features/blair-jackson/blair-s-golden-road-blog-forgotten-europe-tour,ok
 1981-10-17_0,"One night in Paris, at the Hippodrome de Pantin. The card shows the Grands Moulins de Pantin by the canal. Brent Mydland is on keyboards.","shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv; shows-clean.csv (venue_id); data/build/config/van-plates.csv (postcard)",ok
 1981-10-19_0,About 550 miles from the last listed show (estimate). Brent Mydland is on keyboards. The Palau dels Esports later became the Barcelona Teatre Musical.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv; shows-clean.csv (venue_id); data/build/config/van-plates.csv (postcard),ok
 1981-11-29_0,First listed show in 41 days. Brent Mydland is on keyboards.,shows-clean.csv (date order); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
@@ -1448,7 +1448,7 @@ show_id,note,source,status
 1982-10-09_0,First of 2 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1982-10-10_0,Last of 2 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1982-10-17_0,About 950 miles from the last listed show (estimate). Brent Mydland is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
-1982-11-25_0,The Jamaica World Music Festival in Montego Bay. The card shows Doctor's Cave Beach. Brent Mydland is on keyboards.,shows-clean.csv (date order); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv; shows-clean.csv (venue_id); data/build/config/van-plates.csv (postcard),ok
+1982-11-25_0,The Dead were on the November 25 bill at the Jamaica World Music Festival. Their set ran from 4:30 to 7 a.m. on November 26.,https://www.dead.net/show/november-25-1982; https://jerrygarcia.com/show/1982-11-26-bob-marley-performing-arts-center-montego-bay-jamaica/,ok
 1982-12-26_0,First listed show in 31 days. Brent Mydland is on keyboards.,shows-clean.csv (date order); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1982-12-27_0,Night 2 of 5 at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1982-12-28_0,Night 3 of 5 at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -1488,7 +1488,7 @@ show_id,note,source,status
 1983-07-31_0,Last of 2 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1983-08-20_0,First of 2 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1983-08-21_0,Last of 2 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1983-08-26_0,About 590 miles from the last listed show (estimate). Brent Mydland is on keyboards.,"LEAD, not written up: Fire on the Mountain is confirmed in set two (https://www.setlist.fm/setlist/grateful-dead/1983/portland-memorial-coliseum-portland-or-5bd60738.html; https://www.dead.net/show/august-26-1983), and USGS lists a year-long dome-building episode from Feb 7, 1983 to Feb 1984 (https://pubs.usgs.gov/gip/msh/subsequent.html), but no source ties this show to the volcano and USGS gives no eruption on this date.",needs_content
+1983-08-26_0,The Dead gave 'Wang Dang Doodle' its concert debut in Portland. They had tried it at soundcheck in 1973.,https://www.dead.net/show/august-26-1983; https://www.dead.net/and-out-garden-madison-square-garden-1083; https://archive.org/download/gd83-08-26.sennheiser.dodd.12258.sbeok.shnf/gd83-08-26.txt,ok
 1983-08-27_0,"Opened with Jack Straw into Deep Elem Blues, which they played only once more, in September 1983.",https://gratefuldb.com/songs/204,ok
 1983-08-29_0,"First Dead show at the Hult Center in Eugene, which opened in September 1982.",https://gratefuldb.com/venues/1555; https://eugenemagazine.com/feature-stories/the-incredible-hult/,ok
 1983-08-30_0,"Touch of Grey, a song first played in September 1982, opened the second set.",https://www.gratefuldb.com/setlists/1556; https://dead.show/songs/touch-of-grey/,ok
@@ -1820,7 +1820,7 @@ show_id,note,source,status
 1988-06-20_0,Night 2 of 4 at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1988-06-22_0,Night 3 of 4 at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1988-06-23_0,Last of 4 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1988-06-25_0,About 390 miles from the last listed show (estimate). Bruce Hornsby is listed as a guest on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); data/build/config/keyboardist-guests.csv (gratefuldeadoftheday.com Jeff Lester Hornsby performance history),ok
+1988-06-25_0,About 390 miles from the last listed show (estimate). Bruce Hornsby joins in on accordion for 'Sugaree' and 'Stuck Inside of Mobile with the Memphis Blues Again'.,shows-clean.csv; travel-legs.csv (est_miles); data/build/config/keyboardist-guests.csv; https://jerrygarcia.com/show/1988-06-25-buckeye-lake-music-center-hebron-oh-usa/,ok
 1988-06-26_0,One night in Pittsburgh. Brent Mydland is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1988-06-28_0,About 380 miles from the last listed show (estimate). Brent Mydland is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1988-06-30_0,One night in Rochester. Brent Mydland is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -1850,7 +1850,7 @@ show_id,note,source,status
 1988-09-20_0,Night 6 of 9 at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1988-09-22_0,Night 7 of 9 at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1988-09-23_0,Night 8 of 9 at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1988-09-24_0,Last of 9 nights at this venue. Bruce Hornsby is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv (gratefuldeadoftheday.com Jeff Lester Hornsby performance history)",ok
+1988-09-24_0,Last of 9 nights at this venue. Bruce Hornsby plays accordion on 'Not Fade Away' and adds vocals and electric piano during the encores.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv; https://www.dead.net/show/september-24-1988",ok
 1988-09-30_0,First of 3 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1988-10-01_0,Night 2 of 3 at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1988-10-02_0,Last of 3 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -1902,8 +1902,8 @@ show_id,note,source,status
 1989-07-07_0,One night in Philadelphia. Brent Mydland is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1989-07-09_0,First of 2 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1989-07-10_0,Last of 2 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1989-07-12_0,First of 2 nights at this venue. Bruce Hornsby is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv (gratefuldeadoftheday.com Jeff Lester Hornsby performance history)",ok
-1989-07-13_0,Last of 2 nights at this venue. Bruce Hornsby is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv (gratefuldeadoftheday.com Jeff Lester Hornsby performance history)",ok
+1989-07-12_0,"First of 2 nights at this venue. Bruce Hornsby joins the Dead for 'Sugaree' and 'Man Smart, Woman Smarter'.","shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv; https://jerrygarcia.com/show/1989-07-12-robert-f-kennedy-stadium-washington-dc-usa/",ok
+1989-07-13_0,Last of 2 nights at this venue. Bruce Hornsby sits in on 'Stuck Inside of Mobile with the Memphis Blues Again'.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv; https://jerrygarcia.com/show/1989-07-13-robert-f-kennedy-stadium-washington-dc-usa/",ok
 1989-07-15_0,About 510 miles from the last listed show (estimate). Brent Mydland is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1989-07-17_0,First of 3 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1989-07-18_0,Night 2 of 3 at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -1934,7 +1934,7 @@ show_id,note,source,status
 1989-12-06_0,First listed show in 41 days. Brent Mydland is on keyboards.,shows-clean.csv (date order); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1989-12-08_0,First of 3 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1989-12-09_0,Night 2 of 3 at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1989-12-10_0,Last of 3 nights at this venue. Bruce Hornsby is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv (gratefuldeadoftheday.com Jeff Lester Hornsby performance history)",ok
+1989-12-10_0,Last of 3 nights at this venue. Bruce Hornsby plays accordion and piano and sings a verse of “Good Lovin’”.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv; https://www.dead.net/show/december-10-1989",ok
 1989-12-27_0,First of 4 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1989-12-28_0,Night 2 of 4 at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1989-12-30_0,Night 3 of 4 at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -1971,7 +1971,7 @@ show_id,note,source,status
 1990-07-04_0,"About 1,560 miles from the last listed show (estimate). Brent Mydland is on keyboards.",shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1990-07-06_0,About 520 miles from the last listed show (estimate). Brent Mydland is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1990-07-08_0,About 360 miles from the last listed show (estimate). Brent Mydland is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
-1990-07-10_0,About 340 miles from the last listed show (estimate). Bruce Hornsby is listed as a guest on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); data/build/config/keyboardist-guests.csv (gratefuldeadoftheday.com Jeff Lester Hornsby performance history),ok
+1990-07-10_0,About 340 miles from the last listed show (estimate). Bruce Hornsby sits in on 'Promised Land' and 'Iko Iko'.,shows-clean.csv; travel-legs.csv (est_miles); data/build/config/keyboardist-guests.csv; https://jerrygarcia.com/show/1990-07-10-carter-finley-stadium-raleigh-nc-usa/,ok
 1990-07-12_0,One night in Washington. Brent Mydland is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1990-07-14_0,About 390 miles from the last listed show (estimate). Brent Mydland is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1990-07-16_0,About 410 miles from the last listed show (estimate). Brent Mydland is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
@@ -1979,14 +1979,14 @@ show_id,note,source,status
 1990-07-19_0,Last of 2 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1990-07-21_0,First of 3 nights at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1990-07-22_0,Night 2 of 3 at this venue. Brent Mydland is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1990-07-23_0,Brent Mydland's last show with the Grateful Dead.,data/notes.csv N28; https://en.wikipedia.org/wiki/Brent_Mydland,ok
+1990-07-23_0,Brent Mydland's last show opens with 'Cold Rain and Snow' and ends with 'The Weight'.,data/notes.csv N28; https://jerrygarcia.com/show/1990-07-23-world-music-theater-tinley-park-il-il-usa/; https://www.dead.net/show/july-23-1990,ok
 1990-09-07_0,"Vince Welnick joins on keyboards. First show with the band, Richfield Coliseum, September 7, 1990.",src/van-engine.js CARD_TEXT; data/build/config/keyboardist-eras.csv,ok
 1990-09-08_0,Last of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1990-09-10_0,First of 3 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1990-09-11_0,Night 2 of 3 at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1990-09-12_0,Last of 3 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1990-09-14_0,First of 6 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1990-09-15_0,"With Bruce Hornsby. He sits in on keyboards from his first show, Madison Square Garden, September 15, 1990, to March 24, 1992.",src/van-engine.js CARD_TEXT; data/build/config/keyboardist-eras.csv,ok
+1990-09-15_0,"Bruce Hornsby goes from guest to regular at Madison Square Garden on September 15, 1990. His run ends March 24, 1992.",src/van-engine.js CARD_TEXT; data/build/config/keyboardist-eras.csv; https://jerrygarcia.com/show/1990-09-15-madison-square-garden-new-york-ny-usa/; https://www.brucehornsby.com/bio; https://www.dead.net/show/march-24-1992,ok
 1990-09-16_0,Night 3 of 6 at this venue. Vince Welnick and Bruce Hornsby are on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1990-09-18_0,Night 4 of 6 at this venue. Vince Welnick and Bruce Hornsby are on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1990-09-19_0,Night 5 of 6 at this venue. Vince Welnick and Bruce Hornsby are on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -2128,7 +2128,7 @@ show_id,note,source,status
 1992-06-15_0,Last of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1992-06-17_0,First of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1992-06-18_0,Last of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1992-06-20_0,About 350 miles from the last listed show (estimate). Bruce Hornsby is listed as a guest on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); data/build/config/keyboardist-guests.csv (gratefuldeadoftheday.com Jeff Lester Hornsby performance history),ok
+1992-06-20_0,About 350 miles from the last listed show (estimate). Bruce Hornsby returns as a guest on accordion.,shows-clean.csv; travel-legs.csv (est_miles); data/build/config/keyboardist-guests.csv; https://www.dead.net/show/june-20-1992,ok
 1992-06-22_0,First of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1992-06-23_0,Last of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1992-06-25_0,First of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -2157,7 +2157,7 @@ show_id,note,source,status
 1993-03-14_0,About 350 miles from the last listed show (estimate). Vince Welnick is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1993-03-16_0,First of 3 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1993-03-17_0,Night 2 of 3 at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1993-03-18_0,Last of 3 nights at this venue. Bruce Hornsby is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv (gratefuldeadoftheday.com Jeff Lester Hornsby performance history)",ok
+1993-03-18_0,Last of 3 nights at this venue. Bruce Hornsby plays accordion for the second set and encore.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv; https://jerrygarcia.com/show/1993-03-18-capitol-centre-landover-md-usa/",ok
 1993-03-20_0,First of 3 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1993-03-21_0,Night 2 of 3 at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1993-03-22_0,Last of 3 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -2193,8 +2193,8 @@ show_id,note,source,status
 1993-06-21_0,First of 3 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1993-06-22_0,Night 2 of 3 at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1993-06-23_0,Last of 3 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1993-06-25_0,First of 2 nights at this venue. Bruce Hornsby is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv (gratefuldeadoftheday.com Jeff Lester Hornsby performance history)",ok
-1993-06-26_0,Last of 2 nights at this venue. Bruce Hornsby is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv (gratefuldeadoftheday.com Jeff Lester Hornsby performance history)",ok
+1993-06-25_0,First of 2 nights at this venue. Bruce Hornsby sits in on accordion. Sting opens.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv; https://www.dead.net/show/june-25-1993",ok
+1993-06-26_0,Last of 2 nights at this venue. Bruce Hornsby is back on accordion.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv; https://www.dead.net/show/june-26-1993",ok
 1993-08-21_0,First listed show in 56 days. Vince Welnick is on keyboards.,shows-clean.csv (date order); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1993-08-22_0,Last of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1993-08-25_0,First of 3 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -2239,7 +2239,7 @@ show_id,note,source,status
 1994-03-21_0,Last of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1994-03-23_0,First of 5 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1994-03-24_0,Night 2 of 5 at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1994-03-25_0,Night 3 of 5 at this venue. Bruce Hornsby is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv (gratefuldeadoftheday.com Jeff Lester Hornsby performance history)",ok
+1994-03-25_0,Night 3 of 5 at this venue. Bruce Hornsby plays accordion throughout the show.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv; https://www.dead.net/show/march-25-1994; https://jerrygarcia.com/show/1994-03-25-nassau-coliseum-uniondale-ny-usa/",ok
 1994-03-27_0,Night 4 of 5 at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1994-03-28_0,Last of 5 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1994-03-30_0,First of 3 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -2277,7 +2277,7 @@ show_id,note,source,status
 1994-07-31_0,First of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1994-08-01_0,Last of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1994-08-03_0,First of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1994-08-04_0,Last of 2 nights at this venue. Bruce Hornsby is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv (gratefuldeadoftheday.com Jeff Lester Hornsby performance history)",ok
+1994-08-04_0,Last of 2 nights at this venue. Bruce Hornsby sits in on accordion in the second set.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv; https://www.dead.net/show/august-4-1994",ok
 1994-09-16_0,First listed show in 43 days. Vince Welnick is on keyboards.,shows-clean.csv (date order); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1994-09-17_0,Night 2 of 3 at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1994-09-18_0,Last of 3 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -2320,7 +2320,7 @@ show_id,note,source,status
 1995-03-18_0,Night 2 of 3 at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1995-03-19_0,Last of 3 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1995-03-22_0,First of 3 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1995-03-23_0,Night 2 of 3 at this venue. Bruce Hornsby is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv (gratefuldeadoftheday.com Jeff Lester Hornsby performance history)",ok
+1995-03-23_0,Night 2 of 3 at this venue. Bruce Hornsby sits in on grand piano.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv; https://www.dead.net/show/march-23-1995",ok
 1995-03-24_0,Last of 3 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1995-03-26_0,First of 4 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1995-03-27_0,Night 2 of 4 at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -2347,8 +2347,8 @@ show_id,note,source,status
 1995-06-19_0,Last of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1995-06-21_0,First of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1995-06-22_0,Last of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1995-06-24_0,First of 2 nights at this venue. Bruce Hornsby is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv (gratefuldeadoftheday.com Jeff Lester Hornsby performance history)",ok
-1995-06-25_0,Last of 2 nights at this venue. Bruce Hornsby is listed as a guest on keyboards.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv (gratefuldeadoftheday.com Jeff Lester Hornsby performance history)",ok
+1995-06-24_0,First of 2 nights at this venue. Bruce Hornsby sits in on grand piano. Bob Dylan opens.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv; https://www.dead.net/show/june-24-1995",ok
+1995-06-25_0,Last of 2 nights at this venue. Bruce Hornsby returns on grand piano. Jerry Garcia also sits in with Bob Dylan.,"shows-clean.csv (venue_id, date); data/build/config/keyboardist-guests.csv; https://www.dead.net/show/june-25-1995",ok
 1995-06-27_0,First of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1995-06-28_0,Last of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1995-06-30_0,One night in Pittsburgh. Vince Welnick is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -2356,4 +2356,4 @@ show_id,note,source,status
 1995-07-05_0,First of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1995-07-06_0,Last of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1995-07-08_0,First of 2 nights at this venue. Vince Welnick is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1995-07-09_0,The Grateful Dead's final concert with Jerry Garcia.,data/notes.csv N30; https://www.dead.net/show/july-9-1995,ok
+1995-07-09_0,"At Jerry Garcia's last Dead show, 'Black Muddy River' and 'Box of Rain' made up the encore. Fireworks followed to Jimi Hendrix's 'Star Spangled Banner'.",data/notes.csv N30; https://www.dead.net/show/july-9-1995; https://jerrygarcia.com/show/1995-07-09-soldier-field-chicago-il-usa/,ok
