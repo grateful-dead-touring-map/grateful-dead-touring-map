@@ -357,7 +357,8 @@ footer :focus-visible{outline-color:#fff}
 .songchip button:hover{background:#000;color:#fff}
 .linklike{background:none;color:inherit;text-decoration:underline;padding:0}
 .songnote{color:var(--g5);font-size:13px}
-.pop-shows{max-height:min(300px,40vh);overflow:auto;border-top:1px solid #000;margin-top:4px}
+.pop-shows{border-top:1px solid #000;margin-top:4px}
+.leaflet-popup-scrolled{overscroll-behavior:contain}
 .pop details{border-bottom:1px solid var(--g2)}
 .pop summary{cursor:pointer;padding:5px 2px;font-size:13px}
 .pop summary .d{font-variant-numeric:tabular-nums;font-weight:700}
@@ -371,7 +372,6 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
 .pop .sl .linklike{color:#000}
 @media (max-width:760px){
   .field{flex:1 1 100%;max-width:none}
-  .pop-shows{max-height:none;overflow:visible}
   .songbar{padding:10px 12px}
 }
 .pop .sl .muted{color:var(--g5)}
@@ -2332,9 +2332,10 @@ const D = __DATA__;
 
   function popupOpts(){
     var sz = map.getSize(), o = {maxWidth:Math.min(340, sz.x - 100), minWidth:Math.min(250, sz.x - 110), autoPanPaddingTopLeft:L.point(54, 10), autoPanPaddingBottomRight:L.point(10, 10)};
-    // On phones the whole popup scrolls inside the map instead of nesting a second scroll area.
+    // The whole popup scrolls inside the map instead of nesting a second scroll area, so a venue with many shows (Winterland, Fillmore East) is never cut off at the map's bottom edge.
     if (window.matchMedia("(max-width:760px)").matches) o.maxHeight = sz.y - 110;
     else {
+      o.maxHeight = sz.y - 80;
       // Keep the popup clear of the Wall of Sound reach panel, which sits over the map's right edge.
       var rp = $("reach"), rr = rp && !rp.hidden && rp.getBoundingClientRect();
       if (rr && rr.width) {
