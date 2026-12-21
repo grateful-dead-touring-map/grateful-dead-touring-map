@@ -1441,6 +1441,57 @@ footer a{color:#fff}
 .poster .credits-note{margin:20px 0 0;font-size:15px;color:var(--g5)}
 @media (max-width:760px){.poster .credit-no{flex-basis:50px;font-size:28px}.poster .credit-body{padding:14px 16px 16px 14px}}
 
+/* beyond the lower 48: road-sign chips above the map and a sign over the map that lists every place */
+.poster .b48{margin:0 0 14px}
+.poster .b48-hd{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin:0 0 9px}
+.poster .b48-lbl{display:inline-block;background:var(--saffron);color:var(--plum);font:800 14px/1.2 var(--road);letter-spacing:.06em;text-transform:uppercase;padding:5px 10px 4px;transform:rotate(-1.5deg)}
+.poster .b48-note{color:var(--news);font:600 13.5px/1.3 var(--road)}
+.poster .b48-row{display:flex;flex-wrap:wrap;gap:8px}
+.poster .b48-chip{position:relative;display:inline-flex;align-items:baseline;gap:7px;background:var(--teal);color:var(--news);border:0;border-radius:7px;padding:7px 13px 6px;font:600 14px/1.2 var(--road);cursor:pointer}
+.poster .b48-chip::after{content:"";position:absolute;inset:3px;border:1.5px solid var(--news);border-radius:5px;filter:var(--ink-wobble);pointer-events:none}
+.poster .b48-chip b{font-weight:800;font-size:15px}
+.poster .b48-chip span{color:var(--saffron);font-weight:700}
+.poster .b48-chip:not(:disabled):hover,.poster .b48-chip[aria-pressed="true"],.poster .b48-chip[aria-expanded="true"]{background:var(--poppy)}
+.poster .b48-chip[aria-pressed="true"] span,.poster .b48-chip:not(:disabled):hover span{color:var(--news)}
+.poster .b48-chip:focus-visible,.poster .b48-panel button:focus-visible,.poster .b48-countries:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.poster .b48-chip:disabled{background:transparent;color:#cdbfa6;cursor:default}
+.poster .b48-chip:disabled::after{border-style:dashed;border-color:#8d7b88}
+.poster .b48-chip:disabled span{color:#cdbfa6;font-weight:600}
+.poster .b48-all{background:var(--saffron);color:var(--plum)}
+.poster .b48-all::after{border-color:var(--plum)}
+.poster .b48-all[aria-expanded="true"]{color:var(--news)}
+.poster .b48-all[aria-expanded="true"]::after{border-color:var(--news)}
+.poster .b48-home{background:transparent}
+.poster .b48-home::after{border-color:var(--saffron)}
+.poster .b48-panel{position:absolute;top:10px;right:10px;z-index:950;width:300px;max-height:calc(100% - 20px);overflow:auto;background:var(--teal);color:var(--news);border-radius:10px;padding:12px 14px;box-shadow:4px 4px 0 rgba(42,21,48,.6);font-family:var(--road)}
+.poster .b48-panel::after{content:"";position:absolute;inset:5px;border:2px solid var(--news);border-radius:7px;filter:var(--ink-wobble);pointer-events:none}
+.poster .b48-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 4px 0}
+.poster .b48-ph b{font:800 15px/1.2 var(--road);letter-spacing:.06em;text-transform:uppercase;color:var(--saffron)}
+.poster .b48-x{position:relative;z-index:1;background:transparent;border:0;color:var(--news);font:700 22px/1 var(--road);cursor:pointer;padding:0 4px}
+.poster .b48-pnote{margin:2px 4px 6px;font-size:12.5px;font-weight:600;color:#d9e8e4;max-width:none}
+.poster .b48-list{list-style:none;margin:0;padding:0}
+.poster .b48-list li{margin:0}
+.poster .b48-list li+li{border-top:1px solid rgba(245,233,207,.35)}
+.poster .b48-go{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;grid-template-areas:"p n" "s n";align-items:center;column-gap:10px;width:100%;background:transparent;border:0;color:var(--news);text-align:left;padding:6px 4px;cursor:pointer;font-family:var(--road)}
+.poster .b48-go b{grid-area:p;font-weight:800;font-size:15px;line-height:1.2}
+.poster .b48-go span{grid-area:s;font-size:12.5px;font-weight:600;color:#d9e8e4}
+.poster .b48-go em{grid-area:n;font-style:normal;font-weight:800;font-size:14px;color:var(--saffron);white-space:nowrap}
+.poster .b48-go:not(:disabled):hover,.poster .b48-go[aria-pressed="true"]{background:rgba(245,233,207,.14)}
+.poster .b48-go[aria-pressed="true"] b::before{content:"\25B8\00a0";color:var(--saffron)}
+.poster .b48-go:disabled{cursor:default}
+.poster .b48-go:disabled b,.poster .b48-go:disabled em{color:#bcd3ce;font-weight:600}
+.poster .b48-go-home{position:relative;z-index:1;margin:8px 4px 2px;background:transparent;border:0;border-bottom:2px solid var(--saffron);color:var(--saffron);padding:0 0 1px;font:700 13px/1.3 var(--road);cursor:pointer}
+.poster .b48-countries{background:transparent;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--poppy);text-decoration-thickness:2px;text-underline-offset:3px;cursor:pointer}
+@media (max-width:760px){
+  .poster .b48{margin-bottom:12px}
+  .poster .b48-hd{margin-bottom:7px}
+  .poster .b48-note{font-size:12.5px}
+  .poster .b48-row{gap:6px}
+  .poster .b48-chip{gap:5px;padding:6px 10px 5px;font-size:13px}
+  .poster .b48-chip b{font-size:14px}
+  .poster .b48-panel{top:8px;right:8px;width:min(290px,calc(100% - 60px))}
+}
+
 /* last word: the van view, show card and crew card keep the live page's look */
 :where(.van,.showcard,dialog.crewdlg) a{color:var(--brown);text-decoration-color:var(--red);text-decoration-thickness:2px}
 :where(.van,.showcard,dialog.crewdlg) h3{font-family:inherit;font-weight:800;letter-spacing:.02em}
@@ -1539,6 +1590,10 @@ footer a{color:#fff}
     </form>
     </div>
     <div class="songbar" id="songBar" role="status" aria-live="polite" hidden></div>
+    <nav class="b48" id="b48" aria-labelledby="b48Lbl">
+      <div class="b48-hd"><span class="b48-lbl" id="b48Lbl">Beyond the lower 48</span><span class="b48-note">Pick a place to fly the map there. Show counts are for all years.</span></div>
+      <div class="b48-row" id="b48Row"></div>
+    </nav>
     <div class="ck-grid">
       <div class="ck-left">
         <div class="ck-cap"><b>Windshield</b><span class="ck-sub">A 1965 van rides the tour, one stop at a time.</span><button type="button" id="vanToggle" class="van-toggle" aria-pressed="true" aria-controls="van">Van view: <span class="van-toggle-state">On</span></button></div>
@@ -1550,6 +1605,12 @@ footer a{color:#fff}
         <div class="ck-cap"><b>Map</b><span class="ck-sub">Every show in the filters; the bus marks the windshield&rsquo;s stop.</span><a class="ck-key" href="#map-key">Map key</a></div>
         <div class="ck-mapbox">
           <div id="map" role="region" aria-label="Interactive map of Grateful Dead shows"></div>
+          <div class="b48-panel" id="b48List" role="dialog" aria-labelledby="b48ListTitle" hidden>
+            <div class="b48-ph"><b id="b48ListTitle">Beyond the lower 48</b><button type="button" class="b48-x" id="b48X" aria-label="Close the list">&times;</button></div>
+            <p class="b48-pnote">Show counts are for all years.</p>
+            <ul class="b48-list" id="b48Places"></ul>
+            <button type="button" class="b48-go-home" data-r="home">Back to the lower 48</button>
+          </div>
           <aside class="reach" id="reach" aria-labelledby="reachTitle">
             <div class="reach-hd"><b id="reachTitle">Wall of Sound reach</b><button type="button" class="reach-x" id="reachX" aria-expanded="true" aria-controls="reachBody">Hide</button></div>
             <div class="reach-body" id="reachBody">
@@ -2957,8 +3018,122 @@ const D = {"y0":1965,"y1":1995,"K":["Pigpen","Pigpen & Tom Constanten","Keith Go
     return h + '</div>';
   }
 
+  // ---------- beyond the lower 48: chips above the map and a list over it; both only move the map, never the filters
+  var b48 = (function(){
+    var EU = {"United Kingdom":1, "France":1, "Denmark":1, "Germany":1, "Netherlands":1, "Luxembourg":1, "Spain":1, "Sweden":1};
+    var regions = [
+      ["egypt", "Egypt", "Giza, Egypt", function(v){ return v[5] === "Egypt"; }],
+      ["europe", "Europe", "Europe", function(v){ return !!EU[v[5]]; }],
+      ["canada", "Canada", "Canada", function(v){ return v[5] === "Canada"; }],
+      ["jamaica", "Jamaica", "Montego Bay, Jamaica", function(v){ return v[5] === "Jamaica"; }],
+      ["hawaii", "Hawaii", "Honolulu, Hawaii", function(v){ return v[5] === "United States" && v[2] === "HI"; }],
+      ["alaska", "Alaska", "Anchorage, Alaska", function(v){ return v[5] === "United States" && v[2] === "AK"; }]
+    ].map(function(d){
+      var r = {id:d[0], name:d[1], place:d[2], n:0, y0:9999, y1:0, years:{}, pts:{}, countries:{}};
+      S.forEach(function(s){
+        var v = V[s[1]]; if (!d[3](v)) return;
+        var y = +s[0].slice(0, 4);
+        r.n++; r.y0 = Math.min(r.y0, y); r.y1 = Math.max(r.y1, y); r.years[y] = 1;
+        r.pts[s[1]] = [v[3], v[4]]; r.countries[v[5]] = 1;
+      });
+      r.pts = Object.keys(r.pts).map(function(k){ return r.pts[k]; });
+      r.nc = Object.keys(r.countries).length;
+      r.span = r.y0 === r.y1 ? String(r.y0) : r.y0 + "\u2013" + String(r.y1).slice(2);
+      r.shows = r.n + " show" + (r.n === 1 ? "" : "s");
+      return r;
+    }).filter(function(r){ return r.n; });
+    var byId = {}; regions.forEach(function(r){ byId[r.id] = r; });
+    var row = $("b48Row"), panel = $("b48List"), list = $("b48Places"), opener = null;
+    function chip(r){ return '<button type="button" class="b48-chip" data-r="' + r.id + '" aria-pressed="false"><b>' + esc(r.name) + '</b><span>' + r.shows + '</span></button>'; }
+    row.innerHTML = '<button type="button" class="b48-chip b48-all" id="b48All" aria-expanded="false" aria-controls="b48List"><b>See all</b></button>' +
+      regions.map(chip).join("") + '<button type="button" class="b48-chip b48-home" data-r="home"><b>Back to the lower 48</b></button>';
+    list.innerHTML = regions.map(function(r){
+      return '<li><button type="button" class="b48-go" data-r="' + r.id + '" aria-pressed="false"><b>' + esc(r.place) + '</b><span data-sub="' + (r.id === "europe" ? r.nc + " countries, " : "") + r.span + '"></span><em>' + r.shows + '</em></button></li>';
+    }).join("");
+
+    function pads(){
+      var o = {paddingTopLeft:[54, 20], paddingBottomRight:[20, 20], maxZoom:6}, rp = $("reach");
+      var rr = rp && !rp.hidden && rp.getBoundingClientRect();
+      if (rr && rr.width && map.getSize().x > 600) o.paddingBottomRight = [Math.round(map.getContainer().getBoundingClientRect().right - rr.left) + 20, 20];
+      return o;
+    }
+    function fly(id){
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (id === "home") {
+        var z = map.getSize().x < 600 ? 3 : 4;
+        if (still) map.setView([39.5, -98], z); else map.flyTo([39.5, -98], z, {duration:.9});
+        return;
+      }
+      var r = byId[id], b = L.latLngBounds(r.pts), o = pads();
+      if (r.pts.length > 1) b = b.pad(.1);
+      if (still) return map.fitBounds(b, o);
+      o.duration = .9; map.flyToBounds(b, o);
+    }
+    function toMap(){
+      var el = $("map"), rc = el.getBoundingClientRect();
+      if (rc.top < 0 || rc.bottom > window.innerHeight) el.scrollIntoView({block:"center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+    }
+    function press(id){
+      document.querySelectorAll(".b48-chip[data-r], .b48-go").forEach(function(c){ if (c.dataset.r !== "home") c.setAttribute("aria-pressed", c.dataset.r === id ? "true" : "false"); });
+    }
+    function go(id){ press(id === "home" ? null : id); fly(id); }
+    // keep the sign clear of the open Wall of Sound panel when there is room beside it
+    function place(){
+      var rp = $("reach"), body = $("reachBody"), w = $("map").clientWidth, right = 10;
+      if (rp && !rp.hidden && body && !body.hidden && w > 600 && w - rp.offsetWidth - 84 >= 240) right = rp.offsetWidth + 20;
+      panel.style.right = right + "px";
+      panel.style.width = w > 600 ? Math.min(300, w - 54 - right - 10) + "px" : "";
+    }
+    function openers(){ return [$("b48All")].concat([].slice.call(document.querySelectorAll(".b48-countries"))); }
+    function setOpen(on, from){
+      if (on) { opener = from || $("b48All"); place(); }
+      panel.hidden = !on;
+      openers().forEach(function(b){ b.setAttribute("aria-expanded", on ? "true" : "false"); });
+      if (on) {
+        var first = list.querySelector(".b48-go:not(:disabled)") || $("b48X");
+        first.focus({preventScroll:true}); toMap();
+      } else if (from !== false && opener && document.contains(opener)) opener.focus({preventScroll:true});
+    }
+    function isOpen(){ return !panel.hidden; }
+    row.addEventListener("click", function(e){
+      var b = e.target.closest(".b48-chip"); if (!b || b.disabled) return;
+      if (b.id === "b48All") return setOpen(!isOpen(), b);
+      go(b.dataset.r); toMap();
+    });
+    panel.addEventListener("click", function(e){
+      var b = e.target.closest(".b48-go, .b48-go-home"); if (!b || b.disabled) return;
+      go(b.dataset.r); setOpen(false);
+    });
+    $("b48X").addEventListener("click", function(){ setOpen(false); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && isOpen()) setOpen(false, panel.contains(document.activeElement) ? undefined : false); });
+    document.addEventListener("click", function(e){
+      if (isOpen() && !panel.contains(e.target) && !e.target.closest("#b48All, .b48-countries")) setOpen(false, false);
+    });
+    $("stats").addEventListener("click", function(e){
+      var b = e.target.closest(".b48-countries"); if (b) setOpen(!isOpen(), b);
+    });
+
+    // counts stay all-time; a place with no shows in the selected years is shown as "none in ..." and cannot be picked
+    function sync(a, z){
+      var span = a === z ? String(a) : a + "\u2013" + (Math.floor(a / 100) === Math.floor(z / 100) ? String(z).slice(2) : z);
+      regions.forEach(function(r){
+        var any = false; for (var y = a; y <= z && !any; y++) if (r.years[y]) any = true;
+        var c = row.querySelector('[data-r="' + r.id + '"]'), g = list.querySelector('[data-r="' + r.id + '"]'), sub = g.querySelector("span");
+        c.disabled = g.disabled = !any;
+        c.querySelector("span").textContent = any ? r.shows : "none in " + span;
+        sub.textContent = sub.getAttribute("data-sub") + (any ? "" : " \u22c5 none in " + span);
+      });
+      press(null);
+    }
+    function countries(n){
+      return '<button type="button" class="b48-countries" aria-controls="b48List" aria-expanded="' + (isOpen() ? "true" : "false") + '"><b>' + fmt(n) + "</b> countr" + (n === 1 ? "y" : "ies") + "</button>";
+    }
+    return {sync: sync, countries: countries};
+  })();
+
   function render(){
     var f = filter();
+    b48.sync(f.a, f.b);
     syncLegend(f.eraCounts, f.wosCount);
     aggregate();
     routeLayer.clearLayers();
@@ -2973,7 +3148,7 @@ const D = {"y0":1965,"y1":1995,"K":["Pigpen","Pigpen & Tom Constanten","Keith Go
       "<span><b>" + fmt(sel.length) + "</b> show" + (sel.length === 1 ? "" : "s") + "</span>" +
       "<span><b>" + fmt(venues.length) + "</b> venue" + (venues.length === 1 ? "" : "s") + "</span>" +
       "<span><b>" + fmt(locCount) + "</b> place" + (locCount === 1 ? "" : "s") + "</span>" +
-      "<span><b>" + fmt(Object.keys(countries).length) + "</b> countr" + (Object.keys(countries).length === 1 ? "y" : "ies") + "</span>" +
+      "<span>" + b48.countries(Object.keys(countries).length) + "</span>" +
       "<span><b>~" + fmt(Math.round(miles/100)*100) + "</b> est. miles between shows</span>";
     $("selMiles").textContent = "~" + fmt(Math.round(miles/100)*100);
     shown = 0; $("tbl").tBodies[0].innerHTML = ""; $("tblwrap").scrollTop = 0; more();

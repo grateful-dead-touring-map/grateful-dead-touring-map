@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Build a 1600x900 share image of the map with insets for the shows beyond the lower 48.
 
-Writes mocks/beyond48/share-image.html (dots from data/shows-clean.csv, OpenStreetMap tiles) and,
+Writes src/share-image/share-image.html (dots from data/shows-clean.csv, OpenStreetMap tiles) and,
 when Playwright is installed, renders it to the PNG path given on the command line:
 
-    python3 mocks/beyond48/make_share_image.py out.png
+    python3 src/share-image/make_share_image.py out.png
 
 The page loads Leaflet and the fonts from docs/assets, so it is served from the repository root.
 """
@@ -154,7 +154,7 @@ def render(png):
             chrome = os.environ.get("CHROME_PATH", "/usr/local/bin/google-chrome")
             b = p.chromium.launch(executable_path=chrome if os.path.exists(chrome) else None, args=["--no-sandbox"])
             pg = b.new_page(viewport={"width": 1600, "height": 900}, device_scale_factor=1)
-            pg.goto(f"http://127.0.0.1:{srv.server_port}/mocks/beyond48/share-image.html", wait_until="networkidle")
+            pg.goto(f"http://127.0.0.1:{srv.server_port}/src/share-image/share-image.html", wait_until="networkidle")
             pg.wait_for_function("window.__ready === true", timeout=60000)
             pg.screenshot(path=png)
             b.close()
