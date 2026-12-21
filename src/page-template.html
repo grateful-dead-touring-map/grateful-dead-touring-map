@@ -1405,7 +1405,7 @@ footer a{color:#fff}
     <form class="controls" id="controls" onsubmit="return false" aria-label="Map filters">
       <label>From year<select id="yFrom"></select></label>
       <label>To year<select id="yTo"></select></label>
-      <label>Search venue or city<input type="search" id="q" placeholder="e.g. Winterland" autocomplete="off"></label>
+      <label>Search venue, city or region<input type="search" id="q" placeholder="e.g. Winterland" autocomplete="off"></label>
       <div class="field">
         <label for="song" id="song-label">Song</label>
         <div class="combo">
@@ -2177,7 +2177,7 @@ const D = __DATA__;
       if (yr < a || yr > b) continue;
       if (term) {
         var v = V[s[1]];
-        if ((v[0] + " " + v[1] + " " + v[2]).toLowerCase().indexOf(term) < 0) continue;
+        if ((v[0] + " " + v[1] + " " + v[2] + " " + v[9]).toLowerCase().indexOf(term) < 0) continue;
       }
       if (songId !== null) {
         var ss = songShows[songId];
