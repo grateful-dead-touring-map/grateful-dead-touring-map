@@ -427,6 +427,11 @@ main .leaflet-container .pop a:hover{text-decoration:underline;text-decoration-t
 .vp-pop{margin:6px 0 4px;padding:6px 8px;font-size:12px;line-height:1.4;color:var(--g5);background:var(--g1);border:1px solid var(--g3)}
 .vp-pop .vtag{display:inline-block;margin-right:6px;padding:0 4px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:#fff;border:1px solid var(--g5)}
 .vp-pop span.vflag{display:block;margin-top:3px}
+.cp-pop{display:flex;gap:10px;align-items:flex-start;margin:6px 0 4px;padding:6px 8px;font-size:12px;line-height:1.4;color:var(--g5);background:var(--g1);border:1px solid var(--g3)}
+.cp-pop img{display:block;width:110px;height:auto;border:1px solid var(--g3)}
+.cp-pop a{flex:0 0 auto}
+.cp-pop figcaption{display:flex;flex-direction:column;gap:2px}
+.cp-pop figcaption b{color:#000;font-size:13px}
 .sc-link .sc-cta{font-size:18px}
 .sc-sec{margin-top:18px;padding-top:12px;border-top:1px solid #000}
 .sc-sec h3{margin:0 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--g5)}
@@ -2402,7 +2407,7 @@ const D = __DATA__;
     h += '<div class="small" style="margin-top:8px"><b>Dates</b> &ndash; open one for its setlist and a recording link, or choose View show details for the full card' + (hasNotes ? '; dates marked <span class="note-tag" style="margin-left:0">Note</span> also carry a short sourced note' : "") + (hasCrew ? '; dates marked <span class="note-tag" style="margin-left:0">Crew</span> show a crew member' : "") + (honTag ? '; dates marked <span class="note-tag" style="margin-left:0">' + esc(honTag) + "</span> carry a sourced note" : "") + '</div><div class="pop-shows" role="group" aria-label="Show dates; open a date for its setlist and recording, or choose View show details">';
     o.list.forEach(function(i){
       var s = S[i];
-      h += '<div class="pop-show"><details data-i="' + i + '"><summary><span class="d">' + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + '</span><span class="tags">' + availText(s[9]) + '</span>' + wosTag(s[9]) + noteTag(i) + crewTag(i) + vpTag(i) + '</summary>' + reachHtml(i) + noteHtml(i) + crewHtml(i, true) + vpPopHtml(i) + '<div class="sl"></div></details>' + cardLink(i, "View show details", "pop-view") + '</div>';
+      h += '<div class="pop-show"><details data-i="' + i + '"><summary><span class="d">' + s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "") + '</span><span class="tags">' + availText(s[9]) + '</span>' + wosTag(s[9]) + noteTag(i) + crewTag(i) + vpTag(i) + cpTag(i) + '</summary>' + reachHtml(i) + noteHtml(i) + crewHtml(i, true) + vpPopHtml(i) + cpPopHtml(i) + '<div class="sl"></div></details>' + cardLink(i, "View show details", "pop-view") + '</div>';
     });
     h += "</div>";
     return h + '</div>';
@@ -2717,7 +2722,7 @@ const D = __DATA__;
   function cardUrl(i){ return location.href.split("#")[0] + "#" + showHash(i); }
   function setHash(h){ try { history.replaceState(null, "", location.pathname + location.search + (h ? "#" + h : "")); } catch (e) {} }
 
-  var PS = D.PS, PL = D.PL, HO = D.HO, VP = D.VP || {};
+  var PS = D.PS, PL = D.PL, HO = D.HO, VP = D.VP || {}, CP = D.CP || {};
   var ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="square"/></svg>';
   function posterLink(i){
     var p = PL[i];
@@ -2766,6 +2771,13 @@ const D = __DATA__;
     var strip = '<p class="sc-venue">' + vpLabelHtml(o, true) + "</p>";
     if (!o[0]) return strip;
     return '<div class="sc-poster"><img src="' + esc(o[0]) + '" alt="' + esc("Venue photo of " + v[0] + " (not a poster), for the show of " + s[0]) + '" width="' + o[7] + '" height="' + o[8] + '" decoding="async" loading="lazy"></div><hr class="sc-rule">' + strip;
+  }
+  // a fan's photo of their own poster, shown inside that show's date in the venue popup
+  function cpTag(i){ return CP[i] ? '<span class="vp-tag">Poster photo</span>' : ""; }
+  function cpPopHtml(i){
+    var o = CP[i]; if (!o) return "";
+    return '<figure class="cp-pop"><a href="' + esc(o[0]) + '" target="_blank" rel="noopener noreferrer"><img src="' + esc(o[0]) + '" alt="' + esc(o[4]) + '" width="' + o[5] + '" height="' + o[6] + '" decoding="async" loading="lazy"><span class="vh"> (opens the larger photo in a new tab)</span></a>' +
+      '<figcaption><b>' + esc(o[1]) + '</b><span>Artist: ' + esc(o[2]) + '</span><span>' + esc(o[3]) + '</span></figcaption></figure>';
   }
   function vpTag(i){ return VP[i] ? '<span class="vp-tag">Venue photo</span>' : ""; }
   function vpPopHtml(i){ return VP[i] ? '<div class="vp-pop">' + vpLabelHtml(VP[i], false) + "</div>" : ""; }
