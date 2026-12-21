@@ -74,7 +74,7 @@ async function run(browser, base, w) {
   await clickDot({ other: true }); const a = await st(); await p.waitForTimeout(600); const b = await st();
   check(w, "venue dot pauses the playing van, no autoplay", a.popup && !a.playing && !b.playing && b.t === a.t, { a, b });
   check(w, "venue dot moves the van to that venue's stop", a.popupVenue && a.stopVenue === a.popupVenue && a.t !== before.t, { before, a });
-  await p.evaluate(() => window.__gdmap.map.closePopup());
+  await p.evaluate(() => { window.__gdmap.map.closePopup(); });
 
   const nearest = await p.evaluate(() => {
     const vv = window.__vanView, R = vv.engine, ar = R.main.arrive, vi = R.stops[0].vi;
@@ -95,7 +95,7 @@ async function run(browser, base, w) {
   const md = await st();
   check(w, "popup date link opens its card and keeps the popup", md.card && md.popup, md);
 
-  await p.keyboard.press("Escape"); await p.evaluate(() => window.__gdmap.map.closePopup()); await p.waitForTimeout(400);
+  await p.keyboard.press("Escape"); await p.evaluate(() => { window.__gdmap.map.closePopup(); }); await p.waitForTimeout(400);
   await toMap();
   await p.evaluate(() => { const o = window.__gdmap.venues().filter((v) => v.n > 2)[0]; window.__gdmap.map.setView(o.ll, window.__gdmap.map.getZoom(), { animate: false }); o.m.fire("click"); });
   await p.waitForTimeout(400);
@@ -104,7 +104,7 @@ async function run(browser, base, w) {
   await p.evaluate((i) => document.querySelector('.leaflet-popup-content details[data-i="' + i + '"]').setAttribute("open", ""), want); await p.waitForTimeout(300);
   const ex = await st();
   check(w, "a popup date moves the van to that exact show and stays paused", dates.length > 1 && ex.stop === want && !ex.playing && ex.popup, { dates, want, atClick, ex });
-  await p.evaluate(() => window.__gdmap.map.closePopup()); await p.waitForTimeout(400);
+  await p.evaluate(() => { window.__gdmap.map.closePopup(); }); await p.waitForTimeout(400);
   await toMap(); await clickDot();
   await p.locator(".leaflet-popup-content a.cardlink").first().click(); await p.waitForTimeout(500);
 
@@ -117,7 +117,7 @@ async function run(browser, base, w) {
 
   await toMap(); await clickDot(); const dc = await st();
   check(w, "venue dot closes the open show card", dc.popup && !dc.card, dc);
-  await p.evaluate(() => window.__gdmap.map.closePopup());
+  await p.evaluate(() => { window.__gdmap.map.closePopup(); });
 
   await toMap(); await clickDot();
   await p.locator(".leaflet-popup-content a.cardlink").first().click(); await p.waitForTimeout(400);
@@ -186,7 +186,7 @@ async function run(browser, base, w) {
 
   q = await fresh("?drive=1977-05-08");
   await q.evaluate(() => { window.__vanView.play(); const m = document.getElementById("map"); scrollTo(0, m.getBoundingClientRect().top + scrollY - 60); }); await q.waitForTimeout(400);
-  await q.evaluate(() => window.__gdmap.venues()[0].m.fire("click")); await q.waitForTimeout(300);
+  await q.evaluate(() => { window.__gdmap.venues()[0].m.fire("click"); }); await q.waitForTimeout(300);
   const pre = await stOf(q);
   await q.evaluate(() => { location.hash = "#1973-02-26"; }); await q.waitForTimeout(700);
   h = await stOf(q);
