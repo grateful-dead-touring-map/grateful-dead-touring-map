@@ -146,12 +146,18 @@ def main():
 
 
     labels = list(venues.location_label.drop_duplicates())
+    # extra words the venue search also matches: the full state, province or region and the country, plus Europe for the European countries.
+    # US shows skip the country name, so "united" does not match nearly every show.
+    europe = {"United Kingdom", "France", "Denmark", "Germany", "Netherlands", "Luxembourg", "Spain", "Sweden"}
+    def search_words(r):
+        words = [r.state_region] + ([] if r.country_name == "United States" else [r.country_name]) + (["Europe"] if r.country_name in europe else [])
+        return " ".join(dict.fromkeys(w for w in words if isinstance(w, str) and w))
     V = []
     for r in venues.itertuples():
         reg = r.state_abbr if r.country_name == "United States" else r.country_name
         src = r.geocode_source_url if r.geocode_source_url != "https://www.geonames.org/" else ""
         V.append([r.venue, r.city, reg, round(r.lat, 4), round(r.lon, 4), r.country_name, r.geocode_confidence,
-                  labels.index(r.location_label), src])
+                  labels.index(r.location_label), src, search_words(r)])
     wos_unverified = set(pd.read_csv(os.path.join(DATA, "build", "config", "wos-unverified.csv"))["show_id"])
     wb = bands.loc["wall-of-sound"]
     bad = [i for i in wos_unverified if i not in set(shows.show_id) or not wb.start_date <= shows.set_index("show_id").loc[i, "date"] <= wb.end_date]
