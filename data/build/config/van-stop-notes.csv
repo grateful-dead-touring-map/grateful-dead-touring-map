@@ -30,7 +30,7 @@ show_id,note,source,status
 1966-02-25_0,One night in Los Angeles. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1966-03-03_0,One night in Los Angeles. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1966-03-03_1,Second show listed for this date. Pigpen is on keyboards.,shows-clean.csv (show_seq); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
-1966-03-04_1,Second show listed for this date. Pigpen is on keyboards.,shows-clean.csv (show_seq); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
+1966-03-04_1,One night in La Jolla. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1966-03-12_0,One night in Los Angeles. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1966-03-19_0,One night in Los Angeles. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1966-03-25_0,One night in Los Angeles. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -171,7 +171,7 @@ show_id,note,source,status
 1967-04-15_0,Night 2 of 3 at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1967-04-16_0,Last of 3 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1967-04-26_0,"One show in San Francisco, a low-confidence TV spot (see its notes). Pigpen is on keyboards.","shows-clean.csv (city, venue_id); data/notes.csv N34; shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1967-04-28_0,About 380 miles from the last listed show (estimate). Pigpen is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
+1967-04-28_0,One night in Stockton. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1967-04-29_0,About 310 miles from the last listed show (estimate). Pigpen is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1967-04-30_0,One night in Venice. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1967-04-30_1,Second show listed for this date. Pigpen is on keyboards.,shows-clean.csv (show_seq); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
@@ -552,7 +552,7 @@ show_id,note,source,status
 1970-01-31_0,Night 2 of 3 at this venue. Last listed show of the Tom Constanten era.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist_note); data/build/config/keyboardist-eras.csv",ok
 1970-02-01_0,Last of 3 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1970-02-02_0,About 630 miles from the last listed show (estimate). Pigpen is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
-1970-02-04_1,Second show listed for this date. Pigpen is on keyboards.,shows-clean.csv (show_seq); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
+1970-02-04_1,"About 1,830 miles from the last listed show (estimate). Pigpen is on keyboards.",shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1970-02-05_0,First of 4 nights at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1970-02-06_0,Night 2 of 4 at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1970-02-07_0,Night 3 of 4 at this venue. Pigpen is on keyboards.,"shows-clean.csv (venue_id, date); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
@@ -598,7 +598,7 @@ show_id,note,source,status
 1970-05-06_0,One night in Cambridge. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1970-05-07_0,One night in Cambridge. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
 1970-05-08_0,One night in Delhi. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
-1970-05-09_0,One night in Worcester. Pigpen is on keyboards.,"shows-clean.csv (city, venue_id); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv",ok
+1970-05-09_0,"The audience tape captures part of the electric set, including “New Orleans” inside “Good Lovin’”. The acoustic tape once filed here is from May 3 at Wesleyan.",https://archive.org/download/gd1970-05-09.180657.partial.electric.aud.lossy.deadessays.blogspot.com.flac1644/gd1970-05-09.180657.txt; https://archive.org/download/gd1970-05-03.aud.cotsman.hoey.130667.flac16/gd1970-05-03.130667.info.txt; https://archive.org/download/gd1970-05-03.130844.aud.dimetravel-remaster.flac16/info.txt; https://jerrybase.com/events/19700509-03,ok
 1970-05-10_0,About 950 miles from the last listed show (estimate). Pigpen is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1970-05-14_0,About 500 miles from the last listed show (estimate). Pigpen is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1970-05-15_0,About 930 miles from the last listed show (estimate). Pigpen is on keyboards.,shows-clean.csv; travel-legs.csv (est_miles); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
@@ -962,7 +962,7 @@ show_id,note,source,status
 1974-10-18_0,Wall of Sound era. A source places the Wall at this show; its size changed from show to show.,"docs/wall-of-sound-verification.md (full_system_confirmed, high); https://www.mixonline.com/live-sound/live-gear/bringing-the-grateful-deads-wall-of-sound-back-to-life",ok
 1974-10-19_0,Wall of Sound era. A source places the Wall at this show; its size changed from show to show.,"docs/wall-of-sound-verification.md (full_system_confirmed, high); https://www.mixonline.com/live-sound/live-gear/bringing-the-grateful-deads-wall-of-sound-back-to-life",ok
 1974-10-20_0,"Last show of the Wall of Sound era, billed as The Last One, before the band's touring hiatus.",data/notes.csv N20; https://www.dead.net/show/october-20-1974,ok
-1975-03-23_0,First listed show in 154 days. Keith and Donna Jean Godchaux are in the band.,shows-clean.csv (date order); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
+1975-03-23_0,"First listed show in 154 days. Keith Godchaux is on keyboards, with guests Merl Saunders and Ned Lagin (Donna Jean Godchaux was absent).","shows-clean.csv (date order, keyboardist, keyboardist_guests); https://www.dead.net/show/march-23-1975; https://www.dead.net/blues-allah-50-slipknot; https://jerrygarcia.com/show/1975-03-23-kezar-stadium-san-francisco-ca-usa/",ok
 1975-06-17_0,First listed show in 86 days. Keith and Donna Jean Godchaux are in the band.,shows-clean.csv (date order); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1975-08-13_0,First listed show in 57 days. Keith and Donna Jean Godchaux are in the band.,shows-clean.csv (date order); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok
 1975-09-28_0,First listed show in 46 days. Keith and Donna Jean Godchaux are in the band.,shows-clean.csv (date order); shows-clean.csv (keyboardist); data/build/config/keyboardist-eras.csv,ok

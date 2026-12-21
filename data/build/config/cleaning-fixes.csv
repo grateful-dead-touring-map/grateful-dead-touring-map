@@ -8,3 +8,8 @@ F06,city,Oakand,Oakland,Typo in gdshowsdb source (Oakland Coliseum shows)
 F07,city,Glen Falls,Glens Falls,Typo in gdshowsdb source; the city is Glens Falls NY
 F08,city,Niagra Falls,Niagara Falls,Typo in gdshowsdb source
 F09,city,Dekalb,DeKalb,Capitalization of the proper name DeKalb IL
+F10,venue,"Tressider Memorial Union (TMU) Deck, Stanford University","Tresidder Memorial Union (TMU) Deck, Stanford University",Typo in gdshowsdb source; Stanford's student union is Tresidder Memorial Union
+F11,venue,"Spreckles Temple of Music Bandshell, Golden Gate Park","Spreckels Temple of Music Bandshell, Golden Gate Park",Typo in gdshowsdb source; named for Claus Spreckels (Spreckels Temple of Music)
+F12,venue,P.N.E. Agradome,P.N.E. Agrodome,The PNE uses Agrodome. The spelling Agradome also appears on the 1967 concert poster (AOR 3.179).
+F13,venue,Niagra Falls Convention Center,Niagara Falls Convention Center,"Typo in gdshowsdb source (matches city fix F08 on the same show)"
+F14,venue,"Dean E. Smith Center, Unversity of North Carolina","Dean E. Smith Center, University of North Carolina",Typo in gdshowsdb source (missing i in University)

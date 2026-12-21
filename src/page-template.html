@@ -1510,7 +1510,7 @@ footer a{color:#fff}
       <h3>Locations, eras and the Wall of Sound</h3>
       <p>Each dot is a venue, placed at its own point where open data could find it ({{vl_pct}}% of shows) and otherwise at the center of its city (GeoNames). The popup says which, and how confident the match is. Venues that share a point, such as several with only a city-level location, are fanned out around it so they do not overlap, so a dot&rsquo;s exact spot is not always the venue&rsquo;s address. The legend also has a <strong>Wall of Sound era</strong> toggle for the {{wos_n}} shows from {{wos_start}} (Cow Palace) through {{wos_end}} (Winterland), at {{wos_venues}} venues, per the dead.net show pages for <a href="https://www.dead.net/show/march-23-1974">March 23</a> and <a href="https://www.dead.net/show/october-20-1974">October 20</a> and <a href="https://en.wikipedia.org/wiki/Wall_of_Sound_(Grateful_Dead)">Wikipedia</a>. The band toured with the Wall of Sound in this window. Its size and layout changed from show to show, and a smaller setup is documented at Seattle (1974-05-21). A dot is colored by the era with the most shows in the current selection; the popup shows the full split. Eras are the regular members for each date; documented guest keyboardists are footnoted (<a href="#fn-guests">&dagger;</a>) and do not change the color.</p>
       <h3>Setlists and recordings</h3>
-      <p>Setlists are from gdshowsdb and load the first time you open a date or use the song filter. Each date links to one recording on the Internet Archive (soundboard first, then matrix, then audience; most downloaded within each); the page only links, it does not host or play audio. Dates with no setlist or no recording say so. On a date with two shows the recording may cover only one. Found a wrong setlist or recording? <span class="contact" data-short="1" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Email: gratefuldeadmap at gmail dot com</span></p>
+      <p>Setlists are from gdshowsdb and load the first time you open a date or use the song filter. Each date links to at most one recording on the Internet Archive (soundboard first, then matrix, then audience; most downloaded within each); the page only links, it does not host or play audio. Dates with no setlist or no recording link say so. On a date with two shows the recording may cover only one. Found a wrong setlist or recording? <span class="contact" data-short="1" data-u="gratefuldeadmap" data-d="gmail" data-t="com">Email: gratefuldeadmap at gmail dot com</span></p>
       <h3>Show cards and posters</h3>
       <p>Choose View show details in a venue popup, or a date in the table, to get its card: the date, venue, setlist, any landmark label or note, and a link to the archive.org recording where there is one ({{img_rec}} shows). {{img_poster}} cards link out to a poster page at its source, with a small thumbnail that your browser loads straight from that site ({{img_thumbs}} have one; the site can see that request, and nothing is copied or hosted here, so it is link only). {{img_hosted}} cards show an image hosted here, resized and labeled by type (a poster, ticket image, ad, program, concert photo or newspaper clipping). {{img_licensed}} of them are under a Creative Commons license, the public-domain statement of the UC Santa Cruz library or, for the one clipping, a public-domain mark declared by its uploader; the other {{img_unlicensed}} are tickets, ads and programs from fan archives that state no license, shown as previews under this site's non-commercial, credit-and-link policy. Each card credits its source with a button to the original, and every image belongs to its owner. {{img_sublinks}} more cards link out to a ticket, ad or program page, labeled by type. {{vp_n}} cards that have no poster page or image of their own show a labeled venue photo instead, counted separately from the images above: {{vp_hosted}} show a photo of the venue hosted here ({{vp_images}} photos, each credited, with a link to the original and a note when the photo was taken long after the show or shows a rebuilt or changed building) and {{vp_link}} show only a link to a venue photo at its source, with no image copied; together they cover {{vp_venues}} venues. A venue photo is never a poster, and its caption says so. Every other card has a drawn placeholder poster, labeled as such and released under CC0. The address bar then holds a link such as <code>#1977-05-08</code>, which opens the same card, and the card has a Copy link button.</p>
       <h3>Landmarks and notes</h3>
@@ -1591,7 +1591,7 @@ footer a{color:#fff}
         <thead><tr><th>Problem</th><th>Example</th><th>What I did</th><th class="num">Rows</th></tr></thead>
         <tbody>
           <tr><td>Encoding damage</td><td><code>Caf&#xFFFD; au Go-Go</code></td><td>Restored the accent: <em>Caf&eacute; au Go-Go</em> (also Z&eacute;nith Paris, K&ouml;bel, R&uuml;sselsheim)</td><td class="num">{{fix_encoding}}</td></tr>
-          <tr><td>Typos in place names</td><td><code>Oakand</code>, <code>Glen Falls</code>, <code>Niagra Falls</code>, <code>Dekalb</code></td><td>Corrected by an explicit list only; other odd spellings (Foxboro, Dusseldorf) left as the source has them</td><td class="num">{{fix_typos}}</td></tr>
+          <tr><td>Typos in venue and place names</td><td><code>Oakand</code>, <code>Glen Falls</code>, <code>Niagra Falls</code>, <code>Tressider</code>, <code>Spreckles</code>, <code>Agradome</code>, <code>Unversity</code>, <code>Dekalb</code></td><td>Corrected by an explicit list only; other odd spellings (Foxboro, Dusseldorf) left as the source has them</td><td class="num">{{fix_typos}}</td></tr>
           <tr><td>Same venue name, different city</td><td>Capitol Theatre in Port Chester and in Passaic</td><td>Venue id is (venue, city, state or country), never the name alone. {{shared_names}} names are shared by several cities</td><td class="num">{{shared_rows}}</td></tr>
           <tr><td>Repeated rows that are real shows</td><td>Several nights at one venue</td><td>Kept. One row per show; nothing is de-duplicated. Roll-ups are computed from the rows</td><td class="num">{{rows}}</td></tr>
           <tr><td>Unknown placeholder</td><td>1966-06-12, venue listed as &ldquo;Unknown,&rdquo; no city</td><td>Researched; kept as a private show (see its venue popup), county-level location, medium confidence</td><td class="num">1</td></tr>
@@ -1611,7 +1611,7 @@ footer a{color:#fff}
     <h2>Coordinates with a confidence tier, dates checked against a second source</h2>
     <div class="cols c4">
       <details class="box fold"><summary><h3>Geocoding</h3></summary>
-        <p>Each venue was searched in <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (through Nominatim), Wikidata and Wikipedia, and the candidates were checked against each other, with spot checks by hand. {{vl_venues}} of {{venues}} venues ({{vl_shows}} shows, {{vl_pct}}%) have a venue-level point. The other {{city_venues}} venues, mostly small 1965&ndash;1970 clubs, halls and parties with no open-data record, stay at the <a href="https://www.geonames.org/">GeoNames</a> point for their city, and the popup says so. Every show has coordinates; each carries its source, a tier and a precision.</p>
+        <p>Each venue was searched in <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> (through Nominatim), Wikidata and Wikipedia, and the candidates were checked against each other, with spot checks by hand. {{vl_venues}} of {{venues}} venues ({{vl_shows}} shows, {{vl_pct}}%) have a venue-level point. The other {{city_venues}} city-level venues (mostly small 1965&ndash;1970 clubs, halls and parties with no open-data record) stay at the <a href="https://www.geonames.org/">GeoNames</a> point for their city, plus {{county_venues}} county-level private residence, and the popup says so. Every show has coordinates; each carries its source, a tier and a precision.</p>
         <table>
           <tbody>
             <tr><td>High (two sources agree, or a second lookup confirms)</td><td class="num">{{hi_n}} shows ({{hi_pct}}%)</td></tr>
@@ -1623,17 +1623,17 @@ footer a{color:#fff}
         <p class="small muted" style="margin-bottom:0">Venue locations &copy; OpenStreetMap contributors, available under the <a href="https://www.openstreetmap.org/copyright">ODbL</a>.</p>
       </details>
       <details class="box fold"><summary><h3>Validation against a source</h3></summary>
-        <p>The show list was cross-checked, by date, against the Internet Archive&rsquo;s Grateful Dead collection (metadata only; no audio is copied or hosted here, and the page links to a recording per date).</p>
+        <p>The show list was cross-checked, by date, against the Internet Archive&rsquo;s Grateful Dead collection (metadata only; no audio is copied or hosted here, and the page links to at most one recording per date).</p>
         <ul>
-          <li>{{ia_have}} of {{dates}} dates ({{ia_pct}}%) have at least one recording.</li>
-          <li>{{ia_missing}} dates have none, mostly 1966&ndash;1968, so they cannot be checked this way.</li>
+          <li>{{ia_have}} of {{dates}} dates ({{ia_pct}}%) match at least one item by date. Some are studio sessions, broadcasts or undated material. The <a href="{{repo_url}}/blob/main/data/build/config/recording-exclusions.csv">item review</a> identifies eight exclusions from the recording links.</li>
+          <li>{{ia_missing}} dates have no matching item, mostly 1966&ndash;1968, so they cannot be checked this way.</li>
           <li>{{ia_only}} archive dates are not in gdshowsdb (placeholders, studio sessions, &ldquo;various&rdquo;); none were added. <a href="{{repo_url}}/blob/main/data/archive-org-dates-not-in-gdshowsdb.csv">List</a>.</li>
         </ul>
       </details>
       <details class="box fold"><summary><h3>Setlists and recordings</h3></summary>
         <p>Setlists come from the same open source as the show list (gdshowsdb), so no new license is involved. Song names were normalized with a mapping file, and each rule is in the log.</p>
         <ul>
-          <li>{{sl_shows}} of {{rows}} shows ({{sl_pct}}%) have a setlist; {{sl_none}} do not, mostly 1965&ndash;1968. {{sl_entries}} entries, {{songs_n}} distinct songs.</li>
+          <li>{{sl_shows}} of {{rows}} shows ({{sl_pct}}%) have a setlist; {{sl_none}} do not, mostly 1965&ndash;1968. {{sl_entries}} entries, {{songs_n}} distinct songs. {{sc_blocks}} primary-sourced pre-show soundcheck blocks ({{sc_entries}} entries, <a href="{{repo_url}}/blob/main/data/build/config/soundchecks.csv"><code>soundchecks.csv</code></a>) are labeled &ldquo;Soundcheck&rdquo; and excluded from concert song counts and the song filter.</li>
           <li>{{rec_dates}} of {{dates}} dates ({{rec_dates_pct}}%) link to one Internet Archive recording; {{rec_sbd_pct}}% of those are soundboard. {{rec_only}} of the shows with no setlist still have a recording and link to it (labeled &ldquo;Recording, no setlist&rdquo;).</li>
           <li>Spot check: {{spot_ok}} of {{spot_n}} shows sampled across the keyboardist eras had at least 80% of their songs in the recording&rsquo;s track list or description. The two misses were a partial recording and a date with two shows. <a href="{{repo_url}}/blob/main/data/build/setlist-spot-check.csv">Details</a>.</li>
         </ul>
@@ -1669,7 +1669,7 @@ footer a{color:#fff}
             <h4>Who was on keyboards, night by night</h4>
             <div class="pair-cols">
               <p><span class="k">The AI</span>Applied an era rule to every date and wrote the labels.</p>
-              <p><span class="k">What I had to know and decide</span>The boundaries, and the exceptions a date rule cannot see. Tom Constanten&rsquo;s first full-time show is the Athens, Ohio date of Nov 25, 1968 in the data; an earlier config and Van view card read Nov 23, and I had them reconciled to the data. Keith Godchaux starts Oct 19, 1971, but Pigpen was out ill and did not return until Dec 1 at Boston Music Hall, so the first {{keith_only}} shows carry Keith&rsquo;s name alone. On the {{hornsby_abs}} dates in Bruce Hornsby&rsquo;s run when he did not play, only Vince Welnick is listed. Guest sit-ins (Ned Lagin, Hornsby, Constanten) go in a separate column so they never change a show&rsquo;s era.</p>
+              <p><span class="k">What I had to know and decide</span>The boundaries, and the exceptions a date rule cannot see. Tom Constanten&rsquo;s first full-time show is the Athens, Ohio date of Nov 25, 1968 in the data; an earlier config and Van view card read Nov 23, and I had them reconciled to the data. Keith Godchaux starts Oct 19, 1971, but Pigpen was out ill and did not return until Dec 1 at Boston Music Hall, so the first {{keith_only}} shows carry Keith&rsquo;s name alone. On the {{hornsby_abs}} dates in Bruce Hornsby&rsquo;s run when he did not play, only Vince Welnick is listed. Guest sit-ins (Ned Lagin, Hornsby, Constanten, Merl Saunders) go in a separate column so they never change a show&rsquo;s era.</p>
             </div>
             <p class="pair-log">Decision log: 7 and 56.</p>
           </div>
@@ -1808,7 +1808,7 @@ footer a{color:#fff}
       </div>
     </details>
     <h3>Limitations</h3>
-    <p>Venue-level points for {{vl_venues_pct}}% of venues and city-level points for the rest; era-based keyboardist labels with documented guests only; no random-sample error rate; a deliberately simple distance model. Rerun it, change a rule, and see what moves.</p>
+    <p>Venue-level points for {{vl_venues_pct}}% of venues, city-level points for {{city_venues}}, and a county-level point for {{county_venues}} private residence; era-based keyboardist labels with documented guests only; no random-sample error rate; a deliberately simple distance model. Rerun it, change a rule, and see what moves.</p>
   </div>
 </section>
 
@@ -1819,7 +1819,7 @@ footer a{color:#fff}
     <details class="fold" id="notes-fold">
     <summary>Show the footnotes (4)</summary>
     <ol class="fn">
-      <li id="fn-guests"><strong>&dagger; Guest keyboardists.</strong> Regular members define the keyboardist label. Documented guests are listed separately and do not change it: Ned Lagin ({{g_lagin}} shows, 1970&ndash;1974), Bruce Hornsby ({{g_hornsby}} sit-ins, 1988&ndash;1990 and 1992&ndash;1995) and Tom Constanten ({{g_tc}} sit-ins). The lists come from public performance histories and cover only guests that are documented there; other guests are not captured.</li>
+      <li id="fn-guests"><strong>&dagger; Guest keyboardists.</strong> Regular members define the keyboardist label. Documented guests are listed separately and do not change it: Ned Lagin ({{g_lagin}} shows, 1970&ndash;1975), Bruce Hornsby ({{g_hornsby}} sit-ins, 1988&ndash;1990 and 1992&ndash;1995), Tom Constanten ({{g_tc}} sit-ins) and Merl Saunders ({{g_saunders}} sit-in, 1975-03-23). The lists come from public performance histories and cover only guests that are documented there; other guests are not captured.</li>
       <li><strong>Era labels.</strong> Built from dates only (Pigpen to 1972-06-17; Tom Constanten 1968-11-25 to 1970-01-31; Keith Godchaux from 1971-10-19, with Pigpen away for the first 18 of those shows, 1971-10-19 to 1971-11-20; Brent Mydland 1979-04-22 to 1990-07-23; Vince Welnick from 1990-09-07; Bruce Hornsby 1990-09-15 to 1992-03-24 except 22 dates he did not play). Rules and sources: <a href="{{repo_url}}/blob/main/data/build/config/keyboardist-eras.csv"><code>keyboardist-eras.csv</code></a>.</li>
       <li><strong>Landmarks and notes.</strong> Each landmark label and each popup note cites its source page. Confidence is set by the weakest claim in the note: <em>high</em> needs the band&rsquo;s own archive or contemporary press (or, for the registry entry, the Library of Congress itself); <em>medium</em> needs two independent secondary sources; <em>low</em> is one secondary source and is shown as &ldquo;reported.&rdquo; Where sources disagree (for example the spot on Columbia&rsquo;s campus for 1968-05-03, or whether the Dead played Trips Festival on Jan 22, 1966), the note says so instead of picking one.</li>
       <li><strong>Miles.</strong> Sources [1]&ndash;[8] are linked in the miles section. They are blogs, interviews and recollections, not logistics records.</li>
@@ -2041,10 +2041,14 @@ const D = __DATA__;
     }).then(function(j){
       SL = j; slState = "ready";
       j.songs.forEach(function(sg, i){ songNorm[i] = norm(sg[0]); });
+      var scIdx = j.labels.indexOf("Soundcheck");
       Object.keys(j.shows).forEach(function(sid){
-        j.shows[sid].forEach(function(st){ st[1].forEach(function(v){
-          var id = (v >> 1) >> 4, m = songShows[id] || (songShows[id] = {}); m[sid] = 1;
-        }); });
+        j.shows[sid].forEach(function(st){
+          if (st[0] === scIdx) return;
+          st[1].forEach(function(v){
+            var id = (v >> 1) >> 4, m = songShows[id] || (songShows[id] = {}); m[sid] = 1;
+          });
+        });
       });
       songBar();
       return j;
@@ -2053,19 +2057,20 @@ const D = __DATA__;
   }
   function availText(f){
     var q = ["soundboard", "matrix", "audience", "type not stated"][(f >> 2) & 3];
-    return f & 1 ? (f & 2 ? "Setlist and recording (" + q + ")" : "Setlist, no recording") : (f & 2 ? "Recording, no setlist (" + q + ")" : "No setlist or recording");
+    return f & 1 ? (f & 2 ? "Setlist and recording (" + q + ")" : "Setlist, no recording link") : (f & 2 ? "Recording, no setlist (" + q + ")" : "No setlist or recording link");
   }
   function searchUrl(d){ return "https://archive.org/search?query=" + encodeURIComponent("collection:GratefulDead AND date:" + d) + "&sort=-downloads"; }
   function setlistHtml(s){
     var sid = sidOf(s), sets = SL.shows[sid], h = "";
     if (sets) {
-      var total = 0;
+      var total = 0, scIdx = SL.labels.indexOf("Soundcheck");
       sets.forEach(function(st){
-        total += st[1].length;
-        h += '<p><b>' + SL.labels[st[0]] + ':</b> ' + st[1].map(function(v, i){
+        var isSc = st[0] === scIdx;
+        if (!isSc) total += st[1].length;
+        h += '<p' + (isSc ? ' class="muted"' : '') + '><b>' + SL.labels[st[0]] + ':</b> ' + st[1].map(function(v, i){
           var idx = v >> 1, id = idx >> 4, vr = idx & 15;
           var name = SL.songs[id][0] + (vr ? " (" + SL.variants[vr] + ")" : "");
-          var out = (songId === id ? '<span class="hit">' + esc(name) + "</span>" : esc(name));
+          var out = (!isSc && songId === id ? '<span class="hit">' + esc(name) + "</span>" : esc(name));
           return out + (i < st[1].length - 1 ? ((v & 1) ? " &gt; " : ", ") : "");
         }).join("") + "</p>";
       });
@@ -2080,9 +2085,9 @@ const D = __DATA__;
       h += '<p class="rec"><a href="https://archive.org/details/' + encodeURIComponent(r[0]) + '" target="_blank" rel="noopener">Recording on Archive.org</a> (' + TYPES[r[1]] + '). ' +
            '<a href="' + searchUrl(s[0]) + '" target="_blank" rel="noopener">More recordings on Archive.org</a>' + (r[2] > 1 ? " (" + r[2] + " items)" : "") + '.</p>';
     } else {
-      h += '<p>No recording for this date in the Archive.org Grateful Dead collection. <a href="' + searchUrl(s[0]) + '" target="_blank" rel="noopener">Search Archive.org</a>.</p>';
+      h += '<p>No recording linked for this date. <a href="' + searchUrl(s[0]) + '" target="_blank" rel="noopener">Search Archive.org</a>.</p>';
     }
-    if (dayCount[s[0]] > 1) h += '<p class="muted">Two shows on this date; a recording may cover only one.</p>';
+    if (r && dayCount[s[0]] > 1) h += '<p class="muted">Two shows on this date; a recording may cover only one.</p>';
     return h;
   }
   function relayout(popup){
@@ -2201,7 +2206,7 @@ const D = __DATA__;
       o.n++; o.list.push(i); o.eras[s[2]] = (o.eras[s[2]] || 0) + 1;
       if (s[0] < o.first) o.first = s[0];
       if (s[0] > o.last) o.last = s[0];
-      if (s[3]) o.guests[s[3]] = (o.guests[s[3]] || 0) + 1;
+      if (s[3]) G[s[3]].split(";").forEach(function(nm){ nm = nm.trim(); if (nm) o.guests[nm] = (o.guests[nm] || 0) + 1; });
       if (s[4]) o.priv = true;
     });
     venues = Object.keys(byV).map(function(k){
@@ -2375,8 +2380,8 @@ const D = __DATA__;
     h += '<div class="splitbar" aria-hidden="true">' + eras.map(function(e){ return '<span style="width:' + (e[1] / o.n * 100) + '%;background:' + COL[e[0]] + '"></span>'; }).join("") + '</div><ul style="margin-top:0">';
     eras.forEach(function(e){ h += '<li><span class="sw" style="background:' + COL[e[0]] + '"></span>' + esc(K[e[0]]) + ": " + e[1] + (eras.length > 1 ? " (" + Math.round(e[1] / o.n * 100) + "%)" : "") + "</li>"; });
     h += "</ul>";
-    var gk = Object.keys(o.guests);
-    if (gk.length) h += '<div class="small" style="margin-top:4px">Guest keyboardist' + (gk.length > 1 ? "s" : "") + ': ' + gk.map(function(g){ return esc(G[g]) + " (" + o.guests[g] + ")"; }).join(", ") + ' <sup><a href="#fn-guests">\u2020</a></sup></div>';
+    var gk = Object.keys(o.guests).sort();
+    if (gk.length) h += '<div class="small" style="margin-top:4px">Guest keyboardist' + (gk.length > 1 ? "s" : "") + ': ' + gk.map(function(g){ return esc(g) + " (" + o.guests[g] + ")"; }).join(", ") + ' <sup><a href="#fn-guests">\u2020</a></sup></div>';
     if (o.priv) h += '<div class="small" style="margin-top:4px"><strong>1966-06-12.</strong> Kept as a private show timed around a local LSD conference, at a private residence in Marin County. Date, existence and county rest on secondary sources; the lineup is low confidence. Its coordinates are the Marin County center.</div>';
     var nw = 0, np = 0;
     o.list.forEach(function(i){ if (S[i][9] & 16) nw++; if (S[i][9] & 32) np++; });
@@ -2539,9 +2544,14 @@ const D = __DATA__;
     }
   }
 
+  function guestLabel(gi){
+    if (!gi) return "";
+    var p = G[gi].split(";").map(function(x){ return x.trim(); }).filter(Boolean);
+    return p.join(" & ") + (p.length > 1 ? " (guests)" : " (guest)");
+  }
   function row(i){
     var s = S[i], v = V[s[1]];
-    var g = s[3] ? '<span class="guest">+ ' + esc(G[s[3]]) + ' (guest) <sup><a href="#fn-guests" aria-label="Guest keyboardist footnote">\u2020</a></sup></span>' : "";
+    var g = s[3] ? '<span class="guest">+ ' + esc(guestLabel(s[3])) + ' <sup><a href="#fn-guests" aria-label="Guest keyboardist footnote">\u2020</a></sup></span>' : "";
     var mi = s[7] ? "&ndash;" : (s[5] ? fmt(s[5]) + ' <span class="muted">' + (s[6] ? "air" : "road") + "</span>" : "0");
     return '<tr><td class="date">' + cardLink(i, s[0]) + wosTag(s[9]) + "</td><td>" + esc(v[0]) + "</td><td>" + esc(place(s[1])) + '</td><td><span class="chip" style="background:' + COL[s[2]] + '"></span>' + esc(K[s[2]]) + g + '</td><td>' + availText(s[9]) + '</td><td class="num">' + mi + "</td></tr>";
   }
@@ -2606,7 +2616,7 @@ const D = __DATA__;
   function candidates(text){
     var nq = norm(text), alt = nq.replace(/\bst\b/g, "saint"), out = [];
     SL.songs.forEach(function(sg, i){
-      if (sg[1] > 1 || (!nq && sg[1] === 1)) return;
+      if (sg[1] > 1 || !sg[2] || (!nq && sg[1] === 1)) return;
       var nm = songNorm[i], rank = -1;
       if (!nq) rank = 3;
       else if (nm.indexOf(nq) === 0 || nm.indexOf(alt) === 0) rank = 0;
@@ -2790,7 +2800,7 @@ const D = __DATA__;
     return h + '<div id="scCta">' + ctaHtml(i) + "</div></div>";
   }
   function renderCard(i){
-    var s = S[i], v = V[s[1]], f = s[9], era = '<span class="chip" style="background:' + COL[s[2]] + '"></span>' + esc(K[s[2]]) + (s[3] ? " + " + esc(G[s[3]]) + " (guest)" : "");
+    var s = S[i], v = V[s[1]], f = s[9], era = '<span class="chip" style="background:' + COL[s[2]] + '"></span>' + esc(K[s[2]]) + (s[3] ? " + " + esc(guestLabel(s[3])) : "");
     $("scTitle").textContent = s[0] + (dayCount[s[0]] > 1 ? " (show " + (s[8] + 1) + ")" : "");
     $("scSub").innerHTML = "<b>" + esc(v[0]) + "</b>, " + esc(place(s[1]));
     var h = '<div class="sc-actions"><button type="button" class="sc-btn" id="scCopy">Copy link</button><span class="small" id="scCopied" role="status" aria-live="polite"></span></div>';

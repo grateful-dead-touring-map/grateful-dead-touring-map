@@ -8,6 +8,7 @@ Recordings are chosen from the cached archive.org GratefulDead metadata
 stored; no audio is downloaded, embedded or hosted.
 
 Reads : gdshowsdb clone (--cache), data/shows-clean.csv, config/song-name-map.csv,
+        config/soundchecks.csv, config/recording-exclusions.csv,
         data/archive-org-gd-items-raw.csv
 Writes: data/setlist-entries.csv, data/songs.csv, data/recordings.csv,
         data/setlist-summary.json, docs/assets/setlists.json,
@@ -36,7 +37,7 @@ PINNED_COMMIT = "2ccd86c1f0db284ed1f3967df17f8defc80a387e"
 KIND_CODE = {"song": 0, "segment": 1, "jam": 2, "unidentified": 3}
 TYPE_CODE = {"sbd": 0, "matrix": 1, "aud": 2, "unknown": 3}
 TYPE_RANK = {"sbd": 0, "matrix": 1, "aud": 2, "unknown": 3}
-LABELS = ["Set 1", "Set 2", "Set 3", "Set 4", "Encore", "Set"]
+LABELS = ["Set 1", "Set 2", "Set 3", "Set 4", "Encore", "Set", "Soundcheck"]
 NOT_A_SHOW = {"studio", "interview", "interviews", "outtakes", "tuning", "radiospots", "rehearsal", "soundcheck", "sndchk", "commercial"}
 ENCORE_MAX = 3  # last of two or more sets with at most this many entries is labeled Encore
 
@@ -57,7 +58,7 @@ def load_shows(cache):
         for key, v in data.items():
             parts = key.split("/")
             sid = "-".join(parts[:3]) + "_" + (parts[3] if len(parts) > 3 else "0")
-            out[sid] = [[(g[":name"], bool(g[":segued"])) for g in s[":songs"]] for s in (v.get(":sets") or [])]
+            out[sid] = [(s.get(":uuid") or "", [(g[":name"], bool(g[":segued"])) for g in s[":songs"]]) for s in (v.get(":sets") or [])]
     return out, commit
 
 
@@ -91,8 +92,21 @@ def is_show_recording(ident):
     return not (toks & NOT_A_SHOW) and not re.search(r"\d{2,4}-00(-|\b)", low)
 
 
-def pick_recordings(ia):
-    ia = ia[ia["identifier"].map(is_show_recording)].copy()
+def recording_mask(ia):
+    """Exclude documented mismatches by item ID. Other tapes on the same date remain eligible."""
+    rules = pd.read_csv(os.path.join(CFG, "recording-exclusions.csv"), dtype=str, keep_default_na=False)
+    if rules.identifier.duplicated().any():
+        raise SystemExit("recording-exclusions.csv: duplicate identifier")
+    for r in rules.itertuples():
+        if not r.identifier.strip() or not r.reason.strip() or not r.source_url.startswith("https://"):
+            raise SystemExit(f"recording-exclusions.csv: incomplete evidence for {r.identifier!r}")
+    return ia.identifier.map(is_show_recording) & ~ia.identifier.isin(rules.identifier)
+
+
+def pick_recordings(ia, eligible=None):
+    if eligible is None:
+        eligible = recording_mask(ia)
+    ia = ia[eligible].copy()
     d = ia["d"].where(ia["d"].astype(str).str.fullmatch(r"\d{4}-\d{2}-\d{2}"))
     fallback = ia["identifier"].str.extract(r"(\d{4})-?(\d{2})-?(\d{2})").apply(
         lambda r: "-".join(r) if r.notna().all() else None, axis=1)
@@ -130,18 +144,47 @@ def main():
     cmap = pd.read_csv(os.path.join(CFG, "song-name-map.csv"), dtype=str, keep_default_na=False)
     mapping = {r.raw_name: r for r in cmap.itertuples()}
 
-    entries, log_rules, log_segue = [], OrderedDict(), []
+    sc_path = os.path.join(CFG, "soundchecks.csv")
+    sc_map = {}
+    if os.path.exists(sc_path):
+        sc_df = pd.read_csv(sc_path, dtype=str, keep_default_na=False)
+        for r in sc_df.itertuples():
+            key = (r.show_id, r.gdshowsdb_set_uuid)
+            if key in sc_map:
+                raise SystemExit(f"soundchecks.csv: duplicate entry for {key}")
+            if r.rule_id != "S08" or r.label != "Soundcheck" or not r.source_urls.strip() or not r.reason.strip():
+                raise SystemExit(f"soundchecks.csv: expected a sourced S08 Soundcheck for {key}")
+            sc_map[key] = r
+        # Only the first nonempty block of a listed show with music after it is eligible.
+        # A standalone public soundcheck such as Watkins Glen is a separate event.
+        eligible = set()
+        for sid in shows.show_id:
+            ids = [suuid for suuid, songs in raw.get(sid, []) if songs]
+            if len(ids) > 1 and ids[0] and ids.count(ids[0]) == 1:
+                eligible.add((sid, ids[0]))
+        invalid = sorted(set(sc_map) - eligible)
+        if invalid:
+            raise SystemExit(f"soundchecks.csv: not a unique opening block before a performance: {invalid}")
+
+    entries, log_rules, log_segue, log_soundcheck = [], OrderedDict(), [], []
     variants = [""]
     for sid, date in zip(shows.show_id, shows.date):
-        sets = [s for s in raw.get(sid, []) if s]
-        n = len(sets)
-        for si, s in enumerate(sets):
-            if n == 1:
-                lab = "Set"
-            elif si == n - 1 and len(s) <= ENCORE_MAX:
-                lab = "Encore"
+        sets = [(suuid, s) for suuid, s in raw.get(sid, []) if s]
+        n_concert = sum(1 for suuid, _ in sets if (sid, suuid) not in sc_map)
+        ci = 0
+        for suuid, s in sets:
+            sc = sc_map.get((sid, suuid))
+            if sc is not None:
+                lab = sc.label
+                log_soundcheck.append((sid, date, suuid, len(s), sc))
             else:
-                lab = LABELS[min(si, 3)]
+                if n_concert == 1:
+                    lab = "Set"
+                elif ci == n_concert - 1 and len(s) <= ENCORE_MAX:
+                    lab = "Encore"
+                else:
+                    lab = LABELS[min(ci, 3)]
+                ci += 1
             for pi, (name, segued) in enumerate(s):
                 nm = clean_text(name)
                 m = mapping.get(nm)
@@ -161,9 +204,17 @@ def main():
     ent = pd.DataFrame(entries)
     assert len(variants) <= 16
 
-    songs = (ent.groupby(["song", "kind"]).agg(n_shows=("show_id", "nunique"), n_entries=("show_id", "size"),
-                                                  first_date=("date", "min"), last_date=("date", "max"))
-             .reset_index().sort_values("song", key=lambda s: s.str.lower()).reset_index(drop=True))
+    concert = ent[ent.set_label != "Soundcheck"]
+    all_songs = ent[["song", "kind"]].drop_duplicates().sort_values("song", key=lambda s: s.str.lower()).reset_index(drop=True)
+    concert_stats = (concert.groupby(["song", "kind"])
+                     .agg(n_shows=("show_id", "nunique"), n_entries=("show_id", "size"),
+                          first_date=("date", "min"), last_date=("date", "max"))
+                     .reset_index())
+    songs = all_songs.merge(concert_stats, on=["song", "kind"], how="left")
+    songs["n_shows"] = songs["n_shows"].fillna(0).astype(int)
+    songs["n_entries"] = songs["n_entries"].fillna(0).astype(int)
+    songs["first_date"] = songs["first_date"].fillna("")
+    songs["last_date"] = songs["last_date"].fillna("")
     assert songs.song.is_unique
     songs.insert(0, "song_id", range(len(songs)))
     sidx = dict(zip(songs.song, songs.song_id))
@@ -171,8 +222,8 @@ def main():
     songs.to_csv(os.path.join(DATA, "songs.csv"), index=False, encoding="utf-8")
 
     ia = pd.read_csv(os.path.join(DATA, "archive-org-gd-items-raw.csv"), dtype=str, keep_default_na=False)
-    ia_all = ia
-    rec = pick_recordings(ia)
+    eligible = recording_mask(ia)
+    rec = pick_recordings(ia, eligible)
     rec.to_csv(os.path.join(DATA, "recordings.csv"), index=False, encoding="utf-8")
 
     # compact JSON loaded lazily by the page
@@ -208,22 +259,31 @@ def main():
         rows.append(dict(show_id=sid, date=date, field="setlist segue", old_value="segue out of the last song of a set",
                          new_value="no segue", fix_id="S07",
                          reason="A segue flag on the last song of a set has nothing to lead into; flag cleared"))
+    for sid, date, suuid, n_tracks, sc_rec in log_soundcheck:
+        rows.append(dict(show_id=sid, date=date, field="setlist block", old_value="Set 1 (inferred)",
+                         new_value=sc_rec.label, fix_id=sc_rec.rule_id,
+                         reason=f"{sc_rec.reason} (gdshowsdb set UUID {suuid}; {sc_rec.source_urls})"))
     log = pd.concat([log, pd.DataFrame(rows)], ignore_index=True)
     log.to_csv(os.path.join(DATA, "cleaning-log.csv"), index=False, encoding="utf-8")
 
     n_with = shows.show_id.isin(set(jshows)).sum()
     dates_with_rec = len(set(shows.date) & set(jrec))
     shows_with_rec = int(shows.date.isin(set(jrec)).sum())
-    kc = songs.kind.value_counts().to_dict()
+    concert_songs = songs[songs.n_shows > 0]
+    kc = concert_songs.kind.value_counts().to_dict()
     summary = OrderedDict(
         gdshowsdb_commit=commit, shows=len(shows), shows_with_setlist=int(n_with),
         shows_without_setlist=int(len(shows) - n_with), setlist_entries=int(len(ent)),
-        distinct_songs=int(kc.get("song", 0)), distinct_entries_all_kinds=int(len(songs)),
+        concert_entries=int(len(concert)),
+        soundcheck_blocks=len(log_soundcheck),
+        soundcheck_entries=int(len(ent) - len(concert)),
+        soundcheck_only_songs=int((songs.n_shows == 0).sum()),
+        distinct_songs=int(kc.get("song", 0)), distinct_entries_all_kinds=int(len(concert_songs)),
         kinds={k: int(v) for k, v in kc.items()},
         dates=int(shows.date.nunique()), dates_with_recording=dates_with_rec,
-        shows_on_dates_with_recording=shows_with_rec, items_excluded_not_a_show=int((~ia_all.identifier.map(is_show_recording)).sum()),
+        shows_on_dates_with_recording=shows_with_rec, items_excluded_not_a_show=int((~eligible).sum()),
         recordings_by_type={k: int(v) for k, v in rec[rec.date.isin(in_data)].source_type.value_counts().items()},
-        short_setlists_le4=int(ent.groupby("show_id").size().le(4).sum()),
+        short_setlists_le4=int(concert.groupby("show_id").size().le(4).sum()),
         segue_flags_cleared=len(log_segue), variants=variants[1:])
     with open(os.path.join(DATA, "setlist-summary.json"), "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)

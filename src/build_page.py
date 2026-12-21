@@ -9,6 +9,7 @@ import json
 import math
 import os
 import re
+from collections import Counter
 from html import escape as html_escape
 
 import pandas as pd
@@ -212,10 +213,13 @@ def main():
     # show card, with no band, filter, key or legend item. Kept apart from NT so the van does not treat these shows as
     # noted stops (no extra pause, no "Noted show" line). The window must start and end on show dates.
     AW = []
+    drummer_away = None
     # data/build/config/popup-notes.csv uses the same channel for a plain note on one show or a run of shows (for
     # example a venue correction), also without any effect on the van.
     for note_file in ("drummer-away.csv", "popup-notes.csv"):
         away = pd.read_csv(os.path.join(DATA, "build", "config", note_file), keep_default_na=False)
+        if note_file == "drummer-away.csv":
+            drummer_away = away
         for r in away.itertuples():
             in_window = shows[(shows.date >= r.first_date) & (shows.date <= r.last_date)]
             if in_window.empty or in_window.date.min() != r.first_date or in_window.date.max() != r.last_date:
@@ -343,8 +347,13 @@ def main():
     shared = set(name_cities[name_cities > 1].index)
     fix_ids = clog.fix_id.value_counts()
     fix_encoding = int(sum(fix_ids.get(f, 0) for f in ["F01", "F02", "F03", "F04", "F05"]))
-    fix_typos = int(sum(fix_ids.get(f, 0) for f in ["F06", "F07", "F08", "F09"]))
-    guests_n = shows.keyboardist_guests.value_counts()
+    fix_typos = int(sum(cnt for fid, cnt in fix_ids.items() if fid.startswith("F") and fid[1:].isdigit() and int(fid[1:]) >= 6))
+    guests_n = Counter()
+    for cell in shows.keyboardist_guests.dropna():
+        for name in str(cell).split(";"):
+            name = name.strip()
+            if name:
+                guests_n[name] += 1
     peak = max(summ["by_year"].items(), key=lambda kv: kv[1]["est"])
     est = summ["est_total"]
     air = summ["by_mode"].get("air", 0)
@@ -354,7 +363,8 @@ def main():
         "places": n(shows.groupby(["city", "state_region", "country_name"]).ngroups),
         "vl_venues": n((venues.location_precision.isin(vl)).sum()), "vl_venues_pct": f"{venues.location_precision.isin(vl).mean() * 100:.0f}",
         "vl_shows": n(shows.location_precision.isin(vl).sum()), "vl_pct": f"{shows.location_precision.isin(vl).mean() * 100:.0f}",
-        "city_venues": n((~venues.location_precision.isin(vl)).sum()),
+        "city_venues": n((venues.location_precision == "city").sum()),
+        "county_venues": n((venues.location_precision == "county").sum()),
         "p_building": n(prec.get("building", 0)), "p_site": n(prec.get("site", 0)), "p_approx": n(prec.get("approximate", 0)),
         "p_address": n(prec.get("address", 0)), "p_city": n(prec.get("city", 0)), "p_county": n(prec.get("county", 0)),
         "y0": data["y0"], "y1": data["y1"], "src_rows": n(src_rows),
@@ -371,9 +381,10 @@ def main():
         "laps": f"{est / 24901:.0f}", "peak_year": peak[0], "peak_miles": n(round(peak[1]["est"], -3)),
         "air_share": f"{air / est * 100:.0f}",
         "g_lagin": int(guests_n.get("Ned Lagin", 0)), "g_hornsby": int(guests_n.get("Bruce Hornsby", 0)),
-        "g_tc": int(guests_n.get("Tom Constanten", 0)),
+        "g_tc": int(guests_n.get("Tom Constanten", 0)), "g_saunders": int(guests_n.get("Merl Saunders", 0)),
         "sl_shows": n(sl_summ["shows_with_setlist"]), "sl_pct": f"{sl_summ['shows_with_setlist'] / rows * 100:.0f}",
         "sl_none": n(sl_summ["shows_without_setlist"]), "rec_only": sum(1 for x in S if x[9] & 3 == 2), "sl_entries": n(sl_summ["setlist_entries"]),
+        "sc_blocks": n(sl_summ.get("soundcheck_blocks", 0)), "sc_entries": n(sl_summ.get("soundcheck_entries", 0)),
         "songs_n": n(sl_summ["distinct_songs"]),
         "rec_dates": n(sl_summ["dates_with_recording"]), "rec_dates_pct": f"{sl_summ['dates_with_recording'] / dates * 100:.0f}",
         "rec_shows": n(sl_summ["shows_on_dates_with_recording"]),
@@ -383,7 +394,7 @@ def main():
         "wos_key": len(van_cfg["wall_key"]), "hornsby_abs": len(van_cfg["hornsby_absences"]),
         "venue_hand": n(pd.read_csv(os.path.join(DATA, "build", "geocoding", "config", "venue-overrides.csv")).venue_id.nunique()),
         "keith_only": int((pd.read_csv(os.path.join(DATA, "build", "config", "show-overrides.csv")).query("override_id == 'O03' and field == 'keyboardist'")).show_id.nunique()),
-        "lm_n": len(landmarks), "lm_pins": int((landmarks.category != "sound_era").sum()), "notes_n": len(notes), "notes_shows": notes.show_id.nunique(), "away_n": sum(len(shows[(shows.date >= r.first_date) & (shows.date <= r.last_date)]) for r in away.itertuples()),
+        "lm_n": len(landmarks), "lm_pins": int((landmarks.category != "sound_era").sum()), "notes_n": len(notes), "notes_shows": notes.show_id.nunique(), "away_n": sum(len(shows[(shows.date >= r.first_date) & (shows.date <= r.last_date)]) for r in drummer_away.itertuples()),
         "img_poster": n(len(plinks)), "img_thumbs": n((plinks.thumb_url != "").sum()), "img_hosted": n(len(hosted)), "img_sublinks": n(len(sublinks)), "img_unlicensed": n((hosted.license == "").sum()), "img_licensed": n((hosted.license != "").sum()),
         "img_rec": n(sl_summ["shows_on_dates_with_recording"]),
         "vp_n": n(len(VP)), "vp_hosted": n(len(vp_hosted)), "vp_link": n(len(VP) - len(vp_hosted)), "vp_images": n(len({v[0] for v in vp_hosted})),
