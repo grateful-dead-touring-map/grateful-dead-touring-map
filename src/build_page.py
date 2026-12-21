@@ -146,10 +146,11 @@ def main():
 
 
     labels = list(venues.location_label.drop_duplicates())
-    # extra words the venue search also matches: the full state, province or region and the country, plus Europe for the European countries
+    # extra words the venue search also matches: the full state, province or region and the country, plus Europe for the European countries.
+    # US shows skip the country name, so "united" does not match nearly every show.
     europe = {"United Kingdom", "France", "Denmark", "Germany", "Netherlands", "Luxembourg", "Spain", "Sweden"}
     def search_words(r):
-        words = [r.state_region, r.country_name] + (["Europe"] if r.country_name in europe else [])
+        words = [r.state_region] + ([] if r.country_name == "United States" else [r.country_name]) + (["Europe"] if r.country_name in europe else [])
         return " ".join(dict.fromkeys(w for w in words if isinstance(w, str) and w))
     V = []
     for r in venues.itertuples():
