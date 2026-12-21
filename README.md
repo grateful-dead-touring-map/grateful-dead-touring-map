@@ -70,6 +70,7 @@ src/
   van-engine.js          Van view timeline logic (stops, pacing, odometer, lanes); inlined into the page, also runs under Node
   van-notebook.js        Van notebook page: handwritten note and doodles seeded per show (pure SVG string; inlined into the page, also runs under Node)
   van-view.js, van-view.css   Van view windshield and tour clock beside the map (windshield scenes, postcards, train window, dash, notebook); inlined into the page
+  share-image/           make_share_image.py builds a 1600x900 map image with insets for the shows beyond the lower 48 (python3 src/share-image/make_share_image.py out.png; needs Playwright)
 tests/
   van-engine-check.js    node tests/van-engine-check.js: checks the Van view numbers (2,285 bus shows, 73 postcard stops, 219 tours, about 572 s, about 792,700 estimated miles, every stop reachable)
   van-notebook-check.js  node tests/van-notebook-check.js: every stop has a note that fits, no doodle over the text, same stop draws the same page, no Google Fonts
