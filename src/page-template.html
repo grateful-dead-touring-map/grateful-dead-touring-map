@@ -1196,6 +1196,8 @@ footer a{color:#fff}
 .poster .skills th{background:var(--teal)}
 .poster .band .eyebrow{background:var(--saffron)}
 .poster footer a{color:var(--saffron)}
+.poster footer .foot-fold>summary{color:var(--news)}
+.poster footer .foot-fold>summary:hover{color:var(--saffron)}
 
 @media (max-width:760px){
   .lp-swash{width:62%}
@@ -2332,6 +2334,16 @@ const D = __DATA__;
     var sz = map.getSize(), o = {maxWidth:Math.min(340, sz.x - 100), minWidth:Math.min(250, sz.x - 110), autoPanPaddingTopLeft:L.point(54, 10), autoPanPaddingBottomRight:L.point(10, 10)};
     // On phones the whole popup scrolls inside the map instead of nesting a second scroll area.
     if (window.matchMedia("(max-width:760px)").matches) o.maxHeight = sz.y - 110;
+    else {
+      // Keep the popup clear of the Wall of Sound reach panel, which sits over the map's right edge.
+      var rp = $("reach"), rr = rp && !rp.hidden && rp.getBoundingClientRect();
+      if (rr && rr.width) {
+        var mr = map.getContainer().getBoundingClientRect(), need = Math.round(mr.right - rr.left) + 8, room = sz.x - 54 - 40;
+        o.maxWidth = Math.max(200, Math.min(o.maxWidth, room - need));
+        o.minWidth = Math.min(o.minWidth, o.maxWidth);
+        o.autoPanPaddingBottomRight = L.point(Math.min(need, Math.max(10, room - o.maxWidth)), 10);
+      }
+    }
     return o;
   }
   function draw(){
