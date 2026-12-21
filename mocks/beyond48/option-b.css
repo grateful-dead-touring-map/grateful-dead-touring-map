@@ -1,0 +1,26 @@
+/* Option B: postcard insets above the map */
+.poster .b48-insets{margin:0 0 16px}
+.poster .b48-hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin:0 0 10px;color:var(--news)}
+.poster .b48-hd h3{margin:0;font:400 22px/1.15 "Poster Wood",serif;color:var(--news);filter:drop-shadow(2px 1.5px 0 rgba(226,80,42,.9))}
+.poster .b48-hd>span{font:600 14px/1.3 var(--road);color:#e8dcc0}
+.poster .b48-home{margin-left:auto;background:transparent;color:var(--saffron);border:0;border-bottom:2px solid var(--saffron);padding:0 0 1px;font:700 14px/1.3 var(--road);cursor:pointer}
+.poster .b48-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.poster .b48-card{position:relative;display:flex;flex-direction:column;width:100%;padding:6px 6px 8px;background:var(--news);color:var(--plum);border:0;border-radius:3px;text-align:left;cursor:pointer;box-shadow:3px 3px 0 rgba(0,0,0,.35);transform:rotate(var(--tilt,0deg))}
+.poster .b48-cards li:nth-child(odd) .b48-card{--tilt:-.8deg}
+.poster .b48-cards li:nth-child(even) .b48-card{--tilt:.7deg}
+.poster .b48-card::after{content:"";position:absolute;inset:3px;border:1.5px dashed var(--plum);border-radius:2px;filter:var(--ink-wobble);pointer-events:none;opacity:.55}
+.poster .b48-mini{display:block;height:96px;border:2px solid var(--plum);background:#ead9b0;pointer-events:none}
+.poster .b48-mini .leaflet-tile-pane{filter:grayscale(.2) sepia(.55) saturate(1.35) hue-rotate(-6deg) contrast(1) brightness(1.04)}
+.poster .b48-cap{display:flex;flex-direction:column;padding:6px 4px 0}
+.poster .b48-cap b{font:400 18px/1.1 "Poster Wood",serif;color:var(--plum)}
+.poster .b48-cap span{font:600 13px/1.3 var(--road);color:var(--plum)}
+.poster .b48-card:hover,.poster .b48-card[aria-pressed="true"]{background:var(--saffron)}
+.poster .b48-card:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}
+@media (max-width:1100px){.poster .b48-cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  .poster .b48-hd h3{font-size:20px}
+  .poster .b48-home{margin-left:0}
+  .poster .b48-cards{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:10px;padding:2px 4px 10px}
+  .poster .b48-cards li{flex:0 0 150px;scroll-snap-align:start}
+  .poster .b48-mini{height:84px}
+}
