@@ -267,6 +267,22 @@ def main():
         if vp_skipped:
             print("venue photos left out because the show now has a poster page or hosted image:", vp_skipped)
     vp_hosted = [v for v in VP.values() if v[0]]
+    # Photos that fans shared of their own posters (data/contributed-photos.csv): a labeled, credited image in that show's popup.
+    CP = {}
+    cp_path = os.path.join(DATA, "contributed-photos.csv")
+    if os.path.exists(cp_path):
+        for r in pd.read_csv(cp_path, keep_default_na=False).itertuples():
+            if r.show_id not in sidx or str(sidx[r.show_id]) in CP:
+                raise SystemExit(f"contributed-photos.csv: {r.show_id} is not in shows-clean.csv or appears twice")
+            if not (r.label and r.artist and r.credit and r.alt and r.rights):
+                raise SystemExit(f"contributed-photos.csv {r.show_id}: label, artist, credit, alt and rights are all required")
+            fp = os.path.join(ROOT, "docs", r.image_file)
+            if not r.image_file.startswith("assets/contributed/") or not os.path.exists(fp):
+                raise SystemExit(f"contributed-photos.csv {r.show_id}: image must be an existing file under docs/assets/contributed/")
+            if os.path.getsize(fp) > 300_000:
+                raise SystemExit(f"contributed-photos.csv {r.show_id}: image over 300 KB; resize it")
+            w, hh = image_size(fp)
+            CP[str(sidx[r.show_id])] = [r.image_file, r.label, r.artist, r.credit, r.alt, w, hh]
     CR = build_crew(shows, sidx, image_size)
     van_cfg = json.load(open(os.path.join(DATA, "build", "config", "van-view.json"), encoding="utf-8"))
     van_cfg.pop("_note", None)
@@ -335,7 +351,7 @@ def main():
             note_src[str(sidx[r.show_id])] = urls
     van_cfg["notes"], van_cfg["note_src"] = notes_by_i, note_src
     data = dict(y0=int(shows.year.min()), y1=int(shows.year.max()), K=kb_labels, G=guests, V=V, P=labels, S=S, E=eras, Y=by_year,
-                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, AW=AW, WR=WR, IMG=IMG, PS=ps_names, PL=PL, HO=HO, VP=VP, CR=CR, VAN=van_cfg)
+                W=[wos.label, wos.start_date, wos.end_date, len(in_band)], LC=lm_cats, LM=LM, NT=NT, AW=AW, WR=WR, IMG=IMG, PS=ps_names, PL=PL, HO=HO, VP=VP, CP=CP, CR=CR, VAN=van_cfg)
 
     # numbers for the text
     conf = shows.geocode_confidence.value_counts()

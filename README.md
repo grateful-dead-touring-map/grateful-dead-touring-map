@@ -47,6 +47,7 @@ data/
   crew.csv               12 caricature entries (11 crew and staff, Bill Graham): name, status, role, image and thumbnail, alt text, credit and the pass label (Promoter, Crew or Office)
   crew-notes.csv         21 sourced crew notes: 12 card notes (placement `card`) and 9 show notes (placement is a show id); kept apart from notes.csv so crew never count as noted shows
   credits.csv            Deadheads credited in the "Deadheads who helped shape this map" section: name, credit (one row each, shown in file order)
+  contributed-photos.csv Photos fans shared of their own posters, shown as a labeled, credited image in that show's venue popup: show_id, image_file (docs/assets/contributed/), label, artist, credit, alt, rights
   images.csv             one row per show with image_status (hosted, linked or none) and, for linked shows, the source page the card links to
   venue-photos.csv       235 shows with a venue photo (195 hosted, 40 link-only): label, flag line, source, author, license, rights statement and any concern; a separate layer from images.csv
   poster-links.csv       964 shows with a poster page at its source (show_id, source_name, source_url, thumb_url); links only, no images copied
