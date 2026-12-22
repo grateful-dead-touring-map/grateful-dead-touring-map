@@ -247,9 +247,11 @@
     routeLine = L.polyline([], { color: "#f2b705", weight: 3, opacity: .95, interactive: false }).addTo(vanLayer);
     litMk = L.circleMarker([0, 0], { radius: 12, color: "#f2b705", weight: 3.5, fill: false, interactive: false });
     busMk = L.marker([0, 0], { icon: L.divIcon({ className: "van-bus", html: busSvg(false), iconSize: [30, 20], iconAnchor: [28, 3] }), interactive: false, keyboard: false, zIndexOffset: 1000 });
-    ensureMapRoute();
+    ensureMapRoute(); camControl();
   }
   function dropMap() {
+    if (cam.ctl) { cam.ctl.remove(); cam.ctl = null; cam.btn = null; }
+    cam.suspended = false; cam.selfMove = false;
     if (vanLayer) { map.removeLayer(vanLayer); vanLayer = null; busMk = null; litMk = null; routeLine = null; routeFaint = null; }
     lastBusLL = null; routeCount = -1;
   }
@@ -258,14 +260,19 @@
     for (var k = 0; k < vs.length; k++) if (vs[k].v === s.vi && vs[k].ll) return { ll: vs[k].ll, r: vs[k].r };
     return { ll: L.latLng(s.lat, s.lon), r: 6 };
   }
-  function updateMap(sh, st) {
-    if (!vanLayer) return;
-    var van = parkedVan(sh.shown >= 0 ? sh.shown : -1);
-    var pos = null, dir = 0;
-    if (sh.k === "drive" && sh.e.from != null && sh.e.from >= 0) {
+  // where the van is for a timeline state: along the drive, or parked at its last bus stop; dir is the drive's east or west lean
+  function vanPos(sh) {
+    var van = parkedVan(sh.shown >= 0 ? sh.shown : -1), pos = null, dir = 0;
+    if (sh.e.k === "drive" && sh.e.from != null && sh.e.from >= 0) {
       var a = stops[sh.e.from], b = stops[sh.e.i];
       pos = L.latLng(a.lat + (b.lat - a.lat) * sh.p, a.lon + (b.lon - a.lon) * sh.p); dir = b.lon - a.lon;
     } else if (van >= 0) { pos = pinLL(van).ll; }
+    return { pos: pos, dir: dir };
+  }
+  function updateMap(sh, st) {
+    if (!vanLayer) return;
+    var van = parkedVan(sh.shown >= 0 ? sh.shown : -1);
+    var vp = vanPos(sh), pos = vp.pos, dir = vp.dir;
     if (pos) {
       busMk.setLatLng(pos);
       if (!map.hasLayer(busMk)) busMk.addTo(vanLayer);
@@ -284,7 +291,7 @@
       litMk.setLatLng(pl.ll); litMk.setRadius(pl.r + 5);
       if (!map.hasLayer(litMk)) litMk.addTo(vanLayer);
       litMk.bringToFront();
-      if (lastShown.stop !== cur && !map.getBounds().pad(-0.12).contains(pl.ll)) map.panTo(pl.ll, { animate: false });
+      if (!playing && lastShown.stop !== cur && !map.getBounds().pad(-0.12).contains(pl.ll)) map.panTo(pl.ll, { animate: false });
     } else if (map.hasLayer(litMk)) vanLayer.removeLayer(litMk);
     var idx = 0;
     if (cur >= 0) { for (var q = 0; q < routePts.length && routePts[q][0] <= cur; q++) idx = q + 1; }
@@ -297,6 +304,99 @@
     }
   }
   function shownStop(sh) { return sh.shown >= 0 ? sh.shown : null; }
+
+  // ---------- camera: while the tour plays, the map follows the van
+  // Each frame the camera looks a little behind and ahead on the clock (CAM.BACK to CAM.AHEAD seconds) and frames where the van
+  // and the lit stop are and will be. A tight cluster of stops frames close (in, up to CAM.MAXZ); a long leg frames wide (out,
+  // at once, so the van never leaves the view). The center glides toward that frame (time constant CAM.TAU, so hops of a few
+  // hundredths of a second do not make it jitter); zoom moves in whole steps, out at once and in only after the closer frame has
+  // held for CAM.UP_HOLD seconds and CAM.GAP seconds after the last zoom change. Any move that is not the camera's own, by hand
+  // (drag, wheel, pinch, buttons, keys) or by another part of the page, suspends following until "Follow the van" is pressed.
+  var CAM = { BACK: 0.3, AHEAD: 1.2, FAR: 3.0, STEP: 0.3, PAD: 0.14, MAXZ: 8, TAU: 0.7, UP_HOLD: 1.5, GAP: 2.0 };
+  var cam = { suspended: false, selfMove: false, panning: false, selfTimer: 0, upSince: 0, upZ: 0, zoomAt: -1e9, acc: [0, 0], ctl: null, btn: null };
+  function camPoints(tm, out) {
+    var sh = stateAt(Math.max(0, Math.min(tm, tl.total))), vp = vanPos(sh);
+    if (vp.pos) out.push(vp.pos);
+    if (sh.shown >= 0) out.push(pinLL(sh.shown).ll);
+  }
+  // the part of the map the camera frames: inside a margin, and clear of the open reach panel on wide screens (as the region buttons do)
+  function camFrame() {
+    var size = map.getSize(), mx = size.x * CAM.PAD, my = size.y * CAM.PAD, right = mx, rp = document.getElementById("reach");
+    var rr = rp && !rp.hidden && rp.getBoundingClientRect();
+    if (rr && rr.width && size.x > 600) right = Math.max(right, map.getContainer().getBoundingClientRect().right - rr.left + 12);
+    right = Math.min(right, size.x * 0.45);
+    return { left: mx, right: size.x - right, top: my, bottom: size.y - my, padX: mx + right, padY: my * 2,
+      center: L.point((mx + size.x - right) / 2, size.y / 2) };
+  }
+  function camShow(on) { if (cam.btn) cam.btn.hidden = !on; }
+  function camSuspend() {
+    if (cam.suspended) return;
+    cam.suspended = true; camShow(true);
+    announce("The map stopped following the van. Press Follow the van to resume.");
+  }
+  function camResume() {
+    cam.suspended = false; cam.upSince = performance.now() - CAM.UP_HOLD * 1000; cam.zoomAt = -1e9; cam.acc = [0, 0]; camShow(false);
+    if (playing) announce("The map is following the van."); else camSnap();
+  }
+  function camSnap() {
+    if (!enabled || !vanLayer) return;
+    var sh = stateAt(t), vp = vanPos(sh);
+    if (vp.pos) map.setView(vp.pos, Math.max(map.getZoom(), 5), { animate: true });
+  }
+  function camOwnMove(ms) {
+    cam.selfMove = true; clearTimeout(cam.selfTimer);
+    cam.selfTimer = setTimeout(function () { cam.selfMove = false; }, ms || 900);
+  }
+  function followStep(dt) {
+    if (!playing || !enabled || !vanLayer || cam.suspended || cam.selfMove) return;
+    var pts = [], far = [], tm, now = performance.now();
+    for (tm = t - CAM.BACK; tm <= t + CAM.FAR + 1e-6; tm += CAM.STEP) camPoints(tm, tm <= t + CAM.AHEAD + 1e-6 ? pts : far);
+    var here = [];
+    camPoints(t, here);
+    if (!here.length) return;
+    pts = pts.concat(here); far = far.concat(pts);
+    var fr = camFrame(), b = L.latLngBounds(pts), zNow = map.getZoom(), pad = L.point(fr.padX, fr.padY);
+    var zlim = function (bb) { return Math.max(map.getMinZoom(), Math.min(CAM.MAXZ, map.getBoundsZoom(bb, false, pad))); };
+    var fitZ = zlim(b), farZ = zlim(L.latLngBounds(far)), bc = b.getCenter(), want = zNow;
+    if (fitZ < zNow) want = fitZ;
+    else if (farZ > zNow) {
+      if (!cam.upSince) { cam.upSince = now; cam.upZ = farZ; } else cam.upZ = Math.min(cam.upZ, farZ);
+      if (now - cam.upSince >= CAM.UP_HOLD * 1000 && now - cam.zoomAt >= CAM.GAP * 1000) { want = Math.min(cam.upZ, zNow + 2); bc = L.latLngBounds(far).getCenter(); }
+    } else cam.upSince = 0;
+    if (want !== zNow) {
+      var half = L.point(fr.center.x - map.getSize().x / 2, fr.center.y - map.getSize().y / 2);
+      cam.upSince = 0; cam.zoomAt = now; cam.acc = [0, 0];
+      camOwnMove(1200);
+      map.once("zoomend", function () { cam.selfMove = false; clearTimeout(cam.selfTimer); });
+      map.setView(map.unproject(map.project(bc, want).subtract(half), want), want, { animate: true });
+      return;
+    }
+    var a = 1 - Math.exp(-dt / CAM.TAU), cp = map.latLngToContainerPoint(bc);
+    var dx = (cp.x - fr.center.x) * a, dy = (cp.y - fr.center.y) * a;
+    // keep the van and the lit stop inside the frame even when the glide has not caught up (a scrub or a fast leg)
+    var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    here.forEach(function (ll) { var q = map.latLngToContainerPoint(ll); minX = Math.min(minX, q.x - dx); maxX = Math.max(maxX, q.x - dx); minY = Math.min(minY, q.y - dy); maxY = Math.max(maxY, q.y - dy); });
+    if (minX < fr.left) dx += minX - fr.left; else if (maxX > fr.right) dx += maxX - fr.right;
+    if (minY < fr.top) dy += minY - fr.top; else if (maxY > fr.bottom) dy += maxY - fr.bottom;
+    cam.acc[0] += dx; cam.acc[1] += dy;
+    var rx = Math.round(cam.acc[0]), ry = Math.round(cam.acc[1]);
+    if (rx || ry) { cam.acc[0] -= rx; cam.acc[1] -= ry; cam.panning = true; map.panBy([rx, ry], { animate: false }); cam.panning = false; }
+  }
+  map.on("movestart", function () { if (playing && enabled && !cam.selfMove && !cam.panning) camSuspend(); });
+  function camControl() {
+    if (cam.ctl) return;
+    cam.ctl = L.control({ position: "topleft" });
+    cam.ctl.onAdd = function () {
+      var box = L.DomUtil.create("div", "leaflet-control van-follow-box");
+      cam.btn = L.DomUtil.create("button", "van-follow", box);
+      cam.btn.type = "button"; cam.btn.hidden = !cam.suspended; cam.btn.textContent = "Follow the van";
+      cam.btn.setAttribute("aria-label", "Follow the van: resume the map following the van");
+      L.DomEvent.disableClickPropagation(box);
+      L.DomEvent.on(cam.btn, "click", camResume);
+      return box;
+    };
+    cam.ctl.addTo(map);
+  }
   map.on("zoomend", function () { if (enabled && vanLayer) { lastShown.stop = -2; render2(); } });
 
   // ---------- scene: painted plates behind the cab frame. Region and season pick the plate; era and time of day are color grading.
@@ -617,7 +717,7 @@
     if (isRed()) return;
     if (t >= tl.total - 0.01) t = 0;
     if (inFirstCard(t)) t = firstEv.t + firstEv.d;
-    playing = true; [els.vPlay, els.vPopPlay].forEach(function (b) { b.textContent = "Pause"; b.setAttribute("aria-label", "Pause"); b.setAttribute("aria-pressed", "true"); });
+    playing = true; cam.upSince = 0; [els.vPlay, els.vPopPlay].forEach(function (b) { b.textContent = "Pause"; b.setAttribute("aria-label", "Pause"); b.setAttribute("aria-pressed", "true"); });
     lastTs = 0; cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
   }
   function pause() {
@@ -631,7 +731,7 @@
     var was = t;
     t = Math.min(t + dt, tl.total);
     if (firstEv && was < firstEv.t && t >= firstEv.t) { t = firstEv.t + 0.0001; render2(); pause(); return; }
-    render2();
+    render2(); followStep(dt);
     if (t >= tl.total) { pause(); return; }
     raf = requestAnimationFrame(tick);
   }
@@ -750,8 +850,8 @@
   }
   // Reset button: back to the opening state (Begin card, paused, clock at the start). Leaves the on/off setting alone.
   function reset() {
-    pause(); t = 0;
+    pause(); t = 0; cam.suspended = false; camShow(false);
     if (enabled) { lastShown = { stop: -2, kind: "", sceneKey: "", t: -1 }; sceneKey = ""; lastStopEv = -2; render2(); }
   }
-  window.__vanView = { engine: R, goStop: goStop, reset: reset, setOn: setOn, play: play, pause: pause, seek: seek, state: function () { return { t: t, total: tl.total, enabled: enabled, playing: playing }; }, jumpDate: jumpDate };
+  window.__vanView = { engine: R, goStop: goStop, reset: reset, setOn: setOn, play: play, pause: pause, seek: seek, state: function () { return { t: t, total: tl.total, enabled: enabled, playing: playing, following: playing && !cam.suspended }; }, jumpDate: jumpDate };
 })();

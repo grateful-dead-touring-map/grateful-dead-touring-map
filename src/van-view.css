@@ -168,3 +168,8 @@
 .pcA-back .pc-stamp{position:absolute;right:calc(var(--p) * 12);top:calc(var(--p) * 10);width:calc(var(--p) * 44);height:calc(var(--p) * 54)}
 .pcA-mark{position:absolute;right:calc(var(--p) * 46);top:calc(var(--p) * 22);width:calc(var(--p) * 76);height:calc(var(--p) * 76);border:calc(var(--p) * 2) solid rgba(125,42,34,.8);border-radius:50%;color:rgba(125,42,34,.85);display:grid;place-items:center;text-align:center;font:700 calc(var(--p) * 10)/1.15 Georgia,serif;letter-spacing:.04em;transform:rotate(-14deg);padding:calc(var(--p) * 8);box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){.pcA.flip{animation:none}}
+.van-follow-box{margin:10px 0 0 10px}
+.van-follow{font:inherit;font-size:14px;font-weight:700;min-height:44px;padding:8px 14px;border:2px solid #000;border-radius:0;background:#f2b705;color:#000;cursor:pointer;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.van-follow[hidden]{display:none}
+.van-follow:hover{background:#000;color:#f2b705}
+.van-follow:focus-visible{outline:3px solid #000;outline-offset:2px}
